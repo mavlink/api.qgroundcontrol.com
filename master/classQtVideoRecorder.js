@@ -5,6 +5,8 @@ var classQtVideoRecorder =
     [ "active", "classQtVideoRecorder.html#ae3511dda488ccc7f0605c8b7461ae7ac", null ],
     [ "container", "classQtVideoRecorder.html#a6ee2c9b11c015c1b91ef553ee89c9862", null ],
     [ "mediaRecorder", "classQtVideoRecorder.html#aca5ef8fb9df5471937465c2bd15b5a8f", null ],
+    [ "recordedBytes", "classQtVideoRecorder.html#a69a25bdfc956b95fae6748cba95bba92", null ],
+    [ "recordedMs", "classQtVideoRecorder.html#a15ef04bad2ec2e83890f47bc63fbf0b0", null ],
     [ "recording", "classQtVideoRecorder.html#a2b9cc8547ccf047a4aea5c35c53a1936", null ],
     [ "recordingChanged", "classQtVideoRecorder.html#a43f96d0e42acd373c46804322c93295c", null ],
     [ "recordingCodec", "classQtVideoRecorder.html#a59a86964707d6c9ee52e8fb2c6fa1103", null ],

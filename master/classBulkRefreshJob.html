@@ -123,7 +123,7 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a5ae56f020c73e4b58c43372fc1bee06a" id="r_a5ae56f020c73e4b58c43372fc1bee06a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ae56f020c73e4b58c43372fc1bee06a">BulkRefreshJob</a> (<a class="el" href="classParameterManager.html">ParameterManager</a> *mgr, int componentId, const QStringList &amp;resolvedNames, bool notifyFailure, std::function&lt; void(const QString &amp;)&gt; requestFn, QObject *parent)</td></tr>
+<tr class="memitem:a1940af067f50131762eea71d36d3b9c4" id="r_a1940af067f50131762eea71d36d3b9c4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1940af067f50131762eea71d36d3b9c4">BulkRefreshJob</a> (<a class="el" href="classParameterManager.html">ParameterManager</a> *mgr, int componentId, const QStringList &amp;resolvedNames, bool notifyFailure, std::function&lt; void(const QString &amp;)&gt; requestFn, <a class="el" href="classRuntimeScheduler.html">RuntimeScheduler</a> *scheduler, QObject *parent)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
@@ -135,10 +135,10 @@ Static Public Attributes</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Fires a batch of PARAM_REQUEST_READs with exponential backoff retry. Owned by <a class="el" href="classParameterManager.html">ParameterManager</a> (as QObject parent); self-deletes on completion. </p>
 
-<p class="definition">Definition at line <a class="el" href="BulkRefreshJob_8h_source.html#l00015">15</a> of file <a class="el" href="BulkRefreshJob_8h_source.html">BulkRefreshJob.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="BulkRefreshJob_8h_source.html#l00016">16</a> of file <a class="el" href="BulkRefreshJob_8h_source.html">BulkRefreshJob.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a5ae56f020c73e4b58c43372fc1bee06a" name="a5ae56f020c73e4b58c43372fc1bee06a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5ae56f020c73e4b58c43372fc1bee06a">&#9670;&#160;</a></span>BulkRefreshJob()</h2>
+<a id="a1940af067f50131762eea71d36d3b9c4" name="a1940af067f50131762eea71d36d3b9c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1940af067f50131762eea71d36d3b9c4">&#9670;&#160;</a></span>BulkRefreshJob()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -171,14 +171,25 @@ Static Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="classRuntimeScheduler.html">RuntimeScheduler</a> *</td>          <td class="paramname"><span class="paramname"><em>scheduler</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype">QObject *</td>          <td class="paramname"><span class="paramname"><em>parent</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">scheduler</td><td>Times the wait between the rounds </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p class="definition">Definition at line <a class="el" href="BulkRefreshJob_8cc_source.html#l00009">9</a> of file <a class="el" href="BulkRefreshJob_8cc_source.html">BulkRefreshJob.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="classParameterManager.html#a8223ce69c3dc1f641cff50bf98ca83a6">ParameterManager::_paramRequestReadFailure()</a>, <a class="el" href="classParameterManager.html#a90b2223d9d3992a4db592c88d9eec160">ParameterManager::_paramRequestReadSuccess()</a>, <a class="el" href="BulkRefreshJob_8cc_source.html#l00009">BulkRefreshJob()</a>, and <a class="el" href="BulkRefreshJob_8h_source.html#l00025">kRetryBaseDelayMs</a>.</p>
+<p class="reference">References <a class="el" href="classParameterManager.html#a8223ce69c3dc1f641cff50bf98ca83a6">ParameterManager::_paramRequestReadFailure()</a>, <a class="el" href="classParameterManager.html#a90b2223d9d3992a4db592c88d9eec160">ParameterManager::_paramRequestReadSuccess()</a>, and <a class="el" href="BulkRefreshJob_8cc_source.html#l00009">BulkRefreshJob()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="BulkRefreshJob_8cc_source.html#l00009">BulkRefreshJob()</a>.</p>
 
@@ -207,7 +218,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>Number of batch-level retry rounds before giving up. </p>
 
-<p class="definition">Definition at line <a class="el" href="BulkRefreshJob_8h_source.html#l00024">24</a> of file <a class="el" href="BulkRefreshJob_8h_source.html">BulkRefreshJob.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="BulkRefreshJob_8h_source.html#l00025">25</a> of file <a class="el" href="BulkRefreshJob_8h_source.html">BulkRefreshJob.h</a>.</p>
 
 </div>
 </div>
@@ -233,9 +244,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>Base retry interval; doubled each round. </p>
 
-<p class="definition">Definition at line <a class="el" href="BulkRefreshJob_8h_source.html#l00025">25</a> of file <a class="el" href="BulkRefreshJob_8h_source.html">BulkRefreshJob.h</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="BulkRefreshJob_8cc_source.html#l00009">BulkRefreshJob()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="BulkRefreshJob_8h_source.html#l00026">26</a> of file <a class="el" href="BulkRefreshJob_8h_source.html">BulkRefreshJob.h</a>.</p>
 
 </div>
 </div>

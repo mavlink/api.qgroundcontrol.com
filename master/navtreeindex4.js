@@ -1,14 +1,8 @@
 var NAVTREEINDEX4 =
 {
-"FollowMe_8cc.html":[3,0,0,13,0],
-"FollowMe_8cc.html#a7f38554b517f61c9a4aa329aa48d63b6":[3,0,0,13,0,0],
-"FollowMe_8cc_source.html":[3,0,0,13,0],
-"FollowMe_8h.html":[3,0,0,13,1],
-"FollowMe_8h_source.html":[3,0,0,13,1],
-"FunctionState_8cc.html":[3,0,0,28,17,1,12],
-"FunctionState_8cc_source.html":[3,0,0,28,17,1,12],
-"FunctionState_8h.html":[3,0,0,28,17,1,13],
-"FunctionState_8h_source.html":[3,0,0,28,17,1,13],
+"FunctionState_8cc_source.html":[3,0,0,28,17,1,6],
+"FunctionState_8h.html":[3,0,0,28,17,1,7],
+"FunctionState_8h_source.html":[3,0,0,28,17,1,7],
 "GCSControlIndicator_8qml.html":[3,0,0,27,7],
 "GCSControlIndicator_8qml_source.html":[3,0,0,27,7],
 "GPSASCIILog_8h.html":[3,0,0,16,0,1,0],
@@ -249,5 +243,11 @@ var NAVTREEINDEX4 =
 "GPSReceiverSerialPort_8qml.html":[3,0,0,16,4,5],
 "GPSReceiverSerialPort_8qml_source.html":[3,0,0,16,4,5],
 "GPSReceiverSession_8cc.html":[3,0,0,16,5,9],
-"GPSReceiverSession_8cc.html#a3aee17b489394226e221824c41249fd4":[3,0,0,16,5,9,0]
+"GPSReceiverSession_8cc.html#a3aee17b489394226e221824c41249fd4":[3,0,0,16,5,9,0],
+"GPSReceiverSession_8cc.html#ad024ed1fdbd0eaed14e7dc3c366a338c":[3,0,0,16,5,9,1],
+"GPSReceiverSession_8cc_source.html":[3,0,0,16,5,9],
+"GPSReceiverSession_8h.html":[3,0,0,16,5,10],
+"GPSReceiverSession_8h.html#a3aee17b489394226e221824c41249fd4":[3,0,0,16,5,10,3],
+"GPSReceiverSession_8h.html#ad024ed1fdbd0eaed14e7dc3c366a338c":[3,0,0,16,5,10,4],
+"GPSReceiverSession_8h_source.html":[3,0,0,16,5,10]
 };

@@ -3,8 +3,7 @@ var namespaceGStreamer_1_1Environment =
     [ "BundledRuntime", "structGStreamer_1_1Environment_1_1BundledRuntime.html", "structGStreamer_1_1Environment_1_1BundledRuntime" ],
     [ "BundleLayout", "structGStreamer_1_1Environment_1_1BundleLayout.html", "structGStreamer_1_1Environment_1_1BundleLayout" ],
     [ "DesktopInstall", "namespaceGStreamer_1_1Environment.html#ab669c2df344727c83bc515e2a1f259c4", [
-      [ "MacOSFramework", "namespaceGStreamer_1_1Environment.html#ab669c2df344727c83bc515e2a1f259c4acc873abca28bbe88effaaf8b843aa173", null ],
-      [ "MacOSFlat", "namespaceGStreamer_1_1Environment.html#ab669c2df344727c83bc515e2a1f259c4a1dc8a169c95879939766682d67664594", null ],
+      [ "MacOS", "namespaceGStreamer_1_1Environment.html#ab669c2df344727c83bc515e2a1f259c4a0a5b7edb55b772c60bfa8af868b679cf", null ],
       [ "Windows", "namespaceGStreamer_1_1Environment.html#ab669c2df344727c83bc515e2a1f259c4aaea23489ce3aa9b6406ebb28e0cda430", null ],
       [ "Linux", "namespaceGStreamer_1_1Environment.html#ab669c2df344727c83bc515e2a1f259c4aedc9f0a5a5d57797bf68e37364743831", null ]
     ] ],

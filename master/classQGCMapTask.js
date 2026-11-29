@@ -13,7 +13,8 @@ var classQGCMapTask =
       [ "taskPruneCache", "classQGCMapTask.html#a69ac69d198c7e296bd46daf594702f31a4fbd30561a8bdb84ce3d9aa0a872cd2e", null ],
       [ "taskReset", "classQGCMapTask.html#a69ac69d198c7e296bd46daf594702f31a34e7f34af87d0abc59c16c3a5eff9fb8", null ],
       [ "taskExport", "classQGCMapTask.html#a69ac69d198c7e296bd46daf594702f31a658d3c9b92fd01ed02ff72dfa6956421", null ],
-      [ "taskImport", "classQGCMapTask.html#a69ac69d198c7e296bd46daf594702f31aacb3f29f4a541fff1ac32bf94ae1b063", null ]
+      [ "taskImport", "classQGCMapTask.html#a69ac69d198c7e296bd46daf594702f31aacb3f29f4a541fff1ac32bf94ae1b063", null ],
+      [ "taskUpdateDataVersion", "classQGCMapTask.html#a69ac69d198c7e296bd46daf594702f31a0be0caae8f671b5ba3eb066b13783637", null ]
     ] ],
     [ "QGCMapTask", "classQGCMapTask.html#aa1890db37b151a9349e2bd8e4e864e99", null ],
     [ "~QGCMapTask", "classQGCMapTask.html#a8e319306ae66afa7b385fd043de4f879", null ],

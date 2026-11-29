@@ -10,5 +10,6 @@ var classVideoRecordingService =
     [ "startRecording", "classVideoRecordingService.html#a188bf687d407cc1a1dd72d6f62d5bd5f", null ],
     [ "stopRecording", "classVideoRecordingService.html#a0ccb68ed1da590e67206137a77adcb7f", null ],
     [ "uniqueBaseName", "classVideoRecordingService.html#acc929bf9def70fb391d9a9e0c1e5ad45", null ],
-    [ "VideoRecordingServiceTest", "classVideoRecordingService.html#a42cf8a94d04d763d0692ce6aa21c66ba", null ]
+    [ "VideoRecordingServiceTest", "classVideoRecordingService.html#a42cf8a94d04d763d0692ce6aa21c66ba", null ],
+    [ "kFreeSpaceFloor", "classVideoRecordingService.html#a7b6ac8a0dbebd06011c4e3f21ac20989", null ]
 ];

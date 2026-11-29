@@ -129,79 +129,83 @@ $(function() {
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    // behind another view the stream keeps decoding, so that coming back doesn&#39;t wait for a keyframe.</div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    readonly property bool _shown: root.videoManager.hasThermal &amp;&amp; !!root.camera</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>                                   &amp;&amp; root.camera.thermalMode !== MavlinkCameraControlInterface.THERMAL_OFF</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    readonly property real _aspectRatio: root.videoManager.thermalAspectRatio</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    // Size of the thermal video blended over the main one, relative to the view.</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    readonly property real _blendSizeFactor: 0.85</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    // The view the overlay is placed in: none while it is created, and again while it is destroyed.</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    readonly property real _viewWidth: root.parent ? root.parent.width : 0</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    readonly property real _viewHeight: root.parent ? root.parent.height : 0</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    // The box the thermal video fits in, as the thermal mode asks.</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    readonly property size _box: {</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        if (!root.camera) {</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>            return Qt.size(0, 0)</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        }</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        switch (root.camera.thermalMode) {</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        case MavlinkCameraControlInterface.THERMAL_FULL:</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>            return Qt.size(root._viewWidth, root._viewHeight)</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        case MavlinkCameraControlInterface.THERMAL_PIP:</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>            return Qt.size(Math.max(0, root._viewWidth - root.anchors.leftMargin),</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>                           ScreenTools.defaultFontPixelHeight * 12)</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        default:</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>            return Qt.size(root._viewWidth * root._blendSizeFactor, root._viewHeight * root._blendSizeFactor)</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        }</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    }</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    width:      Math.min(root._box.width, root._box.height * root._aspectRatio)</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    height:     root.width / root._aspectRatio</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    visible:    root._shown</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    anchors {</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        horizontalCenter:   root.parent ? root.parent.horizontalCenter : undefined</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        verticalCenter:     root.parent ? root.parent.verticalCenter : undefined</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        // Apply only in the pip state, which anchors the top left corner instead.</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        topMargin:          root.pipTopInset + (ScreenTools.defaultFontPixelHeight * 0.5)</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        leftMargin:         ScreenTools.defaultFontPixelWidth * 12</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    }</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    // The stream decodes while it has an output: none while the overlay isn&#39;t shown.</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    Loader {</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        anchors.fill:       parent</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        active:             root._shown</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        opacity:            !root.camera ? 0</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>                            : (root.camera.thermalMode === MavlinkCameraControlInterface.THERMAL_BLEND</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>                               ? root.camera.thermalOpacity / 100 : 1.0)</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        sourceComponent:    thermalOutputComponent</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        Component {</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>            id: thermalOutputComponent</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            VideoStreamOutput {</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>                stream: root.videoManager.thermalStream</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            }</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        }</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    }</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    // In a group of its own: an item&#39;s states are a list, which a user of this type would add to, not replace.</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    StateGroup {</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        states: [</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>            State {</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                name:   &quot;pip&quot;</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>                when:   !!root.parent &amp;&amp; !!root.camera</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>                        &amp;&amp; root.camera.thermalMode === MavlinkCameraControlInterface.THERMAL_PIP</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>                AnchorChanges {</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>                    target: root</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>                    anchors {</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>                        horizontalCenter:   undefined</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>                        verticalCenter:     undefined</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>                        top:                root.parent.top</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>                        left:               root.parent.left</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>                    }</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>                }</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            }</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        ]</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>}</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    // The ratio of the thermal picture as its output shows it, as for the main picture. Until its first frame, the one</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    // the stream tells of, which keeps the overlay and what is placed beside it in shape.</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    readonly property real _aspectRatio: (outputLoader.item &amp;&amp; outputLoader.item.aspectRatio &gt; 0)</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>                                         ? outputLoader.item.aspectRatio : root.videoManager.thermalStream.aspectRatio</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    // Size of the thermal video blended over the main one, relative to the view.</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    readonly property real _blendSizeFactor: 0.85</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    // The view the overlay is placed in: none while it is created, and again while it is destroyed.</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    readonly property real _viewWidth: root.parent ? root.parent.width : 0</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    readonly property real _viewHeight: root.parent ? root.parent.height : 0</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    // The box the thermal video fits in, as the thermal mode asks.</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    readonly property size _box: {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        if (!root.camera) {</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>            return Qt.size(0, 0)</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        }</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        switch (root.camera.thermalMode) {</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        case MavlinkCameraControlInterface.THERMAL_FULL:</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>            return Qt.size(root._viewWidth, root._viewHeight)</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        case MavlinkCameraControlInterface.THERMAL_PIP:</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>            return Qt.size(Math.max(0, root._viewWidth - root.anchors.leftMargin),</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>                           ScreenTools.defaultFontPixelHeight * 12)</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        default:</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>            return Qt.size(root._viewWidth * root._blendSizeFactor, root._viewHeight * root._blendSizeFactor)</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        }</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    }</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    width:      Math.min(root._box.width, root._box.height * root._aspectRatio)</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    height:     root.width / root._aspectRatio</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    visible:    root._shown</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    anchors {</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        horizontalCenter:   root.parent ? root.parent.horizontalCenter : undefined</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        verticalCenter:     root.parent ? root.parent.verticalCenter : undefined</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        // Apply only in the pip state, which anchors the top left corner instead.</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        topMargin:          root.pipTopInset + (ScreenTools.defaultFontPixelHeight * 0.5)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        leftMargin:         ScreenTools.defaultFontPixelWidth * 12</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    }</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    // The stream decodes while it has an output: none while the overlay isn&#39;t shown.</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    Loader {</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        id:                 outputLoader</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        anchors.fill:       parent</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        active:             root._shown</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        opacity:            !root.camera ? 0</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>                            : (root.camera.thermalMode === MavlinkCameraControlInterface.THERMAL_BLEND</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>                               ? root.camera.thermalOpacity / 100 : 1.0)</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        sourceComponent:    thermalOutputComponent</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        Component {</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            id: thermalOutputComponent</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            VideoStreamOutput {</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>                stream: root.videoManager.thermalStream</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            }</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        }</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    // In a group of its own: an item&#39;s states are a list, which a user of this type would add to, not replace.</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    StateGroup {</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        states: [</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>            State {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>                name:   &quot;pip&quot;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>                when:   !!root.parent &amp;&amp; !!root.camera</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>                        &amp;&amp; root.camera.thermalMode === MavlinkCameraControlInterface.THERMAL_PIP</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>                AnchorChanges {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>                    target: root</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>                    anchors {</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>                        horizontalCenter:   undefined</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>                        verticalCenter:     undefined</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>                        top:                root.parent.top</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>                        left:               root.parent.left</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>                    }</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>                }</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>            }</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        ]</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    }</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>}</div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

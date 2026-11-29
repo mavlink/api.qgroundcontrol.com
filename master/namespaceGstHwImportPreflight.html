@@ -111,7 +111,9 @@ $(function() {
 Functions</h2></td></tr>
 <tr class="memitem:aed10dc6971007a4a43cb1b7ded175559" id="r_aed10dc6971007a4a43cb1b7ded175559"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed10dc6971007a4a43cb1b7ded175559">preflightOrRecord</a> (QRhi &amp;rhi, <a class="el" href="GstHwTypes_8h.html#a4764d9dd1160ac64fd7f4a240241ffbb">HwVideoBufferPath</a> path, QVideoFrameFormat::PixelFormat pixelFormat, const QSize &amp;size, QRhiTexture::Flags flags)</td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Read-only RHI capability pre-flight, for a path that asks before its own costly import: rejects a frame whose textures <code class="param">rhi</code> can't create, so Qt uploads it through <a class="el" href="classGstHwVideoBuffer.html#a4eecc59d42d10f1a4350843e1b128034">GstHwVideoBuffer::map()</a> instead. All queries are light (backends cache resource limits). </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="aed10dc6971007a4a43cb1b7ded175559" name="aed10dc6971007a4a43cb1b7ded175559"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aed10dc6971007a4a43cb1b7ded175559">&#9670;&#160;</a></span>preflightOrRecord()</h2>
 
@@ -141,16 +143,15 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">QRhiTexture::Flags</td>          <td class="paramname"><span class="paramname"><em>flags</em></span>&#160;)</td>
+          <td class="paramtype">QRhiTexture::Flags</td>          <td class="paramname"><span class="paramname"><em>flags</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Pre-flight + telemetry: true iff <code class="param">rhi</code> can create every plane texture of <code class="param">pixelFormat</code> with <code class="param">flags</code> at <code class="param">size</code> (format supported AND within TextureSizeMax). Each plane's QRhiTexture::Format + plane size come from QVideoTextureHelper: NV12 (R8/RG8), P010 (R16/RG16). A rejection records an ImportUnsupported fallback for <code class="param">path</code> so it shows up in the per-(path,reason) breakdown. Call it on <code class="param">rhi's</code> thread (importTextures()). </p>
 
 <p class="definition">Definition at line <a class="el" href="GstHwImportPreflight_8cc_source.html#l00046">46</a> of file <a class="el" href="GstHwImportPreflight_8cc_source.html">GstHwImportPreflight.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="GstHwPathTelemetry_8h_source.html#l00024">GstHwPathTelemetry::ImportUnsupported</a>, and <a class="el" href="GstHwPathTelemetry_8cc_source.html#l00045">GstHwPathTelemetry::recordFallbackReason()</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="GstHwFrameTexturesBase_8h_source.html#l00098">GstHwFrameTexturesBase::finishMap()</a>.</p>
 
 </div>
 </div>

@@ -33,7 +33,7 @@ var dir_fc93cbb76f1edc6741d2b3ade811eb27 =
     [ "MissionController.cc", "MissionController_8cc.html", "MissionController_8cc" ],
     [ "MissionController.h", "MissionController_8h.html", "MissionController_8h" ],
     [ "MissionFlightStatus.h", "MissionFlightStatus_8h.html", "MissionFlightStatus_8h" ],
-    [ "MissionFlightStatusCalculator.cc", "MissionFlightStatusCalculator_8cc.html", null ],
+    [ "MissionFlightStatusCalculator.cc", "MissionFlightStatusCalculator_8cc.html", "MissionFlightStatusCalculator_8cc" ],
     [ "MissionFlightStatusCalculator.h", "MissionFlightStatusCalculator_8h.html", "MissionFlightStatusCalculator_8h" ],
     [ "MissionItem.cc", "MissionItem_8cc.html", null ],
     [ "MissionItem.h", "MissionItem_8h.html", "MissionItem_8h" ],

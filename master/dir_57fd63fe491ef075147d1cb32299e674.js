@@ -133,8 +133,6 @@ var dir_57fd63fe491ef075147d1cb32299e674 =
     [ "QGroundControlQmlGlobal.h", "QGroundControlQmlGlobal_8h.html", "QGroundControlQmlGlobal_8h" ],
     [ "QmlObjectListModel.cc", "QmlObjectListModel_8cc.html", null ],
     [ "QmlObjectListModel.h", "QmlObjectListModel_8h.html", "QmlObjectListModel_8h" ],
-    [ "QmlObjectTreeModel.cc", "QmlObjectTreeModel_8cc.html", null ],
-    [ "QmlObjectTreeModel.h", "QmlObjectTreeModel_8h.html", "QmlObjectTreeModel_8h" ],
     [ "QmlUnitsConversion.cc", "QmlUnitsConversion_8cc.html", null ],
     [ "QmlUnitsConversion.h", "QmlUnitsConversion_8h.html", "QmlUnitsConversion_8h" ],
     [ "RCChannelMonitor.qml", "RCChannelMonitor_8qml.html", null ],

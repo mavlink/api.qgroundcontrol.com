@@ -42,6 +42,7 @@ var classVehicle =
     [ "cameraManager", "classVehicle.html#a05d315c842fd6b1855e44c94703fabbb", null ],
     [ "cameraManagerChanged", "classVehicle.html#a4a20cc9e8e71bd5e5bfd02bec9264456", null ],
     [ "cameraTriggerPoints", "classVehicle.html#ac3abee666060e0106a13e1dec0aef0c9", null ],
+    [ "cancelRequestMessage", "classVehicle.html#ad60e4476d54af2cd3e01f5b91526f8db", null ],
     [ "capabilitiesKnown", "classVehicle.html#ae74956fbf16e3660acaf80cfd6e13ef8", null ],
     [ "capabilitiesKnownChanged", "classVehicle.html#a6a6ef2e641e70be7bae10dc7f55ff8c6", null ],
     [ "capabilityBits", "classVehicle.html#a4655c179c93ce6fca1afb8796721e06b", null ],

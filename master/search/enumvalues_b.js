@@ -23,12 +23,10 @@ var searchData=
   ['locked_20',['Locked',['../classGPSStreamDemux_1_1Framer.html#a039b8298fdc84c136175f852a5bde2e6ad0f2e5376298c880665077b565ffd7dd',1,'GPSStreamDemux::Framer']]],
   ['lodtjunction_21',['LodTJunction',['../namespaceSurfaceAnalysis.html#a16f18e05313eb558e33eb2dfd8281acda0f1bc5f15921565b85208244f9b9a819',1,'SurfaceAnalysis']]],
   ['log_5fpause_22',['LOG_PAUSE',['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03a0ba368d08321f20297ba7be13a6fa3a2',1,'APM']]],
-  ['logandadvance_23',['LogAndAdvance',['../classErrorRecoveryBuilder.html#a40a9086a87fc83190c0d14aa3d91fa5ea9963fdd51e39c9c1a488501f331097d7',1,'ErrorRecoveryBuilder']]],
-  ['loganderror_24',['LogAndError',['../classErrorRecoveryBuilder.html#a40a9086a87fc83190c0d14aa3d91fa5eae457e0ce240a2af0df5738ff51dc23d5',1,'ErrorRecoveryBuilder']]],
-  ['loiter_25',['LOITER',['../structAPMCopterMode.html#a0c1acd0660670de405dbcb9ed0587ea0a218c21b598790b579b679450d2aa1739',1,'APMCopterMode::LOITER'],['../structAPMPlaneMode.html#a44da37564dd2b5465fa9b53f04b689ffa9f032c5e50ed03038a4d3001754c851b',1,'APMPlaneMode::LOITER'],['../structAPMRoverMode.html#a3c23194f39dd10536fc1689c921607f0a43fcaf6deec58a0be9fce711c88ebea0',1,'APMRoverMode::LOITER'],['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03a610ae321b15c09bc0dd9eabb2e6d95d9',1,'APM::LOITER']]],
-  ['loiter2qland_26',['LOITER2QLAND',['../structAPMPlaneMode.html#a44da37564dd2b5465fa9b53f04b689ffafcea5d40c0b76820d31a1581f4aec519',1,'APMPlaneMode']]],
-  ['lost_5fvehicle_5fsound_27',['LOST_VEHICLE_SOUND',['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03af7e11557c7625f833c3c48affb6317af',1,'APM']]],
-  ['loweheiser_5fstarter_28',['LOWEHEISER_STARTER',['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03a0c1951804135f5e508b230c0f6be7b8e',1,'APM']]],
-  ['loweheiser_5fthrottle_29',['LOWEHEISER_THROTTLE',['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03a3a409a300e5137fd78130ab346a44a05',1,'APM']]],
-  ['lz4_30',['LZ4',['../namespaceQGCCompression.html#a9ed6795a888693588da89174b9f072f5aca0c64c0de8f56bc573828ea6d764594',1,'QGCCompression']]]
+  ['loiter_23',['LOITER',['../structAPMCopterMode.html#a0c1acd0660670de405dbcb9ed0587ea0a218c21b598790b579b679450d2aa1739',1,'APMCopterMode::LOITER'],['../structAPMPlaneMode.html#a44da37564dd2b5465fa9b53f04b689ffa9f032c5e50ed03038a4d3001754c851b',1,'APMPlaneMode::LOITER'],['../structAPMRoverMode.html#a3c23194f39dd10536fc1689c921607f0a43fcaf6deec58a0be9fce711c88ebea0',1,'APMRoverMode::LOITER'],['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03a610ae321b15c09bc0dd9eabb2e6d95d9',1,'APM::LOITER']]],
+  ['loiter2qland_24',['LOITER2QLAND',['../structAPMPlaneMode.html#a44da37564dd2b5465fa9b53f04b689ffafcea5d40c0b76820d31a1581f4aec519',1,'APMPlaneMode']]],
+  ['lost_5fvehicle_5fsound_25',['LOST_VEHICLE_SOUND',['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03af7e11557c7625f833c3c48affb6317af',1,'APM']]],
+  ['loweheiser_5fstarter_26',['LOWEHEISER_STARTER',['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03a0c1951804135f5e508b230c0f6be7b8e',1,'APM']]],
+  ['loweheiser_5fthrottle_27',['LOWEHEISER_THROTTLE',['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03a3a409a300e5137fd78130ab346a44a05',1,'APM']]],
+  ['lz4_28',['LZ4',['../namespaceQGCCompression.html#a9ed6795a888693588da89174b9f072f5aca0c64c0de8f56bc573828ea6d764594',1,'QGCCompression']]]
 ];

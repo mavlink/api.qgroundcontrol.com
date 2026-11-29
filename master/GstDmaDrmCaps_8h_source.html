@@ -112,22 +112,27 @@ $(function() {
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;gst/video/video-format.h&gt;</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;span&gt;</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceGstHw.html">GstHw</a> {</div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="namespaceGstHw.html#a93e66ffbaec34d7d1048e838ce92889a">   17</a></span>std::string <a class="code hl_function" href="namespaceGstHw.html#a93e66ffbaec34d7d1048e838ce92889a">buildSupportedDmaDrmCaps</a>(std::span&lt;const GstVideoFormat&gt; formats, <span class="keywordtype">void</span>* display);</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="namespaceGstHw.html#af941641534a0a69224c77b2ff1881531">   22</a></span>std::string <a class="code hl_function" href="namespaceGstHw.html#af941641534a0a69224c77b2ff1881531">buildVulkanDmaDrmCaps</a>(std::span&lt;const GstVideoFormat&gt; formats);</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#ifdef QGC_UNITTEST_BUILD</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keywordtype">bool</span> dmaDrmModifierImportableForTest(guint64 modifier) <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>guint32 dmaDrmPlaneImportFourccForTest(GstVideoFormat format, guint plane) <span class="keyword">noexcept</span>;</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;QtMultimedia/QVideoFrameFormat&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceGstHw.html">GstHw</a> {</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="namespaceGstHw.html#a421343f85a1847a5f8fb5d371136276c">   14</a></span><span class="keyword">using </span><a class="code hl_typedef" href="namespaceGstHw.html#a421343f85a1847a5f8fb5d371136276c">QtPixelFormatOf</a> = QVideoFrameFormat::PixelFormat (*)(GstVideoFormat format);</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="namespaceGstHw.html#ae03d0262dccfebc3dbdcd77fc1423bb9">   23</a></span>std::string <a class="code hl_function" href="namespaceGstHw.html#ae03d0262dccfebc3dbdcd77fc1423bb9">buildSupportedDmaDrmCaps</a>(std::span&lt;const GstVideoFormat&gt; formats, <a class="code hl_typedef" href="namespaceGstHw.html#a421343f85a1847a5f8fb5d371136276c">QtPixelFormatOf</a> pixelFormatOf,</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>                                     <span class="keywordtype">void</span>* display);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="namespaceGstHw.html#a2f73d5d54b7a39ae59fb32da68a410bf">   29</a></span>std::string <a class="code hl_function" href="namespaceGstHw.html#a2f73d5d54b7a39ae59fb32da68a410bf">buildVulkanDmaDrmCaps</a>(std::span&lt;const GstVideoFormat&gt; formats, <a class="code hl_typedef" href="namespaceGstHw.html#a421343f85a1847a5f8fb5d371136276c">QtPixelFormatOf</a> pixelFormatOf);</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>}  <span class="comment">// namespace GstHw</span></div>
-<div class="ttc" id="anamespaceGstHw_html"><div class="ttname"><a href="namespaceGstHw.html">GstHw</a></div><div class="ttdoc">Defined only in builds with the DMABuf path (QGC_HAS_GST_DMABUF_GPU_PATH) on GStreamer 1....</div><div class="ttdef"><b>Definition</b> <a href="GstHwImportCache_8h_source.html#l00009">GstHwImportCache.h:9</a></div></div>
-<div class="ttc" id="anamespaceGstHw_html_a93e66ffbaec34d7d1048e838ce92889a"><div class="ttname"><a href="namespaceGstHw.html#a93e66ffbaec34d7d1048e838ce92889a">GstHw::buildSupportedDmaDrmCaps</a></div><div class="ttdeci">std::string buildSupportedDmaDrmCaps(std::span&lt; const GstVideoFormat &gt; formats, void *display)</div></div>
-<div class="ttc" id="anamespaceGstHw_html_af941641534a0a69224c77b2ff1881531"><div class="ttname"><a href="namespaceGstHw.html#af941641534a0a69224c77b2ff1881531">GstHw::buildVulkanDmaDrmCaps</a></div><div class="ttdeci">std::string buildVulkanDmaDrmCaps(std::span&lt; const GstVideoFormat &gt; formats)</div></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#ifdef QGC_UNITTEST_BUILD</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keywordtype">bool</span> dmaDrmModifierImportableForTest(guint64 modifier) <span class="keyword">noexcept</span>;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>}  <span class="comment">// namespace GstHw</span></div>
+<div class="ttc" id="anamespaceGstHw_html"><div class="ttname"><a href="namespaceGstHw.html">GstHw</a></div><div class="ttdoc">Defined only in builds with the DMABuf path (QGC_HAS_GST_DMABUF_GPU_PATH) on GStreamer 1....</div><div class="ttdef"><b>Definition</b> <a href="GstHwFrameMapping_8cc_source.html#l00005">GstHwFrameMapping.cc:5</a></div></div>
+<div class="ttc" id="anamespaceGstHw_html_a2f73d5d54b7a39ae59fb32da68a410bf"><div class="ttname"><a href="namespaceGstHw.html#a2f73d5d54b7a39ae59fb32da68a410bf">GstHw::buildVulkanDmaDrmCaps</a></div><div class="ttdeci">std::string buildVulkanDmaDrmCaps(std::span&lt; const GstVideoFormat &gt; formats, QtPixelFormatOf pixelFormatOf)</div></div>
+<div class="ttc" id="anamespaceGstHw_html_a421343f85a1847a5f8fb5d371136276c"><div class="ttname"><a href="namespaceGstHw.html#a421343f85a1847a5f8fb5d371136276c">GstHw::QtPixelFormatOf</a></div><div class="ttdeci">QVideoFrameFormat::PixelFormat(*)(GstVideoFormat format) QtPixelFormatOf</div><div class="ttdoc">The Qt pixel format the sink shows the frames of a GStreamer format as.</div><div class="ttdef"><b>Definition</b> <a href="#l00014">GstDmaDrmCaps.h:14</a></div></div>
+<div class="ttc" id="anamespaceGstHw_html_ae03d0262dccfebc3dbdcd77fc1423bb9"><div class="ttname"><a href="namespaceGstHw.html#ae03d0262dccfebc3dbdcd77fc1423bb9">GstHw::buildSupportedDmaDrmCaps</a></div><div class="ttdeci">std::string buildSupportedDmaDrmCaps(std::span&lt; const GstVideoFormat &gt; formats, QtPixelFormatOf pixelFormatOf, void *display)</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

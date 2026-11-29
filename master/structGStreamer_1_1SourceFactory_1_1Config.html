@@ -114,7 +114,7 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:acfca5990a20c077f93f66da72ff060e1" id="r_acfca5990a20c077f93f66da72ff060e1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceGStreamer_1_1SourceFactory.html#a73239d338dc101e030ac875806d0502f">JitterBuffer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acfca5990a20c077f93f66da72ff060e1">jitterBuffer</a> = <a class="el" href="namespaceGStreamer_1_1SourceFactory.html#a73239d338dc101e030ac875806d0502fad6d62a9375949638c9a59e876b9cf75c">JitterBuffer::DropOnLatency</a></td></tr>
 <tr class="memitem:a6fae8808b67213d6fe242903147fc03d" id="r_a6fae8808b67213d6fe242903147fc03d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6fae8808b67213d6fe242903147fc03d">latencyMs</a> = 80</td></tr>
 <tr class="memitem:a2a38784c2a3a466085cae99ae3c637b3" id="r_a2a38784c2a3a466085cae99ae3c637b3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a38784c2a3a466085cae99ae3c637b3">doRetransmission</a> = true</td></tr>
-<tr class="memdesc:a2a38784c2a3a466085cae99ae3c637b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">RTSP only: plain UDP/TCP sources have no RTCP back-channel for NACKs.  <br /></td></tr>
+<tr class="memitem:a6efc600e76a97b5a672df0655a214129" id="r_a6efc600e76a97b5a672df0655a214129"><td class="memItemLeft" align="right" valign="top">std::chrono::milliseconds&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6efc600e76a97b5a672df0655a214129">rtspTcpTimeout</a> {5000}</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Source-bin construction parameters. Defaults match the drone-GCS profile: 80 ms playout latency with RFC 4588 retransmission on RTSP, leaving ~3× the 25 ms rtx-delay for packet recovery. Callers wanting sub-frame latency should use <a class="el" href="namespaceGStreamer_1_1SourceFactory.html#a73239d338dc101e030ac875806d0502fa6adf97f83acf6453d4a6a4b1070f3754" title="No playout buffering; omits an explicit buffer or sets rtspsrc latency to zero.">JitterBuffer::None</a>. </p>
@@ -132,12 +132,11 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
 <p>RTSP only: plain UDP/TCP sources have no RTCP back-channel for NACKs. </p>
 
 <p class="definition">Definition at line <a class="el" href="GstSourceFactory_8h_source.html#l00030">30</a> of file <a class="el" href="GstSourceFactory_8h_source.html">GstSourceFactory.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstRtspSource_8cc_source.html#l00135">GStreamer::SourceFactory::buildRtspSource()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstRtspSource_8cc_source.html#l00130">GStreamer::SourceFactory::buildRtspSource()</a>.</p>
 
 </div>
 </div>
@@ -155,7 +154,7 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="GstSourceFactory_8h_source.html#l00028">28</a> of file <a class="el" href="GstSourceFactory_8h_source.html">GstSourceFactory.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstRtspSource_8cc_source.html#l00135">GStreamer::SourceFactory::buildRtspSource()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstRtspSource_8cc_source.html#l00130">GStreamer::SourceFactory::buildRtspSource()</a>.</p>
 
 </div>
 </div>
@@ -173,7 +172,26 @@ Public Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="GstSourceFactory_8h_source.html#l00029">29</a> of file <a class="el" href="GstSourceFactory_8h_source.html">GstSourceFactory.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstSourceFactory_8cc_source.html#l00600">GStreamer::SourceFactory::create()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstSourceFactory_8cc_source.html#l00622">GStreamer::SourceFactory::create()</a>.</p>
+
+</div>
+</div>
+<a id="a6efc600e76a97b5a672df0655a214129" name="a6efc600e76a97b5a672df0655a214129"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6efc600e76a97b5a672df0655a214129">&#9670;&#160;</a></span>rtspTcpTimeout</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::chrono::milliseconds GStreamer::SourceFactory::Config::rtspTcpTimeout {5000}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>RTSP only: how long rtspsrc waits to connect and for the answer to each request (its own default is 20 s). It doesn't end a stream whose TCP-interleaved data stops: there rtspsrc only sends a keep-alive when the time is up, and it is the receiver's watchdog that notices the stall. </p>
+
+<p class="definition">Definition at line <a class="el" href="GstSourceFactory_8h_source.html#l00034">34</a> of file <a class="el" href="GstSourceFactory_8h_source.html">GstSourceFactory.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="GstRtspSource_8cc_source.html#l00130">GStreamer::SourceFactory::buildRtspSource()</a>.</p>
 
 </div>
 </div>

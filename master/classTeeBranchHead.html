@@ -119,7 +119,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a3399b4811b77d563f6ff48b5e92afde7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forgets the elements, which the pipeline still owns, and disconnects the overrun handler.  <br /></td></tr>
 <tr class="memitem:acbf02e904f49b116193d36830a6f6469" id="r_acbf02e904f49b116193d36830a6f6469"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acbf02e904f49b116193d36830a6f6469">onOverrun</a> (GCallback callback, gpointer data)</td></tr>
 <tr class="memitem:a32f182971192b5090d8c7ff8350508b7" id="r_a32f182971192b5090d8c7ff8350508b7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32f182971192b5090d8c7ff8350508b7">open</a> ()</td></tr>
-<tr class="memdesc:a32f182971192b5090d8c7ff8350508b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lets frames through and asks upstream for a keyframe to start from.  <br /></td></tr>
 <tr class="memitem:a68915387bb4b841a9e353125babcc130" id="r_a68915387bb4b841a9e353125babcc130"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68915387bb4b841a9e353125babcc130">close</a> ()</td></tr>
 <tr class="memdesc:a68915387bb4b841a9e353125babcc130"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drops frames again; nothing before <a class="el" href="#a8c3abe49587c150833c8ff8e4f32c070">build()</a>.  <br /></td></tr>
 <tr class="memitem:a94d179924b4cf31e27fed7cdb1075d46" id="r_a94d179924b4cf31e27fed7cdb1075d46"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a94d179924b4cf31e27fed7cdb1075d46">requestKeyframe</a> () const</td></tr>
@@ -135,7 +134,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The tee ! queue ! valve head every tee branch starts with. </p>
-<p>Built closed (the valve drops frames) and marked as one <a class="el" href="namespaceGStreamer.html#a5db5123bfa6c1b8fd58d0ce5cc1d37bd" title="The tee branch a pipeline element belongs to, so a bus message can be blamed on the part that failed.">GStreamer::PipelineBranch</a>, so bus messages from it are blamed on that branch. A branch opens the valve once it has linked what follows it, which then starts from the keyframe <a class="el" href="#a32f182971192b5090d8c7ff8350508b7" title="Lets frames through and asks upstream for a keyframe to start from.">open()</a> asks upstream for, and closes it again before taking that out. The pipeline owns both elements.</p>
+<p>Built closed (the valve drops frames) and marked as one <a class="el" href="namespaceGStreamer.html#a5db5123bfa6c1b8fd58d0ce5cc1d37bd" title="The tee branch a pipeline element belongs to, so a bus message can be blamed on the part that failed.">GStreamer::PipelineBranch</a>, so bus messages from it are blamed on that branch. A branch opens the valve once it has linked what follows it, which then starts from the keyframe <a class="el" href="#a32f182971192b5090d8c7ff8350508b7">open()</a> asks upstream for, and closes it again before taking that out. The pipeline owns both elements.</p>
 <p>Threading: the receiver's worker, except the overrun handler (streaming threads). </p>
 
 <p class="definition">Definition at line <a class="el" href="TeeBranchHead_8h_source.html#l00015">15</a> of file <a class="el" href="TeeBranchHead_8h_source.html">TeeBranchHead.h</a>.</p>
@@ -206,11 +205,11 @@ Static Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Adds the queue and the closed valve to <code class="param">pipeline</code> and links them behind <code class="param">tee</code>. False on failure, logged with <code class="param">what</code> naming the branch; nothing stays built then. </p>
+<p>Adds the queue and the closed valve to <code class="param">pipeline</code> and links them behind <code class="param">tee</code>. False on failure, logged with <code class="param">what</code> naming the branch; the head then holds nothing, though what was added stays in <code class="param">pipeline</code>. </p>
 
 <p class="definition">Definition at line <a class="el" href="TeeBranchHead_8cc_source.html#l00055">55</a> of file <a class="el" href="TeeBranchHead_8cc_source.html">TeeBranchHead.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GStreamerHelpers_8cc_source.html#l00077">GStreamer::addToBin()</a>, <a class="el" href="GstScoped_8h_source.html#l00178">GStreamer::makeElement()</a>, <a class="el" href="BranchContext_8h_source.html#l00030">GStreamer::markBranch()</a>, <a class="el" href="TeeBranchHead_8h_source.html#l00035">queue()</a>, <a class="el" href="TeeBranchHead_8cc_source.html#l00080">reset()</a>, and <a class="el" href="TeeBranchHead_8h_source.html#l00037">valve()</a>.</p>
+<p class="reference">References <a class="el" href="GStreamerHelpers_8cc_source.html#l00077">GStreamer::addToBin()</a>, <a class="el" href="GstScoped_8h_source.html#l00178">GStreamer::makeElement()</a>, <a class="el" href="BranchContext_8h_source.html#l00031">GStreamer::markBranch()</a>, <a class="el" href="TeeBranchHead_8h_source.html#l00036">queue()</a>, <a class="el" href="TeeBranchHead_8cc_source.html#l00080">reset()</a>, and <a class="el" href="TeeBranchHead_8h_source.html#l00038">valve()</a>.</p>
 
 </div>
 </div>
@@ -231,7 +230,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Drops frames again; nothing before <a class="el" href="#a8c3abe49587c150833c8ff8e4f32c070">build()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="TeeBranchHead_8cc_source.html#l00103">103</a> of file <a class="el" href="TeeBranchHead_8cc_source.html">TeeBranchHead.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TeeBranchHead_8cc_source.html#l00110">110</a> of file <a class="el" href="TeeBranchHead_8cc_source.html">TeeBranchHead.cc</a>.</p>
 
 </div>
 </div>
@@ -252,7 +251,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Whether <code class="param">object</code> is the queue or the valve. </p>
 
-<p class="definition">Definition at line <a class="el" href="TeeBranchHead_8cc_source.html#l00118">118</a> of file <a class="el" href="TeeBranchHead_8cc_source.html">TeeBranchHead.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TeeBranchHead_8cc_source.html#l00125">125</a> of file <a class="el" href="TeeBranchHead_8cc_source.html">TeeBranchHead.cc</a>.</p>
 
 </div>
 </div>
@@ -294,12 +293,11 @@ Static Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Lets frames through and asks upstream for a keyframe to start from. </p>
+<p>Lets frames through and asks upstream for a keyframe to start from. Waits for a push that began before <a class="el" href="#a68915387bb4b841a9e353125babcc130" title="Drops frames again; nothing before build().">close()</a> to return, so what the valve led to then must have been stopped, or flushed, by now. </p>
 
 <p class="definition">Definition at line <a class="el" href="TeeBranchHead_8cc_source.html#l00094">94</a> of file <a class="el" href="TeeBranchHead_8cc_source.html">TeeBranchHead.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="TeeBranchHead_8cc_source.html#l00110">requestKeyframe()</a>.</p>
+<p class="reference">References <a class="el" href="GstScoped_8h_source.html#l00084">GStreamer::adoptPad()</a>, and <a class="el" href="TeeBranchHead_8cc_source.html#l00117">requestKeyframe()</a>.</p>
 
 </div>
 </div>
@@ -326,7 +324,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="TeeBranchHead_8h_source.html#l00035">35</a> of file <a class="el" href="TeeBranchHead_8h_source.html">TeeBranchHead.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TeeBranchHead_8h_source.html#l00036">36</a> of file <a class="el" href="TeeBranchHead_8h_source.html">TeeBranchHead.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="TeeBranchHead_8cc_source.html#l00055">build()</a>.</p>
 
@@ -349,7 +347,7 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Asks upstream for a keyframe; nothing before <a class="el" href="#a8c3abe49587c150833c8ff8e4f32c070">build()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="TeeBranchHead_8cc_source.html#l00110">110</a> of file <a class="el" href="TeeBranchHead_8cc_source.html">TeeBranchHead.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TeeBranchHead_8cc_source.html#l00117">117</a> of file <a class="el" href="TeeBranchHead_8cc_source.html">TeeBranchHead.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="GstScoped_8h_source.html#l00084">GStreamer::adoptPad()</a>, and <a class="el" href="GStreamerHelpers_8cc_source.html#l00103">GStreamer::requestKeyframe()</a>.</p>
 
@@ -403,7 +401,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="TeeBranchHead_8h_source.html#l00037">37</a> of file <a class="el" href="TeeBranchHead_8h_source.html">TeeBranchHead.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TeeBranchHead_8h_source.html#l00038">38</a> of file <a class="el" href="TeeBranchHead_8h_source.html">TeeBranchHead.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="TeeBranchHead_8cc_source.html#l00055">build()</a>.</p>
 

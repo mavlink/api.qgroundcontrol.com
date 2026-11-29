@@ -6,8 +6,6 @@ var classComponentInformationManager =
     [ "compInfoGeneral", "classComponentInformationManager.html#a771becb636b6cc33afc78dca224c72ae", null ],
     [ "compInfoParam", "classComponentInformationManager.html#a34b33b7ce4ab215865e2147631675043", null ],
     [ "fileCache", "classComponentInformationManager.html#aad3146438ea42e72ba0f7376c5117768", null ],
-    [ "progress", "classComponentInformationManager.html#ac77800b304934e17d54541ca1eeca636", null ],
-    [ "progressUpdate", "classComponentInformationManager.html#a49aa0af20dc5fb447ba17773f0b8338a", null ],
     [ "requestAllComplete", "classComponentInformationManager.html#a6f4d1ce72f0231bcbfe9e5410513ea6d", null ],
     [ "requestAllComponentInformation", "classComponentInformationManager.html#abf1d2b36a6818f544316555928079711", null ],
     [ "translation", "classComponentInformationManager.html#a00c81eabd2fb093a4ef3683ad94f547d", null ],

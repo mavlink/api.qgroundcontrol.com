@@ -12,7 +12,5 @@ var searchData=
   ['instrumentvaluelabel_2eqml_9',['InstrumentValueLabel.qml',['../InstrumentValueLabel_8qml.html',1,'']]],
   ['instrumentvaluevalue_2eqml_10',['InstrumentValueValue.qml',['../InstrumentValueValue_8qml.html',1,'']]],
   ['integratedattitudeindicator_2eqml_11',['IntegratedAttitudeIndicator.qml',['../IntegratedAttitudeIndicator_8qml.html',1,'']]],
-  ['integratedcompassattitude_2eqml_12',['IntegratedCompassAttitude.qml',['../IntegratedCompassAttitude_8qml.html',1,'']]],
-  ['internaltransition_2ecc_13',['InternalTransition.cc',['../InternalTransition_8cc.html',1,'']]],
-  ['internaltransition_2eh_14',['InternalTransition.h',['../InternalTransition_8h.html',1,'']]]
+  ['integratedcompassattitude_2eqml_12',['IntegratedCompassAttitude.qml',['../IntegratedCompassAttitude_8qml.html',1,'']]]
 ];

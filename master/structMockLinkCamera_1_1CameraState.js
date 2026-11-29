@@ -11,6 +11,8 @@ var structMockLinkCamera_1_1CameraState =
     [ "intervalRemaining", "structMockLinkCamera_1_1CameraState.html#a19221715d39acccdff062be9038bef87", null ],
     [ "recording", "structMockLinkCamera_1_1CameraState.html#a535952af4e1d37ce2b0a51cb02d34309", null ],
     [ "singleShotStartMs", "structMockLinkCamera_1_1CameraState.html#a5b5c0352859dab2cd70a7373c539c06f", null ],
+    [ "streamCount", "structMockLinkCamera_1_1CameraState.html#a019a135f1d54e195fa4bf8d9ff163e51", null ],
+    [ "thermalStreamId", "structMockLinkCamera_1_1CameraState.html#a72a9778204a2cc654e00648078c0f1f6", null ],
     [ "trackAnchorX", "structMockLinkCamera_1_1CameraState.html#a396382d60a0be3fb480837ebee9e2f49", null ],
     [ "trackAnchorY", "structMockLinkCamera_1_1CameraState.html#a9816276aaaea8c7f19520cd879a04b72", null ],
     [ "trackingMode", "structMockLinkCamera_1_1CameraState.html#a8869c0076b009a1432788d27c3ae457e", null ],

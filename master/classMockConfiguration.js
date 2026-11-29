@@ -1,5 +1,10 @@
 var classMockConfiguration =
 [
+    [ "CameraThermalStream", "classMockConfiguration.html#a9edba7e364efd31cd8063e2e1ff526a8", [
+      [ "CameraThermalStreamNone", "classMockConfiguration.html#a9edba7e364efd31cd8063e2e1ff526a8a3e1a3d75e7c768f0b0ca40ca66aefd6b", null ],
+      [ "CameraThermalStreamSecondStream", "classMockConfiguration.html#a9edba7e364efd31cd8063e2e1ff526a8a74f27d84584aa2193ef43c6defdb2010", null ],
+      [ "CameraThermalStreamSecondCamera", "classMockConfiguration.html#a9edba7e364efd31cd8063e2e1ff526a8a9a0b06db4dd0a89559cfff6df7689c6e", null ]
+    ] ],
     [ "FailureMode_t", "classMockConfiguration.html#a4489829722113399b8ffb8e3adf57433", [
       [ "FailNone", "classMockConfiguration.html#a4489829722113399b8ffb8e3adf57433a625c3e7897f3c60833334e350fc7a8fa", null ],
       [ "FailParamNoResponseToRequestList", "classMockConfiguration.html#a4489829722113399b8ffb8e3adf57433af0c793d0d97e9bbe4b20ed20bb470627", null ],
@@ -63,6 +68,10 @@ var classMockConfiguration =
     [ "cameraHasTrackingRectangleChanged", "classMockConfiguration.html#af01f11ddf669ff0721f50f80200b4265", null ],
     [ "cameraHasVideoStream", "classMockConfiguration.html#aaee862ee03eff2d6e18190e1f58852b4", null ],
     [ "cameraHasVideoStreamChanged", "classMockConfiguration.html#aa6435fa3eddf399148341c8319238933", null ],
+    [ "cameraThermalStream", "classMockConfiguration.html#a0d6123313162faeb976c989007a4e873", null ],
+    [ "cameraThermalStreamChanged", "classMockConfiguration.html#aca196e3882a29d76fba14bdbb81a44c7", null ],
+    [ "cameraThermalStreamEnum", "classMockConfiguration.html#a44aea82e37a8f26d94cf7e28ca3e5ce3", null ],
+    [ "cameraThermalStreamFromInt", "classMockConfiguration.html#a321ae3e6da31af3e18d7c60e67a3fdfc", null ],
     [ "companionParams", "classMockConfiguration.html#aa6ffed9e6ae6bbf5b320c9e153e1895f", null ],
     [ "copyFrom", "classMockConfiguration.html#a5f18a8ff7878c858551e924174cd0861", null ],
     [ "enableADSB", "classMockConfiguration.html#a7da8bba2ae1407da6423c36ac93138a9", null ],
@@ -118,6 +127,7 @@ var classMockConfiguration =
     [ "setCameraHasTrackingPoint", "classMockConfiguration.html#aa80fda9ea42376e78582f45cd87261d7", null ],
     [ "setCameraHasTrackingRectangle", "classMockConfiguration.html#a166c1702d8d7dd05cccd6826fe284201", null ],
     [ "setCameraHasVideoStream", "classMockConfiguration.html#a6d2c47ff689d97077c4ff915c9100bee", null ],
+    [ "setCameraThermalStream", "classMockConfiguration.html#ab5c9d658a7c3f8c8a4d9cb07bbbfd9c6", null ],
     [ "setCompanionParams", "classMockConfiguration.html#a8ddfff141202b95f4fc85d6930cb4ff7", null ],
     [ "setEnableADSB", "classMockConfiguration.html#a601251e3c4284f7ad7fd672701ff5261", null ],
     [ "setEnableCamera", "classMockConfiguration.html#a71e91fe0f30ad328717cceb4dbff3071", null ],

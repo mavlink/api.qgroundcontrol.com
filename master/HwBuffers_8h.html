@@ -108,11 +108,15 @@ $(function() {
 <div class="contents">
 <div class="textblock"><code>#include &lt;gst/gst.h&gt;</code><br />
 <code>#include &lt;gst/video/video-info.h&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;QtCore/QString&gt;</code><br />
 <code>#include &lt;QtCore/qglobal.h&gt;</code><br />
-<code>#include &quot;<a class="el" href="GstHwPathTelemetry_8h_source.html">GstHwPathTelemetry.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="GstHwTypes_8h_source.html">GstHwTypes.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="GstHwVideoBufferFactory_8h_source.html">GstHwVideoBufferFactory.h</a>&quot;</code><br />
+<code>#include &lt;QtMultimedia/QVideoFrameFormat&gt;</code><br />
+<code>#include &quot;<a class="el" href="GstHwFrameMapping_8h_source.html">common/GstHwFrameMapping.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="GstHwPathTelemetry_8h_source.html">common/GstHwPathTelemetry.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="GstHwTypes_8h_source.html">common/GstHwTypes.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="GstHwVideoInfo_8h_source.html">common/GstHwVideoInfo.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="GstDmaDrmCaps_8h_source.html">dmabuf/GstDmaDrmCaps.h</a>&quot;</code><br />
 </div><div class="textblock"><div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Include dependency graph for HwBuffers.h:</div>
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
 </div>
@@ -123,19 +127,24 @@ $(function() {
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-1-content" class="dyncontent" style="display:none;">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="HwBuffers_8h__dep__incl.svg" width="100%" height="493"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="HwBuffers_8h__dep__incl.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div>
 <p><a href="HwBuffers_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:HwResolvedPathCache" id="r_HwResolvedPathCache"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structHwResolvedPathCache.html">HwResolvedPathCache</a></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
 <tr class="memitem:HwBuffers" id="r_HwBuffers"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html">HwBuffers</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a2992e0eac9cc13ef282d784f26378e5a" id="r_a2992e0eac9cc13ef282d784f26378e5a"><td class="memItemLeft" align="right" valign="top">GstBusSyncReply&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#a2992e0eac9cc13ef282d784f26378e5a">HwBuffers::onBusSyncMessage</a> (GstMessage *msg) noexcept</td></tr>
-<tr class="memitem:aa8588b93e3f268c6a902368bb05221b0" id="r_aa8588b93e3f268c6a902368bb05221b0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#aa8588b93e3f268c6a902368bb05221b0">HwBuffers::onPipelineRestart</a> ()</td></tr>
+<tr class="memitem:a192b7ed59319f6e9ad64a33511a70a88" id="r_a192b7ed59319f6e9ad64a33511a70a88"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; QHwVideoBuffer &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a192b7ed59319f6e9ad64a33511a70a88">makeHwVideoBuffer</a> (GstBuffer *buffer, GstCaps *caps, const GstVideoInfo &amp;info, QVideoFrameFormat format, const <a class="el" href="structHwVideoBufferContext.html">HwVideoBufferContext</a> &amp;context, <a class="el" href="GstHwTypes_8h.html#a4764d9dd1160ac64fd7f4a240241ffbb">HwVideoBufferPath</a> &amp;matchedPath, <a class="el" href="structHwResolvedPathCache.html">HwResolvedPathCache</a> *cache=nullptr)</td></tr>
+<tr class="memitem:a7c2c10cc3098df8e8d49495ddb5c3f4a" id="r_a7c2c10cc3098df8e8d49495ddb5c3f4a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#a7c2c10cc3098df8e8d49495ddb5c3f4a">HwBuffers::provideGraphicsContexts</a> (<a class="el" href="MockVideoStreamServer_8h.html#a8b2d14560b8b4c41de69fe2bd2ce6fa3">GstElement</a> *pipeline)</td></tr>
+<tr class="memitem:aaf61873aa471672f099917293c93eadb" id="r_aaf61873aa471672f099917293c93eadb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#aaf61873aa471672f099917293c93eadb">HwBuffers::graphicsDeviceSettled</a> () noexcept</td></tr>
 <tr class="memitem:a5aa21558cf9a1b50a000b30291d2f0e5" id="r_a5aa21558cf9a1b50a000b30291d2f0e5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#a5aa21558cf9a1b50a000b30291d2f0e5">HwBuffers::resetCachedGpuResources</a> ()</td></tr>
 <tr class="memitem:a4370e7716fed38ac88430277a5fb9e57" id="r_a4370e7716fed38ac88430277a5fb9e57"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#a4370e7716fed38ac88430277a5fb9e57">HwBuffers::onGraphicsDeviceRemoved</a> ()</td></tr>
 <tr class="memitem:a95dc6e1ee985ca7bf23218371709f173" id="r_a95dc6e1ee985ca7bf23218371709f173"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#a95dc6e1ee985ca7bf23218371709f173">HwBuffers::graphicsDeviceLost</a> () noexcept</td></tr>
@@ -143,20 +152,70 @@ Functions</h2></td></tr>
 <tr class="memitem:ad596d1597afb7badf7a3148ceeb371a4" id="r_ad596d1597afb7badf7a3148ceeb371a4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#ad596d1597afb7badf7a3148ceeb371a4">HwBuffers::softwareRenderingRequested</a> () noexcept</td></tr>
 <tr class="memdesc:ad596d1597afb7badf7a3148ceeb371a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">What <a class="el" href="namespaceHwBuffers.html#a6a5a83b554d68b598017ffe00978ac31">configureQtGraphics()</a> was told: the user asked for software rendering (&ndash;swrast). Safe off the GUI thread.  <br /></td></tr>
 <tr class="memitem:a67c5d74dd5b7b00271f9d21244b69c7f" id="r_a67c5d74dd5b7b00271f9d21244b69c7f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#a67c5d74dd5b7b00271f9d21244b69c7f">HwBuffers::connectMainWindow</a> (QQuickWindow *window)</td></tr>
-<tr class="memitem:ad7482e3e15db9cdb4147d0c105bdf496" id="r_ad7482e3e15db9cdb4147d0c105bdf496"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structHwVideoBufferContext.html">HwVideoBufferContext</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#ad7482e3e15db9cdb4147d0c105bdf496">HwBuffers::makeAdapterContext</a> (bool gpuEnabled) noexcept</td></tr>
+<tr class="memitem:a1baeb84d5b9afb53369a2d6b45a6a9bd" id="r_a1baeb84d5b9afb53369a2d6b45a6a9bd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#a1baeb84d5b9afb53369a2d6b45a6a9bd">HwBuffers::renderBackend</a> () noexcept</td></tr>
+<tr class="memitem:ae9da2735b518f5951249125faffe144b" id="r_ae9da2735b518f5951249125faffe144b"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#ae9da2735b518f5951249125faffe144b">HwBuffers::qtEglDisplay</a> () noexcept</td></tr>
 <tr class="memitem:a5a3ccb8436a29a81a6862b5311a8845b" id="r_a5a3ccb8436a29a81a6862b5311a8845b"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#a5a3ccb8436a29a81a6862b5311a8845b">HwBuffers::dmaBufImportDisplay</a> () noexcept</td></tr>
+<tr class="memitem:a2becdb6c42809a9d181731028cb417f2" id="r_a2becdb6c42809a9d181731028cb417f2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#a2becdb6c42809a9d181731028cb417f2">HwBuffers::dmaBufImportDisabled</a> () noexcept</td></tr>
 <tr class="memitem:a017f8ae136772a0de9162731559a844d" id="r_a017f8ae136772a0de9162731559a844d"><td class="memItemLeft" align="right" valign="top">qint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#a017f8ae136772a0de9162731559a844d">HwBuffers::graphicsAdapterLuid</a> () noexcept</td></tr>
 <tr class="memitem:a55e7c8d805bf31a0bc18581c428d5cce" id="r_a55e7c8d805bf31a0bc18581c428d5cce"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#a55e7c8d805bf31a0bc18581c428d5cce">HwBuffers::setGraphicsDevicePublishedHandler</a> (void(*handler)()) noexcept</td></tr>
 <tr class="memitem:a0c2afd1d62ae847d97a1d1347c431a3b" id="r_a0c2afd1d62ae847d97a1d1347c431a3b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#a0c2afd1d62ae847d97a1d1347c431a3b">HwBuffers::d3d11OpensD3D12</a> () noexcept</td></tr>
-<tr class="memitem:acf5032952f531181f2bfe940a5d9dd54" id="r_acf5032952f531181f2bfe940a5d9dd54"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#acf5032952f531181f2bfe940a5d9dd54">HwBuffers::answerSinkBinContextQuery</a> (GstQuery *query, <a class="el" href="MockVideoStreamServer_8h.html#a8b2d14560b8b4c41de69fe2bd2ce6fa3">GstElement</a> *sink) noexcept</td></tr>
 <tr class="memitem:a14765eec880891c0651a2f17ceada160" id="r_a14765eec880891c0651a2f17ceada160"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#a14765eec880891c0651a2f17ceada160">HwBuffers::proposeDeviceBoundPool</a> (GstQuery *query, GstCaps *caps, const GstVideoInfo *vinfo, gsize size, guint minBuffers) noexcept</td></tr>
 <tr class="memitem:a7f48de0f932b2cf868be5e55d47a892d" id="r_a7f48de0f932b2cf868be5e55d47a892d"><td class="memItemLeft" align="right" valign="top">QString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#a7f48de0f932b2cf868be5e55d47a892d">HwBuffers::extraPathStatsSince</a> (const <a class="el" href="structGstHwPathTelemetry_1_1Snapshot.html">GstHwPathTelemetry::Snapshot</a> &amp;baseline)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a7462af63f95ccfb305dfdad0ea102ca9" id="r_a7462af63f95ccfb305dfdad0ea102ca9"><td class="memItemLeft" align="right" valign="top">constexpr char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#a7462af63f95ccfb305dfdad0ea102ca9">HwBuffers::kGraphicsDeviceServedMessage</a> [] = &quot;qgc-graphics-device-served&quot;</td></tr>
 <tr class="memitem:a1692cd7415751934745ba29ebae6f715" id="r_a1692cd7415751934745ba29ebae6f715"><td class="memItemLeft" align="right" valign="top">constexpr char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceHwBuffers.html#a1692cd7415751934745ba29ebae6f715">HwBuffers::kGraphicsDeviceLostMessage</a> [] = &quot;qgc-graphics-device-lost&quot;</td></tr>
 </table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a192b7ed59319f6e9ad64a33511a70a88" name="a192b7ed59319f6e9ad64a33511a70a88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a192b7ed59319f6e9ad64a33511a70a88">&#9670;&#160;</a></span>makeHwVideoBuffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; QHwVideoBuffer &gt; makeHwVideoBuffer </td>
+          <td>(</td>
+          <td class="paramtype">GstBuffer *</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">GstCaps *</td>          <td class="paramname"><span class="paramname"><em>caps</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const GstVideoInfo &amp;</td>          <td class="paramname"><span class="paramname"><em>info</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">QVideoFrameFormat</td>          <td class="paramname"><span class="paramname"><em>format</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structHwVideoBufferContext.html">HwVideoBufferContext</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>context</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="GstHwTypes_8h.html#a4764d9dd1160ac64fd7f4a240241ffbb">HwVideoBufferPath</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>matchedPath</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structHwResolvedPathCache.html">HwResolvedPathCache</a> *</td>          <td class="paramname"><span class="paramname"><em>cache</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Selects the zero-copy QHwVideoBuffer for <code class="param">buffer</code>; returns nullptr when no GPU path matches (CPU fallback). The GstSample the buffer holds is only created once a path matches. Defined only in builds with a GPU path. </p>
+
+<p class="reference">Referenced by <a class="el" href="GstQgcFrameMap_8cc_source.html#l00166">mapSampleToFrame()</a>.</p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

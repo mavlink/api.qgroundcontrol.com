@@ -1,5 +1,13 @@
 var classVideoSettings =
 [
+    [ "ForcedAspectRatio", "classVideoSettings.html#a5bc913b7000385b1c67918bcccab5b42", [
+      [ "AspectRatioAuto", "classVideoSettings.html#a5bc913b7000385b1c67918bcccab5b42a11f04c38f4b7ca20ecc18d55fb96f474", null ],
+      [ "AspectRatio16x9", "classVideoSettings.html#a5bc913b7000385b1c67918bcccab5b42a47f6af886030838e486cdafc8c3be8b9", null ],
+      [ "AspectRatio4x3", "classVideoSettings.html#a5bc913b7000385b1c67918bcccab5b42a4303f36aeed75785c8675ff4c8970a5a", null ],
+      [ "AspectRatio5x4", "classVideoSettings.html#a5bc913b7000385b1c67918bcccab5b42a13d7bdff25419cf4d939eb484a51036d", null ],
+      [ "AspectRatio3x2", "classVideoSettings.html#a5bc913b7000385b1c67918bcccab5b42a4bf0f76d037140d195fdd40c4bc6a12d", null ],
+      [ "AspectRatio1x1", "classVideoSettings.html#a5bc913b7000385b1c67918bcccab5b42a5947741b43802db88f35a348361f6576", null ]
+    ] ],
     [ "VideoBackendChoice", "classVideoSettings.html#a8c5752316512291033930a85a66e7d27", [
       [ "VideoBackendGStreamer", "classVideoSettings.html#a8c5752316512291033930a85a66e7d27a9a2382c0c6649699e34a690c8769da6c", null ],
       [ "VideoBackendQtMultimedia", "classVideoSettings.html#a8c5752316512291033930a85a66e7d27ae41d3b52fbb32aaae3df947905b96447", null ]
@@ -11,8 +19,11 @@ var classVideoSettings =
       [ "VideoFitNoCrop", "classVideoSettings.html#a9c07987e8c26e46317d9148d65025b9aab7c4e4bb24397ea33777cb869e8a3411", null ]
     ] ],
     [ "VideoSettings", "classVideoSettings.html#ae73354df049290fc3f8b1e46f5dd60db", null ],
+    [ "aspectRatioOf", "classVideoSettings.html#afcb5d9d376ec60d7b22759f6fa4eb79d", null ],
+    [ "backendTakesDecoderSettings", "classVideoSettings.html#a2cde8855904d953db85bc6702b87e7f0", null ],
     [ "disabledVideoSource", "classVideoSettings.html#a6776959f0dce0e49407d40a745520531", null ],
     [ "mpegtsVideoSource", "classVideoSettings.html#a23c06747b69e529a119aeed8f3079258", null ],
+    [ "offerCameraFormats", "classVideoSettings.html#a4a12cb414e8a93242f8964111f4d14ff", null ],
     [ "pruneUnavailableDecoders", "classVideoSettings.html#ab796ee83c0149f64429bd5aa6c388d50", null ],
     [ "rtspVideoSource", "classVideoSettings.html#a05a9b12f6009e70b69bb0983ca271f68", null ],
     [ "tcpVideoSource", "classVideoSettings.html#a3141b103485ac8db50405529b39a8646", null ],

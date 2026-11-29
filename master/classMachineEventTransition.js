@@ -6,5 +6,5 @@ var classMachineEventTransition =
     [ "eventData", "classMachineEventTransition.html#a4a32958793694efc346401af225967aa", null ],
     [ "eventName", "classMachineEventTransition.html#a684d0553ac05a35a122d6b4e18b51675", null ],
     [ "eventTest", "classMachineEventTransition.html#a6023b364819c16c2494dc26b1d3d439c", null ],
-    [ "onTransition", "classMachineEventTransition.html#ac6b52afcdd29b75376b76ecc00f96c2a", null ]
+    [ "onTransition", "classMachineEventTransition.html#a72b35ff8f42aa33a1ffc750627b4fbb6", null ]
 ];

@@ -1,5 +1,6 @@
 var classFlightPathSegment =
 [
+    [ "SplinePoint", "structFlightPathSegment_1_1SplinePoint.html", "structFlightPathSegment_1_1SplinePoint" ],
     [ "SegmentType", "classFlightPathSegment.html#a1a9904d97f3b74589f3177247b570ffe", [
       [ "SegmentTypeTakeoff", "classFlightPathSegment.html#a1a9904d97f3b74589f3177247b570ffeacf6d5ff706fe3c36df92a29890411d1f", null ],
       [ "SegmentTypeGeneric", "classFlightPathSegment.html#a1a9904d97f3b74589f3177247b570ffea24c3119aa46d97dd748d37fad5a1c377", null ],
@@ -7,6 +8,7 @@ var classFlightPathSegment =
       [ "SegmentTypeTerrainFrame", "classFlightPathSegment.html#a1a9904d97f3b74589f3177247b570ffea45cd6a53b59c316a2ada0807c3419c74", null ]
     ] ],
     [ "FlightPathSegment", "classFlightPathSegment.html#a1c8c266fe04622875c109d9c6cab543c", null ],
+    [ "amslAltitudeAtDistance", "classFlightPathSegment.html#a94c1cd5afa21b294fa9396e2503f8bc0", null ],
     [ "amslTerrainHeights", "classFlightPathSegment.html#a5cb557b761e72ffc2d0996162b8e1fdf", null ],
     [ "amslTerrainHeightsChanged", "classFlightPathSegment.html#a6c981bb68cb13040e4882e38bbf4a262", null ],
     [ "coord1AMSLAlt", "classFlightPathSegment.html#afdf28de08b029348157d037c4f911039", null ],
@@ -27,10 +29,17 @@ var classFlightPathSegment =
     [ "setCoordinate1", "classFlightPathSegment.html#aee82be8412e04f5eec4591b3a2108a47", null ],
     [ "setCoordinate2", "classFlightPathSegment.html#a0e02096bebe10f35f5838a5f1271dfea", null ],
     [ "setSpecialVisual", "classFlightPathSegment.html#a67a948a8b779a4a679b782c13605c682", null ],
+    [ "setSplinePath", "classFlightPathSegment.html#a03bb01dc07a09ac14edb04d3f6ec5670", null ],
     [ "specialVisual", "classFlightPathSegment.html#a92443dfe2286fbc7cda417fd9a3bbff9", null ],
     [ "specialVisualChanged", "classFlightPathSegment.html#a9b2b2c7efb0a21d0eabf8d1524ea6f02", null ],
+    [ "splineParameterAtDistance", "classFlightPathSegment.html#a718eb60737dcc37968bcd65e46ac7a8f", null ],
+    [ "splinePath", "classFlightPathSegment.html#af831894f9b8bbb47f9dfee10447480cf", null ],
+    [ "splinePathChanged", "classFlightPathSegment.html#ab18e3496902a740ec5a925284f42491b", null ],
+    [ "splineSampleDistances", "classFlightPathSegment.html#ab154d6e5baee06a98eed131fcba7d870", null ],
+    [ "splineSegmentPath", "classFlightPathSegment.html#a7a2b870226fd9521ec014a19d96fc630", null ],
     [ "terrainCollision", "classFlightPathSegment.html#adbd70af45479b61c72d84f5b9ade73fb", null ],
     [ "terrainCollisionChanged", "classFlightPathSegment.html#a06adbe7de47c19b475cb27736637cac2", null ],
+    [ "terrainFrameAltitudeAt", "classFlightPathSegment.html#a50dfd3053a9ef695c65d01219d37a03c", null ],
     [ "totalDistance", "classFlightPathSegment.html#aeca2025a8d0588e1c1e78a6c97316c60", null ],
     [ "totalDistanceChanged", "classFlightPathSegment.html#a0b919619bff00baae630c7f7b23f3bef", null ]
 ];

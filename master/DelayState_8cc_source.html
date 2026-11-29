@@ -108,34 +108,44 @@ $(function() {
 <div class="contents">
 <a href="DelayState_8cc.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="DelayState_8h.html">DelayState.h</a>&quot;</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
-<div class="foldopen" id="foldopen00003" data-start="{" data-end="}">
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno"><a class="line" href="classDelayState.html#a6f18c5039ec04e7a2e357fdee702a636">    3</a></span><a class="code hl_function" href="classDelayState.html#a6f18c5039ec04e7a2e357fdee702a636">DelayState::DelayState</a>(QState* parentState, <span class="keywordtype">int</span> delayMsecs)</div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span>    : <a class="code hl_function" href="classQGCState.html#aa0547894bfea903ccc6e225b53930a72">QGCState</a>(<span class="stringliteral">&quot;DelayState&quot;</span>, parentState)</div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>{</div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>    _delayTimer.setSingleShot(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>    _delayTimer.setInterval(delayMsecs);</div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>    connect(&amp;_delayTimer, &amp;QTimer::timeout, <span class="keyword">this</span>, &amp;<a class="code hl_signal" href="classDelayState.html#ac66aa86470b3e76e0a911ea431192a4c">DelayState::delayComplete</a>);</div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>    connect(&amp;_delayTimer, &amp;QTimer::timeout, <span class="keyword">this</span>, &amp;<a class="code hl_signal" href="classQGCAbstractState.html#a936874311b47c849f5f877275dceef5d">DelayState::advance</a>);</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    connect(<span class="keyword">this</span>, &amp;QState::entered, <span class="keyword">this</span>, [<span class="keyword">this</span>, delayMsecs] ()</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>        {</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>            qCDebug(QGCStateMachineLog) &lt;&lt; <a class="code hl_function" href="classQGCAbstractState.html#a59f431eaa8e10ee421aa0fb8632beed5">stateName</a>() &lt;&lt; QStringLiteral(<span class="stringliteral">&quot;Starting delay for %1 secs&quot;</span>).arg(delayMsecs / 1000.0) &lt;&lt; <span class="stringliteral">&quot; - &quot;</span> &lt;&lt; Q_FUNC_INFO;</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>            _delayTimer.start();</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>        });</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    connect(<span class="keyword">this</span>, &amp;QGCState::exited, <span class="keyword">this</span>, [<span class="keyword">this</span>] ()</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        {</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>            _delayTimer.stop();</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        });</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>}</div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;chrono&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;QtStateMachine/QStateMachine&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="foldopen" id="foldopen00007" data-start="{" data-end="}">
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="classDelayState.html#a6f18c5039ec04e7a2e357fdee702a636">    7</a></span><a class="code hl_function" href="classDelayState.html#a6f18c5039ec04e7a2e357fdee702a636">DelayState::DelayState</a>(QState* parentState, <span class="keywordtype">int</span> delayMsecs)</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>    : <a class="code hl_function" href="classQGCState.html#aa0547894bfea903ccc6e225b53930a72">QGCState</a>(<span class="stringliteral">&quot;DelayState&quot;</span>, parentState)</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>    , _delayMsecs(delayMsecs)</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>{</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    connect(<span class="keyword">this</span>, &amp;QState::entered, <span class="keyword">this</span>, &amp;DelayState::_startDelay);</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    connect(<span class="keyword">this</span>, &amp;QState::exited, <span class="keyword">this</span>, &amp;DelayState::_stopDelay);</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>}</div>
 </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keywordtype">void</span> DelayState::_startDelay()</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>{</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    qCDebug(QGCStateMachineLog) &lt;&lt; <a class="code hl_function" href="classQGCState.html#a104be9c50cde5913996e6dcb1c428029">stateName</a>() &lt;&lt; <span class="stringliteral">&quot;Starting delay of&quot;</span> &lt;&lt; _delayMsecs &lt;&lt; <span class="stringliteral">&quot;ms&quot;</span>;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="comment">// Qt exits no state of a machine that stops. The machine is not known before the state is entered.</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keyword">const</span> QStateMachine* <span class="keyword">const</span> qtMachine = QAbstractState::machine();  <span class="comment">// clazy:exclude=skipped-base-method</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keywordflow">if</span> (qtMachine) {</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        connect(qtMachine, &amp;QStateMachine::stopped, <span class="keyword">this</span>, &amp;DelayState::_stopDelay, Qt::UniqueConnection);</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    }</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    _delayTask.emplace(<a class="code hl_function" href="classQGCState.html#ab29c38b80f07348b3efb60a894092c4a">scheduler</a>(), <span class="keyword">this</span>);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    _delayTask-&gt;schedule(std::chrono::milliseconds(_delayMsecs), [<span class="keyword">this</span>]() { emit <a class="code hl_signal" href="classQGCState.html#a4926d6cafd5b45afdeaf3b91a420503e">advance</a>(); });</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>}</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keywordtype">void</span> DelayState::_stopDelay()</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>{</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    _delayTask.reset();</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>}</div>
 <div class="ttc" id="aDelayState_8h_html"><div class="ttname"><a href="DelayState_8h.html">DelayState.h</a></div></div>
-<div class="ttc" id="aclassDelayState_html_a6f18c5039ec04e7a2e357fdee702a636"><div class="ttname"><a href="classDelayState.html#a6f18c5039ec04e7a2e357fdee702a636">DelayState::DelayState</a></div><div class="ttdeci">DelayState(QState *parentState, int delayMsecs)</div><div class="ttdef"><b>Definition</b> <a href="#l00003">DelayState.cc:3</a></div></div>
-<div class="ttc" id="aclassDelayState_html_ac66aa86470b3e76e0a911ea431192a4c"><div class="ttname"><a href="classDelayState.html#ac66aa86470b3e76e0a911ea431192a4c">DelayState::delayComplete</a></div><div class="ttdeci">void delayComplete()</div></div>
-<div class="ttc" id="aclassQGCAbstractState_html_a59f431eaa8e10ee421aa0fb8632beed5"><div class="ttname"><a href="classQGCAbstractState.html#a59f431eaa8e10ee421aa0fb8632beed5">QGCAbstractState::stateName</a></div><div class="ttdeci">QString stateName() const</div><div class="ttdef"><b>Definition</b> <a href="QGCAbstractState_8cc_source.html#l00026">QGCAbstractState.cc:26</a></div></div>
-<div class="ttc" id="aclassQGCAbstractState_html_a936874311b47c849f5f877275dceef5d"><div class="ttname"><a href="classQGCAbstractState.html#a936874311b47c849f5f877275dceef5d">QGCAbstractState::advance</a></div><div class="ttdeci">void advance()</div></div>
-<div class="ttc" id="aclassQGCState_html_aa0547894bfea903ccc6e225b53930a72"><div class="ttname"><a href="classQGCState.html#aa0547894bfea903ccc6e225b53930a72">QGCState::QGCState</a></div><div class="ttdeci">QGCState(const QString &amp;stateName, QState *parentState)</div><div class="ttdef"><b>Definition</b> <a href="QGCState_8cc_source.html#l00006">QGCState.cc:6</a></div></div>
+<div class="ttc" id="aclassDelayState_html_a6f18c5039ec04e7a2e357fdee702a636"><div class="ttname"><a href="classDelayState.html#a6f18c5039ec04e7a2e357fdee702a636">DelayState::DelayState</a></div><div class="ttdeci">DelayState(QState *parentState, int delayMsecs)</div><div class="ttdef"><b>Definition</b> <a href="#l00007">DelayState.cc:7</a></div></div>
+<div class="ttc" id="aclassQGCState_html_a104be9c50cde5913996e6dcb1c428029"><div class="ttname"><a href="classQGCState.html#a104be9c50cde5913996e6dcb1c428029">QGCState::stateName</a></div><div class="ttdeci">QString stateName() const</div><div class="ttdef"><b>Definition</b> <a href="QGCState_8cc_source.html#l00023">QGCState.cc:23</a></div></div>
+<div class="ttc" id="aclassQGCState_html_a4926d6cafd5b45afdeaf3b91a420503e"><div class="ttname"><a href="classQGCState.html#a4926d6cafd5b45afdeaf3b91a420503e">QGCState::advance</a></div><div class="ttdeci">void advance()</div></div>
+<div class="ttc" id="aclassQGCState_html_aa0547894bfea903ccc6e225b53930a72"><div class="ttname"><a href="classQGCState.html#aa0547894bfea903ccc6e225b53930a72">QGCState::QGCState</a></div><div class="ttdeci">QGCState(const QString &amp;stateName, QState *parentState)</div><div class="ttdef"><b>Definition</b> <a href="QGCState_8cc_source.html#l00007">QGCState.cc:7</a></div></div>
+<div class="ttc" id="aclassQGCState_html_ab29c38b80f07348b3efb60a894092c4a"><div class="ttname"><a href="classQGCState.html#ab29c38b80f07348b3efb60a894092c4a">QGCState::scheduler</a></div><div class="ttdeci">RuntimeScheduler * scheduler()</div><div class="ttdef"><b>Definition</b> <a href="QGCState_8cc_source.html#l00037">QGCState.cc:37</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -96,10 +96,8 @@ var NAVTREEINDEX1 =
 "AndroidEvents_8h_source.html":[3,0,0,2,2],
 "AndroidInit_8cc.html":[3,0,0,2,3],
 "AndroidInit_8cc.html#a4557379bdb013820038b81acc5afb097":[3,0,0,2,3,0],
-"AndroidInit_8cc.html#a8d146227c428dfa49c37f9a70062e005":[3,0,0,2,3,4],
-"AndroidInit_8cc.html#a8e593f6ac1beb76a1a62b861dc29b2fa":[3,0,0,2,3,1],
-"AndroidInit_8cc.html#a95200a236c47646d098af3c0683938f2":[3,0,0,2,3,2],
-"AndroidInit_8cc.html#aefeb6170ff0af6d2544a2610450a9410":[3,0,0,2,3,3],
+"AndroidInit_8cc.html#a8d146227c428dfa49c37f9a70062e005":[3,0,0,2,3,2],
+"AndroidInit_8cc.html#ae7b00d27dd621c6e2c39d9021de76cd2":[3,0,0,2,3,1],
 "AndroidInit_8cc_source.html":[3,0,0,2,3],
 "AndroidInterface_8cc.html":[3,0,0,2,4],
 "AndroidInterface_8cc_source.html":[3,0,0,2,4],
@@ -249,5 +247,7 @@ var NAVTREEINDEX1 =
 "BluetoothConfiguration_8h_source.html":[3,0,0,7,0,5],
 "BluetoothLink_8cc.html":[3,0,0,7,0,6],
 "BluetoothLink_8cc_source.html":[3,0,0,7,0,6],
-"BluetoothLink_8h.html":[3,0,0,7,0,7]
+"BluetoothLink_8h.html":[3,0,0,7,0,7],
+"BluetoothLink_8h_source.html":[3,0,0,7,0,7],
+"BluetoothSettings_8qml.html":[3,0,0,4,1]
 };

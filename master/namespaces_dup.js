@@ -199,30 +199,10 @@ var namespaces_dup =
     ] ],
     [ "APMDataFlashUtility", "namespaceAPMDataFlashUtility.html", "namespaceAPMDataFlashUtility" ],
     [ "Ashtech", "namespaceAshtech.html", "namespaceAshtech" ],
-    [ "Colors", "namespaceColors.html", [
-      [ "Blue", "namespaceColors.html#a7a37e8eeabb1a8923aeaead271b40152", null ],
-      [ "BoldRed", "namespaceColors.html#ab7aead119f377470f758fc1dc2dc1eb0", null ],
-      [ "Cyan", "namespaceColors.html#ad0a3b95b36916db6d37c4dde174f4917", null ],
-      [ "Gray", "namespaceColors.html#ad072ac38cd8b94132ec22e3c9ae36247", null ],
-      [ "Green", "namespaceColors.html#ab72d3f7f8fffe0d1f89e9b91556214f5", null ],
-      [ "Magenta", "namespaceColors.html#a59b4ee879e9ea88998e572f5d82cd590", null ],
-      [ "Red", "namespaceColors.html#a405dbd2d910aeee2db4417915f547f93", null ],
-      [ "Reset", "namespaceColors.html#a954a758c1d176360da6af5c0cb9c4d3e", null ],
-      [ "White", "namespaceColors.html#aca1a5eccd027b0ae29814b208e803082", null ],
-      [ "Yellow", "namespaceColors.html#a0616200de50b0d89a78da9b09fbc6693", null ]
-    ] ],
     [ "DataFlashParser", "namespaceDataFlashParser.html", [
       [ "getTagsFromLog", "namespaceDataFlashParser.html#ad09a1d0aee552cd48beccaff2da738f4", null ],
       [ "getTagsFromLog", "namespaceDataFlashParser.html#a7a0426b74551d4bfeaeb44cd36974048", null ],
       [ "parseFile", "namespaceDataFlashParser.html#aa096f89dbb718cc816e4439af61f0a7a", null ]
-    ] ],
-    [ "ErrorHandlers", "namespaceErrorHandlers.html", [
-      [ "constantDelay", "namespaceErrorHandlers.html#a6db38b3608833335609e6b905356be88", null ],
-      [ "exponentialBackoff", "namespaceErrorHandlers.html#a0944e3a22c8a5bbd46f478ca5f0b7c8c", null ],
-      [ "jitteredExponentialBackoff", "namespaceErrorHandlers.html#a3917ba380b76e9d7d3bf04e3def21240", null ],
-      [ "linearBackoff", "namespaceErrorHandlers.html#afa4e5c13ca2499d6641225861299c657", null ],
-      [ "logAndContinue", "namespaceErrorHandlers.html#a93c1cb9a44b6e3786f897da32a50a0ae", null ],
-      [ "logAndStop", "namespaceErrorHandlers.html#abe4e06cdc726e154f3495c7f2d0e8f8e", null ]
     ] ],
     [ "events", "namespaceevents.html", "namespaceevents" ],
     [ "ExifParser", "namespaceExifParser.html", [
@@ -249,6 +229,12 @@ var namespaces_dup =
       [ "writeRational", "namespaceExifUtility.html#a5e781c107fc2d78a8695a79ce935deef", null ]
     ] ],
     [ "Femto", "namespaceFemto.html", "namespaceFemto" ],
+    [ "FFmpegPointers", "namespaceFFmpegPointers.html", "namespaceFFmpegPointers" ],
+    [ "FFmpegQtInternals", "namespaceFFmpegQtInternals.html", [
+      [ "chooseFormatsAsQt", "namespaceFFmpegQtInternals.html#aeea8a17cd1504ff3b2309efcca496461", null ],
+      [ "completeHardwareFrame", "namespaceFFmpegQtInternals.html#aaf4d03fb89934e031d94a2e27b8b1d2c", null ],
+      [ "videoFrame", "namespaceFFmpegQtInternals.html#aa0f7bef5cb9f7424db7e4f6d04b0899e", null ]
+    ] ],
     [ "GeoJsonHelper", "namespaceGeoJsonHelper.html", [
       [ "_extractShapeValues", "namespaceGeoJsonHelper.html#a487d612096a806b98b5708eed7c4bd69", null ],
       [ "_extractShapeValuesRecursive", "namespaceGeoJsonHelper.html#afabea51f8938342b2cef6e79f3763154", null ],
@@ -337,24 +323,24 @@ var namespaces_dup =
     [ "GstQgc", "namespaceGstQgc.html", "namespaceGstQgc" ],
     [ "GStreamer", "namespaceGStreamer.html", "namespaceGStreamer" ],
     [ "HwBuffers", "namespaceHwBuffers.html", [
-      [ "answerSinkBinContextQuery", "namespaceHwBuffers.html#acf5032952f531181f2bfe940a5d9dd54", null ],
       [ "configureQtGraphics", "namespaceHwBuffers.html#a6a5a83b554d68b598017ffe00978ac31", null ],
       [ "connectMainWindow", "namespaceHwBuffers.html#a67c5d74dd5b7b00271f9d21244b69c7f", null ],
       [ "d3d11OpensD3D12", "namespaceHwBuffers.html#a0c2afd1d62ae847d97a1d1347c431a3b", null ],
+      [ "dmaBufImportDisabled", "namespaceHwBuffers.html#a2becdb6c42809a9d181731028cb417f2", null ],
       [ "dmaBufImportDisplay", "namespaceHwBuffers.html#a5a3ccb8436a29a81a6862b5311a8845b", null ],
       [ "extraPathStatsSince", "namespaceHwBuffers.html#a7f48de0f932b2cf868be5e55d47a892d", null ],
       [ "graphicsAdapterLuid", "namespaceHwBuffers.html#a017f8ae136772a0de9162731559a844d", null ],
       [ "graphicsDeviceLost", "namespaceHwBuffers.html#a95dc6e1ee985ca7bf23218371709f173", null ],
-      [ "makeAdapterContext", "namespaceHwBuffers.html#ad7482e3e15db9cdb4147d0c105bdf496", null ],
-      [ "onBusSyncMessage", "namespaceHwBuffers.html#a2992e0eac9cc13ef282d784f26378e5a", null ],
+      [ "graphicsDeviceSettled", "namespaceHwBuffers.html#aaf61873aa471672f099917293c93eadb", null ],
       [ "onGraphicsDeviceRemoved", "namespaceHwBuffers.html#a4370e7716fed38ac88430277a5fb9e57", null ],
-      [ "onPipelineRestart", "namespaceHwBuffers.html#aa8588b93e3f268c6a902368bb05221b0", null ],
       [ "proposeDeviceBoundPool", "namespaceHwBuffers.html#a14765eec880891c0651a2f17ceada160", null ],
+      [ "provideGraphicsContexts", "namespaceHwBuffers.html#a7c2c10cc3098df8e8d49495ddb5c3f4a", null ],
+      [ "qtEglDisplay", "namespaceHwBuffers.html#ae9da2735b518f5951249125faffe144b", null ],
+      [ "renderBackend", "namespaceHwBuffers.html#a1baeb84d5b9afb53369a2d6b45a6a9bd", null ],
       [ "resetCachedGpuResources", "namespaceHwBuffers.html#a5aa21558cf9a1b50a000b30291d2f0e5", null ],
       [ "setGraphicsDevicePublishedHandler", "namespaceHwBuffers.html#a55e7c8d805bf31a0bc18581c428d5cce", null ],
       [ "softwareRenderingRequested", "namespaceHwBuffers.html#ad596d1597afb7badf7a3148ceeb371a4", null ],
-      [ "kGraphicsDeviceLostMessage", "namespaceHwBuffers.html#a1692cd7415751934745ba29ebae6f715", null ],
-      [ "kGraphicsDeviceServedMessage", "namespaceHwBuffers.html#a7462af63f95ccfb305dfdad0ea102ca9", null ]
+      [ "kGraphicsDeviceLostMessage", "namespaceHwBuffers.html#a1692cd7415751934745ba29ebae6f715", null ]
     ] ],
     [ "JsonParsing", "namespaceJsonParsing.html", "namespaceJsonParsing" ],
     [ "JsonSchemaValidator", "namespaceJsonSchemaValidator.html", [
@@ -616,17 +602,6 @@ var namespaces_dup =
     ] ],
     [ "VideoScreenshot", "namespaceVideoScreenshot.html", "namespaceVideoScreenshot" ],
     [ "VideoStreamResolver", "namespaceVideoStreamResolver.html", "namespaceVideoStreamResolver" ],
-    [ "VideoStreamUri", "namespaceVideoStreamUri.html", [
-      [ "Transport", "namespaceVideoStreamUri.html#a25b6a5021f80d27ef237ff3ab763ada3", [
-        [ "Rtsp", "namespaceVideoStreamUri.html#a25b6a5021f80d27ef237ff3ab763ada3af092816dae914c3ad3b355294aa741c1", null ],
-        [ "RtpUdpH264", "namespaceVideoStreamUri.html#a25b6a5021f80d27ef237ff3ab763ada3a4a24d9a63d81856f205bc55b14503a3f", null ],
-        [ "RtpUdpH265", "namespaceVideoStreamUri.html#a25b6a5021f80d27ef237ff3ab763ada3a47cafff0db60bf3e2d89c16f1c830b2c", null ],
-        [ "MpegTsUdp", "namespaceVideoStreamUri.html#a25b6a5021f80d27ef237ff3ab763ada3a9b64b7fd96717911429326f9ffa222b4", null ],
-        [ "MpegTsTcp", "namespaceVideoStreamUri.html#a25b6a5021f80d27ef237ff3ab763ada3a008eac90cfd6fe9f5c7fa3b71ff22129", null ]
-      ] ],
-      [ "isValidPort", "namespaceVideoStreamUri.html#aab556145a8a16c81c0c9a428affe1d07", null ],
-      [ "listens", "namespaceVideoStreamUri.html#abc77bcba861dcd64f53ef921b52771fa", null ],
-      [ "transportFor", "namespaceVideoStreamUri.html#ae7536c4c57e9af04be00ef58bc626c42", null ]
-    ] ],
+    [ "VideoStreamUri", "namespaceVideoStreamUri.html", "namespaceVideoStreamUri" ],
     [ "Wire", "namespaceWire.html", "namespaceWire" ]
 ];

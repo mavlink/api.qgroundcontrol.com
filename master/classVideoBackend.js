@@ -10,7 +10,8 @@ var classVideoBackend =
     [ "availableDecoderFamilies", "classVideoBackend.html#a9d79513c5e599545b87bffe8bff835e4", null ],
     [ "capabilities", "classVideoBackend.html#aa51a7c8a880a0917dc9bb5b484582bcd", null ],
     [ "configureQtGraphics", "classVideoBackend.html#ad562f36f206991cfeabb7e16f105fab4", null ],
-    [ "createReceiver", "classVideoBackend.html#a9064375d660ec2a73d3983c507191fc9", null ],
+    [ "createOwnReceiver", "classVideoBackend.html#a972bedf27b3c50af3b48d0516bbe56c9", null ],
+    [ "createReceiver", "classVideoBackend.html#aeab12a4bdf3248cf3c073b0e2a32b7c8", null ],
     [ "disabledForUnitTests", "classVideoBackend.html#ac19cb64ec736db72823e497128be492c", null ],
     [ "initFailureMessage", "classVideoBackend.html#a3fdb1cc0cc9c61a3961fab821aa81573", null ],
     [ "initialize", "classVideoBackend.html#a49dffb39cab8cd475990812314ba5908", null ],
@@ -20,6 +21,5 @@ var classVideoBackend =
     [ "persistedDebugLevel", "classVideoBackend.html#ac458d4799aea4fb3940e773c06c2da68", null ],
     [ "prepareEnvironment", "classVideoBackend.html#ac0a0132b71bc0f99954325e9fb169815", null ],
     [ "selfTest", "classVideoBackend.html#a45f7d18cf7019b1689746921f7b009bc", null ],
-    [ "setAndroidJniState", "classVideoBackend.html#a51f58ba86aefeff658c2adcf428260e1", null ],
     [ "setDebugLevel", "classVideoBackend.html#acdd2bc5e2defd906236601e1ce10535c", null ]
 ];

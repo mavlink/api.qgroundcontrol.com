@@ -62,6 +62,5 @@ var searchData=
   ['logviewersettings_2ecc_59',['LogViewerSettings.cc',['../LogViewerSettings_8cc.html',1,'']]],
   ['logviewersettings_2eh_60',['LogViewerSettings.h',['../LogViewerSettings_8h.html',1,'']]],
   ['logviewerulogparser_2ecc_61',['LogViewerULogParser.cc',['../LogViewerULogParser_8cc.html',1,'']]],
-  ['logviewerulogparser_2eh_62',['LogViewerULogParser.h',['../LogViewerULogParser_8h.html',1,'']]],
-  ['loopstate_2eh_63',['LoopState.h',['../LoopState_8h.html',1,'']]]
+  ['logviewerulogparser_2eh_62',['LogViewerULogParser.h',['../LogViewerULogParser_8h.html',1,'']]]
 ];

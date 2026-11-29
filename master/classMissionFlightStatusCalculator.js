@@ -1,5 +1,6 @@
 var classMissionFlightStatusCalculator =
 [
+    [ "calcArrivalAzimuth", "classMissionFlightStatusCalculator.html#a7e77fdf3af30789d68b02e7c947ad8a1", null ],
     [ "calcDistanceToHome", "classMissionFlightStatusCalculator.html#adc11949dbdb7d6fbfdcec919bb3f068c", null ],
     [ "calcPrevWaypointValues", "classMissionFlightStatusCalculator.html#a744c1286a5babc708fa31d76e0237a35", null ],
     [ "maxAMSLAltitude", "classMissionFlightStatusCalculator.html#a3be692c149485954a6924f3c9a346eed", null ],

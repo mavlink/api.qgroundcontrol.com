@@ -14,5 +14,6 @@ var classRecordingPlan =
     [ "partDue", "classRecordingPlan.html#a428ee235cf987aade4bade081d61e0dd", null ],
     [ "partFile", "classRecordingPlan.html#a0780b04d7c5c9da47ebede9dc2aca970", null ],
     [ "recordingMs", "classRecordingPlan.html#a381533efc0ba8ad7215ba0a5ba36c931", null ],
+    [ "setFormat", "classRecordingPlan.html#a37a1595f7ef83457b22d09514c72eb8b", null ],
     [ "kMaxPartDuration", "classRecordingPlan.html#a922c6a397ccb1954ac5f12ae966bbcd6", null ]
 ];

@@ -18,5 +18,6 @@ var searchData=
   ['yawratedegs_15',['yawRateDegS',['../structMockLinkGimbal_1_1PitchYawCommand.html#aa86a65a931a27fac11034ad471287b68',1,'MockLinkGimbal::PitchYawCommand::yawRateDegS'],['../structMockLinkGimbal_1_1SetAttitudeCommand.html#a218323c48736fcfb3dd5b38ea8109dc1',1,'MockLinkGimbal::SetAttitudeCommand::yawRateDegS']]],
   ['yaxis_16',['yAxis',['../classVehicleVibrationFactGroup.html#a36ddfe4e1f134a8de559ea628b1f961c',1,'VehicleVibrationFactGroup']]],
   ['year_17',['year',['../structNMEA_1_1UtcDate.html#ad387316f3ee9b01188f6b344137018b0',1,'NMEA::UtcDate::year'],['../structUBX_1_1NavPvt.html#ab711bcf83978826b88bcd53eb6699085',1,'UBX::NavPvt::year']]],
-  ['yellow_18',['Yellow',['../namespaceColors.html#a0616200de50b0d89a78da9b09fbc6693',1,'Colors']]]
+  ['yes_18',['Yes',['../classSessionVideoReceiver.html#a555dfd46cf8093893218529b21bc7b15a93cba07454f06a4a960172bbd6e2a435',1,'SessionVideoReceiver']]],
+  ['you_20use_20it_19',['What to know before you use it',['../dir_c89c7e63c8e532b29209ac3591a5c894.html#autotoc_md18',1,'']]]
 ];

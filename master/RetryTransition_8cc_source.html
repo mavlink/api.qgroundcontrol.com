@@ -115,57 +115,71 @@ $(function() {
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><a class="code hl_define" href="QGCLoggingCategory_8h.html#abdf3c7daa4a36f86394810fac97c4a81">QGC_LOGGING_CATEGORY</a>(RetryTransitionLog, <span class="stringliteral">&quot;Utilities.StateMachine.RetryTransition&quot;</span>)</div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
 <div class="foldopen" id="foldopen00009" data-start="{" data-end="}">
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="classRetryTransition.html#afa1c4255ec39865cc023332ec2e1c657">    9</a></span>bool <a class="code hl_function" href="classRetryTransition.html#af0ba1a56950af81e0f15a6893f80558d">RetryTransition</a>::<a class="code hl_function" href="classRetryTransition.html#afa1c4255ec39865cc023332ec2e1c657">eventTest</a>(QEvent* event)</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="classRetryTransition.html#ab73c7a7f77970b7baed79477da4a935d">    9</a></span>void <a class="code hl_function" href="classRetryTransition.html#a3ae11d596885fc94e2caab3a5a4d8387">RetryTransition</a>::<a class="code hl_function" href="classRetryTransition.html#ab73c7a7f77970b7baed79477da4a935d">reset</a>()</div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>{</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    <span class="keywordflow">if</span> (!QGCSignalTransition::eventTest(event)) {</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    }</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="comment">// Get source state name for logging</span></div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    QString stateName = QStringLiteral(<span class="stringliteral">&quot;unknown&quot;</span>);</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keywordflow">if</span> (<span class="keyword">auto</span>* state = qobject_cast&lt;QGCState*&gt;(sourceState())) {</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>        stateName = state-&gt;stateName();</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    }</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keywordflow">if</span> (_retryCount &lt; _maxRetries) {</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        _retryCount++;</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        qCWarning(RetryTransitionLog) &lt;&lt; stateName &lt;&lt; <span class="stringliteral">&quot;timeout, retry&quot;</span> &lt;&lt; _retryCount &lt;&lt; <span class="stringliteral">&quot;of&quot;</span> &lt;&lt; _maxRetries;</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        <span class="keywordflow">if</span> (<span class="keyword">auto</span>* waitState = qobject_cast&lt;WaitStateBase*&gt;(sourceState())) {</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>            waitState-&gt;restartWait();</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        }</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        <span class="keywordflow">if</span> (_retryAction) {</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>            _retryAction();</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        }</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <span class="comment">// Block the transition - stay in current state</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    }</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="comment">// Max retries exhausted - allow transition</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    qCWarning(RetryTransitionLog) &lt;&lt; stateName &lt;&lt; <span class="stringliteral">&quot;timeout after&quot;</span> &lt;&lt; _maxRetries &lt;&lt; <span class="stringliteral">&quot;retries, advancing&quot;</span>;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>}</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    _retryCount = 0;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    _updateTargetState();</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>}</div>
 </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
-<div class="foldopen" id="foldopen00042" data-start="{" data-end="}">
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classRetryTransition.html#a07ff6f5251c7dd04024074bd9bb7e8e6">   42</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classRetryTransition.html#a07ff6f5251c7dd04024074bd9bb7e8e6">RetryTransition::onTransition</a>(QEvent* event)</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>{</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    Q_UNUSED(event);</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="comment">// Reset for potential future use (if state is re-entered)</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    _retryCount = 0;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>}</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keywordtype">void</span> RetryTransition::_updateTargetState()</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>{</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    setTargetState((_retryCount &lt; _maxRetries) ? <span class="keyword">nullptr</span> : _target.data());</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>}</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="foldopen" id="foldopen00020" data-start="{" data-end="}">
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="classRetryTransition.html#afa1c4255ec39865cc023332ec2e1c657">   20</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classRetryTransition.html#afa1c4255ec39865cc023332ec2e1c657">RetryTransition::eventTest</a>(QEvent* event)</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>{</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="comment">// The source state is known once the transition has been added to it. That is early enough here: the count</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="comment">// changes only in onTransition().</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keywordflow">if</span> (!_resetOnEntry &amp;&amp; sourceState()) {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        _resetOnEntry = connect(sourceState(), &amp;QAbstractState::entered, <span class="keyword">this</span>, &amp;<a class="code hl_function" href="classRetryTransition.html#ab73c7a7f77970b7baed79477da4a935d">RetryTransition::reset</a>);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    }</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordflow">return</span> QSignalTransition::eventTest(event);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>}</div>
+</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="}">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classRetryTransition.html#a07ff6f5251c7dd04024074bd9bb7e8e6">   31</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classRetryTransition.html#a07ff6f5251c7dd04024074bd9bb7e8e6">RetryTransition::onTransition</a>(QEvent* event)</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>{</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    Q_UNUSED(event);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    QString stateName = QStringLiteral(<span class="stringliteral">&quot;unknown&quot;</span>);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordflow">if</span> (<span class="keyword">auto</span>* state = qobject_cast&lt;QGCState*&gt;(sourceState())) {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        stateName = state-&gt;stateName();</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    }</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordflow">if</span> (_retryCount &gt;= _maxRetries) {</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        qCWarning(RetryTransitionLog) &lt;&lt; stateName &lt;&lt; <span class="stringliteral">&quot;timeout after&quot;</span> &lt;&lt; _maxRetries &lt;&lt; <span class="stringliteral">&quot;retries, advancing&quot;</span>;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <span class="comment">// Qt has worked out where this transition leads, so the target stays until the state is entered again</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        _retryCount = 0;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    }</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    _retryCount++;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    qCWarning(RetryTransitionLog) &lt;&lt; stateName &lt;&lt; <span class="stringliteral">&quot;timeout, retry&quot;</span> &lt;&lt; _retryCount &lt;&lt; <span class="stringliteral">&quot;of&quot;</span> &lt;&lt; _maxRetries;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="comment">// In effect from the next signal on</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    _updateTargetState();</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">if</span> (<span class="keyword">auto</span>* waitState = qobject_cast&lt;WaitStateBase*&gt;(sourceState())) {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        waitState-&gt;restartWait();</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    }</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordflow">if</span> (_retryAction) {</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        _retryAction();</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    }</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>}</div>
 </div>
 <div class="ttc" id="aQGCLoggingCategory_8h_html"><div class="ttname"><a href="QGCLoggingCategory_8h.html">QGCLoggingCategory.h</a></div></div>
 <div class="ttc" id="aQGCLoggingCategory_8h_html_abdf3c7daa4a36f86394810fac97c4a81"><div class="ttname"><a href="QGCLoggingCategory_8h.html#abdf3c7daa4a36f86394810fac97c4a81">QGC_LOGGING_CATEGORY</a></div><div class="ttdeci">#define QGC_LOGGING_CATEGORY(name, categoryStr)</div><div class="ttdef"><b>Definition</b> <a href="QGCLoggingCategory_8h_source.html#l00011">QGCLoggingCategory.h:11</a></div></div>
 <div class="ttc" id="aQGCState_8h_html"><div class="ttname"><a href="QGCState_8h.html">QGCState.h</a></div></div>
 <div class="ttc" id="aRetryTransition_8h_html"><div class="ttname"><a href="RetryTransition_8h.html">RetryTransition.h</a></div></div>
 <div class="ttc" id="aWaitStateBase_8h_html"><div class="ttname"><a href="WaitStateBase_8h.html">WaitStateBase.h</a></div></div>
-<div class="ttc" id="aclassRetryTransition_html_a07ff6f5251c7dd04024074bd9bb7e8e6"><div class="ttname"><a href="classRetryTransition.html#a07ff6f5251c7dd04024074bd9bb7e8e6">RetryTransition::onTransition</a></div><div class="ttdeci">void onTransition(QEvent *event) override</div><div class="ttdoc">Called when transition fires (after max retries).</div><div class="ttdef"><b>Definition</b> <a href="#l00042">RetryTransition.cc:42</a></div></div>
-<div class="ttc" id="aclassRetryTransition_html_af0ba1a56950af81e0f15a6893f80558d"><div class="ttname"><a href="classRetryTransition.html#af0ba1a56950af81e0f15a6893f80558d">RetryTransition::RetryTransition</a></div><div class="ttdeci">RetryTransition(const typename QtPrivate::FunctionPointer&lt; Func &gt;::Object *sender, Func signalFn, QAbstractState *target, RetryAction retryAction, int maxRetries=1)</div><div class="ttdef"><b>Definition</b> <a href="RetryTransition_8h_source.html#l00041">RetryTransition.h:41</a></div></div>
-<div class="ttc" id="aclassRetryTransition_html_afa1c4255ec39865cc023332ec2e1c657"><div class="ttname"><a href="classRetryTransition.html#afa1c4255ec39865cc023332ec2e1c657">RetryTransition::eventTest</a></div><div class="ttdeci">bool eventTest(QEvent *event) override</div><div class="ttdef"><b>Definition</b> <a href="#l00009">RetryTransition.cc:9</a></div></div>
+<div class="ttc" id="aclassRetryTransition_html_a07ff6f5251c7dd04024074bd9bb7e8e6"><div class="ttname"><a href="classRetryTransition.html#a07ff6f5251c7dd04024074bd9bb7e8e6">RetryTransition::onTransition</a></div><div class="ttdeci">void onTransition(QEvent *event) override</div><div class="ttdoc">Makes a retry, or goes to the target once the retries are used up.</div><div class="ttdef"><b>Definition</b> <a href="#l00031">RetryTransition.cc:31</a></div></div>
+<div class="ttc" id="aclassRetryTransition_html_a3ae11d596885fc94e2caab3a5a4d8387"><div class="ttname"><a href="classRetryTransition.html#a3ae11d596885fc94e2caab3a5a4d8387">RetryTransition::RetryTransition</a></div><div class="ttdeci">RetryTransition(const SignalSender&lt; Func &gt; *sender, Func signalFn, QAbstractState *target, RetryAction retryAction, int maxRetries=1)</div><div class="ttdef"><b>Definition</b> <a href="RetryTransition_8h_source.html#l00057">RetryTransition.h:57</a></div></div>
+<div class="ttc" id="aclassRetryTransition_html_ab73c7a7f77970b7baed79477da4a935d"><div class="ttname"><a href="classRetryTransition.html#ab73c7a7f77970b7baed79477da4a935d">RetryTransition::reset</a></div><div class="ttdeci">void reset()</div><div class="ttdoc">Start the retries over, as is done when the source state is entered.</div><div class="ttdef"><b>Definition</b> <a href="#l00009">RetryTransition.cc:9</a></div></div>
+<div class="ttc" id="aclassRetryTransition_html_afa1c4255ec39865cc023332ec2e1c657"><div class="ttname"><a href="classRetryTransition.html#afa1c4255ec39865cc023332ec2e1c657">RetryTransition::eventTest</a></div><div class="ttdeci">bool eventTest(QEvent *event) override</div><div class="ttdef"><b>Definition</b> <a href="#l00020">RetryTransition.cc:20</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

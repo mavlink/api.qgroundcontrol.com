@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['zero_20copy_20diagnostics_0',['DMABuf zero-copy diagnostics',['../dir_b576ff9da4174a54288db11cc55a2673.html#autotoc_md27',1,'']]]
+  ['you_20use_20it_0',['What to know before you use it',['../dir_c89c7e63c8e532b29209ac3591a5c894.html#autotoc_md18',1,'']]]
 ];

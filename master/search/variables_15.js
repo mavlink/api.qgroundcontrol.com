@@ -31,7 +31,7 @@ var searchData=
   ['updates_28',['updates',['../structSurfaceModel_1_1UpdateStats.html#a771e0ffed13404e5e0ea0cf7b5a154ba',1,'SurfaceModel::UpdateStats::updates'],['../structGPSDriver_1_1State_1_1ReceiveCycle.html#a6c591c449da9361f04fda94a0274cc2a',1,'GPSDriver::State::ReceiveCycle::updates'],['../structGPSReceiveResult.html#acf4a25d9cb797f7e8e80b234737776a1',1,'GPSReceiveResult::updates'],['../structGPSEventBatch.html#adeb3e91ce4e881a60821461e046139b0',1,'GPSEventBatch::updates']]],
   ['uptimems_29',['uptimeMs',['../structVideoStreamStats.html#a93df5d7e50e1252cd1a89f351dfd387d',1,'VideoStreamStats']]],
   ['uri_30',['uri',['../structPipelineSession_1_1Settings.html#aae4925c4eb6cd767fabea79e5860753e',1,'PipelineSession::Settings::uri'],['../structVideoReceiver_1_1Config.html#a45ef0a4f26e004a7cbd03f90e4233dd7',1,'VideoReceiver::Config::uri']]],
-  ['url_31',['url',['../structFirmwareToUrlElement__t.html#ac963a50a25b484726b0c09d3ccee8a40',1,'FirmwareToUrlElement_t::url'],['../structQtMultimediaVideoReceiver_1_1Source.html#aa99f3e04789d6d3def6f79c1782a4635',1,'QtMultimediaVideoReceiver::Source::url']]],
+  ['url_31',['url',['../structFirmwareToUrlElement__t.html#ac963a50a25b484726b0c09d3ccee8a40',1,'FirmwareToUrlElement_t::url'],['../structVideoStreamUri_1_1FFmpegSource.html#a23cd8ad4fb78616d91d85958e29a1ce8',1,'VideoStreamUri::FFmpegSource::url']]],
   ['usbinprot_5fnmea_32',['USBINPROT_NMEA',['../namespaceUBX_1_1Cfg.html#a289e0a03b0ce3b8df7f829e89ef1d5b5',1,'UBX::Cfg']]],
   ['usbinprot_5frtcm3x_33',['USBINPROT_RTCM3X',['../namespaceUBX_1_1Cfg.html#a9910463b4127521de102c997b7532edc',1,'UBX::Cfg']]],
   ['usbinprot_5fspartn_34',['USBINPROT_SPARTN',['../namespaceUBX_1_1Cfg.html#a0da67f79a8a1a47889440d4e4aa51c79',1,'UBX::Cfg']]],

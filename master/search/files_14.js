@@ -32,13 +32,7 @@ var searchData=
   ['usbserialbackend_2ecc_29',['UsbSerialBackend.cc',['../UsbSerialBackend_8cc.html',1,'']]],
   ['uvccameracontroller_2ecc_30',['UVCCameraController.cc',['../UVCCameraController_8cc.html',1,'']]],
   ['uvccameracontroller_2eh_31',['UVCCameraController.h',['../UVCCameraController_8h.html',1,'']]],
-  ['uvccameraformatcombobox_2eqml_32',['UVCCameraFormatComboBox.qml',['../UVCCameraFormatComboBox_8qml.html',1,'']]],
-  ['uvccontrolslider_2eqml_33',['UVCControlSlider.qml',['../UVCControlSlider_8qml.html',1,'']]],
-  ['uvcdevices_2ecc_34',['UVCDevices.cc',['../UVCDevices_8cc.html',1,'']]],
-  ['uvcdevices_2eh_35',['UVCDevices.h',['../UVCDevices_8h.html',1,'']]],
-  ['uvcrecordingcodeccombobox_2eqml_36',['UVCRecordingCodecComboBox.qml',['../UVCRecordingCodecComboBox_8qml.html',1,'']]],
-  ['uvcstatsgroup_2eqml_37',['UVCStatsGroup.qml',['../UVCStatsGroup_8qml.html',1,'']]],
-  ['uvcstreammonitor_2ecc_38',['UVCStreamMonitor.cc',['../UVCStreamMonitor_8cc.html',1,'']]],
-  ['uvcstreammonitor_2eh_39',['UVCStreamMonitor.h',['../UVCStreamMonitor_8h.html',1,'']]],
-  ['uvcvideooutput_2eqml_40',['UVCVideoOutput.qml',['../UVCVideoOutput_8qml.html',1,'']]]
+  ['uvccontrolslider_2eqml_32',['UVCControlSlider.qml',['../UVCControlSlider_8qml.html',1,'']]],
+  ['uvcdevices_2ecc_33',['UVCDevices.cc',['../UVCDevices_8cc.html',1,'']]],
+  ['uvcdevices_2eh_34',['UVCDevices.h',['../UVCDevices_8h.html',1,'']]]
 ];

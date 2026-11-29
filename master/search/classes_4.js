@@ -5,7 +5,7 @@ var searchData=
   ['dataratetracker_2',['DataRateTracker',['../classDataRateTracker.html',1,'']]],
   ['debugheightsource_3',['DebugHeightSource',['../classDebugHeightSource.html',1,'']]],
   ['decoderesult_4',['DecodeResult',['../structGStreamer_1_1SelfTest_1_1DecodeResult.html',1,'GStreamer::SelfTest']]],
-  ['decoderinfo_5',['DecoderInfo',['../structGStreamer_1_1DecoderInfo.html',1,'GStreamer']]],
+  ['decoderinfo_5',['DecoderInfo',['../structFFmpegStreamSession_1_1DecoderInfo.html',1,'FFmpegStreamSession::DecoderInfo'],['../structGStreamer_1_1DecoderInfo.html',1,'GStreamer::DecoderInfo']]],
   ['decoderrankapplier_6',['DecoderRankApplier',['../classGStreamer_1_1DecoderRankApplier.html',1,'GStreamer']]],
   ['decodingbranch_7',['DecodingBranch',['../classDecodingBranch.html',1,'']]],
   ['delaystate_8',['DelayState',['../classDelayState.html',1,'']]],

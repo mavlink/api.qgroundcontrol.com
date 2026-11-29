@@ -107,10 +107,10 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>qgcqvideosink's frame accounting: what its frames-input, frames-dropped and frames-delivered properties report, and the "frame-stats" structure <a class="el" href="GstQgcSinkStats_8h.html">GstQgcSinkStats.h</a> reads. Thread-safe.  
+<p>qgcqvideosink's frame accounting, counted on its streaming thread and read as a <a class="el" href="structGstQgc_1_1SinkStats.html" title="One qgcqvideosink&#39;s frame accounting (sinkStats()), or how far it grew between two of them (operator-...">SinkStats</a>. Thread-safe.  
  <a href="#details">More...</a></p>
 
-<p><code>#include &lt;<a class="el" href="GstQgcSinkCounters_8h_source.html">GstQgcSinkCounters.h</a>&gt;</code></p>
+<p><code>#include &lt;<a class="el" href="GstQgcSinkStats_8h_source.html">GstQgcSinkStats.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -125,13 +125,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a0a8990e18c52ceefe8697ae8c58b19dc" id="r_a0a8990e18c52ceefe8697ae8c58b19dc"><td class="memItemLeft" align="right" valign="top">quint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a8990e18c52ceefe8697ae8c58b19dc">dropped</a> () const</td></tr>
 <tr class="memitem:a9915c6324223fe740f251bb885b70cc3" id="r_a9915c6324223fe740f251bb885b70cc3"><td class="memItemLeft" align="right" valign="top">quint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9915c6324223fe740f251bb885b70cc3">delivered</a> () const</td></tr>
 <tr class="memitem:aa07ec72f51c825906fa94b08e6af0ab6" id="r_aa07ec72f51c825906fa94b08e6af0ab6"><td class="memItemLeft" align="right" valign="top">quint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa07ec72f51c825906fa94b08e6af0ab6">pathFrames</a> (<a class="el" href="GstHwTypes_8h.html#a4764d9dd1160ac64fd7f4a240241ffbb">HwVideoBufferPath</a> path) const</td></tr>
-<tr class="memitem:a71cdb1cf1231c68db6f89473d56eee48" id="r_a71cdb1cf1231c68db6f89473d56eee48"><td class="memItemLeft" align="right" valign="top">GstStructure *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a71cdb1cf1231c68db6f89473d56eee48">frameStats</a> () const</td></tr>
-<tr class="memdesc:a71cdb1cf1231c68db6f89473d56eee48"><td class="mdescLeft">&#160;</td><td class="mdescRight">The "frame-stats" property value (transfer-full).  <br /></td></tr>
+<tr class="memitem:a17786f58b4e31bae3ec10163b4c89d59" id="r_a17786f58b4e31bae3ec10163b4c89d59"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structGstQgc_1_1SinkStats.html">SinkStats</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a17786f58b4e31bae3ec10163b4c89d59">snapshot</a> () const</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>qgcqvideosink's frame accounting: what its frames-input, frames-dropped and frames-delivered properties report, and the "frame-stats" structure <a class="el" href="GstQgcSinkStats_8h.html">GstQgcSinkStats.h</a> reads. Thread-safe. </p>
+<div class="textblock"><p>qgcqvideosink's frame accounting, counted on its streaming thread and read as a <a class="el" href="structGstQgc_1_1SinkStats.html" title="One qgcqvideosink&#39;s frame accounting (sinkStats()), or how far it grew between two of them (operator-...">SinkStats</a>. Thread-safe. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkCounters_8h_source.html#l00015">15</a> of file <a class="el" href="GstQgcSinkCounters_8h_source.html">GstQgcSinkCounters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkStats_8h_source.html#l00057">57</a> of file <a class="el" href="GstQgcSinkStats_8h_source.html">GstQgcSinkStats.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a9915c6324223fe740f251bb885b70cc3" name="a9915c6324223fe740f251bb885b70cc3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9915c6324223fe740f251bb885b70cc3">&#9670;&#160;</a></span>delivered()</h2>
@@ -156,7 +155,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkCounters_8h_source.html#l00035">35</a> of file <a class="el" href="GstQgcSinkCounters_8h_source.html">GstQgcSinkCounters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkStats_8h_source.html#l00077">77</a> of file <a class="el" href="GstQgcSinkStats_8h_source.html">GstQgcSinkStats.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="GstQgcSinkStats_8cc_source.html#l00080">snapshot()</a>.</p>
 
 </div>
 </div>
@@ -183,32 +184,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkCounters_8h_source.html#l00033">33</a> of file <a class="el" href="GstQgcSinkCounters_8h_source.html">GstQgcSinkCounters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkStats_8h_source.html#l00075">75</a> of file <a class="el" href="GstQgcSinkStats_8h_source.html">GstQgcSinkStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00398">gst_qgc_q_video_sink_show_frame()</a>.</p>
-
-</div>
-</div>
-<a id="a71cdb1cf1231c68db6f89473d56eee48" name="a71cdb1cf1231c68db6f89473d56eee48"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a71cdb1cf1231c68db6f89473d56eee48">&#9670;&#160;</a></span>frameStats()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">GstStructure * GstQgc::SinkCounters::frameStats </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>The "frame-stats" property value (transfer-full). </p>
-
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkCounters_8cc_source.html#l00029">29</a> of file <a class="el" href="GstQgcSinkCounters_8cc_source.html">GstQgcSinkCounters.cc</a>.</p>
-
-<p class="reference">References <a class="el" href="GstQgcSinkStats_8h_source.html#l00021">GstQgc::kGpuFallbacksField</a>, <a class="el" href="GstHwTypes_8h_source.html#l00033">GstHw::kPathCount</a>, <a class="el" href="GstQgcSinkStats_8h_source.html#l00024">GstQgc::kStreamDemotionsField</a>, <a class="el" href="GstQgcSinkStats_8h_source.html#l00018">GstQgc::kSupersededFramesField</a>, <a class="el" href="GstQgcSinkStats_8h_source.html#l00028">GstQgc::kTiledDropsField</a>, and <a class="el" href="GstQgcSinkStats_8cc_source.html#l00012">GstQgc::sinkFramesField()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00323">gst_qgc_q_video_sink_show_frame()</a>, and <a class="el" href="GstQgcSinkStats_8cc_source.html#l00080">snapshot()</a>.</p>
 
 </div>
 </div>
@@ -235,9 +213,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkCounters_8h_source.html#l00031">31</a> of file <a class="el" href="GstQgcSinkCounters_8h_source.html">GstQgcSinkCounters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkStats_8h_source.html#l00073">73</a> of file <a class="el" href="GstQgcSinkStats_8h_source.html">GstQgcSinkStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00398">gst_qgc_q_video_sink_show_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00323">gst_qgc_q_video_sink_show_frame()</a>, and <a class="el" href="GstQgcSinkStats_8cc_source.html#l00080">snapshot()</a>.</p>
 
 </div>
 </div>
@@ -261,9 +239,9 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>A frame reached the QVideoSink through <code class="param">path</code> (None for the CPU), replacing one it hadn't taken yet when <code class="param">superseded</code>. Returns the frames delivered so far. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkCounters_8cc_source.html#l00009">9</a> of file <a class="el" href="GstQgcSinkCounters_8cc_source.html">GstQgcSinkCounters.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkStats_8cc_source.html#l00060">60</a> of file <a class="el" href="GstQgcSinkStats_8cc_source.html">GstQgcSinkStats.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00398">gst_qgc_q_video_sink_show_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00323">gst_qgc_q_video_sink_show_frame()</a>.</p>
 
 </div>
 </div>
@@ -290,9 +268,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkCounters_8h_source.html#l00020">20</a> of file <a class="el" href="GstQgcSinkCounters_8h_source.html">GstQgcSinkCounters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkStats_8h_source.html#l00062">62</a> of file <a class="el" href="GstQgcSinkStats_8h_source.html">GstQgcSinkStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00398">gst_qgc_q_video_sink_show_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00323">gst_qgc_q_video_sink_show_frame()</a>.</p>
 
 </div>
 </div>
@@ -313,9 +291,9 @@ Public Member Functions</h2></td></tr>
 
 <p>A GPU path was tried for a frame the CPU delivered; <code class="param">firstOfEpoch:</code> the caps epoch's first, a stream demotion. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkCounters_8cc_source.html#l00021">21</a> of file <a class="el" href="GstQgcSinkCounters_8cc_source.html">GstQgcSinkCounters.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkStats_8cc_source.html#l00072">72</a> of file <a class="el" href="GstQgcSinkStats_8cc_source.html">GstQgcSinkStats.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstQgcPathSession_8cc_source.html#l00046">GstQgc::PathSession::onDelivered()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstQgcSinkStats_8cc_source.html#l00128">GstQgc::PathSession::onDelivered()</a>.</p>
 
 </div>
 </div>
@@ -342,9 +320,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkCounters_8h_source.html#l00018">18</a> of file <a class="el" href="GstQgcSinkCounters_8h_source.html">GstQgcSinkCounters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkStats_8h_source.html#l00060">60</a> of file <a class="el" href="GstQgcSinkStats_8h_source.html">GstQgcSinkStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00398">gst_qgc_q_video_sink_show_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00323">gst_qgc_q_video_sink_show_frame()</a>.</p>
 
 </div>
 </div>
@@ -373,9 +351,9 @@ Public Member Functions</h2></td></tr>
 
 <p>A frame in a tiled DMA_DRM layout no GPU path imported and the CPU can't read. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkCounters_8h_source.html#l00029">29</a> of file <a class="el" href="GstQgcSinkCounters_8h_source.html">GstQgcSinkCounters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkStats_8h_source.html#l00071">71</a> of file <a class="el" href="GstQgcSinkStats_8h_source.html">GstQgcSinkStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstQgcPathSession_8cc_source.html#l00027">GstQgc::PathSession::onMapFailed()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstQgcSinkStats_8cc_source.html#l00109">GstQgc::PathSession::onMapFailed()</a>.</p>
 
 </div>
 </div>
@@ -402,15 +380,38 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkCounters_8h_source.html#l00037">37</a> of file <a class="el" href="GstQgcSinkCounters_8h_source.html">GstQgcSinkCounters.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkStats_8h_source.html#l00079">79</a> of file <a class="el" href="GstQgcSinkStats_8h_source.html">GstQgcSinkStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00398">gst_qgc_q_video_sink_show_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00323">gst_qgc_q_video_sink_show_frame()</a>.</p>
+
+</div>
+</div>
+<a id="a17786f58b4e31bae3ec10163b4c89d59" name="a17786f58b4e31bae3ec10163b4c89d59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17786f58b4e31bae3ec10163b4c89d59">&#9670;&#160;</a></span>snapshot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structGstQgc_1_1SinkStats.html">SinkStats</a> GstQgc::SinkCounters::snapshot </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkStats_8cc_source.html#l00080">80</a> of file <a class="el" href="GstQgcSinkStats_8cc_source.html">GstQgcSinkStats.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="GstQgcSinkStats_8h_source.html#l00077">delivered()</a>, <a class="el" href="GstQgcSinkStats_8h_source.html#l00075">dropped()</a>, <a class="el" href="GstQgcSinkStats_8h_source.html#l00073">input()</a>, <a class="el" href="GstQgcSinkStats_8h_source.html#l00026">GstQgc::SinkStats::pathFrames</a>, and <a class="el" href="GstQgcSinkStats_8h_source.html#l00034">GstQgc::SinkStats::superseded</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00675">GstQgc::sinkStats()</a>.</p>
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
-<li>src/VideoManager/GStreamer/Sink/gstqgc/<a class="el" href="GstQgcSinkCounters_8h_source.html">GstQgcSinkCounters.h</a></li>
-<li>src/VideoManager/GStreamer/Sink/gstqgc/<a class="el" href="GstQgcSinkCounters_8cc_source.html">GstQgcSinkCounters.cc</a></li>
+<li>src/VideoManager/GStreamer/Sink/gstqgc/<a class="el" href="GstQgcSinkStats_8h_source.html">GstQgcSinkStats.h</a></li>
+<li>src/VideoManager/GStreamer/Sink/gstqgc/<a class="el" href="GstQgcSinkStats_8cc_source.html">GstQgcSinkStats.cc</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

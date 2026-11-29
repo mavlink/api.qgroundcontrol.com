@@ -115,6 +115,7 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a577064ab6c35b14741b5369965b55102" id="r_a577064ab6c35b14741b5369965b55102"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a577064ab6c35b14741b5369965b55102">preferZeroCopyDecoders</a> = false</td></tr>
+<tr class="memitem:afada947751c251b652de12820fbc589b" id="r_afada947751c251b652de12820fbc589b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afada947751c251b652de12820fbc589b">preferVideoToolbox</a> = false</td></tr>
 <tr class="memitem:ac2134c8fd4d0d83b8dbbad48695d4f36" id="r_ac2134c8fd4d0d83b8dbbad48695d4f36"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="namespaceGStreamer.html#a51fe34a47ea095faf8fdf8bdff9ad1af">D3DApi</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2134c8fd4d0d83b8dbbad48695d4f36">rhiD3DApi</a></td></tr>
 <tr class="memitem:a8faa6592e95617c1424d9dc17ef38d03" id="r_a8faa6592e95617c1424d9dc17ef38d03"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8faa6592e95617c1424d9dc17ef38d03">d3d11OpensD3D12</a> = false</td></tr>
 <tr class="memitem:a0de3fb731ffe6e9e9aaa3881348077d3" id="r_a0de3fb731ffe6e9e9aaa3881348077d3"><td class="memItemLeft" align="right" valign="top">qint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0de3fb731ffe6e9e9aaa3881348077d3">rhiAdapterLuid</a> = 0</td></tr>
@@ -172,7 +173,26 @@ Friends</h2></td></tr>
 </div><div class="memdoc">
 <p>Windows, Direct3D 11: Qt's device opens a Direct3D 12 device's resources (<a class="el" href="namespaceHwBuffers.html#a0c2afd1d62ae847d97a1d1347c431a3b">HwBuffers::d3d11OpensD3D12()</a>). The d3d12 decoders are then the ones preferred, as <a class="el" href="namespaceGStreamer.html">GStreamer</a> ranks them: they decode on a device of their own, not on the one Qt draws with. The d3d11 ones keep <a class="el" href="namespaceGStreamer.html">GStreamer</a>'s rank, behind them. </p>
 
-<p class="definition">Definition at line <a class="el" href="GStreamerDecoderRankPlan_8h_source.html#l00047">47</a> of file <a class="el" href="GStreamerDecoderRankPlan_8h_source.html">GStreamerDecoderRankPlan.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GStreamerDecoderRankPlan_8h_source.html#l00050">50</a> of file <a class="el" href="GStreamerDecoderRankPlan_8h_source.html">GStreamerDecoderRankPlan.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="GStreamerDecoderRankPlan_8cc_source.html#l00126">GStreamer::planRanks()</a>.</p>
+
+</div>
+</div>
+<a id="afada947751c251b652de12820fbc589b" name="afada947751c251b652de12820fbc589b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afada947751c251b652de12820fbc589b">&#9670;&#160;</a></span>preferVideoToolbox</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool GStreamer::RankTraits::preferVideoToolbox = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>iOS: for the default option, rank the VideoToolbox decoders above the software ones. <a class="el" href="namespaceGStreamer.html">GStreamer</a> ranks both PRIMARY there, and of two decoders of one rank decodebin3 plugs the first by name, which is the software one. </p>
+
+<p class="definition">Definition at line <a class="el" href="GStreamerDecoderRankPlan_8h_source.html#l00043">43</a> of file <a class="el" href="GStreamerDecoderRankPlan_8h_source.html">GStreamerDecoderRankPlan.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="GStreamerDecoderRankPlan_8cc_source.html#l00126">GStreamer::planRanks()</a>.</p>
 
@@ -210,7 +230,7 @@ Friends</h2></td></tr>
 </div><div class="memdoc">
 <p>Windows: the adapter Qt renders on; 0 while it isn't known. A D3D decoder on another adapter ranks below the software decoders: its frames reach Qt through the CPU too, and from another GPU. </p>
 
-<p class="definition">Definition at line <a class="el" href="GStreamerDecoderRankPlan_8h_source.html#l00050">50</a> of file <a class="el" href="GStreamerDecoderRankPlan_8h_source.html">GStreamerDecoderRankPlan.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GStreamerDecoderRankPlan_8h_source.html#l00053">53</a> of file <a class="el" href="GStreamerDecoderRankPlan_8h_source.html">GStreamerDecoderRankPlan.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="GStreamerDecoderRankPlan_8cc_source.html#l00126">GStreamer::planRanks()</a>.</p>
 
@@ -229,7 +249,7 @@ Friends</h2></td></tr>
 </div><div class="memdoc">
 <p>Windows: the Direct3D API Qt renders with. After any option, the D3D decoders whose frames it can't sample are demoted; for the default and hardware options, those it prefers rank above every other. </p>
 
-<p class="definition">Definition at line <a class="el" href="GStreamerDecoderRankPlan_8h_source.html#l00043">43</a> of file <a class="el" href="GStreamerDecoderRankPlan_8h_source.html">GStreamerDecoderRankPlan.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GStreamerDecoderRankPlan_8h_source.html#l00046">46</a> of file <a class="el" href="GStreamerDecoderRankPlan_8h_source.html">GStreamerDecoderRankPlan.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="GStreamerDecoderRankPlan_8cc_source.html#l00126">GStreamer::planRanks()</a>.</p>
 
@@ -248,7 +268,7 @@ Friends</h2></td></tr>
 </div><div class="memdoc">
 <p>The user asked for software rendering (&ndash;swrast, the GPU Safe Mode shortcut), to keep off a GPU or driver that misbehaves. Qt samples no decoder's GPU frame then: with the default option every hardware decoder ranks below the software decoders. A decoder option the user chose stays as it is. </p>
 
-<p class="definition">Definition at line <a class="el" href="GStreamerDecoderRankPlan_8h_source.html#l00054">54</a> of file <a class="el" href="GStreamerDecoderRankPlan_8h_source.html">GStreamerDecoderRankPlan.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GStreamerDecoderRankPlan_8h_source.html#l00057">57</a> of file <a class="el" href="GStreamerDecoderRankPlan_8h_source.html">GStreamerDecoderRankPlan.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="GStreamerDecoderRankPlan_8cc_source.html#l00126">GStreamer::planRanks()</a>.</p>
 

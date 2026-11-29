@@ -6,5 +6,5 @@ var structGstReceiverRequest =
     [ "reconnects", "structGstReceiverRequest.html#a5393b1e5beef027328305fd1c1c3c9a1", null ],
     [ "recording", "structGstReceiverRequest.html#ad743c2df5709249d906e9034a97c9734", null ],
     [ "restarts", "structGstReceiverRequest.html#a180381473727dc2e09d28369120a582d", null ],
-    [ "videoSink", "structGstReceiverRequest.html#aa2bfa00150e9b19ef8e90d8e3ef920d5", null ]
+    [ "videoSink", "structGstReceiverRequest.html#a7a511a0fde440cbd40c2aee8e3bb03cc", null ]
 ];

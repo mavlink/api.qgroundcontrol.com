@@ -129,89 +129,128 @@ $(function() {
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
 <div class="foldopen" id="foldopen00018" data-start="{" data-end="}">
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="classQGCFenceCircle.html#aa955c5c701b774e4bd82bfb3adbb2968">   18</a></span><a class="code hl_function" href="classQGCFenceCircle.html#a0f67048653e239e4eaa32d086e2e6d3e">QGCFenceCircle::QGCFenceCircle</a>(<span class="keyword">const</span> <a class="code hl_function" href="classQGCFenceCircle.html#a0f67048653e239e4eaa32d086e2e6d3e">QGCFenceCircle</a>&amp; other, QObject* parent)</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    : <a class="code hl_function" href="classQGCMapCircle.html#a45af144f008be83ad98d6cab7b7d6fdb">QGCMapCircle</a>  (other, parent)</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    , _inclusion    (other._inclusion)</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>{</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    _init();</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>}</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    : <a class="code hl_function" href="classQGCMapCircle.html#a45af144f008be83ad98d6cab7b7d6fdb">QGCMapCircle</a>(other, parent)</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    , _inclusion(other._inclusion)</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    , _homeCentered(other._homeCentered)</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>{</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    _init();</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>}</div>
 </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keywordtype">void</span> QGCFenceCircle::_init(<span class="keywordtype">void</span>)</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>{</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    connect(<span class="keyword">this</span>, &amp;<a class="code hl_signal" href="classQGCFenceCircle.html#a9d0077ce8ac7dfd285d23a19a19b0feb">QGCFenceCircle::inclusionChanged</a>, <span class="keyword">this</span>, &amp;QGCFenceCircle::_setDirty);</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>}</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
-<div class="foldopen" id="foldopen00030" data-start="{" data-end="}">
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="classQGCFenceCircle.html#a763e42f7dfe32af743ed2f9f3f20705e">   30</a></span><span class="keyword">const</span> <a class="code hl_function" href="classQGCFenceCircle.html#a0f67048653e239e4eaa32d086e2e6d3e">QGCFenceCircle</a>&amp; <a class="code hl_function" href="classQGCFenceCircle.html#a763e42f7dfe32af743ed2f9f3f20705e">QGCFenceCircle::operator=</a>(<span class="keyword">const</span> <a class="code hl_function" href="classQGCFenceCircle.html#a0f67048653e239e4eaa32d086e2e6d3e">QGCFenceCircle</a>&amp; other)</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>{</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <a class="code hl_function" href="classQGCMapCircle.html#ae9e13888feff2defa95cef8b92e08d08">QGCMapCircle::operator=</a>(other);</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <a class="code hl_function" href="classQGCFenceCircle.html#a7e6510aab114dacac5d172406867ae64">setInclusion</a>(other._inclusion);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keywordtype">void</span> QGCFenceCircle::_init(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>{</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    connect(<span class="keyword">this</span>, &amp;<a class="code hl_signal" href="classQGCFenceCircle.html#a9d0077ce8ac7dfd285d23a19a19b0feb">QGCFenceCircle::inclusionChanged</a>, <span class="keyword">this</span>, &amp;QGCFenceCircle::_setDirty);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    connect(<span class="keyword">this</span>, &amp;<a class="code hl_signal" href="classQGCFenceCircle.html#a5a4ec9e2a11067f680ebb5e7b4b8ef7a">QGCFenceCircle::homeCenteredChanged</a>, <span class="keyword">this</span>, &amp;QGCFenceCircle::_setDirty);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>}</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="foldopen" id="foldopen00032" data-start="{" data-end="}">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classQGCFenceCircle.html#a763e42f7dfe32af743ed2f9f3f20705e">   32</a></span><span class="keyword">const</span> <a class="code hl_function" href="classQGCFenceCircle.html#a0f67048653e239e4eaa32d086e2e6d3e">QGCFenceCircle</a>&amp; <a class="code hl_function" href="classQGCFenceCircle.html#a763e42f7dfe32af743ed2f9f3f20705e">QGCFenceCircle::operator=</a>(<span class="keyword">const</span> <a class="code hl_function" href="classQGCFenceCircle.html#a0f67048653e239e4eaa32d086e2e6d3e">QGCFenceCircle</a>&amp; other)</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>{</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <a class="code hl_function" href="classQGCMapCircle.html#ae9e13888feff2defa95cef8b92e08d08">QGCMapCircle::operator=</a>(other);</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>}</div>
-</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <a class="code hl_function" href="classQGCFenceCircle.html#a85473d476d2f8ca01e92c26c45d80d5e">setHomeCentered</a>(other._homeCentered);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <a class="code hl_function" href="classQGCFenceCircle.html#a7e6510aab114dacac5d172406867ae64">setInclusion</a>(other._inclusion);</div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keywordtype">void</span> QGCFenceCircle::_setDirty(<span class="keywordtype">void</span>)</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>{</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <a class="code hl_function" href="classQGCMapCircle.html#ad9f10fd918037fcade4d98e74ca6e674">setDirty</a>(<span class="keyword">true</span>);</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>}</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
-<div class="foldopen" id="foldopen00044" data-start="{" data-end="}">
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classQGCFenceCircle.html#ad2a66e32454b5ad709dfc5b3849beb35">   44</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classQGCFenceCircle.html#ad2a66e32454b5ad709dfc5b3849beb35">QGCFenceCircle::saveToJson</a>(QJsonObject&amp; json)</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>{</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    json[<a class="code hl_variable" href="namespaceJsonParsing.html#af984a2314a00790e8d50fd24af083959">JsonParsing::jsonVersionKey</a>] = _jsonCurrentVersion;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    json[_jsonInclusionKey] = _inclusion;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <a class="code hl_function" href="classQGCMapCircle.html#a99343b3d33eee677e0b7405eec33537a">QGCMapCircle::saveToJson</a>(json);</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>}</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>}</div>
 </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="foldopen" id="foldopen00051" data-start="{" data-end="}">
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classQGCFenceCircle.html#aa20eb4366caf6a20db113ce5403dfa37">   51</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classQGCFenceCircle.html#aa20eb4366caf6a20db113ce5403dfa37">QGCFenceCircle::loadFromJson</a>(<span class="keyword">const</span> QJsonObject&amp; json, QString&amp; errorString)</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>{</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    errorString.clear();</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    QList&lt;JsonParsing::KeyValidateInfo&gt; keyInfoList = {</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        { <a class="code hl_variable" href="namespaceJsonParsing.html#af984a2314a00790e8d50fd24af083959">JsonParsing::jsonVersionKey</a>,   QJsonValue::Double, <span class="keyword">true</span> },</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        { _jsonInclusionKey,            QJsonValue::Bool,   <span class="keyword">true</span> },</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    };</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="namespaceJsonParsing.html#a72ea7d3eb5e623ca5955dac31bd5b854">JsonParsing::validateKeys</a>(json, keyInfoList, errorString)) {</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    }</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordflow">if</span> (json[<a class="code hl_variable" href="namespaceJsonParsing.html#af984a2314a00790e8d50fd24af083959">JsonParsing::jsonVersionKey</a>].toInt() != _jsonCurrentVersion) {</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        errorString = tr(<span class="stringliteral">&quot;GeoFence Circle only supports version %1&quot;</span>).arg(_jsonCurrentVersion);</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    }</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="classQGCMapCircle.html#aeea85d89695cfa540ff3986122b4c42c">QGCMapCircle::loadFromJson</a>(json, errorString)) {</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    }</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <a class="code hl_function" href="classQGCFenceCircle.html#a7e6510aab114dacac5d172406867ae64">setInclusion</a>(json[_jsonInclusionKey].toBool());</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>}</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keywordtype">void</span> QGCFenceCircle::_setDirty(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>{</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <a class="code hl_function" href="classQGCMapCircle.html#ad9f10fd918037fcade4d98e74ca6e674">setDirty</a>(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>}</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="foldopen" id="foldopen00047" data-start="{" data-end="}">
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classQGCFenceCircle.html#ad2a66e32454b5ad709dfc5b3849beb35">   47</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classQGCFenceCircle.html#ad2a66e32454b5ad709dfc5b3849beb35">QGCFenceCircle::saveToJson</a>(QJsonObject&amp; json)</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>{</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    json[<a class="code hl_variable" href="namespaceJsonParsing.html#af984a2314a00790e8d50fd24af083959">JsonParsing::jsonVersionKey</a>] = _homeCentered ? _jsonHomeCenteredVersion : _jsonCurrentVersion;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    json[_jsonInclusionKey] = _inclusion;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">if</span> (_homeCentered) {</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        json[_jsonHomeCenteredKey] = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    }</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <a class="code hl_function" href="classQGCMapCircle.html#a99343b3d33eee677e0b7405eec33537a">QGCMapCircle::saveToJson</a>(json);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>}</div>
 </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
-<div class="foldopen" id="foldopen00077" data-start="{" data-end="}">
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classQGCFenceCircle.html#a7e6510aab114dacac5d172406867ae64">   77</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classQGCFenceCircle.html#a7e6510aab114dacac5d172406867ae64">QGCFenceCircle::setInclusion</a>(<span class="keywordtype">bool</span> <a class="code hl_function" href="classQGCFenceCircle.html#aa2e2bb5c730abdca72a711fded6b5bd6">inclusion</a>)</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>{</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="classQGCFenceCircle.html#aa2e2bb5c730abdca72a711fded6b5bd6">inclusion</a> != _inclusion) {</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        _inclusion = <a class="code hl_function" href="classQGCFenceCircle.html#aa2e2bb5c730abdca72a711fded6b5bd6">inclusion</a>;</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        emit <a class="code hl_signal" href="classQGCFenceCircle.html#a9d0077ce8ac7dfd285d23a19a19b0feb">inclusionChanged</a>(<a class="code hl_function" href="classQGCFenceCircle.html#aa2e2bb5c730abdca72a711fded6b5bd6">inclusion</a>);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classQGCFenceCircle.html#aa20eb4366caf6a20db113ce5403dfa37">   57</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classQGCFenceCircle.html#aa20eb4366caf6a20db113ce5403dfa37">QGCFenceCircle::loadFromJson</a>(<span class="keyword">const</span> QJsonObject&amp; json, QString&amp; errorString)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>{</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    errorString.clear();</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    QList&lt;JsonParsing::KeyValidateInfo&gt; keyInfoList = {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        {<a class="code hl_variable" href="namespaceJsonParsing.html#af984a2314a00790e8d50fd24af083959">JsonParsing::jsonVersionKey</a>, QJsonValue::Double, <span class="keyword">true</span>},</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        {_jsonInclusionKey, QJsonValue::Bool, <span class="keyword">true</span>},</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        {_jsonHomeCenteredKey, QJsonValue::Bool, <span class="keyword">false</span>},</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    };</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="namespaceJsonParsing.html#a72ea7d3eb5e623ca5955dac31bd5b854">JsonParsing::validateKeys</a>(json, keyInfoList, errorString)) {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> version = json[<a class="code hl_variable" href="namespaceJsonParsing.html#af984a2314a00790e8d50fd24af083959">JsonParsing::jsonVersionKey</a>].toInt();</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordflow">if</span> (version != _jsonCurrentVersion &amp;&amp; version != _jsonHomeCenteredVersion) {</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        errorString = tr(<span class="stringliteral">&quot;GeoFence Circle only supports versions %1 and %2&quot;</span>)</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>                          .arg(_jsonCurrentVersion)</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>                          .arg(_jsonHomeCenteredVersion);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    }</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classQGCFenceCircle.html#a14e32aac6376514048fcf784410d4cbd">homeCentered</a> = json[_jsonHomeCenteredKey].toBool(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="classQGCFenceCircle.html#a14e32aac6376514048fcf784410d4cbd">homeCentered</a> != (version == _jsonHomeCenteredVersion)) {</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        errorString = tr(<span class="stringliteral">&quot;GeoFence Circle version %1 does not match its home-centered setting&quot;</span>).arg(version);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    }</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>}</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="classQGCMapCircle.html#aeea85d89695cfa540ff3986122b4c42c">QGCMapCircle::loadFromJson</a>(json, errorString)) {</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    }</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <a class="code hl_function" href="classQGCFenceCircle.html#a85473d476d2f8ca01e92c26c45d80d5e">setHomeCentered</a>(<a class="code hl_function" href="classQGCFenceCircle.html#a14e32aac6376514048fcf784410d4cbd">homeCentered</a>);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <a class="code hl_function" href="classQGCFenceCircle.html#a7e6510aab114dacac5d172406867ae64">setInclusion</a>(json[_jsonInclusionKey].toBool());</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>}</div>
+</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="foldopen" id="foldopen00094" data-start="{" data-end="}">
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classQGCFenceCircle.html#a7e6510aab114dacac5d172406867ae64">   94</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classQGCFenceCircle.html#a7e6510aab114dacac5d172406867ae64">QGCFenceCircle::setInclusion</a>(<span class="keywordtype">bool</span> <a class="code hl_function" href="classQGCFenceCircle.html#aa2e2bb5c730abdca72a711fded6b5bd6">inclusion</a>)</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>{</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keywordflow">if</span> (_homeCentered &amp;&amp; !<a class="code hl_function" href="classQGCFenceCircle.html#aa2e2bb5c730abdca72a711fded6b5bd6">inclusion</a>) {</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="comment">// Home circles are inclusion-only</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    }</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="classQGCFenceCircle.html#aa2e2bb5c730abdca72a711fded6b5bd6">inclusion</a> != _inclusion) {</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        _inclusion = <a class="code hl_function" href="classQGCFenceCircle.html#aa2e2bb5c730abdca72a711fded6b5bd6">inclusion</a>;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        emit <a class="code hl_signal" href="classQGCFenceCircle.html#a9d0077ce8ac7dfd285d23a19a19b0feb">inclusionChanged</a>(<a class="code hl_function" href="classQGCFenceCircle.html#aa2e2bb5c730abdca72a711fded6b5bd6">inclusion</a>);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    }</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>}</div>
+</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="foldopen" id="foldopen00107" data-start="{" data-end="}">
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="classQGCFenceCircle.html#a85473d476d2f8ca01e92c26c45d80d5e">  107</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classQGCFenceCircle.html#a85473d476d2f8ca01e92c26c45d80d5e">QGCFenceCircle::setHomeCentered</a>(<span class="keywordtype">bool</span> <a class="code hl_function" href="classQGCFenceCircle.html#a14e32aac6376514048fcf784410d4cbd">homeCentered</a>)</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>{</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="classQGCFenceCircle.html#a14e32aac6376514048fcf784410d4cbd">homeCentered</a> != _homeCentered) {</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        _homeCentered = <a class="code hl_function" href="classQGCFenceCircle.html#a14e32aac6376514048fcf784410d4cbd">homeCentered</a>;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        <span class="keywordflow">if</span> (_homeCentered) {</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>            <span class="comment">// Home circles are inclusion-only</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>            <a class="code hl_function" href="classQGCFenceCircle.html#a7e6510aab114dacac5d172406867ae64">setInclusion</a>(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        }</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        emit <a class="code hl_signal" href="classQGCFenceCircle.html#a5a4ec9e2a11067f680ebb5e7b4b8ef7a">homeCenteredChanged</a>(<a class="code hl_function" href="classQGCFenceCircle.html#a14e32aac6376514048fcf784410d4cbd">homeCentered</a>);</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    }</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>}</div>
 </div>
 <div class="ttc" id="aJsonParsing_8h_html"><div class="ttname"><a href="JsonParsing_8h.html">JsonParsing.h</a></div></div>
 <div class="ttc" id="aQGCFenceCircle_8h_html"><div class="ttname"><a href="QGCFenceCircle_8h.html">QGCFenceCircle.h</a></div></div>
 <div class="ttc" id="aclassQGCFenceCircle_html_a0f67048653e239e4eaa32d086e2e6d3e"><div class="ttname"><a href="classQGCFenceCircle.html#a0f67048653e239e4eaa32d086e2e6d3e">QGCFenceCircle::QGCFenceCircle</a></div><div class="ttdeci">QGCFenceCircle(QObject *parent=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="#l00004">QGCFenceCircle.cc:4</a></div></div>
-<div class="ttc" id="aclassQGCFenceCircle_html_a763e42f7dfe32af743ed2f9f3f20705e"><div class="ttname"><a href="classQGCFenceCircle.html#a763e42f7dfe32af743ed2f9f3f20705e">QGCFenceCircle::operator=</a></div><div class="ttdeci">const QGCFenceCircle &amp; operator=(const QGCFenceCircle &amp;other)</div><div class="ttdef"><b>Definition</b> <a href="#l00030">QGCFenceCircle.cc:30</a></div></div>
-<div class="ttc" id="aclassQGCFenceCircle_html_a7e6510aab114dacac5d172406867ae64"><div class="ttname"><a href="classQGCFenceCircle.html#a7e6510aab114dacac5d172406867ae64">QGCFenceCircle::setInclusion</a></div><div class="ttdeci">void setInclusion(bool inclusion)</div><div class="ttdef"><b>Definition</b> <a href="#l00077">QGCFenceCircle.cc:77</a></div></div>
+<div class="ttc" id="aclassQGCFenceCircle_html_a14e32aac6376514048fcf784410d4cbd"><div class="ttname"><a href="classQGCFenceCircle.html#a14e32aac6376514048fcf784410d4cbd">QGCFenceCircle::homeCentered</a></div><div class="ttdeci">bool homeCentered(void) const</div><div class="ttdef"><b>Definition</b> <a href="QGCFenceCircle_8h_source.html#l00038">QGCFenceCircle.h:38</a></div></div>
+<div class="ttc" id="aclassQGCFenceCircle_html_a5a4ec9e2a11067f680ebb5e7b4b8ef7a"><div class="ttname"><a href="classQGCFenceCircle.html#a5a4ec9e2a11067f680ebb5e7b4b8ef7a">QGCFenceCircle::homeCenteredChanged</a></div><div class="ttdeci">void homeCenteredChanged(bool homeCentered)</div></div>
+<div class="ttc" id="aclassQGCFenceCircle_html_a763e42f7dfe32af743ed2f9f3f20705e"><div class="ttname"><a href="classQGCFenceCircle.html#a763e42f7dfe32af743ed2f9f3f20705e">QGCFenceCircle::operator=</a></div><div class="ttdeci">const QGCFenceCircle &amp; operator=(const QGCFenceCircle &amp;other)</div><div class="ttdef"><b>Definition</b> <a href="#l00032">QGCFenceCircle.cc:32</a></div></div>
+<div class="ttc" id="aclassQGCFenceCircle_html_a7e6510aab114dacac5d172406867ae64"><div class="ttname"><a href="classQGCFenceCircle.html#a7e6510aab114dacac5d172406867ae64">QGCFenceCircle::setInclusion</a></div><div class="ttdeci">void setInclusion(bool inclusion)</div><div class="ttdef"><b>Definition</b> <a href="#l00094">QGCFenceCircle.cc:94</a></div></div>
+<div class="ttc" id="aclassQGCFenceCircle_html_a85473d476d2f8ca01e92c26c45d80d5e"><div class="ttname"><a href="classQGCFenceCircle.html#a85473d476d2f8ca01e92c26c45d80d5e">QGCFenceCircle::setHomeCentered</a></div><div class="ttdeci">void setHomeCentered(bool homeCentered)</div><div class="ttdef"><b>Definition</b> <a href="#l00107">QGCFenceCircle.cc:107</a></div></div>
 <div class="ttc" id="aclassQGCFenceCircle_html_a9d0077ce8ac7dfd285d23a19a19b0feb"><div class="ttname"><a href="classQGCFenceCircle.html#a9d0077ce8ac7dfd285d23a19a19b0feb">QGCFenceCircle::inclusionChanged</a></div><div class="ttdeci">void inclusionChanged(bool inclusion)</div></div>
-<div class="ttc" id="aclassQGCFenceCircle_html_aa20eb4366caf6a20db113ce5403dfa37"><div class="ttname"><a href="classQGCFenceCircle.html#aa20eb4366caf6a20db113ce5403dfa37">QGCFenceCircle::loadFromJson</a></div><div class="ttdeci">bool loadFromJson(const QJsonObject &amp;json, QString &amp;errorString)</div><div class="ttdef"><b>Definition</b> <a href="#l00051">QGCFenceCircle.cc:51</a></div></div>
-<div class="ttc" id="aclassQGCFenceCircle_html_aa2e2bb5c730abdca72a711fded6b5bd6"><div class="ttname"><a href="classQGCFenceCircle.html#aa2e2bb5c730abdca72a711fded6b5bd6">QGCFenceCircle::inclusion</a></div><div class="ttdeci">bool inclusion(void) const</div><div class="ttdef"><b>Definition</b> <a href="QGCFenceCircle_8h_source.html#l00032">QGCFenceCircle.h:32</a></div></div>
-<div class="ttc" id="aclassQGCFenceCircle_html_ad2a66e32454b5ad709dfc5b3849beb35"><div class="ttname"><a href="classQGCFenceCircle.html#ad2a66e32454b5ad709dfc5b3849beb35">QGCFenceCircle::saveToJson</a></div><div class="ttdeci">void saveToJson(QJsonObject &amp;json)</div><div class="ttdef"><b>Definition</b> <a href="#l00044">QGCFenceCircle.cc:44</a></div></div>
+<div class="ttc" id="aclassQGCFenceCircle_html_aa20eb4366caf6a20db113ce5403dfa37"><div class="ttname"><a href="classQGCFenceCircle.html#aa20eb4366caf6a20db113ce5403dfa37">QGCFenceCircle::loadFromJson</a></div><div class="ttdeci">bool loadFromJson(const QJsonObject &amp;json, QString &amp;errorString)</div><div class="ttdef"><b>Definition</b> <a href="#l00057">QGCFenceCircle.cc:57</a></div></div>
+<div class="ttc" id="aclassQGCFenceCircle_html_aa2e2bb5c730abdca72a711fded6b5bd6"><div class="ttname"><a href="classQGCFenceCircle.html#aa2e2bb5c730abdca72a711fded6b5bd6">QGCFenceCircle::inclusion</a></div><div class="ttdeci">bool inclusion(void) const</div><div class="ttdef"><b>Definition</b> <a href="QGCFenceCircle_8h_source.html#l00034">QGCFenceCircle.h:34</a></div></div>
+<div class="ttc" id="aclassQGCFenceCircle_html_ad2a66e32454b5ad709dfc5b3849beb35"><div class="ttname"><a href="classQGCFenceCircle.html#ad2a66e32454b5ad709dfc5b3849beb35">QGCFenceCircle::saveToJson</a></div><div class="ttdeci">void saveToJson(QJsonObject &amp;json)</div><div class="ttdoc">true: circle follows the vehicle home position (MAV_CMD_NAV_FENCE_HOME_CIRCLE_INCLUSION)</div><div class="ttdef"><b>Definition</b> <a href="#l00047">QGCFenceCircle.cc:47</a></div></div>
 <div class="ttc" id="aclassQGCMapCircle_html_a45af144f008be83ad98d6cab7b7d6fdb"><div class="ttname"><a href="classQGCMapCircle.html#a45af144f008be83ad98d6cab7b7d6fdb">QGCMapCircle::QGCMapCircle</a></div><div class="ttdeci">QGCMapCircle(QObject *parent=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="QGCMapCircle_8cc_source.html#l00006">QGCMapCircle.cc:6</a></div></div>
 <div class="ttc" id="aclassQGCMapCircle_html_a99343b3d33eee677e0b7405eec33537a"><div class="ttname"><a href="classQGCMapCircle.html#a99343b3d33eee677e0b7405eec33537a">QGCMapCircle::saveToJson</a></div><div class="ttdeci">void saveToJson(QJsonObject &amp;json)</div><div class="ttdef"><b>Definition</b> <a href="QGCMapCircle_8cc_source.html#l00068">QGCMapCircle.cc:68</a></div></div>
 <div class="ttc" id="aclassQGCMapCircle_html_ad9f10fd918037fcade4d98e74ca6e674"><div class="ttname"><a href="classQGCMapCircle.html#ad9f10fd918037fcade4d98e74ca6e674">QGCMapCircle::setDirty</a></div><div class="ttdeci">void setDirty(bool dirty)</div><div class="ttdef"><b>Definition</b> <a href="QGCMapCircle_8cc_source.html#l00060">QGCMapCircle.cc:60</a></div></div>

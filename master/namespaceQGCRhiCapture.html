@@ -120,6 +120,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:a86d550bfa8509fd17d282033d8f08f20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the global snapshot. Atomic fields make individual reads thread-safe.  <br /></td></tr>
 <tr class="memitem:a4b1380109ed27c6093994635d7c655f7" id="r_a4b1380109ed27c6093994635d7c655f7"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b1380109ed27c6093994635d7c655f7">qtEglDisplay</a> ()</td></tr>
 <tr class="memitem:a18b0daa656f7de62f8cc25345a86b603" id="r_a18b0daa656f7de62f8cc25345a86b603"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18b0daa656f7de62f8cc25345a86b603">setPublishedHandler</a> (void(*handler)()) noexcept</td></tr>
+<tr class="memitem:aeba9ee21a310e7e7627e114edb4d5151" id="r_aeba9ee21a310e7e7627e114edb4d5151"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeba9ee21a310e7e7627e114edb4d5151">deviceSettled</a> () noexcept</td></tr>
 <tr class="memitem:a7f32da349828923bad28d7086ce08085" id="r_a7f32da349828923bad28d7086ce08085"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f32da349828923bad28d7086ce08085">connectWindow</a> (QQuickWindow *window)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -141,9 +142,39 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Call once from the GUI thread once the main QQuickWindow exists; wires sceneGraph signals to maintain the device snapshot. </p>
 
-<p class="definition">Definition at line <a class="el" href="QGCRhiCapture_8cc_source.html#l00239">239</a> of file <a class="el" href="QGCRhiCapture_8cc_source.html">QGCRhiCapture.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="QGCRhiCapture_8cc_source.html#l00218">218</a> of file <a class="el" href="QGCRhiCapture_8cc_source.html">QGCRhiCapture.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="HwBuffers_8cc_source.html#l00173">HwBuffers::connectMainWindow()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="HwBuffers_8cc_source.html#l00250">HwBuffers::connectMainWindow()</a>.</p>
+
+</div>
+</div>
+<a id="aeba9ee21a310e7e7627e114edb4d5151" name="aeba9ee21a310e7e7627e114edb4d5151"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeba9ee21a310e7e7627e114edb4d5151">&#9670;&#160;</a></span>deviceSettled()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool QGCRhiCapture::deviceSettled </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="el" href="namespaceHwBuffers.html#aaf61873aa471672f099917293c93eadb">HwBuffers::graphicsDeviceSettled()</a>: no window is connected, its scene graph doesn't render through a QRhi, or it is up. Any thread. </p>
+
+<p class="definition">Definition at line <a class="el" href="QGCRhiCapture_8cc_source.html#l00212">212</a> of file <a class="el" href="QGCRhiCapture_8cc_source.html">QGCRhiCapture.cc</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="HwBuffers_8cc_source.html#l00312">HwBuffers::graphicsDeviceSettled()</a>.</p>
 
 </div>
 </div>
@@ -172,9 +203,9 @@ Functions</h2></td></tr>
 
 <p>Returns the global snapshot. Atomic fields make individual reads thread-safe. </p>
 
-<p class="definition">Definition at line <a class="el" href="QGCRhiCapture_8cc_source.html#l00199">199</a> of file <a class="el" href="QGCRhiCapture_8cc_source.html">QGCRhiCapture.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="QGCRhiCapture_8cc_source.html#l00178">178</a> of file <a class="el" href="QGCRhiCapture_8cc_source.html">QGCRhiCapture.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstQgcRenderTarget_8cc_source.html#l00070">GstQgc::currentRenderTarget()</a>, <a class="el" href="HwBuffers_8cc_source.html#l00247">HwBuffers::d3d11OpensD3D12()</a>, <a class="el" href="HwBuffers_8cc_source.html#l00206">HwBuffers::dmaBufImportDisplay()</a>, and <a class="el" href="HwBuffers_8cc_source.html#l00231">HwBuffers::graphicsAdapterLuid()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="HwBuffers_8cc_source.html#l00328">HwBuffers::d3d11OpensD3D12()</a>, <a class="el" href="HwBuffers_8cc_source.html#l00277">HwBuffers::dmaBufImportDisplay()</a>, <a class="el" href="HwBuffers_8cc_source.html#l00303">HwBuffers::graphicsAdapterLuid()</a>, and <a class="el" href="HwBuffers_8cc_source.html#l00259">HwBuffers::renderBackend()</a>.</p>
 
 </div>
 </div>
@@ -192,13 +223,11 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>The EGLDisplay (as void*) Qt's OpenGL renders with; null when Qt's OpenGL doesn't run on EGL (GLX, WGL, CGL, no OpenGL) or that isn't known yet. Taken from Qt's global share context, else from the platform integration (asked on the GUI thread only), else from the scene graph's OpenGL context once it runs. Any thread. </p>
+<p>The EGLDisplay (as void*) Qt's OpenGL renders with; null when Qt's OpenGL doesn't run on EGL (GLX, WGL, CGL, no OpenGL) or that isn't known yet. Taken from Qt's global share context, else from the scene graph's OpenGL context once it runs. Any thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="QGCRhiCapture_8cc_source.html#l00211">211</a> of file <a class="el" href="QGCRhiCapture_8cc_source.html">QGCRhiCapture.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="QGCRhiCapture_8cc_source.html#l00190">190</a> of file <a class="el" href="QGCRhiCapture_8cc_source.html">QGCRhiCapture.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="QGCApplication_8h_source.html#l00033">qGuiApp</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="GstQgcRenderTarget_8cc_source.html#l00070">GstQgc::currentRenderTarget()</a>, and <a class="el" href="HwBuffers_8cc_source.html#l00206">HwBuffers::dmaBufImportDisplay()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="HwBuffers_8cc_source.html#l00277">HwBuffers::dmaBufImportDisplay()</a>, and <a class="el" href="HwBuffers_8cc_source.html#l00268">HwBuffers::qtEglDisplay()</a>.</p>
 
 </div>
 </div>
@@ -224,11 +253,11 @@ Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Has <code class="param">handler</code> called after each publication of a device in <a class="el" href="#a86d550bfa8509fd17d282033d8f08f20" title="Returns the global snapshot. Atomic fields make individual reads thread-safe.">deviceSnapshot()</a>, on the thread that publishes it (the render thread); null for none. </p>
+<p>Has <code class="param">handler</code> called each time the connected window's scene graph comes up, once its device, if any, is in <a class="el" href="#a86d550bfa8509fd17d282033d8f08f20" title="Returns the global snapshot. Atomic fields make individual reads thread-safe.">deviceSnapshot()</a>, on the render thread; null for none. </p>
 
-<p class="definition">Definition at line <a class="el" href="QGCRhiCapture_8cc_source.html#l00234">234</a> of file <a class="el" href="QGCRhiCapture_8cc_source.html">QGCRhiCapture.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="QGCRhiCapture_8cc_source.html#l00207">207</a> of file <a class="el" href="QGCRhiCapture_8cc_source.html">QGCRhiCapture.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="HwBuffers_8cc_source.html#l00240">HwBuffers::setGraphicsDevicePublishedHandler()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="HwBuffers_8cc_source.html#l00321">HwBuffers::setGraphicsDevicePublishedHandler()</a>.</p>
 
 </div>
 </div>

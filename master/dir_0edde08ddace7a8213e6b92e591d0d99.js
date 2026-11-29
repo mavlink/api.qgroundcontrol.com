@@ -1,6 +1,7 @@
 var dir_0edde08ddace7a8213e6b92e591d0d99 =
 [
-    [ "GstH26xParameterSetGate.cc", "GstH26xParameterSetGate_8cc.html", "GstH26xParameterSetGate_8cc" ],
+    [ "GstH26xSetup.cc", "GstH26xSetup_8cc.html", "GstH26xSetup_8cc" ],
+    [ "GstH26xSetup.h", "GstH26xSetup_8h.html", "GstH26xSetup_8h" ],
     [ "GstRtpPacketProbe.cc", "GstRtpPacketProbe_8cc.html", "GstRtpPacketProbe_8cc" ],
     [ "GstRtpPacketProbe.h", "GstRtpPacketProbe_8h.html", "GstRtpPacketProbe_8h" ],
     [ "GstRtspSource.cc", "GstRtspSource_8cc.html", "GstRtspSource_8cc" ],

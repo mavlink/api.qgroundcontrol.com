@@ -4,11 +4,8 @@ var namespaceGstHwPathTelemetry =
     [ "Snapshot", "structGstHwPathTelemetry_1_1Snapshot.html", "structGstHwPathTelemetry_1_1Snapshot" ],
     [ "Counter", "namespaceGstHwPathTelemetry.html#a16e9937fb520a82225bf0cebd6ca3857", [
       [ "MapFailures", "namespaceGstHwPathTelemetry.html#a16e9937fb520a82225bf0cebd6ca3857ac407f71e3db11881900f763e450e47ce", null ],
-      [ "TextureReuse", "namespaceGstHwPathTelemetry.html#a16e9937fb520a82225bf0cebd6ca3857ad7eaceb77ce426c0c6de8a95182ef449", null ],
       [ "GpuWaits", "namespaceGstHwPathTelemetry.html#a16e9937fb520a82225bf0cebd6ca3857a17ab670b43d379be5cae0ce7f1b2526a", null ],
       [ "CpuWaits", "namespaceGstHwPathTelemetry.html#a16e9937fb520a82225bf0cebd6ca3857a5465ce077346f546c143c7e4babae76c", null ],
-      [ "ImageCacheHits", "namespaceGstHwPathTelemetry.html#a16e9937fb520a82225bf0cebd6ca3857a7b1c3ca0ca59de08609c07038754fde0", null ],
-      [ "ImageCacheMisses", "namespaceGstHwPathTelemetry.html#a16e9937fb520a82225bf0cebd6ca3857ad756f5ef82f044f784d2634ffd7fd108", null ],
       [ "ProducerFenceTimeouts", "namespaceGstHwPathTelemetry.html#a16e9937fb520a82225bf0cebd6ca3857a5ca57e12d77adc4f2e3dd02796b62161", null ],
       [ "Count", "namespaceGstHwPathTelemetry.html#a16e9937fb520a82225bf0cebd6ca3857ae93f994f01c537c4e2f7d8528c3eb5e9", null ]
     ] ],
@@ -20,9 +17,9 @@ var namespaceGstHwPathTelemetry =
       [ "MapFailed", "namespaceGstHwPathTelemetry.html#af08ef8a00adf4b7a955c934ad72eeeafa14335fc308a018e6718209cf0f1c7960", null ],
       [ "VulkanNoSync", "namespaceGstHwPathTelemetry.html#af08ef8a00adf4b7a955c934ad72eeeafa3d3cd09d7403cd4d764353cf67f77289", null ],
       [ "ImportUnsupported", "namespaceGstHwPathTelemetry.html#af08ef8a00adf4b7a955c934ad72eeeafa4aa02d4b768781ae5b883e8f5337231f", null ],
+      [ "FdDupFailed", "namespaceGstHwPathTelemetry.html#af08ef8a00adf4b7a955c934ad72eeeafa8b3f70f33b24cca7bceeb1f22b472e90", null ],
       [ "Count", "namespaceGstHwPathTelemetry.html#af08ef8a00adf4b7a955c934ad72eeeafae93f994f01c537c4e2f7d8528c3eb5e9", null ]
     ] ],
-    [ "fail", "namespaceGstHwPathTelemetry.html#a06ec67426a7d3836d32dec7e33f58ee0", null ],
     [ "peekMapDurationUsEwma", "namespaceGstHwPathTelemetry.html#a4f13a6d54ae7adc92bd749440c5bb8e8", null ],
     [ "record", "namespaceGstHwPathTelemetry.html#a4919a882459cebd07d69101db6fb614c", null ],
     [ "recordFallbackReason", "namespaceGstHwPathTelemetry.html#a18246831e1ea98aeeac5c4d9394d6374", null ],

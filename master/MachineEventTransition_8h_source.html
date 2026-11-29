@@ -108,14 +108,15 @@ $(function() {
 <div class="contents">
 <a href="MachineEventTransition_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;<a class="code" href="QGCAbstractTransition_8h.html">QGCAbstractTransition.h</a>&quot;</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="QGCStateMachineEvent_8h.html">QGCStateMachineEvent.h</a>&quot;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;QtCore/QString&gt;</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;functional&gt;</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;functional&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;QtCore/QString&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;QtStateMachine/QAbstractTransition&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="QGCStateMachineEvent_8h.html">QGCStateMachineEvent.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span></div>
 <div class="foldopen" id="foldopen00014" data-start="{" data-end="};">
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="classMachineEventTransition.html">   14</a></span><span class="keyword">class </span><a class="code hl_function" href="classMachineEventTransition.html#acb87bb1d72db7db4bd18cb7647406cf0">MachineEventTransition</a> : <span class="keyword">public</span> <a class="code hl_function" href="classQGCAbstractTransition.html#a6364c70ad588c8b42cf87de403aa5d75">QGCAbstractTransition</a></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="classMachineEventTransition.html">   14</a></span><span class="keyword">class </span><a class="code hl_function" href="classMachineEventTransition.html#acb87bb1d72db7db4bd18cb7647406cf0">MachineEventTransition</a> : <span class="keyword">public</span> QAbstractTransition</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>{</div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    Q_OBJECT</div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    Q_DISABLE_COPY(<a class="code hl_function" href="classMachineEventTransition.html#acb87bb1d72db7db4bd18cb7647406cf0">MachineEventTransition</a>)</div>
@@ -133,23 +134,22 @@ $(function() {
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keyword">protected</span>:</div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classMachineEventTransition.html#a6023b364819c16c2494dc26b1d3d439c">eventTest</a>(QEvent* event) <span class="keyword">override</span>;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classMachineEventTransition.html#ac6b52afcdd29b75376b76ecc00f96c2a">onTransition</a>(QEvent* event) <span class="keyword">override</span>;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    QString _eventName;</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <a class="code hl_typedef" href="classMachineEventTransition.html#ab334921a71004977df7b057d3dae2d00">Guard</a> _guard;</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    QVariant _lastEventData;</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>};</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classMachineEventTransition.html#a72b35ff8f42aa33a1ffc750627b4fbb6">   41</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classMachineEventTransition.html#a72b35ff8f42aa33a1ffc750627b4fbb6">onTransition</a>(QEvent*)<span class="keyword"> override </span>{}</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    QString _eventName;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <a class="code hl_typedef" href="classMachineEventTransition.html#ab334921a71004977df7b057d3dae2d00">Guard</a> _guard;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    QVariant _lastEventData;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>};</div>
 </div>
-<div class="ttc" id="aQGCAbstractTransition_8h_html"><div class="ttname"><a href="QGCAbstractTransition_8h.html">QGCAbstractTransition.h</a></div></div>
 <div class="ttc" id="aQGCStateMachineEvent_8h_html"><div class="ttname"><a href="QGCStateMachineEvent_8h.html">QGCStateMachineEvent.h</a></div></div>
 <div class="ttc" id="aclassMachineEventTransition_html_a4a32958793694efc346401af225967aa"><div class="ttname"><a href="classMachineEventTransition.html#a4a32958793694efc346401af225967aa">MachineEventTransition::eventData</a></div><div class="ttdeci">QVariant eventData() const</div><div class="ttdoc">Access the event data from the last matched event.</div><div class="ttdef"><b>Definition</b> <a href="#l00036">MachineEventTransition.h:36</a></div></div>
 <div class="ttc" id="aclassMachineEventTransition_html_a6023b364819c16c2494dc26b1d3d439c"><div class="ttname"><a href="classMachineEventTransition.html#a6023b364819c16c2494dc26b1d3d439c">MachineEventTransition::eventTest</a></div><div class="ttdeci">bool eventTest(QEvent *event) override</div><div class="ttdef"><b>Definition</b> <a href="MachineEventTransition_8cc_source.html#l00017">MachineEventTransition.cc:17</a></div></div>
 <div class="ttc" id="aclassMachineEventTransition_html_a684d0553ac05a35a122d6b4e18b51675"><div class="ttname"><a href="classMachineEventTransition.html#a684d0553ac05a35a122d6b4e18b51675">MachineEventTransition::eventName</a></div><div class="ttdeci">QString eventName() const</div><div class="ttdef"><b>Definition</b> <a href="#l00033">MachineEventTransition.h:33</a></div></div>
+<div class="ttc" id="aclassMachineEventTransition_html_a72b35ff8f42aa33a1ffc750627b4fbb6"><div class="ttname"><a href="classMachineEventTransition.html#a72b35ff8f42aa33a1ffc750627b4fbb6">MachineEventTransition::onTransition</a></div><div class="ttdeci">void onTransition(QEvent *) override</div><div class="ttdef"><b>Definition</b> <a href="#l00041">MachineEventTransition.h:41</a></div></div>
 <div class="ttc" id="aclassMachineEventTransition_html_ab334921a71004977df7b057d3dae2d00"><div class="ttname"><a href="classMachineEventTransition.html#ab334921a71004977df7b057d3dae2d00">MachineEventTransition::Guard</a></div><div class="ttdeci">std::function&lt; bool(const QGCStateMachineEvent *)&gt; Guard</div><div class="ttdef"><b>Definition</b> <a href="#l00020">MachineEventTransition.h:20</a></div></div>
-<div class="ttc" id="aclassMachineEventTransition_html_ac6b52afcdd29b75376b76ecc00f96c2a"><div class="ttname"><a href="classMachineEventTransition.html#ac6b52afcdd29b75376b76ecc00f96c2a">MachineEventTransition::onTransition</a></div><div class="ttdeci">void onTransition(QEvent *event) override</div><div class="ttdef"><b>Definition</b> <a href="MachineEventTransition_8cc_source.html#l00041">MachineEventTransition.cc:41</a></div></div>
-<div class="ttc" id="aclassMachineEventTransition_html_acb87bb1d72db7db4bd18cb7647406cf0"><div class="ttname"><a href="classMachineEventTransition.html#acb87bb1d72db7db4bd18cb7647406cf0">MachineEventTransition::MachineEventTransition</a></div><div class="ttdeci">MachineEventTransition(const QString &amp;eventName, QAbstractState *target)</div><div class="ttdef"><b>Definition</b> <a href="MachineEventTransition_8cc_source.html#l00004">MachineEventTransition.cc:4</a></div></div>
-<div class="ttc" id="aclassQGCAbstractTransition_html_a6364c70ad588c8b42cf87de403aa5d75"><div class="ttname"><a href="classQGCAbstractTransition.html#a6364c70ad588c8b42cf87de403aa5d75">QGCAbstractTransition::QGCAbstractTransition</a></div><div class="ttdeci">QGCAbstractTransition(QState *sourceState=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="QGCAbstractTransition_8cc_source.html#l00004">QGCAbstractTransition.cc:4</a></div></div>
+<div class="ttc" id="aclassMachineEventTransition_html_acb87bb1d72db7db4bd18cb7647406cf0"><div class="ttname"><a href="classMachineEventTransition.html#acb87bb1d72db7db4bd18cb7647406cf0">MachineEventTransition::MachineEventTransition</a></div><div class="ttdeci">MachineEventTransition(const QString &amp;eventName, QAbstractState *target)</div><div class="ttdef"><b>Definition</b> <a href="MachineEventTransition_8cc_source.html#l00005">MachineEventTransition.cc:5</a></div></div>
 <div class="ttc" id="aclassQGCStateMachineEvent_html"><div class="ttname"><a href="classQGCStateMachineEvent.html">QGCStateMachineEvent</a></div><div class="ttdoc">Custom event for QGCStateMachine delayed/scheduled events.</div><div class="ttdef"><b>Definition</b> <a href="QGCStateMachineEvent_8h_source.html#l00009">QGCStateMachineEvent.h:10</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

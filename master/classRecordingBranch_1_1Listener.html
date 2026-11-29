@@ -123,6 +123,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a827e5c4f362e192a93502a1d2295ee37"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code class="param">file</code> is closed; <code class="param">error</code> is empty when it was finalized cleanly.  <br /></td></tr>
 <tr class="memitem:aec62a34cc2fc1806539ebd599d134b12" id="r_aec62a34cc2fc1806539ebd599d134b12"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec62a34cc2fc1806539ebd599d134b12">onRecordingFailed</a> (const QString &amp;file, const QString &amp;error, bool fileOpened)=0</td></tr>
 <tr class="memitem:aa40162bd99df979637ca672186670008" id="r_aa40162bd99df979637ca672186670008"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa40162bd99df979637ca672186670008">onRecordingNeedsNewFile</a> (const QString &amp;file)=0</td></tr>
+<tr class="memitem:a7d37e23fc9ba3567be2de81cc1d933d8" id="r_a7d37e23fc9ba3567be2de81cc1d933d8"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d37e23fc9ba3567be2de81cc1d933d8">onRecordingNeedsFormat</a> (const QString &amp;file, <a class="el" href="classVideoReceiver.html#a9e7c155dd24f76261f8861d9ec466035">VideoReceiver::FileFormat</a> format)=0</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -130,7 +131,7 @@ Protected Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8h_source.html#l00035">35</a> of file <a class="el" href="RecordingBranch_8h_source.html">RecordingBranch.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RecordingBranch_8h_source.html#l00041">41</a> of file <a class="el" href="RecordingBranch_8h_source.html">RecordingBranch.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a55862220f90040174beab5af301fb09f" name="a55862220f90040174beab5af301fb09f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a55862220f90040174beab5af301fb09f">&#9670;&#160;</a></span>~Listener()</h2>
@@ -248,6 +249,36 @@ Protected Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p><code class="param">file</code> got its first frame. </p>
+
+</div>
+</div>
+<a id="a7d37e23fc9ba3567be2de81cc1d933d8" name="a7d37e23fc9ba3567be2de81cc1d933d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d37e23fc9ba3567be2de81cc1d933d8">&#9670;&#160;</a></span>onRecordingNeedsFormat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void RecordingBranch::Listener::onRecordingNeedsFormat </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>file</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classVideoReceiver.html#a9e7c155dd24f76261f8861d9ec466035">VideoReceiver::FileFormat</a></td>          <td class="paramname"><span class="paramname"><em>format</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><code class="param">file</code> wasn't started: its container can't hold the stream's codec, and <code class="param">format's</code> can. The recording goes into the file the listener requests in answer, which is to be in that format, and fails without one. </p>
 
 </div>
 </div>

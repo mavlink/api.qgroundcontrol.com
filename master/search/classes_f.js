@@ -11,5 +11,6 @@ var searchData=
   ['osmbuildinghandler_8',['OsmBuildingHandler',['../classOsmBuildingHandler.html',1,'']]],
   ['osmparser_9',['OsmParser',['../classOsmParser.html',1,'']]],
   ['osmparserthread_10',['OsmParserThread',['../classOsmParserThread.html',1,'']]],
-  ['outputfunction_11',['OutputFunction',['../structMixer_1_1Mixers_1_1OutputFunction.html',1,'Mixer::Mixers']]]
+  ['outputdeleter_11',['OutputDeleter',['../structFFmpegPointers_1_1OutputDeleter.html',1,'FFmpegPointers']]],
+  ['outputfunction_12',['OutputFunction',['../structMixer_1_1Mixers_1_1OutputFunction.html',1,'Mixer::Mixers']]]
 ];

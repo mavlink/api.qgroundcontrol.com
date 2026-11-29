@@ -106,54 +106,45 @@ $(function() {
   <div class="headertitle"><div class="title">GstQgcSinkStats.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;gst/gst.h&gt;</code><br />
+<div class="textblock"><code>#include &lt;array&gt;</code><br />
+<code>#include &lt;atomic&gt;</code><br />
+<code>#include &lt;QtCore/QMutex&gt;</code><br />
 <code>#include &lt;QtCore/QString&gt;</code><br />
-<code>#include &quot;<a class="el" href="GstScoped_8h_source.html">GstScoped.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="GstHwTypes_8h_source.html">HwBuffers/common/GstHwTypes.h</a>&quot;</code><br />
+<code>#include &lt;QtCore/QtTypes&gt;</code><br />
+<code>#include &quot;<a class="el" href="HwBuffers_8h_source.html">HwBuffers/HwBuffers.h</a>&quot;</code><br />
 </div><div class="textblock"><div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Include dependency graph for GstQgcSinkStats.h:</div>
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-0-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="GstQgcSinkStats_8h__incl.svg" width="542" height="207"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="GstQgcSinkStats_8h__incl.svg" width="100%" height="581"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div><div class="textblock"><div id="dynsection-1" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>This graph shows which files directly or indirectly include this file:</div>
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-1-content" class="dyncontent" style="display:none;">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="GstQgcSinkStats_8h__dep__incl.svg" width="100%" height="411"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="GstQgcSinkStats_8h__dep__incl.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div>
 <p><a href="GstQgcSinkStats_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:GstQgc_3A_3ASinkStats" id="r_GstQgc_3A_3ASinkStats"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structGstQgc_1_1SinkStats.html">GstQgc::SinkStats</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One qgcqvideosink's frame accounting (<a class="el" href="namespaceGstQgc.html#aef32bbe365b17c0f234b63206cb34d10" title="sink&#39;s frame accounting now; all zero for another element.">sinkStats()</a>), or how far it grew between two of them (<a class="el" href="structGstQgc_1_1SinkStats.html#a844d530395dee0fb02867d53565dad78" title="How far each count grew since since, an earlier value of the same sink.">operator-()</a>).  <a href="structGstQgc_1_1SinkStats.html#details">More...</a><br /></td></tr>
 <tr class="memitem:GstQgc_3A_3APathStats" id="r_GstQgc_3A_3APathStats"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structGstQgc_1_1PathStats.html">GstQgc::PathStats</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formatted per-path frame counts + the total delivered through GPU paths.  <a href="structGstQgc_1_1PathStats.html#details">More...</a><br /></td></tr>
+<tr class="memitem:GstQgc_3A_3ASinkCounters" id="r_GstQgc_3A_3ASinkCounters"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGstQgc_1_1SinkCounters.html">GstQgc::SinkCounters</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">qgcqvideosink's frame accounting, counted on its streaming thread and read as a <a class="el" href="structGstQgc_1_1SinkStats.html" title="One qgcqvideosink&#39;s frame accounting (sinkStats()), or how far it grew between two of them (operator-...">SinkStats</a>. Thread-safe.  <a href="classGstQgc_1_1SinkCounters.html#details">More...</a><br /></td></tr>
+<tr class="memitem:GstQgc_3A_3APathSession" id="r_GstQgc_3A_3APathSession"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGstQgc_1_1PathSession.html">GstQgc::PathSession</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What qgcqvideosink keeps about the path its frames take through one caps epoch, from set_caps to the next set_caps or stop: the GPU path it resolved, and what is once per epoch, a stream demotion and the tiled-drop warning. Also decides what becomes of a frame that fails to map: dropped, or after a sustained run of failures, an error that ends the stream.  <a href="classGstQgc_1_1PathSession.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
 <tr class="memitem:GstQgc" id="r_GstQgc"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstQgc.html">GstQgc</a></td></tr>
-<tr class="memdesc:namespaceGstQgc"><td class="mdescLeft">&#160;</td><td class="mdescRight">GstVideoSink that pushes decoded frames into a Qt QVideoSink; sole sink in qgcvideosinkbin. Streaming-thread vfuncs MUST NOT touch QObject members directly (thread-affinity asserts) — hand off via QMetaObject::invokeMethod / bus messages. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a053a8b62f8b51d74761a30f7d04eda1c" id="r_a053a8b62f8b51d74761a30f7d04eda1c"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstQgc.html#a053a8b62f8b51d74761a30f7d04eda1c">GstQgc::sinkFramesField</a> (<a class="el" href="GstHwTypes_8h.html#a4764d9dd1160ac64fd7f4a240241ffbb">HwVideoBufferPath</a> path)</td></tr>
-<tr class="memitem:af7d2cb18c4fc055b3fc4771e5b64b95b" id="r_af7d2cb18c4fc055b3fc4771e5b64b95b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceGStreamer.html#a3fd1966081ce0426f49c5fad6ad4bbcf">GStreamer::GstStructurePtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstQgc.html#af7d2cb18c4fc055b3fc4771e5b64b95b">GstQgc::frameStats</a> (<a class="el" href="MockVideoStreamServer_8h.html#a8b2d14560b8b4c41de69fe2bd2ce6fa3">GstElement</a> *sinkOrBin)</td></tr>
-<tr class="memdesc:af7d2cb18c4fc055b3fc4771e5b64b95b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The "frame-stats" of <code class="param">sinkOrBin</code>, a qgcqvideosink or the qgcvideosinkbin around one; null for other elements.  <br /></td></tr>
-<tr class="memitem:ac5f9b1c54f89e83996da78a0a30c6d69" id="r_ac5f9b1c54f89e83996da78a0a30c6d69"><td class="memItemLeft" align="right" valign="top">quint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstQgc.html#ac5f9b1c54f89e83996da78a0a30c6d69">GstQgc::frameStatsField</a> (const GstStructure *stats, const char *field) noexcept</td></tr>
-<tr class="memdesc:ac5f9b1c54f89e83996da78a0a30c6d69"><td class="mdescLeft">&#160;</td><td class="mdescRight">The guint64 <code class="param">field</code> of <code class="param">stats</code>, a "frame-stats" or any other structure; 0 without the structure or the field.  <br /></td></tr>
-<tr class="memitem:a58dd3ab442a4791dd0a5f7dffca2024e" id="r_a58dd3ab442a4791dd0a5f7dffca2024e"><td class="memItemLeft" align="right" valign="top">quint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstQgc.html#a58dd3ab442a4791dd0a5f7dffca2024e">GstQgc::frameStatsGrowth</a> (const GstStructure *stats, const GstStructure *since, const char *field) noexcept</td></tr>
-<tr class="memdesc:a58dd3ab442a4791dd0a5f7dffca2024e"><td class="mdescLeft">&#160;</td><td class="mdescRight">How far the guint64 <code class="param">field</code> grew from <code class="param">since</code> to <code class="param">stats</code>, two "frame-stats" values of the same sink.  <br /></td></tr>
-<tr class="memitem:a7d0bbac2e0c94987b15b884921dc0d9b" id="r_a7d0bbac2e0c94987b15b884921dc0d9b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structGstQgc_1_1PathStats.html">PathStats</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstQgc.html#a7d0bbac2e0c94987b15b884921dc0d9b">GstQgc::formatSinkStats</a> (const GstStructure *stats, const GstStructure *since)</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
-Variables</h2></td></tr>
-<tr class="memitem:a66c0d7001ae1f9ae7c0c8c24e7df55cf" id="r_a66c0d7001ae1f9ae7c0c8c24e7df55cf"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstQgc.html#a66c0d7001ae1f9ae7c0c8c24e7df55cf">GstQgc::kSupersededFramesField</a> = &quot;superseded-frames&quot;</td></tr>
-<tr class="memitem:aa7e213270d34087d147479bc6ba31b21" id="r_aa7e213270d34087d147479bc6ba31b21"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstQgc.html#aa7e213270d34087d147479bc6ba31b21">GstQgc::kGpuFallbacksField</a> = &quot;gpu-fallbacks&quot;</td></tr>
-<tr class="memdesc:aa7e213270d34087d147479bc6ba31b21"><td class="mdescLeft">&#160;</td><td class="mdescRight">guint64 "frame-stats" field holding the frames a GPU path was tried for but the CPU delivered.  <br /></td></tr>
-<tr class="memitem:ada556da4d90b964eb1dac42d0e62b4dc" id="r_ada556da4d90b964eb1dac42d0e62b4dc"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstQgc.html#ada556da4d90b964eb1dac42d0e62b4dc">GstQgc::kStreamDemotionsField</a> = &quot;stream-demotions&quot;</td></tr>
-<tr class="memdesc:ada556da4d90b964eb1dac42d0e62b4dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">guint64 "frame-stats" field holding the caps epochs that started on a GPU path and fell back to the CPU.  <br /></td></tr>
-<tr class="memitem:afc59f12ea3ebf15164461db618f92e15" id="r_afc59f12ea3ebf15164461db618f92e15"><td class="memItemLeft" align="right" valign="top">constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstQgc.html#afc59f12ea3ebf15164461db618f92e15">GstQgc::kTiledDropsField</a> = &quot;tiled-drops&quot;</td></tr>
+<tr class="memitem:a5a563b51162aaa354a44ddf72b01a6a5" id="r_a5a563b51162aaa354a44ddf72b01a6a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structGstQgc_1_1PathStats.html">PathStats</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstQgc.html#a5a563b51162aaa354a44ddf72b01a6a5">GstQgc::formatSinkStats</a> (const <a class="el" href="structGstQgc_1_1SinkStats.html">SinkStats</a> &amp;stats)</td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->

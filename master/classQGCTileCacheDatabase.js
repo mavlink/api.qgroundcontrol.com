@@ -26,6 +26,7 @@ var classQGCTileCacheDatabase =
     [ "resetDatabase", "classQGCTileCacheDatabase.html#a32e088809e10a384b987824c8bad8f36", null ],
     [ "saveTile", "classQGCTileCacheDatabase.html#adee2e91b06b1a8711f02fa9f3068c01e", null ],
     [ "updateAllTileDownloadStates", "classQGCTileCacheDatabase.html#a593601bb4328d65a40690d5dff6f3fce", null ],
+    [ "updateDataVersion", "classQGCTileCacheDatabase.html#a2315aaa6f8ac2c0ab232f534cd0cbd84", null ],
     [ "updateTileDownloadState", "classQGCTileCacheDatabase.html#a99f71cd4b6bbfc17c0bde692c1e2e939", null ],
     [ "kBingNoTileDoneKey", "classQGCTileCacheDatabase.html#a9ac292ff7d53d38ef93b130d71093caa", null ],
     [ "kInvalidTileSet", "classQGCTileCacheDatabase.html#a92d49d9c6c5e16487baf231406605492", null ],

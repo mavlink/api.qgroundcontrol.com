@@ -6,6 +6,7 @@ var dir_b4f4868540c087407603e08936879a5f =
     [ "GstBusPump.cc", "GstBusPump_8cc.html", null ],
     [ "GstBusPump.h", "GstBusPump_8h.html", "GstBusPump_8h" ],
     [ "GstReceiverRequest.h", "GstReceiverRequest_8h.html", "GstReceiverRequest_8h" ],
+    [ "GstReceiverTimings.h", "GstReceiverTimings_8h.html", "GstReceiverTimings_8h" ],
     [ "GstReceiverWorker.cc", "GstReceiverWorker_8cc.html", null ],
     [ "GstReceiverWorker.h", "GstReceiverWorker_8h.html", "GstReceiverWorker_8h" ],
     [ "GstVideoReceiver.cc", "GstVideoReceiver_8cc.html", null ],
@@ -18,8 +19,8 @@ var dir_b4f4868540c087407603e08936879a5f =
     [ "PipelineStatsProbe.h", "PipelineStatsProbe_8h.html", "PipelineStatsProbe_8h" ],
     [ "RecordingBranch.cc", "RecordingBranch_8cc.html", null ],
     [ "RecordingBranch.h", "RecordingBranch_8h.html", "RecordingBranch_8h" ],
-    [ "StreamWatchdog.cc", "StreamWatchdog_8cc.html", null ],
-    [ "StreamWatchdog.h", "StreamWatchdog_8h.html", "StreamWatchdog_8h" ],
+    [ "RecordingSink.cc", "RecordingSink_8cc.html", "RecordingSink_8cc" ],
+    [ "RecordingSink.h", "RecordingSink_8h.html", "RecordingSink_8h" ],
     [ "TeeBranchHead.cc", "TeeBranchHead_8cc.html", null ],
     [ "TeeBranchHead.h", "TeeBranchHead_8h.html", "TeeBranchHead_8h" ]
 ];

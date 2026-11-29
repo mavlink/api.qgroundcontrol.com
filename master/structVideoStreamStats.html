@@ -112,7 +112,7 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ac66587aea103f90093b4931771720343" id="r_ac66587aea103f90093b4931771720343"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac66587aea103f90093b4931771720343">hasRtpStats</a> () const</td></tr>
-<tr class="memitem:a1135341315663a68c31cb9754db88e74" id="r_a1135341315663a68c31cb9754db88e74"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1135341315663a68c31cb9754db88e74">degraded</a> (double cameraFps) const</td></tr>
+<tr class="memitem:a71d3243b4763b7f755675c3dd3972589" id="r_a71d3243b4763b7f755675c3dd3972589"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a71d3243b4763b7f755675c3dd3972589">degraded</a> (double advertisedFps) const</td></tr>
 <tr class="memitem:abe977ee22f0b6001b55c07cc94eddd32" id="r_abe977ee22f0b6001b55c07cc94eddd32"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe977ee22f0b6001b55c07cc94eddd32">operator==</a> (const <a class="el" href="structVideoStreamStats.html">VideoStreamStats</a> &amp;) const =default</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -120,9 +120,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a34551d7613da6cca8ac1a849a45eb099" id="r_a34551d7613da6cca8ac1a849a45eb099"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a34551d7613da6cca8ac1a849a45eb099">valid</a> = false</td></tr>
 <tr class="memdesc:a34551d7613da6cca8ac1a849a45eb099"><td class="mdescLeft">&#160;</td><td class="mdescRight">Measured at least once for the current stream; the other fields mean nothing while false.  <br /></td></tr>
 <tr class="memitem:a22a9e569c4334e1d0c454fb0c399b6c7" id="r_a22a9e569c4334e1d0c454fb0c399b6c7"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a22a9e569c4334e1d0c454fb0c399b6c7">fps</a> = 0.0</td></tr>
+<tr class="memitem:ac510a94775c71e9dccfea4fcb9d8e4a8" id="r_ac510a94775c71e9dccfea4fcb9d8e4a8"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac510a94775c71e9dccfea4fcb9d8e4a8">cameraFps</a> = 0.0</td></tr>
 <tr class="memitem:aa7fe82051415f2d9999cb239dcad34e6" id="r_aa7fe82051415f2d9999cb239dcad34e6"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7fe82051415f2d9999cb239dcad34e6">bitrateKbps</a> = 0.0</td></tr>
 <tr class="memitem:a12f5b8111720517ced0a1ce1e1cc46fd" id="r_a12f5b8111720517ced0a1ce1e1cc46fd"><td class="memItemLeft" align="right" valign="top">qint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12f5b8111720517ced0a1ce1e1cc46fd">framesDropped</a> = 0</td></tr>
-<tr class="memdesc:a12f5b8111720517ced0a1ce1e1cc46fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Since the stream started: frames the display dropped to keep up with the stream.  <br /></td></tr>
 <tr class="memitem:adc4daadfd905279f171f9bf3f7107858" id="r_adc4daadfd905279f171f9bf3f7107858"><td class="memItemLeft" align="right" valign="top">qint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc4daadfd905279f171f9bf3f7107858">packetsLost</a> = -1</td></tr>
 <tr class="memdesc:adc4daadfd905279f171f9bf3f7107858"><td class="mdescLeft">&#160;</td><td class="mdescRight">RTP packets lost since the stream started.  <br /></td></tr>
 <tr class="memitem:a009e29d819f1e4628879062fdfb99477" id="r_a009e29d819f1e4628879062fdfb99477"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a009e29d819f1e4628879062fdfb99477">lossPercent</a> = -1.0</td></tr>
@@ -160,13 +160,13 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a1168822de22e5bd9ff973c8239585005" id="r_a1168822de22e5bd9ff973c8239585005"><td class="memItemLeft" align="right" valign="top">qint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1168822de22e5bd9ff973c8239585005">recordingBytes</a> = -1</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>One video stream's health, as its <a class="el" href="classVideoReceiver.html">VideoReceiver</a> (<a class="el" href="classUVCStreamMonitor.html">UVCStreamMonitor</a> for a USB camera) measured it last: about once a second while it streams.</p>
-<p>A field that doesn't apply to the stream is -1, which tells it apart from a measured zero: the RTP fields for a stream whose RTP packets nothing counts (MPEG-TS, Qt Multimedia), those only an RTP jitter buffer measures (late, duplicate and retransmitted packets) for a stream without one (UDP RTP in low-latency mode), latencyMs while the pipeline can't tell its latency, keyframeIntervalMs until two keyframes arrived and the recording fields while not recording. Strings are empty until known. </p>
+<div class="textblock"><p>One video stream's health, as its <a class="el" href="classVideoReceiver.html">VideoReceiver</a> measured it last: about once a second while it streams.</p>
+<p>A field that doesn't apply to the stream is -1, which tells it apart from a measured zero: the RTP fields for a stream whose RTP packets nothing counts (MPEG-TS, Qt Multimedia, FFmpeg), those only an RTP jitter buffer measures (late, duplicate and retransmitted packets) for a stream without one (UDP RTP in low-latency mode), latencyMs while the pipeline can't tell its latency, keyframeIntervalMs until two keyframes arrived and the recording fields while not recording. Strings are empty until known. </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00016">16</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00015">15</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a1135341315663a68c31cb9754db88e74" name="a1135341315663a68c31cb9754db88e74"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1135341315663a68c31cb9754db88e74">&#9670;&#160;</a></span>degraded()</h2>
+<a id="a71d3243b4763b7f755675c3dd3972589" name="a71d3243b4763b7f755675c3dd3972589"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71d3243b4763b7f755675c3dd3972589">&#9670;&#160;</a></span>degraded()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -177,7 +177,7 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="memname">bool VideoStreamStats::degraded </td>
           <td>(</td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>cameraFps</em></span></td><td>)</td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>advertisedFps</em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -187,11 +187,11 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>The stream is measured and falls short: it loses packets or drops frames now, or shows under three quarters of <code class="param">cameraFps</code>, the frame rate its camera is set up for; 0 when that isn't known. </p>
+<p>The stream is measured and falls short: it loses packets or drops frames now, or shows under three quarters of the frame rate its camera is set up for: <code class="param">advertisedFps</code>, which a stream's camera advertises, else cameraFps; 0 when that isn't known. </p>
 
 <p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00051">51</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
-<p class="reference">References <a class="el" href="VideoStreamStats_8h_source.html#l00085">droppedFps</a>, <a class="el" href="VideoStreamStats_8h_source.html#l00062">fps</a>, <a class="el" href="VideoStreamStats_8h_source.html#l00071">lossPercent</a>, and <a class="el" href="VideoStreamStats_8h_source.html#l00059">valid</a>.</p>
+<p class="reference">References <a class="el" href="VideoStreamStats_8h_source.html#l00066">cameraFps</a>, <a class="el" href="VideoStreamStats_8h_source.html#l00090">droppedFps</a>, <a class="el" href="VideoStreamStats_8h_source.html#l00063">fps</a>, <a class="el" href="VideoStreamStats_8h_source.html#l00076">lossPercent</a>, and <a class="el" href="VideoStreamStats_8h_source.html#l00060">valid</a>.</p>
 
 </div>
 </div>
@@ -218,9 +218,9 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00047">47</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00046">46</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
-<p class="reference">References <a class="el" href="VideoStreamStats_8h_source.html#l00069">packetsLost</a>.</p>
+<p class="reference">References <a class="el" href="VideoStreamStats_8h_source.html#l00074">packetsLost</a>.</p>
 
 </div>
 </div>
@@ -263,9 +263,28 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Compressed video received over the last few seconds, in kbit/s; -1 for a source that can't count it (Qt Multimedia's player, a USB camera). </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00065">65</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00069">69</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="VideoStreamStatsMeter_8cc_source.html#l00033">VideoStreamStatsMeter::update()</a>.</p>
+
+</div>
+</div>
+<a id="ac510a94775c71e9dccfea4fcb9d8e4a8" name="ac510a94775c71e9dccfea4fcb9d8e4a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac510a94775c71e9dccfea4fcb9d8e4a8">&#9670;&#160;</a></span>cameraFps</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">double VideoStreamStats::cameraFps = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The frame rate a USB camera is set up for, as its frames tell; 0 while unknown, and for a stream, whose camera advertises its own (<a class="el" href="classQGCVideoStreamInfo.html#ae1a8a27d23ffbc97f2eb94f372976b62">QGCVideoStreamInfo::framerate()</a>). </p>
+
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00066">66</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="VideoStreamStats_8h_source.html#l00051">degraded()</a>.</p>
 
 </div>
 </div>
@@ -283,9 +302,9 @@ Public Attributes</h2></td></tr>
 
 <p>"H.264", "H.265", ..., or a USB camera's capture format, such as "MJPEG" or "YUYV". </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00083">83</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00088">88</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PipelineStatsProbe_8cc_source.html#l00146">PipelineStatsProbe::sample()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PipelineStatsProbe_8cc_source.html#l00126">PipelineStatsProbe::sample()</a>.</p>
 
 </div>
 </div>
@@ -303,9 +322,9 @@ Public Attributes</h2></td></tr>
 
 <p>The decoder's element factory, e.g. "avdec_h264". </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00077">77</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00082">82</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PipelineSession_8cc_source.html#l00279">PipelineSession::sampleStats()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PipelineSession_8cc_source.html#l00277">PipelineSession::sampleStats()</a>.</p>
 
 </div>
 </div>
@@ -323,9 +342,9 @@ Public Attributes</h2></td></tr>
 
 <p>Since the stream started: times the decoder was replaced after an error or a stall. </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00089">89</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00094">94</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PipelineSession_8cc_source.html#l00279">PipelineSession::sampleStats()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PipelineSession_8cc_source.html#l00277">PipelineSession::sampleStats()</a>.</p>
 
 </div>
 </div>
@@ -343,7 +362,7 @@ Public Attributes</h2></td></tr>
 
 <p>Frames dropped per second in the last interval. </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00085">85</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00090">90</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="VideoStreamStats_8h_source.html#l00051">degraded()</a>, and <a class="el" href="VideoStreamStatsMeter_8cc_source.html#l00033">VideoStreamStatsMeter::update()</a>.</p>
 
@@ -362,7 +381,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Frames shown per second over the last few seconds: handed to the display and not replaced by a newer frame before it was shown. </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00062">62</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00063">63</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="VideoStreamStats_8h_source.html#l00051">degraded()</a>, and <a class="el" href="VideoStreamStatsMeter_8cc_source.html#l00033">VideoStreamStatsMeter::update()</a>.</p>
 
@@ -379,10 +398,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Since the stream started: frames the display dropped to keep up with the stream; -1 for a USB camera, whose frames nothing counts before they are shown. </p>
 
-<p>Since the stream started: frames the display dropped to keep up with the stream. </p>
-
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00067">67</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00072">72</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="VideoStreamStatsMeter_8cc_source.html#l00033">VideoStreamStatsMeter::update()</a>.</p>
 
@@ -402,9 +420,9 @@ Public Attributes</h2></td></tr>
 
 <p>Since the stream started: frames a zero-copy GPU path was tried for but the CPU delivered. </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00087">87</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00092">92</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PipelineSession_8cc_source.html#l00279">PipelineSession::sampleStats()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PipelineSession_8cc_source.html#l00277">PipelineSession::sampleStats()</a>.</p>
 
 </div>
 </div>
@@ -421,9 +439,9 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>How decoded frames reach the display: "CPU", or a zero-copy GPU path such as "DMABuf", "GL" or "D3D11". A USB camera's frames: "CPU" or "GPU". </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00081">81</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00086">86</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PipelineSession_8cc_source.html#l00279">PipelineSession::sampleStats()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PipelineSession_8cc_source.html#l00277">PipelineSession::sampleStats()</a>.</p>
 
 </div>
 </div>
@@ -439,9 +457,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00078">78</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00083">83</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PipelineSession_8cc_source.html#l00279">PipelineSession::sampleStats()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PipelineSession_8cc_source.html#l00277">PipelineSession::sampleStats()</a>.</p>
 
 </div>
 </div>
@@ -459,9 +477,9 @@ Public Attributes</h2></td></tr>
 
 <p>RTP interarrival jitter (RFC 3550), averaged over the last packets. </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00073">73</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00078">78</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PipelineStatsProbe_8cc_source.html#l00146">PipelineStatsProbe::sample()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PipelineStatsProbe_8cc_source.html#l00126">PipelineStatsProbe::sample()</a>.</p>
 
 </div>
 </div>
@@ -479,9 +497,9 @@ Public Attributes</h2></td></tr>
 
 <p>Between keyframes, from their timestamps, averaged over the last few. </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00091">91</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00096">96</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PipelineStatsProbe_8cc_source.html#l00146">PipelineStatsProbe::sample()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PipelineStatsProbe_8cc_source.html#l00126">PipelineStatsProbe::sample()</a>.</p>
 
 </div>
 </div>
@@ -499,9 +517,9 @@ Public Attributes</h2></td></tr>
 
 <p>The pipeline's minimum latency, the playout delay it adds on top of the network's. </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00075">75</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00080">80</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PipelineStatsProbe_8cc_source.html#l00146">PipelineStatsProbe::sample()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PipelineStatsProbe_8cc_source.html#l00126">PipelineStatsProbe::sample()</a>.</p>
 
 </div>
 </div>
@@ -519,7 +537,7 @@ Public Attributes</h2></td></tr>
 
 <p>Share of the RTP packets due in the last interval that were lost. </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00071">71</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00076">76</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="VideoStreamStats_8h_source.html#l00051">degraded()</a>, and <a class="el" href="VideoStreamStatsMeter_8cc_source.html#l00033">VideoStreamStatsMeter::update()</a>.</p>
 
@@ -537,9 +555,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00094">94</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00099">99</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PipelineStatsProbe_8cc_source.html#l00146">PipelineStatsProbe::sample()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PipelineStatsProbe_8cc_source.html#l00126">PipelineStatsProbe::sample()</a>.</p>
 
 </div>
 </div>
@@ -557,9 +575,9 @@ Public Attributes</h2></td></tr>
 
 <p>Since the stream started: RTP packets that arrived after their playout time, and duplicate RTP packets. </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00093">93</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00098">98</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PipelineStatsProbe_8cc_source.html#l00146">PipelineStatsProbe::sample()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PipelineStatsProbe_8cc_source.html#l00126">PipelineStatsProbe::sample()</a>.</p>
 
 </div>
 </div>
@@ -577,9 +595,9 @@ Public Attributes</h2></td></tr>
 
 <p>RTP packets lost since the stream started. </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00069">69</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00074">74</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="VideoStreamStats_8h_source.html#l00047">hasRtpStats()</a>, and <a class="el" href="VideoStreamStatsMeter_8cc_source.html#l00033">VideoStreamStatsMeter::update()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="VideoStreamStats_8h_source.html#l00046">hasRtpStats()</a>, and <a class="el" href="VideoStreamStatsMeter_8cc_source.html#l00033">VideoStreamStatsMeter::update()</a>.</p>
 
 </div>
 </div>
@@ -597,7 +615,7 @@ Public Attributes</h2></td></tr>
 
 <p>Since the stream was started or restarted: reconnects after the stream failed. </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00101">101</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00106">106</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
 </div>
 </div>
@@ -613,7 +631,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00104">104</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00109">109</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
 </div>
 </div>
@@ -631,7 +649,7 @@ Public Attributes</h2></td></tr>
 
 <p>While recording: for how long, and the bytes written to its files so far. </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00103">103</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00108">108</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
 </div>
 </div>
@@ -647,9 +665,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00097">97</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00102">102</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PipelineStatsProbe_8cc_source.html#l00146">PipelineStatsProbe::sample()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PipelineStatsProbe_8cc_source.html#l00126">PipelineStatsProbe::sample()</a>.</p>
 
 </div>
 </div>
@@ -667,9 +685,9 @@ Public Attributes</h2></td></tr>
 
 <p>Since the stream started: RTP retransmissions requested (RTSP), and how many arrived in time. </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00096">96</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00101">101</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PipelineStatsProbe_8cc_source.html#l00146">PipelineStatsProbe::sample()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PipelineStatsProbe_8cc_source.html#l00126">PipelineStatsProbe::sample()</a>.</p>
 
 </div>
 </div>
@@ -687,7 +705,7 @@ Public Attributes</h2></td></tr>
 
 <p>Since the stream last connected. </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00099">99</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00104">104</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
 </div>
 </div>
@@ -705,7 +723,7 @@ Public Attributes</h2></td></tr>
 
 <p>Measured at least once for the current stream; the other fields mean nothing while false. </p>
 
-<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00059">59</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="VideoStreamStats_8h_source.html#l00060">60</a> of file <a class="el" href="VideoStreamStats_8h_source.html">VideoStreamStats.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="VideoStreamStats_8h_source.html#l00051">degraded()</a>, and <a class="el" href="VideoStreamStatsMeter_8cc_source.html#l00033">VideoStreamStatsMeter::update()</a>.</p>
 

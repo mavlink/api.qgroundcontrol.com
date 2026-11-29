@@ -146,19 +146,30 @@ $(function() {
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>PlaneFourccs planeFourccs(QVideoFrameFormat::PixelFormat pixelFormat);</div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>EGLDisplay importDisplay(QRhi&amp; rhi);</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keyword">struct </span>ImportResult</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>{</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    QVideoFrameTexturesUPtr textures;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordtype">bool</span> unrecoverable = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>};</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>ImportResult importTextures(QRhi&amp; rhi, std::span&lt;const Plane&gt; planes, QVideoFrameFormat::PixelFormat pixelFormat,</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>                            QSize frameSize, std::shared_ptr&lt;void&gt; keepAlive);</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>}  <span class="comment">// namespace GstQtDmaBufImport</span></div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="preprocessor">#endif  </span><span class="comment">// QGC_HAS_GST_DMABUF_GPU_PATH</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">enum class</span> ImportOutcome</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>{</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    Imported,</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    NotImportable,  </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <a class="code hl_enumvalue" href="GPSCommand_8h.html#a2a7dc0431ba489af2f1ea100397a3fe2ad37b1f6c0512e2118cee17fea015b699">Rejected</a>,       </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    Unrecoverable,  </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <a class="code hl_enumvalue" href="namespaceGstHwPathTelemetry.html#af08ef8a00adf4b7a955c934ad72eeeafa8b3f70f33b24cca7bceeb1f22b472e90">FdDupFailed</a>,    </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>};</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="keyword">struct </span>ImportResult</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>{</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    QVideoFrameTexturesUPtr textures;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordtype">bool</span> unrecoverable = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>};</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>ImportResult importTextures(QRhi&amp; rhi, std::span&lt;const Plane&gt; planes, QVideoFrameFormat::PixelFormat pixelFormat,</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>                            QSize frameSize, std::shared_ptr&lt;void&gt; keepAlive);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>}  <span class="comment">// namespace GstQtDmaBufImport</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="preprocessor">#endif  </span><span class="comment">// QGC_HAS_GST_DMABUF_GPU_PATH</span></div>
+<div class="ttc" id="aGPSCommand_8h_html_a2a7dc0431ba489af2f1ea100397a3fe2ad37b1f6c0512e2118cee17fea015b699"><div class="ttname"><a href="GPSCommand_8h.html#a2a7dc0431ba489af2f1ea100397a3fe2ad37b1f6c0512e2118cee17fea015b699">GPSCommandOutcome::Rejected</a></div><div class="ttdeci">@ Rejected</div><div class="ttdef"><b>Definition</b> <a href="GPSCommand_8h_source.html#l00038">GPSCommand.h:38</a></div></div>
+<div class="ttc" id="anamespaceGstHwPathTelemetry_html_af08ef8a00adf4b7a955c934ad72eeeafa8b3f70f33b24cca7bceeb1f22b472e90"><div class="ttname"><a href="namespaceGstHwPathTelemetry.html#af08ef8a00adf4b7a955c934ad72eeeafa8b3f70f33b24cca7bceeb1f22b472e90">GstHwPathTelemetry::HwFallbackReason::FdDupFailed</a></div><div class="ttdeci">@ FdDupFailed</div><div class="ttdoc">A frame&#39;s dma-buf fd could not be duplicated for the import: no fault of the driver&#39;s.</div><div class="ttdef"><b>Definition</b> <a href="GstHwPathTelemetry_8h_source.html#l00025">GstHwPathTelemetry.h:25</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

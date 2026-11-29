@@ -1,5 +1,6 @@
 var namespaceGStreamer =
 [
+    [ "RecordingSink", "namespaceGStreamer_1_1RecordingSink.html", "namespaceGStreamer_1_1RecordingSink" ],
     [ "Environment", "namespaceGStreamer_1_1Environment.html", "namespaceGStreamer_1_1Environment" ],
     [ "SelfTest", "namespaceGStreamer_1_1SelfTest.html", "namespaceGStreamer_1_1SelfTest" ],
     [ "SourceFactory", "namespaceGStreamer_1_1SourceFactory.html", "namespaceGStreamer_1_1SourceFactory" ],
@@ -65,11 +66,10 @@ var namespaceGStreamer =
     [ "availableDecoderFamilies", "namespaceGStreamer.html#a07261bb458a0e4893f20343acd454ef7", null ],
     [ "avoidHevcWavefrontDeadlock", "namespaceGStreamer.html#ab938454cb7e6e2ef673d2db3ec1497d6", null ],
     [ "branchOf", "namespaceGStreamer.html#a7bd92fd37ca4efb872882579a7438590", null ],
-    [ "changeFeatureRank", "namespaceGStreamer.html#a330f9d00ab76ba021f92cce2782f6843", null ],
     [ "completeInit", "namespaceGStreamer.html#ae6440559b52e0e3c899d5df04099006a", null ],
     [ "configureDebugLogging", "namespaceGStreamer.html#aa0178768e515e15ef992fdb10f3975ed", null ],
     [ "countRtpPackets", "namespaceGStreamer.html#abb386a51ca6cce46b69909f584363fa8", null ],
-    [ "createVideoSink", "namespaceGStreamer.html#a08e0608e1124c8bf8dbd9aa9bbb76e2f", null ],
+    [ "createVideoSink", "namespaceGStreamer.html#a8a1109f858e2c4f40705950b2032f109", null ],
     [ "decoderFamilyForFactory", "namespaceGStreamer.html#ab3f15ec1aa4e8e1362aac2e1b95b0ff7", null ],
     [ "demoteFailedDecoder", "namespaceGStreamer.html#a720e6ac86b865b750e8878d47708f692", null ],
     [ "describeDecoderFactory", "namespaceGStreamer.html#ac31f1da512a8516a6d77b194aa4aa5c0", null ],
@@ -105,7 +105,7 @@ var namespaceGStreamer =
     [ "serializeUdpSrcUnlock", "namespaceGStreamer.html#a7f7dbc2609adfc3d495f0282cde5b85f", null ],
     [ "setCodecPriorities", "namespaceGStreamer.html#a66662a62ec8bff71acf4d44e3e9746f5", null ],
     [ "setDebugLevel", "namespaceGStreamer.html#a427dbea4be97a87f50ad05516aaf1b78", null ],
-    [ "setupQVideoSinkElement", "namespaceGStreamer.html#abb30044a586a1937e2b77095dd4acd7e", null ],
+    [ "setupQVideoSinkElement", "namespaceGStreamer.html#a32483d548247eb088b401473d4190ef1", null ],
     [ "shareObject", "namespaceGStreamer.html#a85eb5336be398a2874574f19cbda36fd", null ],
     [ "udpSrcUnlockSerialized", "namespaceGStreamer.html#a31117d30d9a6fdbe2f2596971fc8808a", null ]
 ];

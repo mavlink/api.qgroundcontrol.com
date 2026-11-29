@@ -9,7 +9,6 @@ var classRecordingBranch =
     [ "build", "classRecordingBranch.html#aeda6134f945861000dbc09f278bb2ccd", null ],
     [ "completeTeardown", "classRecordingBranch.html#a49e428f6a72e6935c21bac4b3c0475fb", null ],
     [ "finalizing", "classRecordingBranch.html#a97c01d5579a5355aeda7190655737528", null ],
-    [ "makeFileSink", "classRecordingBranch.html#afd6deffc927f63d6ed5fcb251e85f3be", null ],
     [ "onBusElement", "classRecordingBranch.html#a8d2b200859d857dc3d93e570beda1bd2", null ],
     [ "onBusError", "classRecordingBranch.html#a57eb76b36726b5995f9d561cd1caece1", null ],
     [ "onSourceStreaming", "classRecordingBranch.html#aee6e172e3ec2acdf78e3504e7e08f605", null ],
@@ -18,8 +17,6 @@ var classRecordingBranch =
     [ "setRequest", "classRecordingBranch.html#a7d1a040c2d556b15b06a05cfdf67dc2f", null ],
     [ "valve", "classRecordingBranch.html#a82f720b5f32cb1210f0d9c2c88eac796", null ],
     [ "kFinalizeTimeout", "classRecordingBranch.html#a2c9faf5cf69513ab932bbc461e9f8b56", null ],
-    [ "kHeaderEstimateDelay", "classRecordingBranch.html#a42b99e34fad6d58f0a1b0af43e4b2c9e", null ],
     [ "kHeaderSpaceMargin", "classRecordingBranch.html#a8d0e69099c6ecef4bce08a03d4aba0db", null ],
-    [ "kQueueMaxBytes", "classRecordingBranch.html#a4668ccc9db24c36fa6fa2510b105cd72", null ],
-    [ "kStartTimeout", "classRecordingBranch.html#aff5cbde6bb306f7e61bcab002466eae7", null ]
+    [ "kQueueMaxBytes", "classRecordingBranch.html#a4668ccc9db24c36fa6fa2510b105cd72", null ]
 ];

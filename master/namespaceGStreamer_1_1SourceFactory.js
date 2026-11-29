@@ -15,6 +15,7 @@ var namespaceGStreamer_1_1SourceFactory =
     [ "isValidRtspUri", "namespaceGStreamer_1_1SourceFactory.html#abfa49bbbbcbd158f366dfa9c27ce7ab2", null ],
     [ "isVideoMedia", "namespaceGStreamer_1_1SourceFactory.html#a41f161204a37c6cd2e9943da25da5a39", null ],
     [ "reportDroppedPackets", "namespaceGStreamer_1_1SourceFactory.html#a116a13133fe683c68025c5f052b6f05b", null ],
+    [ "startsAccessUnit", "namespaceGStreamer_1_1SourceFactory.html#ae8a81625f7038fc3229c98f5a828f4d7", null ],
     [ "udpReceiveBufferSize", "namespaceGStreamer_1_1SourceFactory.html#a426c930dbbe4ee5c64e29f071210539d", null ],
     [ "kRtspUdpTimeout", "namespaceGStreamer_1_1SourceFactory.html#a8316d71dbf987a88850ab46cb01dee05", null ]
 ];

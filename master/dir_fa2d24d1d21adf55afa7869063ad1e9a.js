@@ -41,7 +41,6 @@ var dir_fa2d24d1d21adf55afa7869063ad1e9a =
     [ "ObstacleDistanceOverlay.qml", "ObstacleDistanceOverlay_8qml.html", null ],
     [ "ObstacleDistanceOverlayMap.qml", "ObstacleDistanceOverlayMap_8qml.html", null ],
     [ "ObstacleDistanceOverlayVideo.qml", "ObstacleDistanceOverlayVideo_8qml.html", null ],
-    [ "OnScreenCameraTrackingController.qml", "OnScreenCameraTrackingController_8qml.html", null ],
     [ "OnScreenGimbalController.qml", "OnScreenGimbalController_8qml.html", null ],
     [ "PreFlightBatteryCheck.qml", "PreFlightBatteryCheck_8qml.html", null ],
     [ "PreFlightCheckList.qml", "PreFlightCheckList_8qml.html", null ],

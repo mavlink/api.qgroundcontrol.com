@@ -1,9 +1,10 @@
 var structVideoStreamStats =
 [
-    [ "degraded", "structVideoStreamStats.html#a1135341315663a68c31cb9754db88e74", null ],
+    [ "degraded", "structVideoStreamStats.html#a71d3243b4763b7f755675c3dd3972589", null ],
     [ "hasRtpStats", "structVideoStreamStats.html#ac66587aea103f90093b4931771720343", null ],
     [ "operator==", "structVideoStreamStats.html#abe977ee22f0b6001b55c07cc94eddd32", null ],
     [ "bitrateKbps", "structVideoStreamStats.html#aa7fe82051415f2d9999cb239dcad34e6", null ],
+    [ "cameraFps", "structVideoStreamStats.html#ac510a94775c71e9dccfea4fcb9d8e4a8", null ],
     [ "codec", "structVideoStreamStats.html#a2a53c193c763a2a46ec456a3d2dd4441", null ],
     [ "decoder", "structVideoStreamStats.html#a61f37d3c4ddcdbce56de9629c135d6a2", null ],
     [ "decoderRestarts", "structVideoStreamStats.html#a3644ae915b34134b65bbcb1613fbac00", null ],

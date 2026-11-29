@@ -11,7 +11,7 @@ var searchData=
   ['oneandhalfstop_8',['OneAndHalfStop',['../classQSerialPort.html#ad4ec8df2fd7623ca1f2450b0681e5082abfc6fced26b2c273f10ec401989f8c61',1,'QSerialPort']]],
   ['onestop_9',['OneStop',['../classQSerialPort.html#ad4ec8df2fd7623ca1f2450b0681e5082a2225174abf66eb2f489e7fc5ff9b5362',1,'QSerialPort']]],
   ['opacityrange_10',['OpacityRange',['../classInstrumentValueData.html#ad155601d9c09933da6adc61d26b2c13aa6611f58c748b80c9ab4c853d228a205f',1,'InstrumentValueData']]],
-  ['open_11',['Open',['../structGPSIntegrityReport.html#a13129b5c8c6426427c831b9dcc9387f2ac3bf447eabe632720a3aa1a7ce401274',1,'GPSIntegrityReport::Open'],['../classCircuitBreakerState.html#ae3872f8cde49f3dff3b4f1e005d112caac3bf447eabe632720a3aa1a7ce401274',1,'CircuitBreakerState::Open']]],
+  ['open_11',['Open',['../structGPSIntegrityReport.html#a13129b5c8c6426427c831b9dcc9387f2ac3bf447eabe632720a3aa1a7ce401274',1,'GPSIntegrityReport']]],
   ['opened_12',['Opened',['../GPSTransport_8h.html#a7b6cdd8e5b9776c34b8c4d57cb30384fa1a11b1adc359c03db0ca798a00e2632c',1,'GPSTransport.h']]],
   ['openerror_13',['OpenError',['../classQSerialPort.html#aa31f0921d43bb30acfe9a6cc5abbe6b0a0b7a361852ee252821ed447a5a3d8c76',1,'QSerialPort']]],
   ['openfailed_14',['OpenFailed',['../namespaceGPSConnectionErrors.html#afbe09a1852be468fdef6c9a8a2cfb6f1ac60b10c14b43d15f91424c6addfc31ac',1,'GPSConnectionErrors']]],

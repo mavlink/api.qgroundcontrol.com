@@ -107,36 +107,38 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;array&gt;</code><br />
 <code>#include &lt;atomic&gt;</code><br />
 <code>#include &lt;gst/gst.h&gt;</code><br />
 <code>#include &lt;gst/video/video-info.h&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;private/qhwvideobuffer_p.h&gt;</code><br />
+<code>#include &lt;type_traits&gt;</code><br />
 <code>#include &lt;QtCore/QLoggingCategory&gt;</code><br />
 <code>#include &lt;QtCore/QSize&gt;</code><br />
 <code>#include &lt;QtCore/qglobal.h&gt;</code><br />
 <code>#include &lt;QtMultimedia/QVideoFrame&gt;</code><br />
 <code>#include &lt;QtMultimedia/QVideoFrameFormat&gt;</code><br />
-<code>#include &quot;<a class="el" href="CpuVideoFramePool_8h_source.html">CpuVideoFramePool.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="GstHwFrameMapping_8h_source.html">GstHwFrameMapping.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="GstHwTypes_8h_source.html">GstHwTypes.h</a>&quot;</code><br />
 </div><div class="textblock"><div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Include dependency graph for GstHwVideoBuffer.h:</div>
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-0-content" class="dyncontent" style="display:none;">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="GstHwVideoBuffer_8h__incl.svg" width="100%" height="468"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="GstHwVideoBuffer_8h__incl.svg" width="100%" height="481"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div><div class="textblock"><div id="dynsection-1" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>This graph shows which files directly or indirectly include this file:</div>
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-1-content" class="dyncontent" style="display:none;">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="GstHwVideoBuffer_8h__dep__incl.svg" width="100%" height="493"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="GstHwVideoBuffer_8h__dep__incl.svg" width="100%" height="424"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div>
 <p><a href="GstHwVideoBuffer_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:GstHw_3A_3AMapDiagnostics" id="r_GstHw_3A_3AMapDiagnostics"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structGstHw_1_1MapDiagnostics.html">GstHw::MapDiagnostics</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One-shot warning flags per failure cause; paths with extra causes (DMABuf, D3D, IOSurface) derive and add members.  <a href="structGstHw_1_1MapDiagnostics.html#details">More...</a><br /></td></tr>
+<tr class="memitem:GstHwTextureHandles" id="r_GstHwTextureHandles"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGstHwTextureHandles.html">GstHwTextureHandles</a></td></tr>
 <tr class="memitem:GstHwVideoBuffer" id="r_GstHwVideoBuffer"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGstHwVideoBuffer.html">GstHwVideoBuffer</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Common base for GStreamer-backed QHwVideoBuffer subclasses.  <a href="classGstHwVideoBuffer.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
@@ -144,18 +146,21 @@ Classes</h2></td></tr>
 Namespaces</h2></td></tr>
 <tr class="memitem:GstHw" id="r_GstHw"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstHw.html">GstHw</a></td></tr>
 <tr class="memdesc:namespaceGstHw"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defined only in builds with the DMABuf path (QGC_HAS_GST_DMABUF_GPU_PATH) on <a class="el" href="namespaceGStreamer.html">GStreamer</a> 1.24 or later. <br /></td></tr>
-<tr class="memitem:GstHwPathTelemetry" id="r_GstHwPathTelemetry"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstHwPathTelemetry.html">GstHwPathTelemetry</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:a8f6eccd87c0ed30ac79e21b5a4197a21" id="r_a8f6eccd87c0ed30ac79e21b5a4197a21"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f6eccd87c0ed30ac79e21b5a4197a21">QGC_HW_WARN_ONCE</a>(LOGCAT,  FLAG, ...)</td></tr>
-<tr class="memdesc:a8f6eccd87c0ed30ac79e21b5a4197a21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logs once via qCWarning(LOGCAT) the first time <code class="param">FLAG</code> flips true; subsequent trips are silent.  <br /></td></tr>
+<tr class="memitem:ad132b8af1e48ccfb824ddfcb055ab9f5" id="r_ad132b8af1e48ccfb824ddfcb055ab9f5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad132b8af1e48ccfb824ddfcb055ab9f5">QGC_HW_ONCE</a>()</td></tr>
+<tr class="memitem:a4dc0d0b10c55f3a51f89110f5cd32502" id="r_a4dc0d0b10c55f3a51f89110f5cd32502"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4dc0d0b10c55f3a51f89110f5cd32502">QGC_HW_WARN_ONCE</a>(LOGCAT, ...)</td></tr>
+<tr class="memdesc:a4dc0d0b10c55f3a51f89110f5cd32502"><td class="mdescLeft">&#160;</td><td class="mdescRight">Logs via qCWarning(LOGCAT) where <a class="el" href="#ad132b8af1e48ccfb824ddfcb055ab9f5">QGC_HW_ONCE()</a> is true: once for a failure cause, until the GPU caches are reset.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:acbb4e977d88d1b52fc5391351052aa5d" id="r_acbb4e977d88d1b52fc5391351052aa5d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstHw.html#acbb4e977d88d1b52fc5391351052aa5d">GstHw::firstSinceRearm</a> (std::atomic&lt; quint32 &gt; &amp;latch) noexcept</td></tr>
+<tr class="memdesc:acbb4e977d88d1b52fc5391351052aa5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">True the first time it is called with <code class="param">latch</code>, and the first time after each <a class="el" href="namespaceGstHw.html#a95ce0992fcdf79c8a6545157745864ed" title="Re-arms every QGC_HW_ONCE(), so a recreated device or scene graph reports its failures again....">rearmOnceLatches()</a>. For <a class="el" href="#ad132b8af1e48ccfb824ddfcb055ab9f5">QGC_HW_ONCE()</a>.  <br /></td></tr>
+<tr class="memitem:a95ce0992fcdf79c8a6545157745864ed" id="r_a95ce0992fcdf79c8a6545157745864ed"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstHw.html#a95ce0992fcdf79c8a6545157745864ed">GstHw::rearmOnceLatches</a> () noexcept</td></tr>
+<tr class="memdesc:a95ce0992fcdf79c8a6545157745864ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-arms every <a class="el" href="#ad132b8af1e48ccfb824ddfcb055ab9f5">QGC_HW_ONCE()</a>, so a recreated device or scene graph reports its failures again. Thread-safe.  <br /></td></tr>
 <tr class="memitem:a7212c0a0fe3a251bb71e7109a7f8bccb" id="r_a7212c0a0fe3a251bb71e7109a7f8bccb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstHw.html#a7212c0a0fe3a251bb71e7109a7f8bccb">GstHw::texturePadsPicture</a> (QSize textureSize, QSize picture, bool evenSizes)</td></tr>
-<tr class="memitem:a06ec67426a7d3836d32dec7e33f58ee0" id="r_a06ec67426a7d3836d32dec7e33f58ee0"><td class="memItemLeft" align="right" valign="top">QVideoFrameTexturesUPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstHwPathTelemetry.html#a06ec67426a7d3836d32dec7e33f58ee0">GstHwPathTelemetry::fail</a> (<a class="el" href="GstHwTypes_8h.html#a4764d9dd1160ac64fd7f4a240241ffbb">HwVideoBufferPath</a> path) noexcept</td></tr>
-<tr class="memdesc:a06ec67426a7d3836d32dec7e33f58ee0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records a map failure for <code class="param">path</code> and returns the empty bundle mapTextures() reports it with.  <br /></td></tr>
+<tr class="memitem:a6f03c9e98c50426a9c00914415385a23" id="r_a6f03c9e98c50426a9c00914415385a23"><td class="memItemLeft" align="right" valign="top">QVideoFrameFormat&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceGstHw.html#a6f03c9e98c50426a9c00914415385a23">GstHw::withPixelFormat</a> (const QVideoFrameFormat &amp;format, QVideoFrameFormat::PixelFormat pixelFormat)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -163,8 +168,33 @@ Variables</h2></td></tr>
 <tr class="memdesc:aac8d539ade26d72465e993b20175a309"><td class="mdescLeft">&#160;</td><td class="mdescRight">Matches GST_VIDEO_MAX_PLANES (gst-video pins it at 4); single source of truth for every per-platform buffer.  <br /></td></tr>
 </table>
 <a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
-<a id="a8f6eccd87c0ed30ac79e21b5a4197a21" name="a8f6eccd87c0ed30ac79e21b5a4197a21"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8f6eccd87c0ed30ac79e21b5a4197a21">&#9670;&#160;</a></span>QGC_HW_WARN_ONCE</h2>
+<a id="ad132b8af1e48ccfb824ddfcb055ab9f5" name="ad132b8af1e48ccfb824ddfcb055ab9f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad132b8af1e48ccfb824ddfcb055ab9f5">&#9670;&#160;</a></span>QGC_HW_ONCE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define QGC_HW_ONCE</td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">    ([]() <span class="keyword">noexcept</span> {                          \</div>
+<div class="line">        <span class="keyword">static</span> std::atomic&lt;quint32&gt; latch{0}; \</div>
+<div class="line">        <span class="keywordflow">return</span> <a class="code hl_function" href="namespaceGstHw.html#acbb4e977d88d1b52fc5391351052aa5d">GstHw::firstSinceRearm</a>(latch); \</div>
+<div class="line">    }())</div>
+<div class="ttc" id="anamespaceGstHw_html_acbb4e977d88d1b52fc5391351052aa5d"><div class="ttname"><a href="namespaceGstHw.html#acbb4e977d88d1b52fc5391351052aa5d">GstHw::firstSinceRearm</a></div><div class="ttdeci">bool firstSinceRearm(std::atomic&lt; quint32 &gt; &amp;latch) noexcept</div><div class="ttdoc">True the first time it is called with latch, and the first time after each rearmOnceLatches()....</div><div class="ttdef"><b>Definition</b> <a href="GstHwVideoBuffer_8cc_source.html#l00020">GstHwVideoBuffer.cc:20</a></div></div>
+</div><!-- fragment --><p>True the first time control reaches it, and the first time after each <a class="el" href="namespaceGstHw.html#a95ce0992fcdf79c8a6545157745864ed" title="Re-arms every QGC_HW_ONCE(), so a recreated device or scene graph reports its failures again....">GstHw::rearmOnceLatches()</a>. Each use has a latch of its own; in a template, one for each instantiation. </p>
+
+<p class="definition">Definition at line <a class="el" href="GstHwVideoBuffer_8h_source.html#l00045">45</a> of file <a class="el" href="GstHwVideoBuffer_8h_source.html">GstHwVideoBuffer.h</a>.</p>
+
+</div>
+</div>
+<a id="a4dc0d0b10c55f3a51f89110f5cd32502" name="a4dc0d0b10c55f3a51f89110f5cd32502"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4dc0d0b10c55f3a51f89110f5cd32502">&#9670;&#160;</a></span>QGC_HW_WARN_ONCE</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -177,26 +207,22 @@ Variables</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>FLAG</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
           <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em></em></span>...&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">do</span> {                                                         \</div>
-<div class="line">        if (!(FLAG).exchange(<span class="keyword">true</span>, std::memory_order_relaxed)) { \</div>
-<div class="line">            qCWarning(LOGCAT) &lt;&lt; __VA_ARGS__;                    \</div>
-<div class="line">        }                                                        \</div>
+<b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">do</span> {                                      \</div>
+<div class="line">        if (<a class="code hl_define" href="#ad132b8af1e48ccfb824ddfcb055ab9f5">QGC_HW_ONCE</a>()) {                  \</div>
+<div class="line">            qCWarning(LOGCAT) &lt;&lt; __VA_ARGS__; \</div>
+<div class="line">        }                                     \</div>
 <div class="line">    } <span class="keywordflow">while</span> (0)</div>
+<div class="ttc" id="aGstHwVideoBuffer_8h_html_ad132b8af1e48ccfb824ddfcb055ab9f5"><div class="ttname"><a href="#ad132b8af1e48ccfb824ddfcb055ab9f5">QGC_HW_ONCE</a></div><div class="ttdeci">#define QGC_HW_ONCE()</div><div class="ttdef"><b>Definition</b> <a href="GstHwVideoBuffer_8h_source.html#l00045">GstHwVideoBuffer.h:45</a></div></div>
 </div><!-- fragment -->
-<p>Logs once via qCWarning(LOGCAT) the first time <code class="param">FLAG</code> flips true; subsequent trips are silent. </p>
+<p>Logs via qCWarning(LOGCAT) where <a class="el" href="#ad132b8af1e48ccfb824ddfcb055ab9f5">QGC_HW_ONCE()</a> is true: once for a failure cause, until the GPU caches are reset. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstHwVideoBuffer_8h_source.html#l00062">62</a> of file <a class="el" href="GstHwVideoBuffer_8h_source.html">GstHwVideoBuffer.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstHwVideoBuffer_8h_source.html#l00052">52</a> of file <a class="el" href="GstHwVideoBuffer_8h_source.html">GstHwVideoBuffer.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstHwVideoBuffer_8cc_source.html#l00054">GstHwVideoBuffer::checkMapPreconditions()</a>, and <a class="el" href="GstHwFrameTexturesBase_8h_source.html#l00098">GstHwFrameTexturesBase::finishMap()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstHwVideoBuffer_8cc_source.html#l00145">GstHwVideoBuffer::checkMapPreconditions()</a>.</p>
 
 </div>
 </div>

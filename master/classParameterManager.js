@@ -36,6 +36,7 @@ var classParameterManager =
     [ "resetAllParametersToDefaults", "classParameterManager.html#a7667c95f03cac64f82be173520e78eeb", null ],
     [ "resetAllToVehicleConfiguration", "classParameterManager.html#acd0744ad698e4116092a586dcbad8f78", null ],
     [ "setParameterDownloadSkipped", "classParameterManager.html#a29cfee75c07209dfe23594c451752e78", null ],
+    [ "setScheduler", "classParameterManager.html#aed53992367e09da1c3f8e3fc90ff9c74", null ],
     [ "suppressRebootMessage", "classParameterManager.html#ab1cb08298270c46d4b4b453b373c92dc", null ],
     [ "tryHashCheckCacheLoad", "classParameterManager.html#a4cd9a6205ef2045ee9d69bc1ae8747cc", null ],
     [ "unsuppressRebootMessage", "classParameterManager.html#a5ef2f32aac984f5fafe595bd01a3bd18", null ],

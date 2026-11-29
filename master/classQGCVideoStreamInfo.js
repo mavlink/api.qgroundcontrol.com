@@ -14,6 +14,7 @@ var classQGCVideoStreamInfo =
     [ "rotation", "classQGCVideoStreamInfo.html#a153413d813b3a5cb97bc41e1f96a094c", null ],
     [ "streamID", "classQGCVideoStreamInfo.html#a01d591e7a4ce65594400f7eca6991bca", null ],
     [ "type", "classQGCVideoStreamInfo.html#ac95e038f99faf08101b784e20435118b", null ],
+    [ "update", "classQGCVideoStreamInfo.html#a8f693583cd90049590a48f5167fe5a0e", null ],
     [ "update", "classQGCVideoStreamInfo.html#a4cc745fbc008e49df0badf52be06e591", null ],
     [ "uri", "classQGCVideoStreamInfo.html#a5a223e34fea92cb66bb34f3fbc95aaf6", null ]
 ];

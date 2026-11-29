@@ -133,34 +133,40 @@ $(function() {
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#ifdef Q_OS_WIN</span></div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keyword">static</span> <span class="keywordtype">int</span> consoleCtrlHandler(<span class="keywordtype">unsigned</span> <span class="keywordtype">long</span> evt);</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">private</span> slots:</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordtype">void</span> _onSigInt();</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordtype">void</span> _onSigTerm();</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#ifdef Q_OS_WIN</span></div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    QWinEventNotifier* _notifier{<span class="keyword">nullptr</span>};</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    Qt::HANDLE _signalEvent{<span class="keyword">nullptr</span>};</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> _intSignalHandler(<span class="keywordtype">int</span> signum);</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> _termSignalHandler(<span class="keywordtype">int</span> signum);</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordtype">int</span> _sigIntFd[2] = {-1, -1};   <span class="comment">// socketpair read=0, write=1</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordtype">int</span> _sigTermFd[2] = {-1, -1};</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    QSocketNotifier* _notifierInt{<span class="keyword">nullptr</span>};</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    QSocketNotifier* _notifierTerm{<span class="keyword">nullptr</span>};</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordtype">bool</span> _sigIntTriggered{<span class="keyword">false</span>};</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keyword">static</span> std::atomic&lt;SignalHandler*&gt; s_current;</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>};</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>signals:</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classSignalHandler.html#a42d25215384bd51cf8ffe4c9f7e1aeba">   32</a></span>    <span class="keywordtype">void</span> <a class="code hl_signal" href="classSignalHandler.html#a42d25215384bd51cf8ffe4c9f7e1aeba">terminateRequested</a>();</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#ifndef Q_OS_WIN</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">private</span> slots:</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordtype">void</span> _onSigInt();</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordtype">void</span> _onSigTerm();</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="preprocessor">#ifdef Q_OS_WIN</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    QWinEventNotifier* _notifier{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    Qt::HANDLE _signalEvent{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> _intSignalHandler(<span class="keywordtype">int</span> signum);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> _termSignalHandler(<span class="keywordtype">int</span> signum);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordtype">int</span> _sigIntFd[2] = {-1, -1};   <span class="comment">// socketpair read=0, write=1</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordtype">int</span> _sigTermFd[2] = {-1, -1};</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    QSocketNotifier* _notifierInt{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    QSocketNotifier* _notifierTerm{<span class="keyword">nullptr</span>};</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordtype">bool</span> _sigIntTriggered{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keyword">static</span> std::atomic&lt;SignalHandler*&gt; s_current;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>};</div>
 </div>
-<div class="ttc" id="aclassSignalHandler_html_a0b0817327a5206d773adcd9f31fde0f4"><div class="ttname"><a href="classSignalHandler.html#a0b0817327a5206d773adcd9f31fde0f4">SignalHandler::SignalHandler</a></div><div class="ttdeci">SignalHandler(QObject *parent=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="SignalHandler_8cc_source.html#l00016">SignalHandler.cc:16</a></div></div>
+<div class="ttc" id="aclassSignalHandler_html_a0b0817327a5206d773adcd9f31fde0f4"><div class="ttname"><a href="classSignalHandler.html#a0b0817327a5206d773adcd9f31fde0f4">SignalHandler::SignalHandler</a></div><div class="ttdeci">SignalHandler(QObject *parent=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="SignalHandler_8cc_source.html#l00017">SignalHandler.cc:17</a></div></div>
+<div class="ttc" id="aclassSignalHandler_html_a42d25215384bd51cf8ffe4c9f7e1aeba"><div class="ttname"><a href="classSignalHandler.html#a42d25215384bd51cf8ffe4c9f7e1aeba">SignalHandler::terminateRequested</a></div><div class="ttdeci">void terminateRequested()</div></div>
 <div class="ttc" id="aclassSignalHandler_html_a530acbb8f8538b89d51027a0d73de717"><div class="ttname"><a href="classSignalHandler.html#a530acbb8f8538b89d51027a0d73de717">SignalHandler::current</a></div><div class="ttdeci">static SignalHandler * current()</div><div class="ttdef"><b>Definition</b> <a href="#l00023">SignalHandler.h:23</a></div></div>
-<div class="ttc" id="aclassSignalHandler_html_a64c8da2a54920c09bc5416f96da4988a"><div class="ttname"><a href="classSignalHandler.html#a64c8da2a54920c09bc5416f96da4988a">SignalHandler::setupSignalHandlers</a></div><div class="ttdeci">int setupSignalHandlers()</div><div class="ttdef"><b>Definition</b> <a href="SignalHandler_8cc_source.html#l00144">SignalHandler.cc:144</a></div></div>
-<div class="ttc" id="aclassSignalHandler_html_a989ff6807784051a4bdb7a250a190862"><div class="ttname"><a href="classSignalHandler.html#a989ff6807784051a4bdb7a250a190862">SignalHandler::~SignalHandler</a></div><div class="ttdeci">~SignalHandler() override</div><div class="ttdef"><b>Definition</b> <a href="SignalHandler_8cc_source.html#l00109">SignalHandler.cc:109</a></div></div>
+<div class="ttc" id="aclassSignalHandler_html_a64c8da2a54920c09bc5416f96da4988a"><div class="ttname"><a href="classSignalHandler.html#a64c8da2a54920c09bc5416f96da4988a">SignalHandler::setupSignalHandlers</a></div><div class="ttdeci">int setupSignalHandlers()</div><div class="ttdef"><b>Definition</b> <a href="SignalHandler_8cc_source.html#l00145">SignalHandler.cc:145</a></div></div>
+<div class="ttc" id="aclassSignalHandler_html_a989ff6807784051a4bdb7a250a190862"><div class="ttname"><a href="classSignalHandler.html#a989ff6807784051a4bdb7a250a190862">SignalHandler::~SignalHandler</a></div><div class="ttdeci">~SignalHandler() override</div><div class="ttdef"><b>Definition</b> <a href="SignalHandler_8cc_source.html#l00110">SignalHandler.cc:110</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

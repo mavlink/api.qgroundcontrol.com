@@ -110,7 +110,7 @@ $(function() {
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-0-content" class="dyncontent" style="display:none;">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="dir_c89c7e63c8e532b29209ac3591a5c894_dep.svg" width="100%" height="560"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="dir_c89c7e63c8e532b29209ac3591a5c894_dep.svg" width="100%" height="568"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-subdirs" class="groupheader"><a id="subdirs" name="subdirs"></a>
@@ -126,6 +126,140 @@ Files</h2></td></tr>
 <tr class="memitem:QGCStateMachineEvent_2Ecc" id="r_QGCStateMachineEvent_2Ecc"><td class="memItemLeft" align="right" valign="top"><a href="QGCStateMachineEvent_8cc_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="QGCStateMachineEvent_8cc.html">QGCStateMachineEvent.cc</a></td></tr>
 <tr class="memitem:QGCStateMachineEvent_2Eh" id="r_QGCStateMachineEvent_2Eh"><td class="memItemLeft" align="right" valign="top"><a href="QGCStateMachineEvent_8h_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="QGCStateMachineEvent_8h.html">QGCStateMachineEvent.h</a></td></tr>
 </table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+State machines</h1>
+<p>A thin layer over Qt's <span class="tt">QStateMachine</span> for sequences that talk to a vehicle: a machine that knows its vehicle and its progress, and states for the steps such sequences are made of. Everything Qt's state machine framework offers still applies; this module only adds to it.</p>
+<p>Four parts of the application build their sequences with it:</p>
+<ul>
+<li><span class="tt"><a class="el" href="classInitialConnectStateMachine.html" title="State machine for initial vehicle connection sequence.">InitialConnectStateMachine</a></span> (<span class="tt">src/Vehicle</span>): what <a class="el" href="namespaceQGC.html">QGC</a> requests from a vehicle that connects.</li>
+<li><span class="tt"><a class="el" href="classComponentInformationManager.html">ComponentInformationManager</a></span> and <span class="tt"><a class="el" href="classRequestMetaDataTypeStateMachine.html">RequestMetaDataTypeStateMachine</a></span> (<span class="tt">src/Vehicle/ComponentInformation</span>): the component metadata, one type after the other.</li>
+<li><span class="tt"><a class="el" href="classParameterManager.html">ParameterManager</a></span> (<span class="tt">src/FactSystem</span>): one machine for each parameter write and each single parameter read, deleted when it finishes.</li>
+</ul>
+<p>The module is for a sequence of asynchronous steps on a thread with an event loop: ask for something, wait for the answer or for a timeout, go on. It is not the tool for:</p>
+<ul>
+<li>keeping a connection up with growing delays between the attempts. That is a plain value that its owner drives, with <span class="tt"><a class="el" href="classExponentialBackoff.html" title="Retry delays that start at an initial value and grow by a factor per attempt, up to a cap.">ExponentialBackoff</a></span> (<span class="tt">src/Utilities/Timing</span>);</li>
+<li>code that blocks on a worker thread;</li>
+<li>something that exists once for each of many items, such as the request for a map tile;</li>
+<li>state that its owner reads right after the call that changes it: <span class="tt">start()</span> and <span class="tt">postEvent()</span> take effect in a later pass of the event loop.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+The machine</h1>
+<p><span class="tt"><a class="el" href="classQGCStateMachine.html" title="QStateMachine that knows its vehicle, whether it is in progress, and how far it has progressed.">QGCStateMachine</a></span> is a <span class="tt">QStateMachine</span> with:</p>
+<ul>
+<li>a name (its <span class="tt">objectName()</span>, used in the log) and a <span class="tt">vehicle()</span>;</li>
+<li><span class="tt">inProgress()</span>, which is true from <span class="tt">start()</span> until <span class="tt">stopped</span> or <span class="tt">finished</span>;</li>
+<li>a progress from 0 to 1, from weights given to its states (<span class="tt">setProgressWeights()</span>, <span class="tt">setSubProgress()</span>), which starts over with every <span class="tt">start()</span>;</li>
+<li>a <span class="tt">scheduler()</span> that times the waits and delays of its states: the <span class="tt"><a class="el" href="classRuntimeScheduler.html">RuntimeScheduler</a></span> (<span class="tt">src/Utilities/Timing</span>) given to its constructor, one of its own otherwise;</li>
+<li>factories for transitions;</li>
+<li><span class="tt">restart()</span>.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+The states</h1>
+<p>A state reports each outcome with one signal, and the machine is wired with transitions on those signals: <span class="tt">advance()</span> when the state is done or its step was skipped, <span class="tt">error()</span> when it failed, and <span class="tt">timedOut()</span> when a wait ran out.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">State  </th><th class="markdownTableHeadNone">What it does  </th><th class="markdownTableHeadNone">Signals  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="classFunctionState.html">FunctionState</a></span>  </td><td class="markdownTableBodyNone">Runs a function  </td><td class="markdownTableBodyNone"><span class="tt">advance()</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="classAsyncFunctionState.html" title="Calls a function when entered and waits for an external trigger to advance.">AsyncFunctionState</a></span>  </td><td class="markdownTableBodyNone">Starts something and waits for a signal, or for <span class="tt">complete()</span> or <span class="tt">fail()</span>, unless its skip predicate says that the step is to be skipped  </td><td class="markdownTableBodyNone"><span class="tt">advance()</span>, <span class="tt">error()</span>, <span class="tt">timedOut()</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="classDelayState.html" title="Delays that state machine for the specified time in milliseconds.">DelayState</a></span>  </td><td class="markdownTableBodyNone">Waits a fixed time  </td><td class="markdownTableBodyNone"><span class="tt">advance()</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="classRetryableRequestMessageState.html" title="Requests a MAVLink message with built-in retry logic.">RetryableRequestMessageState</a></span>  </td><td class="markdownTableBodyNone">Requests a MAVLink message from the vehicle and retries  </td><td class="markdownTableBodyNone"><span class="tt">advance()</span>, <span class="tt">error()</span>, <span class="tt">timedOut()</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="classSendMavlinkCommandState.html" title="Sends the specified MAVLink command to the vehicle and waits for the result.">SendMavlinkCommandState</a></span>  </td><td class="markdownTableBodyNone">Sends a command to the autopilot and waits for its result  </td><td class="markdownTableBodyNone"><span class="tt">advance()</span>, <span class="tt">error()</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="classWaitForMavlinkMessageState.html" title="Waits for the specified MAVLink message from the vehicle.">WaitForMavlinkMessageState</a></span>  </td><td class="markdownTableBodyNone">Waits for a message with a given id, which it can request  </td><td class="markdownTableBodyNone"><span class="tt">advance()</span>, <span class="tt">error()</span>, <span class="tt">timedOut()</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="classWaitForParamResponseState.html" title="Waits for either PARAM_VALUE (success) or PARAM_ERROR (rejection) from the vehicle.">WaitForParamResponseState</a></span>  </td><td class="markdownTableBodyNone">Waits for <span class="tt">PARAM_VALUE</span> or <span class="tt">PARAM_ERROR</span>, which it can request  </td><td class="markdownTableBodyNone"><span class="tt">advance()</span>, <span class="tt">error()</span>, <span class="tt">timedOut()</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="classQGCFinalState.html" title="Final state for a QGCStateMachine with logging support.">QGCFinalState</a></span>  </td><td class="markdownTableBodyNone">Finishes the machine  </td><td class="markdownTableBodyNone"></td></tr>
+</table>
+<p>The two states that wait for a message of the vehicle take the request that asks for it (<span class="tt">setRequest()</span>): a message they send when they are entered and again after each timeout, as often as its retry count allows. <span class="tt">timedOut()</span> then comes when the last attempt has timed out.</p>
+<p><span class="tt"><a class="el" href="classWaitForMavlinkMessageState.html" title="Waits for the specified MAVLink message from the vehicle.">WaitForMavlinkMessageState</a></span>, <span class="tt"><a class="el" href="classSendMavlinkCommandState.html" title="Sends the specified MAVLink command to the vehicle and waits for the result.">SendMavlinkCommandState</a></span> and <span class="tt"><a class="el" href="classDelayState.html" title="Delays that state machine for the specified time in milliseconds.">DelayState</a></span> have no caller in the application yet. They are kept for code that does by hand what they do.</p>
+<p>The base classes, for a state of your own: <span class="tt"><a class="el" href="classQGCState.html" title="Base class of the states of the module: a QState with a name for the log, the machine and the vehicle...">QGCState</a></span> (name, exit callback, <span class="tt">advance()</span> and <span class="tt">error()</span>, <span class="tt">addThisTransition()</span>, <span class="tt">vehicleOrWarn()</span>), <span class="tt"><a class="el" href="classWaitStateBase.html" title="Base class for states that wait for something with optional timeout.">WaitStateBase</a></span> (a wait with a timeout), <span class="tt"><a class="el" href="classCompletionWaitState.html" title="Base class for states that wait until a signal they connected to is emitted, or until complete() or f...">CompletionWaitState</a></span> (a wait that a signal or a call ends) and <span class="tt"><a class="el" href="classVehicleMessageWaitState.html" title="Base class for states that wait for a MAVLink message from the vehicle.">VehicleMessageWaitState</a></span> (a wait for a message of the vehicle).</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+The transitions</h1>
+<p>Most transitions are Qt's own signal transitions:</p>
+<div class="fragment"><div class="line">state-&gt;addTransition(state, &amp;<a class="code hl_signal" href="classQGCState.html#a4926d6cafd5b45afdeaf3b91a420503e">QGCState::advance</a>, nextState);</div>
+<div class="ttc" id="aclassQGCState_html_a4926d6cafd5b45afdeaf3b91a420503e"><div class="ttname"><a href="classQGCState.html#a4926d6cafd5b45afdeaf3b91a420503e">QGCState::advance</a></div><div class="ttdeci">void advance()</div></div>
+</div><!-- fragment --><p>Three more kinds, each with a factory on the machine:</p>
+<ul>
+<li><span class="tt"><a class="el" href="classGuardedTransition.html" title="A transition that only fires if a guard predicate returns true.">GuardedTransition</a></span> is taken only if a predicate returns true (<span class="tt">addGuardedTransition()</span>).</li>
+<li><span class="tt"><a class="el" href="classRetryTransition.html" title="Transition that retries an action N times before advancing to target state.">RetryTransition</a></span> lets its source state wait again a number of times, and runs an action each time, before it goes on to its target (<span class="tt">addRetryTransition()</span>).</li>
+<li><span class="tt"><a class="el" href="classMachineEventTransition.html" title="Transition that fires when a named event is posted to the state machine.">MachineEventTransition</a></span> is taken for a named event that was posted to the machine (<span class="tt">addEventTransition()</span>, <span class="tt">postEvent()</span>, <span class="tt">postDelayedEvent()</span>).</li>
+</ul>
+<p>The application uses none of the three yet.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+An example</h1>
+<div class="fragment"><div class="line"><span class="keyword">auto</span>* machine = <span class="keyword">new</span> <a class="code hl_class" href="classQGCStateMachine.html">QGCStateMachine</a>(QStringLiteral(<span class="stringliteral">&quot;Example&quot;</span>), vehicle, <span class="keyword">this</span>);</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">auto</span>* request = <span class="keyword">new</span> <a class="code hl_class" href="classRetryableRequestMessageState.html">RetryableRequestMessageState</a>(</div>
+<div class="line">    QStringLiteral(<span class="stringliteral">&quot;RequestVersion&quot;</span>), machine, MAVLINK_MSG_ID_AUTOPILOT_VERSION,</div>
+<div class="line">    [](<a class="code hl_class" href="classVehicle.html">Vehicle</a>*, <span class="keyword">const</span> <a class="code hl_typedef" href="QGCCorePlugin_8h.html#a2c54d7cd4caccb07d328e60c00f6147c">mavlink_message_t</a>&amp; message) { <span class="comment">/* use the message */</span> });</div>
+<div class="line"><span class="keyword">auto</span>* load = <span class="keyword">new</span> <a class="code hl_class" href="classAsyncFunctionState.html">AsyncFunctionState</a>(</div>
+<div class="line">    QStringLiteral(<span class="stringliteral">&quot;Load&quot;</span>), machine,</div>
+<div class="line">    [<span class="keyword">this</span>](<a class="code hl_class" href="classAsyncFunctionState.html">AsyncFunctionState</a>* state) {</div>
+<div class="line">        state-&gt;<a class="code hl_function" href="classCompletionWaitState.html#a783e644848334001356d7bbf0e09ca97">connectToCompletion</a>(_loader, &amp;Loader::finished);</div>
+<div class="line">        _loader-&gt;start();</div>
+<div class="line">    },</div>
+<div class="line">    30000);</div>
+<div class="line"><span class="keyword">auto</span>* done = <span class="keyword">new</span> <a class="code hl_class" href="classFunctionState.html">FunctionState</a>(QStringLiteral(<span class="stringliteral">&quot;Done&quot;</span>), machine, [<span class="keyword">this</span>]() { emit ready(); });</div>
+<div class="line"><span class="keyword">auto</span>* finalState = <span class="keyword">new</span> <a class="code hl_class" href="classQGCFinalState.html">QGCFinalState</a>(QStringLiteral(<span class="stringliteral">&quot;Final&quot;</span>), machine);</div>
+<div class="line"> </div>
+<div class="line">request-&gt;addTransition(request, &amp;<a class="code hl_signal" href="classQGCState.html#a4926d6cafd5b45afdeaf3b91a420503e">QGCState::advance</a>, load);</div>
+<div class="line">request-&gt;addTransition(request, &amp;<a class="code hl_signal" href="classQGCState.html#ac14cbb3e52ba01b01cec0b20019fe056">QGCState::error</a>, done);  <span class="comment">// the vehicle is gone</span></div>
+<div class="line">load-&gt;addTransition(load, &amp;<a class="code hl_signal" href="classQGCState.html#a4926d6cafd5b45afdeaf3b91a420503e">QGCState::advance</a>, done);</div>
+<div class="line">load-&gt;addTransition(load, &amp;<a class="code hl_signal" href="classWaitStateBase.html#a48dac536c18f9ccd696a9d8d6c2a1759">WaitStateBase::timedOut</a>, done);</div>
+<div class="line">done-&gt;addTransition(done, &amp;<a class="code hl_signal" href="classQGCState.html#a4926d6cafd5b45afdeaf3b91a420503e">QGCState::advance</a>, finalState);</div>
+<div class="line"> </div>
+<div class="line">machine-&gt;setInitialState(request);</div>
+<div class="line">machine-&gt;start();</div>
+<div class="ttc" id="aQGCCorePlugin_8h_html_a2c54d7cd4caccb07d328e60c00f6147c"><div class="ttname"><a href="QGCCorePlugin_8h.html#a2c54d7cd4caccb07d328e60c00f6147c">mavlink_message_t</a></div><div class="ttdeci">struct __mavlink_message mavlink_message_t</div><div class="ttdef"><b>Definition</b> <a href="QGCCorePlugin_8h_source.html#l00024">QGCCorePlugin.h:24</a></div></div>
+<div class="ttc" id="aclassAsyncFunctionState_html"><div class="ttname"><a href="classAsyncFunctionState.html">AsyncFunctionState</a></div><div class="ttdoc">Calls a function when entered and waits for an external trigger to advance.</div><div class="ttdef"><b>Definition</b> <a href="AsyncFunctionState_8h_source.html#l00025">AsyncFunctionState.h:26</a></div></div>
+<div class="ttc" id="aclassCompletionWaitState_html_a783e644848334001356d7bbf0e09ca97"><div class="ttname"><a href="classCompletionWaitState.html#a783e644848334001356d7bbf0e09ca97">CompletionWaitState::connectToCompletion</a></div><div class="ttdeci">void connectToCompletion(SignalSender&lt; Func &gt; *sender, Func signal)</div><div class="ttdef"><b>Definition</b> <a href="CompletionWaitState_8h_source.html#l00033">CompletionWaitState.h:33</a></div></div>
+<div class="ttc" id="aclassFunctionState_html"><div class="ttname"><a href="classFunctionState.html">FunctionState</a></div><div class="ttdef"><b>Definition</b> <a href="FunctionState_8h_source.html#l00007">FunctionState.h:8</a></div></div>
+<div class="ttc" id="aclassQGCFinalState_html"><div class="ttname"><a href="classQGCFinalState.html">QGCFinalState</a></div><div class="ttdoc">Final state for a QGCStateMachine with logging support.</div><div class="ttdef"><b>Definition</b> <a href="QGCFinalState_8h_source.html#l00008">QGCFinalState.h:9</a></div></div>
+<div class="ttc" id="aclassQGCStateMachine_html"><div class="ttname"><a href="classQGCStateMachine.html">QGCStateMachine</a></div><div class="ttdoc">QStateMachine that knows its vehicle, whether it is in progress, and how far it has progressed.</div><div class="ttdef"><b>Definition</b> <a href="QGCStateMachine_8h_source.html#l00039">QGCStateMachine.h:40</a></div></div>
+<div class="ttc" id="aclassQGCState_html_ac14cbb3e52ba01b01cec0b20019fe056"><div class="ttname"><a href="classQGCState.html#ac14cbb3e52ba01b01cec0b20019fe056">QGCState::error</a></div><div class="ttdeci">void error()</div></div>
+<div class="ttc" id="aclassRetryableRequestMessageState_html"><div class="ttname"><a href="classRetryableRequestMessageState.html">RetryableRequestMessageState</a></div><div class="ttdoc">Requests a MAVLink message with built-in retry logic.</div><div class="ttdef"><b>Definition</b> <a href="RetryableRequestMessageState_8h_source.html#l00044">RetryableRequestMessageState.h:45</a></div></div>
+<div class="ttc" id="aclassVehicle_html"><div class="ttname"><a href="classVehicle.html">Vehicle</a></div><div class="ttdef"><b>Definition</b> <a href="Vehicle_8h_source.html#l00085">Vehicle.h:86</a></div></div>
+<div class="ttc" id="aclassWaitStateBase_html_a48dac536c18f9ccd696a9d8d6c2a1759"><div class="ttname"><a href="classWaitStateBase.html#a48dac536c18f9ccd696a9d8d6c2a1759">WaitStateBase::timedOut</a></div><div class="ttdeci">void timedOut()</div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+What to know before you use it</h1>
+<ul>
+<li><b>Start and stop.</b> Start a machine with <span class="tt"><a class="el" href="classQGCStateMachine.html#a2199952545a8b2eb6dba675ebf6308ef">QGCStateMachine::start()</a></span> and ask it <span class="tt">inProgress()</span>. <span class="tt">isRunning()</span> is deleted, because Qt starts a machine one pass of the event loop after <span class="tt">start()</span>. A <span class="tt">start()</span> for a machine that is in progress is refused with a critical message; <span class="tt">restart()</span> stops the machine and starts it again, once, however often it is asked to. Qt exits no state when a machine stops, so the waiting states stop waiting by themselves when their machine stops, and the exit callbacks (<span class="tt">setOnExit()</span>, <span class="tt">exited()</span>) are not called.</li>
+<li><b>Every signal needs a way out.</b> A state stays active until a transition leaves it. Give a waiting state a transition for each signal it can emit, and a timeout unless something else is certain to end it. An <span class="tt"><a class="el" href="classAsyncFunctionState.html" title="Calls a function when entered and waits for an external trigger to advance.">AsyncFunctionState</a></span> that waits without a completion connection and without a timeout logs a critical message.</li>
+<li><b>What a state waits for ends with it.</b> Connect in the setup function, with <span class="tt">connectToCompletion()</span>, or with <span class="tt">connectWhileWaiting()</span> for a signal that does not end the wait, such as progress. These connections end when the state completes, fails, times out or is left. A plain <span class="tt">connect()</span> stays after a timeout, and its slot is then called for whichever state is current. What the state has started and is still running when it is left, such as a download, is cancelled in <span class="tt">setOnExit()</span>.</li>
+<li><b>Transitions.</b> Use the source state as the sender of a signal transition, as the factories do, or an object that outlives the machine: Qt keeps a plain pointer to the sender and uses it while the machine runs and when it stops or finishes. To react to another object, connect to it in a setup function. A transition without a target, or whose target has been deleted, is taken and leaves the state as it is, without a warning.</li>
+<li><b>Deleting a machine.</b> Use <span class="tt">deleteLater()</span>. Transitions run inside the <span class="tt">emit</span> that triggers them, so a slot of <span class="tt">finished()</span> or of a state is called from within the machine.</li>
+<li><b>Errors.</b> A state that fails emits <span class="tt">error()</span> and stays active, so give it a transition for that signal like for any other: <span class="tt">state-&gt;addThisTransition(&amp;<a class="el" href="classQGCState.html#ac14cbb3e52ba01b01cec0b20019fe056">QGCState::error</a>, target)</span>. A machine that Qt finds wrongly built stops with a critical message: one with a state that has child states and no initial state, or with a transition to a state outside the machine, such as a state that was created without a parent.</li>
+<li><b>The vehicle may be gone.</b> <span class="tt">vehicle()</span> returns <span class="tt">nullptr</span> for a machine without a vehicle and once the vehicle has been destroyed. The states that need a vehicle log a warning and emit <span class="tt">error()</span> then. Check it in your own callbacks.</li>
+<li><b>Retries.</b> A state that waits for a message of the vehicle sends its request again by itself (<span class="tt">setRequest()</span>), and the retries start over each time it is entered. <span class="tt"><a class="el" href="classRetryableRequestMessageState.html" title="Requests a MAVLink message with built-in retry logic.">RetryableRequestMessageState</a></span> retries by itself too, and after its last retry it emits <span class="tt">advance()</span> unless <span class="tt">setFailOnMaxRetries()</span> asks for <span class="tt">error()</span>; so does a request that its skip predicate skips. <span class="tt"><a class="el" href="classRetryTransition.html" title="Transition that retries an action N times before advancing to target state.">RetryTransition</a></span> counts for each entry of its source state. Each retry lets the state wait again, for which an <span class="tt"><a class="el" href="classAsyncFunctionState.html" title="Calls a function when entered and waits for an external trigger to advance.">AsyncFunctionState</a></span> runs its setup function again and a state with a request sends it again. A retry is a transition that is taken, one without a target: while the state retries, no other transition for the same signal is taken, unless it was added to the state before the retry transition.</li>
+<li><b>Time.</b> Timeouts and delays run on the scheduler of the machine that has entered the state; a state in a plain <span class="tt">QStateMachine</span> has a scheduler of its own. <span class="tt">postDelayedEvent()</span> is Qt's and uses Qt's timers.</li>
+<li><b>Progress.</b> The progress starts over with every <span class="tt">start()</span>, and a machine that had progressed reports 0 then.</li>
+<li><b>Events.</b> <span class="tt">postEvent()</span> and <span class="tt">postDelayedEvent()</span> need a running machine, which a machine is from the entry of its initial state. Anything else is not posted, and a warning says so. <span class="tt"><a class="el" href="classQGCStateMachineEvent.html" title="Custom event for QGCStateMachine delayed/scheduled events.">QGCStateMachineEvent</a></span>, a name with optional data, is the only event class of the module. States report through signals, which Qt turns into events itself, and a state that is no longer active ignores a signal that comes late. Add an event class only for something that signals cannot do.</li>
+<li><b>Nested machines.</b> A <span class="tt"><a class="el" href="classQGCStateMachine.html" title="QStateMachine that knows its vehicle, whether it is in progress, and how far it has progressed.">QGCStateMachine</a></span> can be a state of another machine, which starts it when it enters it.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+Logging</h1>
+<p>The module logs in <span class="tt">Utilities.StateMachine.QGCStateMachine</span> (the machines and the states), <span class="tt">Utilities.StateMachine.RetryableRequestMessageState</span> and <span class="tt">Utilities.StateMachine.RetryTransition</span>. <span class="tt">--logging:Utilities.StateMachine</span> enables all three.</p>
+<ul>
+<li>Shown when the category is enabled: a machine that starts, stops or finishes, every state that is entered and exited, as <span class="tt">Machine:State</span>, the steps that are skipped and the attempts of a request state. For a machine that hangs, the last <span class="tt">Entered</span> line names the state it waits in.</li>
+<li>Always in the log: warnings (<span class="tt">Timeout "Machine:State" after N ms</span>, each retry of a <span class="tt"><a class="el" href="classRetryTransition.html" title="Transition that retries an action N times before advancing to target state.">RetryTransition</a></span>, retries that are used up, a state without its vehicle, an event that was not posted) and critical messages, which are coding errors and fail a unit test (a <span class="tt">start()</span> that is refused, a machine that Qt stops, a state that nothing can end).</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+Tests</h1>
+<p>The suites are in <span class="tt">test/Utilities/StateMachine</span> and run with <span class="tt">ctest --test-dir build -L Utilities -R 'State|Transition'</span>. <span class="tt">StateMachineTest</span> is their base class, and <span class="tt">states/StateTestCommon.h</span> has the helpers and test states they share. <span class="tt">Helpers/SignalSenderShapes.cc</span> checks at compile time which senders and signals the templates that take a signal accept and reject.</p>
+<p>A test of a timeout or a delay gives its machine a <span class="tt">ManualScheduler</span> (<span class="tt">test/Utilities/Timing/Support</span>) and advances it, so that it does not wait for the time to pass:</p>
+<div class="fragment"><div class="line">ManualScheduler scheduler;</div>
+<div class="line"><a class="code hl_class" href="classQGCStateMachine.html">QGCStateMachine</a> machine(QStringLiteral(<span class="stringliteral">&quot;Test&quot;</span>), <span class="keyword">nullptr</span>, <span class="keyword">nullptr</span>, &amp;scheduler);</div>
+<div class="line"><span class="comment">// ... a state with a timeout of 200 ms is entered ...</span></div>
+<div class="line">QVERIFY(scheduler.advanceBy(std::chrono::milliseconds(200)));</div>
+<div class="line">QCOMPARE(timedOutSpy.count(), 1);</div>
+</div><!-- fragment --><p>Advance by one timeout at a time: a longer advance also runs what is scheduled meanwhile, such as the timeout of a retry. An owner that creates its machines itself has to pass its scheduler on: <span class="tt"><a class="el" href="classParameterManager.html">ParameterManager</a></span> gives the machines of a parameter write and read the scheduler that times its own timeouts, which a test replaces with <span class="tt"><a class="el" href="classParameterManager.html#aed53992367e09da1c3f8e3fc90ff9c74">ParameterManager::setScheduler()</a></span>. </p>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

@@ -139,25 +139,19 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a8d2b200859d857dc3d93e570beda1bd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">A bus ELEMENT message: the current recorder's EOS, as the pipeline forwards it, means its file is closed.  <br /></td></tr>
 <tr class="memitem:a82f720b5f32cb1210f0d9c2c88eac796" id="r_a82f720b5f32cb1210f0d9c2c88eac796"><td class="memItemLeft" align="right" valign="top"><a class="el" href="MockVideoStreamServer_8h.html#a8b2d14560b8b4c41de69fe2bd2ce6fa3">GstElement</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82f720b5f32cb1210f0d9c2c88eac796">valve</a> () const</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
-Static Public Member Functions</h2></td></tr>
-<tr class="memitem:afd6deffc927f63d6ed5fcb251e85f3be" id="r_afd6deffc927f63d6ed5fcb251e85f3be"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespaceGStreamer.html#a8828344602b56ca594afcea6f51b7792">GStreamer::GstElementPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afd6deffc927f63d6ed5fcb251e85f3be">makeFileSink</a> (const QString &amp;file, <a class="el" href="classVideoReceiver.html#a9e7c155dd24f76261f8861d9ec466035">VideoReceiver::FileFormat</a> format, const GstCaps *inputCaps)</td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
 <tr class="memitem:a2c9faf5cf69513ab932bbc461e9f8b56" id="r_a2c9faf5cf69513ab932bbc461e9f8b56"><td class="memItemLeft" align="right" valign="top">static constexpr std::chrono::seconds&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c9faf5cf69513ab932bbc461e9f8b56">kFinalizeTimeout</a> {3}</td></tr>
-<tr class="memitem:a4668ccc9db24c36fa6fa2510b105cd72" id="r_a4668ccc9db24c36fa6fa2510b105cd72"><td class="memItemLeft" align="right" valign="top">static constexpr guint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4668ccc9db24c36fa6fa2510b105cd72">kQueueMaxBytes</a> = 64 * 1024 * 1024</td></tr>
+<tr class="memitem:a4668ccc9db24c36fa6fa2510b105cd72" id="r_a4668ccc9db24c36fa6fa2510b105cd72"><td class="memItemLeft" align="right" valign="top">static constexpr guint64&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4668ccc9db24c36fa6fa2510b105cd72">kQueueMaxBytes</a> = guint64{64} * 1024 * 1024</td></tr>
 <tr class="memdesc:a4668ccc9db24c36fa6fa2510b105cd72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Backlog the recording queue holds for slow storage before the recording gives up.  <br /></td></tr>
-<tr class="memitem:aff5cbde6bb306f7e61bcab002466eae7" id="r_aff5cbde6bb306f7e61bcab002466eae7"><td class="memItemLeft" align="right" valign="top">static constexpr std::chrono::seconds&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff5cbde6bb306f7e61bcab002466eae7">kStartTimeout</a> {5}</td></tr>
 <tr class="memitem:a8d0e69099c6ecef4bce08a03d4aba0db" id="r_a8d0e69099c6ecef4bce08a03d4aba0db"><td class="memItemLeft" align="right" valign="top">static constexpr std::chrono::seconds&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d0e69099c6ecef4bce08a03d4aba0db">kHeaderSpaceMargin</a> {60}</td></tr>
-<tr class="memitem:a42b99e34fad6d58f0a1b0af43e4b2c9e" id="r_a42b99e34fad6d58f0a1b0af43e4b2c9e"><td class="memItemLeft" align="right" valign="top">static constexpr std::chrono::seconds&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a42b99e34fad6d58f0a1b0af43e4b2c9e">kHeaderEstimateDelay</a> {10}</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The recording branch behind the session's tee: queue ! valve [! parser ! muxer ! filesink]. </p>
-<p>Records the requested file from the next keyframe once the source streams, asking upstream for that keyframe, and finalizes it within kFinalizeTimeout when the request goes away or the pipeline is torn down. The file starts with the first keyframe the recorder's parser passes on, which is one that comes with its parameter sets; the recording fails when none does within kStartTimeout of the stream's first keyframe. A request for another file while one records ends that one before the stream's next keyframe, asked for upstream too, which starts the other: no frame between them is lost. MP4/MOV are muxed so a crash leaves the file playable up to the last header update. The branch asks the listener for another file before the header space they reserve runs out, and when the stream's caps change (a new resolution or profile), where the running file ends and the other begins. A failing recorder (disk full, storage too slow to keep up) ends the recording, not the stream: its queue holds kQueueMaxBytes of backlog and then stops taking frames rather than holding up the tee and with it the display. A finalized file is synced to the disk before it is reported closed.</p>
+<p>Records the requested file from the next keyframe once the source streams, asking upstream for that keyframe, and finalizes it within kFinalizeTimeout when the request goes away or the pipeline is torn down. The file starts with the first keyframe the recorder's parser passes on, which is one that comes with its parameter sets; the recording fails when none does within its start timeout of the stream's first keyframe. A request for another file while one records ends that one before the stream's next keyframe, asked for upstream too, which starts the other: no frame between them is lost. MP4/MOV are muxed so a crash leaves the file playable up to the last header update. The branch asks the listener for another file before the header space they reserve runs out, and when the stream's caps change (a new resolution or profile), where the running file ends and the other begins. A failing recorder (disk full, storage too slow to keep up) ends the recording, not the stream: its queue holds kQueueMaxBytes of backlog and then stops taking frames rather than holding up the tee and with it the display. A finalized file is synced to the disk before it is reported closed. A recording that is stopped ends behind the frames its queue still holds, which it has kFinalizeTimeout more to take. A request whose container can't hold the stream's codec (MP4 takes neither MJPEG, VP8 nor MPEG-2) isn't started: the branch asks the listener for a file in the container that does (<a class="el" href="namespaceGStreamer_1_1RecordingSink.html#aafd2727bd1319856303f7fee34459c2a">GStreamer::RecordingSink::containerFor()</a>), and the recording fails, naming the codec, when none does. The start timeout, and how soon a muxer's estimate of its header space counts, are <a class="el" href="structGstReceiverTimings.html">GstReceiverTimings</a>'s. The bin behind the valve is <a class="el" href="namespaceGStreamer_1_1RecordingSink.html#a3aac4301e88fdbbff3d92868fe3d7f11">GStreamer::RecordingSink::create()</a>'s.</p>
 <p>Threading: the receiver's worker, except the probes and the queue's signal handler (streaming threads), which hand their work to the worker through <a class="el" href="structBranchContext.html#afc4c2683821fefab43f1522a6b646a80" title="Runs a task on the worker thread unless the session is gone by then.">BranchContext::post()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8h_source.html#l00032">32</a> of file <a class="el" href="RecordingBranch_8h_source.html">RecordingBranch.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RecordingBranch_8h_source.html#l00038">38</a> of file <a class="el" href="RecordingBranch_8h_source.html">RecordingBranch.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a6292e62e8f4a1fc2c20ecc5bb418fba0" name="a6292e62e8f4a1fc2c20ecc5bb418fba0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6292e62e8f4a1fc2c20ecc5bb418fba0">&#9670;&#160;</a></span>RecordingBranch() <span class="overload">[1/2]</span></h2>
@@ -178,9 +172,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00284">284</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00083">83</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="RecordingBranch_8h_source.html#l00064">kFinalizeTimeout</a>.</p>
+<p class="reference">References <a class="el" href="RecordingBranch_8h_source.html#l00073">kFinalizeTimeout</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="#aae51a233c304cf1f94e46a045435a87d">operator=()</a>, and <a class="el" href="#ad5ab54ae63459c6c7dca00cfa797f2a4">RecordingBranch()</a>.</p>
 
@@ -201,9 +195,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00303">303</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00102">102</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="RecordingBranch_8cc_source.html#l00327">reset()</a>.</p>
+<p class="reference">References <a class="el" href="RecordingBranch_8cc_source.html#l00126">reset()</a>.</p>
 
 </div>
 </div>
@@ -230,7 +224,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="RecordingBranch_8cc_source.html#l00284">RecordingBranch()</a>.</p>
+<p class="reference">References <a class="el" href="RecordingBranch_8cc_source.html#l00083">RecordingBranch()</a>.</p>
 
 </div>
 </div>
@@ -251,9 +245,9 @@ Static Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Before a teardown: drains an open file through EOS. True while its finalization is outstanding, which the caller waits for by handling the bus until <a class="el" href="#a49e428f6a72e6935c21bac4b3c0475fb" title="Closes a file whose finalization is still outstanding by flushing the recorder, and reports it.">completeTeardown()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00582">582</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00430">430</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GstScoped_8h_source.html#l00084">GStreamer::adoptPad()</a>, <a class="el" href="RecordingBranch_8h_source.html#l00103">finalizing()</a>, and <a class="el" href="GStreamerHelpers_8cc_source.html#l00111">GStreamer::sendEventAsync()</a>.</p>
+<p class="reference">References <a class="el" href="GstScoped_8h_source.html#l00084">GStreamer::adoptPad()</a>, <a class="el" href="RecordingBranch_8h_source.html#l00101">finalizing()</a>, and <a class="el" href="GStreamerHelpers_8cc_source.html#l00111">GStreamer::sendEventAsync()</a>.</p>
 
 </div>
 </div>
@@ -282,9 +276,9 @@ Static Public Attributes</h2></td></tr>
 
 <p>Adds the branch's queue and closed valve behind the tee. </p>
 
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00308">308</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00107">107</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="RecordingBranch_8h_source.html#l00066">kQueueMaxBytes</a>, and <a class="el" href="BranchContext_8h_source.html#l00020">GStreamer::Recording</a>.</p>
+<p class="reference">References <a class="el" href="RecordingBranch_8h_source.html#l00075">kQueueMaxBytes</a>, and <a class="el" href="BranchContext_8h_source.html#l00021">GStreamer::Recording</a>.</p>
 
 </div>
 </div>
@@ -305,7 +299,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>Closes a file whose finalization is still outstanding by flushing the recorder, and reports it. </p>
 
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00606">606</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00455">455</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="GstScoped_8h_source.html#l00084">GStreamer::adoptPad()</a>.</p>
 
@@ -334,50 +328,9 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8h_source.html#l00103">103</a> of file <a class="el" href="RecordingBranch_8h_source.html">RecordingBranch.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RecordingBranch_8h_source.html#l00101">101</a> of file <a class="el" href="RecordingBranch_8h_source.html">RecordingBranch.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="RecordingBranch_8cc_source.html#l00582">beginTeardown()</a>.</p>
-
-</div>
-</div>
-<a id="afd6deffc927f63d6ed5fcb251e85f3be" name="afd6deffc927f63d6ed5fcb251e85f3be"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afd6deffc927f63d6ed5fcb251e85f3be">&#9670;&#160;</a></span>makeFileSink()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="namespaceGStreamer.html#a8828344602b56ca594afcea6f51b7792">GStreamer::GstElementPtr</a> RecordingBranch::makeFileSink </td>
-          <td>(</td>
-          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>file</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classVideoReceiver.html#a9e7c155dd24f76261f8861d9ec466035">VideoReceiver::FileFormat</a></td>          <td class="paramname"><span class="paramname"><em>format</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const GstCaps *</td>          <td class="paramname"><span class="paramname"><em>inputCaps</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>The sink bin a recording links to the valve: an optional parser for <code class="param">inputCaps</code>, the muxer for <code class="param">format</code> and a filesink writing <code class="param">file</code>. Returns an owned, non-floating ref, or null on failure. </p>
-
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00180">180</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
-
-<p class="reference">References <a class="el" href="GStreamerHelpers_8cc_source.html#l00077">GStreamer::addToBin()</a>, <a class="el" href="GstScoped_8h_source.html#l00171">GStreamer::adoptFloating()</a>, <a class="el" href="GstScoped_8h_source.html#l00084">GStreamer::adoptPad()</a>, <a class="el" href="GStreamerHelpers_8cc_source.html#l00094">GStreamer::glibFileName()</a>, <a class="el" href="GstScoped_8h_source.html#l00178">GStreamer::makeElement()</a>, <a class="el" href="BranchContext_8h_source.html#l00030">GStreamer::markBranch()</a>, <a class="el" href="VideoReceiver_8h_source.html#l00057">VideoReceiver::Mkv</a>, <a class="el" href="VideoReceiver_8h_source.html#l00058">VideoReceiver::Mov</a>, <a class="el" href="VideoReceiver_8h_source.html#l00059">VideoReceiver::Mp4</a>, <a class="el" href="BranchContext_8h_source.html#l00020">GStreamer::Recording</a>, and <a class="el" href="VideoReceiver_8cc_source.html#l00022">VideoReceiver::recordingComment()</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="GStreamerSelfTestMedia_8cc_source.html#l00158">GStreamer::SelfTest::recordSample()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="RecordingBranch_8cc_source.html#l00430">beginTeardown()</a>.</p>
 
 </div>
 </div>
@@ -398,7 +351,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>A bus ELEMENT message: the current recorder's EOS, as the pipeline forwards it, means its file is closed. </p>
 
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00646">646</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00495">495</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="GstScoped_8h_source.html#l00114">GStreamer::adoptMessage()</a>.</p>
 
@@ -434,7 +387,7 @@ Static Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>A bus ERROR from the recording branch (<a class="el" href="namespaceGStreamer.html#a5db5123bfa6c1b8fd58d0ce5cc1d37bdac5564d2e8b8e0ae08bf4363f2b947166">GStreamer::PipelineBranch::Recording</a>): the current recorder's fails the recording, with <code class="param">text</code> unless the error is a full disk, which is named instead. </p>
 
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00626">626</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00475">475</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
 
 </div>
 </div>
@@ -455,7 +408,7 @@ Static Public Attributes</h2></td></tr>
 
 <p>The first frame reached the tee, so the input caps are known: a waiting request starts. </p>
 
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00349">349</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00149">149</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
 
 </div>
 </div>
@@ -482,7 +435,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="RecordingBranch_8cc_source.html#l00284">RecordingBranch()</a>.</p>
+<p class="reference">References <a class="el" href="RecordingBranch_8cc_source.html#l00083">RecordingBranch()</a>.</p>
 
 </div>
 </div>
@@ -503,11 +456,11 @@ Static Public Attributes</h2></td></tr>
 
 <p>Drops the recording, if any, without reports; the pipeline must be in NULL. </p>
 
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00327">327</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00126">126</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="GStreamerHelpers_8cc_source.html#l00056">GStreamer::flushAndDisposeChild()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="RecordingBranch_8cc_source.html#l00303">~RecordingBranch()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="RecordingBranch_8cc_source.html#l00102">~RecordingBranch()</a>.</p>
 
 </div>
 </div>
@@ -527,7 +480,7 @@ Static Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Records <code class="param">request</code> from now on, finishing a different one first, at the next keyframe if it has frames; nullopt stops recording. </p>
 
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00343">343</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RecordingBranch_8cc_source.html#l00143">143</a> of file <a class="el" href="RecordingBranch_8cc_source.html">RecordingBranch.cc</a>.</p>
 
 </div>
 </div>
@@ -554,7 +507,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8h_source.html#l00114">114</a> of file <a class="el" href="RecordingBranch_8h_source.html">RecordingBranch.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RecordingBranch_8h_source.html#l00112">112</a> of file <a class="el" href="RecordingBranch_8h_source.html">RecordingBranch.h</a>.</p>
 
 </div>
 </div>
@@ -578,36 +531,11 @@ Static Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>How long a recording may take to finalize, its last sync to the disk included, before it is closed anyway; covers slow storage. </p>
+<p>How long a recording may take to finalize, its last sync to the disk included, before it is closed anyway; covers slow storage. A stopped recording first has as long to take the frames its queue still holds. </p>
 
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8h_source.html#l00064">64</a> of file <a class="el" href="RecordingBranch_8h_source.html">RecordingBranch.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RecordingBranch_8h_source.html#l00073">73</a> of file <a class="el" href="RecordingBranch_8h_source.html">RecordingBranch.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="RecordingBranch_8cc_source.html#l00284">RecordingBranch()</a>, and <a class="el" href="PipelineSession_8cc_source.html#l00300">PipelineSession::shutdown()</a>.</p>
-
-</div>
-</div>
-<a id="a42b99e34fad6d58f0a1b0af43e4b2c9e" name="a42b99e34fad6d58f0a1b0af43e4b2c9e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a42b99e34fad6d58f0a1b0af43e4b2c9e">&#9670;&#160;</a></span>kHeaderEstimateDelay</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::chrono::seconds RecordingBranch::kHeaderEstimateDelay {10}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>How long a file records before its muxer's estimate of that room counts: until the muxer's second header update the estimate comes from the file's first frame alone. </p>
-
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8h_source.html#l00075">75</a> of file <a class="el" href="RecordingBranch_8h_source.html">RecordingBranch.h</a>.</p>
+<p class="reference">Referenced by <a class="el" href="RecordingBranch_8cc_source.html#l00083">RecordingBranch()</a>, and <a class="el" href="PipelineSession_8cc_source.html#l00298">PipelineSession::shutdown()</a>.</p>
 
 </div>
 </div>
@@ -632,7 +560,7 @@ Static Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The recording time an MP4 or MOV file's header must have room for; with less left, the recording asks for another file. Covers the wait for the keyframe the next file starts with. </p>
 
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8h_source.html#l00072">72</a> of file <a class="el" href="RecordingBranch_8h_source.html">RecordingBranch.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RecordingBranch_8h_source.html#l00078">78</a> of file <a class="el" href="RecordingBranch_8h_source.html">RecordingBranch.h</a>.</p>
 
 </div>
 </div>
@@ -646,7 +574,7 @@ Static Public Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">guint64 RecordingBranch::kQueueMaxBytes = 64 * 1024 * 1024</td>
+          <td class="memname">guint64 RecordingBranch::kQueueMaxBytes = guint64{64} * 1024 * 1024</td>
         </tr>
       </table>
   </td>
@@ -658,34 +586,9 @@ Static Public Attributes</h2></td></tr>
 
 <p>Backlog the recording queue holds for slow storage before the recording gives up. </p>
 
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8h_source.html#l00066">66</a> of file <a class="el" href="RecordingBranch_8h_source.html">RecordingBranch.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="RecordingBranch_8h_source.html#l00075">75</a> of file <a class="el" href="RecordingBranch_8h_source.html">RecordingBranch.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="RecordingBranch_8cc_source.html#l00308">build()</a>.</p>
-
-</div>
-</div>
-<a id="aff5cbde6bb306f7e61bcab002466eae7" name="aff5cbde6bb306f7e61bcab002466eae7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aff5cbde6bb306f7e61bcab002466eae7">&#9670;&#160;</a></span>kStartTimeout</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::chrono::seconds RecordingBranch::kStartTimeout {5}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>How long a recording whose recorder gets the stream's keyframes waits for the first one it can write: one that comes with its parameter sets. The recording fails after that. </p>
-
-<p class="definition">Definition at line <a class="el" href="RecordingBranch_8h_source.html#l00069">69</a> of file <a class="el" href="RecordingBranch_8h_source.html">RecordingBranch.h</a>.</p>
+<p class="reference">Referenced by <a class="el" href="RecordingBranch_8cc_source.html#l00107">build()</a>.</p>
 
 </div>
 </div>

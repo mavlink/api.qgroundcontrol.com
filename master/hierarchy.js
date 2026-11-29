@@ -1,7 +1,6 @@
 var hierarchy =
 [
     [ "_GstQgcQVideoSink", "struct__GstQgcQVideoSink.html", null ],
-    [ "_GstQgcVideoSinkBin", "struct__GstQgcVideoSinkBin.html", null ],
     [ "UBX::Ack", "structUBX_1_1Ack.html", null ],
     [ "UBX::Acknowledgement", "structUBX_1_1Acknowledgement.html", null ],
     [ "VehicleReadiness::ActionFlightModes", "structVehicleReadiness_1_1ActionFlightModes.html", null ],
@@ -30,9 +29,10 @@ var hierarchy =
     [ "Joystick::AxisCalibration_t", "structJoystick_1_1AxisCalibration__t.html", null ],
     [ "SurfaceAnalysis::BadHeights", "structSurfaceAnalysis_1_1BadHeights.html", null ],
     [ "Unicore::Plan::BaseStation", "structUnicore_1_1Plan_1_1BaseStation.html", null ],
-    [ "GstQgc::BinChain", "classGstQgc_1_1BinChain.html", null ],
+    [ "FFmpegPointers::BitstreamFilterDeleter", "structFFmpegPointers_1_1BitstreamFilterDeleter.html", null ],
     [ "SBF::BlockHeader", "structSBF_1_1BlockHeader.html", null ],
     [ "BranchContext", "structBranchContext.html", null ],
+    [ "FFmpegPointers::BufferDeleter", "structFFmpegPointers_1_1BufferDeleter.html", null ],
     [ "OsmParserThread::BuildingType_t", "structOsmParserThread_1_1BuildingType__t.html", null ],
     [ "GStreamer::Environment::BundledRuntime", "structGStreamer_1_1Environment_1_1BundledRuntime.html", null ],
     [ "GStreamer::Environment::BundleLayout", "structGStreamer_1_1Environment_1_1BundleLayout.html", null ],
@@ -53,6 +53,8 @@ var hierarchy =
     [ "RemoteControlCalibrationController::ChannelInfo", "structRemoteControlCalibrationController_1_1ChannelInfo.html", null ],
     [ "UBX::CheckedValsetBatch&lt; Capacity &gt;", "structUBX_1_1CheckedValsetBatch.html", null ],
     [ "PX4FlightModeConfig::Choice", "structPX4FlightModeConfig_1_1Choice.html", null ],
+    [ "FFmpegPointers::CodecContextDeleter", "structFFmpegPointers_1_1CodecContextDeleter.html", null ],
+    [ "FFmpegPointers::CodecParametersDeleter", "structFFmpegPointers_1_1CodecParametersDeleter.html", null ],
     [ "Femto::Plan::Command", "structFemto_1_1Plan_1_1Command.html", null ],
     [ "GPSCommandSequence::Command", "structGPSCommandSequence_1_1Command.html", null ],
     [ "Unicore::Plan::Command", "structUnicore_1_1Plan_1_1Command.html", null ],
@@ -72,8 +74,8 @@ var hierarchy =
     [ "GPSDecodedSatellites::Constellation", "structGPSDecodedSatellites_1_1Constellation.html", null ],
     [ "UVCCameraController::Controls", "structUVCCameraController_1_1Controls.html", null ],
     [ "TransectStyleComplexItem::CoordInfo_t", "structTransectStyleComplexItem_1_1CoordInfo__t.html", null ],
+    [ "FFmpegStreamSession::Counters", "structFFmpegStreamSession_1_1Counters.html", null ],
     [ "VideoStreamStatsMeter::Counters", "structVideoStreamStatsMeter_1_1Counters.html", null ],
-    [ "CpuVideoFramePool", "classCpuVideoFramePool.html", null ],
     [ "QSerialPortInfo::Data", "structQSerialPortInfo_1_1Data.html", null ],
     [ "DatabaseResult", "structDatabaseResult.html", null ],
     [ "ulog_cpp::DataHandlerInterface", null, [
@@ -82,6 +84,7 @@ var hierarchy =
     ] ],
     [ "DataRateTracker", "classDataRateTracker.html", null ],
     [ "GStreamer::SelfTest::DecodeResult", "structGStreamer_1_1SelfTest_1_1DecodeResult.html", null ],
+    [ "FFmpegStreamSession::DecoderInfo", "structFFmpegStreamSession_1_1DecoderInfo.html", null ],
     [ "GStreamer::DecoderInfo", "structGStreamer_1_1DecoderInfo.html", null ],
     [ "GStreamer::DecoderRankApplier", "classGStreamer_1_1DecoderRankApplier.html", null ],
     [ "DecodingBranch", "classDecodingBranch.html", null ],
@@ -95,12 +98,15 @@ var hierarchy =
     [ "VideoBackend::EnvPrepResult", "structVideoBackend_1_1EnvPrepResult.html", null ],
     [ "UBX::EpochAssembler::Epoch", "structUBX_1_1EpochAssembler_1_1Epoch.html", null ],
     [ "UBX::EpochAssembler", "classUBX_1_1EpochAssembler.html", null ],
-    [ "ErrorRecoveryBuilder", "classErrorRecoveryBuilder.html", null ],
     [ "VideoScreenshot::Exif", "structVideoScreenshot_1_1Exif.html", null ],
     [ "ExponentialBackoff", "classExponentialBackoff.html", null ],
+    [ "FFmpegStreamSession::Failure", "structFFmpegStreamSession_1_1Failure.html", null ],
     [ "PipelineSession::Failure", "structPipelineSession_1_1Failure.html", null ],
     [ "StreamSupervisor::FailureOutcome", "structStreamSupervisor_1_1FailureOutcome.html", null ],
     [ "NTRIPSourceTableController::FetchAttempt", "structNTRIPSourceTableController_1_1FetchAttempt.html", null ],
+    [ "VideoStreamUri::FFmpegSource", "structVideoStreamUri_1_1FFmpegSource.html", null ],
+    [ "FFmpegStreamRecorder", "classFFmpegStreamRecorder.html", null ],
+    [ "FFmpegStreamSession", "classFFmpegStreamSession.html", null ],
     [ "Wire::Field&lt; Member, Offset &gt;", "structWire_1_1Field.html", null ],
     [ "Quectel::Plan::Fields", "classQuectel_1_1Plan_1_1Fields.html", null ],
     [ "QuectelCodec::Fields", "classQuectelCodec_1_1Fields.html", null ],
@@ -112,9 +118,10 @@ var hierarchy =
     [ "NMEA::Frame", "structNMEA_1_1Frame.html", null ],
     [ "UBX::Frame", "structUBX_1_1Frame.html", null ],
     [ "UBX::FrameDecoder", "classUBX_1_1FrameDecoder.html", null ],
+    [ "FFmpegPointers::FrameDeleter", "structFFmpegPointers_1_1FrameDeleter.html", null ],
     [ "GstQgc::FrameDelivery", "classGstQgc_1_1FrameDelivery.html", null ],
     [ "FrameGeometry", "structFrameGeometry.html", null ],
-    [ "CpuVideoFramePool::FrameMapping", "classCpuVideoFramePool_1_1FrameMapping.html", null ],
+    [ "GstHw::FrameMapping", "classGstHw_1_1FrameMapping.html", null ],
     [ "GPSStreamDemux::Framer", "classGPSStreamDemux_1_1Framer.html", null ],
     [ "NMEA::Framer", "classNMEA_1_1Framer.html", null ],
     [ "PX4SerialPortConfig::Function", "structPX4SerialPortConfig_1_1Function.html", null ],
@@ -207,13 +214,12 @@ var hierarchy =
     [ "GStreamer::GstCapsDeleter", "structGStreamer_1_1GstCapsDeleter.html", null ],
     [ "GStreamer::GstContextDeleter", "structGStreamer_1_1GstContextDeleter.html", null ],
     [ "GStreamer::GstEventDeleter", "structGStreamer_1_1GstEventDeleter.html", null ],
-    [ "GstHw::GstHwImportCache&lt; Key, Resource, Capacity &gt;", "classGstHw_1_1GstHwImportCache.html", null ],
-    [ "GstHwMapTail", "structGstHwMapTail.html", null ],
     [ "GStreamer::GstMessageDeleter", "structGStreamer_1_1GstMessageDeleter.html", null ],
     [ "GStreamer::GstObjectDeleter", "structGStreamer_1_1GstObjectDeleter.html", null ],
     [ "GStreamer::GstQueryDeleter", "structGStreamer_1_1GstQueryDeleter.html", null ],
     [ "GstReceiverRequest", "structGstReceiverRequest.html", null ],
     [ "GstReceiverStatus", "structGstReceiverStatus.html", null ],
+    [ "GstReceiverTimings", "structGstReceiverTimings.html", null ],
     [ "GstRecordingRequest", "structGstRecordingRequest.html", null ],
     [ "GStreamer::GstStructureDeleter", "structGStreamer_1_1GstStructureDeleter.html", null ],
     [ "NMEA::GSV", "structNMEA_1_1GSV.html", null ],
@@ -224,8 +230,6 @@ var hierarchy =
     [ "osmium::handler::Handler", null, [
       [ "OsmBuildingHandler", "classOsmBuildingHandler.html", null ]
     ] ],
-    [ "StateHistoryRecorder::HistoryEntry", "structStateHistoryRecorder_1_1HistoryEntry.html", null ],
-    [ "GstHw::GstHwImportCache&lt; Key, Resource, Capacity &gt;::Hit", "structGstHw_1_1GstHwImportCache_1_1Hit.html", null ],
     [ "SurfaceAnalysis::Hole", "structSurfaceAnalysis_1_1Hole.html", null ],
     [ "HwResolvedPathCache", "structHwResolvedPathCache.html", null ],
     [ "HwVideoBufferContext", "structHwVideoBufferContext.html", null ],
@@ -234,6 +238,8 @@ var hierarchy =
     [ "EventHandler::Impl", "structEventHandler_1_1Impl.html", null ],
     [ "VideoBackend::InitParams", "structVideoBackend_1_1InitParams.html", null ],
     [ "SurfaceAnalysis::InPatchStep", "structSurfaceAnalysis_1_1InPatchStep.html", null ],
+    [ "FFmpegPointers::InputDeleter", "structFFmpegPointers_1_1InputDeleter.html", null ],
+    [ "FFmpegPointers::IoContextDeleter", "structFFmpegPointers_1_1IoContextDeleter.html", null ],
     [ "GPSIntegrityReport::Jamming", "structGPSIntegrityReport_1_1Jamming.html", null ],
     [ "AndroidSerial::JavaBinding&lt; Id &gt;", "structAndroidSerial_1_1JavaBinding.html", null ],
     [ "AndroidSerial::JavaBinding&lt; jfieldID &gt;", "structAndroidSerial_1_1JavaBinding.html", [
@@ -267,6 +273,7 @@ var hierarchy =
     [ "AndroidSerial::JniPortInfoFields", "structAndroidSerial_1_1JniPortInfoFields.html", null ],
     [ "QGCCorePlugin::JoystickAction", "structQGCCorePlugin_1_1JoystickAction.html", null ],
     [ "SDLJoystick::JoystickLock", "classSDLJoystick_1_1JoystickLock.html", null ],
+    [ "KeyframeIntervalMeter", "classKeyframeIntervalMeter.html", null ],
     [ "JsonParsing::KeyValidateInfo", "structJsonParsing_1_1KeyValidateInfo.html", null ],
     [ "KMLSchemaValidator", "classKMLSchemaValidator.html", null ],
     [ "Wire::Layout&lt; T &gt;", "structWire_1_1Layout.html", null ],
@@ -301,16 +308,20 @@ var hierarchy =
         [ "GstReceiverWorker", "classGstReceiverWorker.html", null ]
       ] ]
     ] ],
+    [ "FFmpegStreamRecorder::Listener", "classFFmpegStreamRecorder_1_1Listener.html", [
+      [ "FFmpegVideoReceiver", "classFFmpegVideoReceiver.html", null ]
+    ] ],
+    [ "FFmpegStreamSession::Listener", "classFFmpegStreamSession_1_1Listener.html", [
+      [ "FFmpegVideoReceiver", "classFFmpegVideoReceiver.html", null ]
+    ] ],
     [ "RecordingBranch::Listener", "classRecordingBranch_1_1Listener.html", [
       [ "PipelineSession::Listener", "classPipelineSession_1_1Listener.html", null ]
     ] ],
     [ "LogEntry", "structLogEntry.html", null ],
-    [ "StateMachineLogger::LogEntry", "structStateMachineLogger_1_1LogEntry.html", null ],
     [ "MockLinkFTP::LogFile", "structMockLinkFTP_1_1LogFile.html", null ],
     [ "LoggingCategoryTreeNode", "structLoggingCategoryTreeNode.html", null ],
     [ "LogParseResult", "structLogParseResult.html", null ],
     [ "LogViewerParamMetaData", "classLogViewerParamMetaData.html", null ],
-    [ "GstHw::MapDiagnostics", "structGstHw_1_1MapDiagnostics.html", null ],
     [ "MappedFrame", "structMappedFrame.html", null ],
     [ "MapProvider", "classMapProvider.html", [
       [ "BingMapProvider", "classBingMapProvider.html", [
@@ -328,6 +339,7 @@ var hierarchy =
       ] ],
       [ "ElevationProvider", "classElevationProvider.html", [
         [ "CopernicusElevationProvider", "classCopernicusElevationProvider.html", null ],
+        [ "QGCTerrainElevationProvider", "classQGCTerrainElevationProvider.html", null ],
         [ "TerrariumElevationProvider", "classTerrariumElevationProvider.html", null ]
       ] ],
       [ "EniroMapProvider", "classEniroMapProvider.html", null ],
@@ -432,11 +444,14 @@ var hierarchy =
     [ "NTRIPRTCMFilterConfig", "structNTRIPRTCMFilterConfig.html", null ],
     [ "OnboardLogDownloadData", "structOnboardLogDownloadData.html", null ],
     [ "SerialAutoConnect::Options", "structSerialAutoConnect_1_1Options.html", null ],
+    [ "FFmpegPointers::OutputDeleter", "structFFmpegPointers_1_1OutputDeleter.html", null ],
     [ "Mixer::Mixers::OutputFunction", "structMixer_1_1Mixers_1_1OutputFunction.html", null ],
+    [ "FFmpegPointers::PacketDeleter", "structFFmpegPointers_1_1PacketDeleter.html", null ],
     [ "RTCMMAVLinkPacket::PackResult", "structRTCMMAVLinkPacket_1_1PackResult.html", null ],
     [ "GStreamer::PadProbe", "classGStreamer_1_1PadProbe.html", null ],
     [ "Parameter", "structParameter.html", null ],
     [ "PX4SerialPortConfig::ParamWrite", "structPX4SerialPortConfig_1_1ParamWrite.html", null ],
+    [ "FFmpegPointers::ParserDeleter", "structFFmpegPointers_1_1ParserDeleter.html", null ],
     [ "SurfaceModel::Patch", "structSurfaceModel_1_1Patch.html", null ],
     [ "PatchSampler", "classPatchSampler.html", null ],
     [ "GstQgc::PathSession", "classGstQgc_1_1PathSession.html", null ],
@@ -446,7 +461,6 @@ var hierarchy =
     [ "PipelineDotDumper", "classPipelineDotDumper.html", null ],
     [ "PipelineStatsProbe", "classPipelineStatsProbe.html", null ],
     [ "MockLinkGimbal::PitchYawCommand", "structMockLinkGimbal_1_1PitchYawCommand.html", null ],
-    [ "CpuVideoFramePool::PlaneLayout", "structCpuVideoFramePool_1_1PlaneLayout.html", null ],
     [ "PX4SerialPortConfig::Port", "structPX4SerialPortConfig_1_1Port.html", null ],
     [ "SerialPortManager::Port", "structSerialPortManager_1_1Port.html", null ],
     [ "AndroidSerial::PortListener", "classAndroidSerial_1_1PortListener.html", null ],
@@ -464,8 +478,7 @@ var hierarchy =
               [ "EscStatusFactGroupListModel", "classEscStatusFactGroupListModel.html", null ]
             ] ]
           ] ]
-        ] ],
-        [ "QmlObjectTreeModel", "classQmlObjectTreeModel.html", null ]
+        ] ]
       ] ]
     ] ],
     [ "QAbstractListModel", null, [
@@ -481,10 +494,7 @@ var hierarchy =
       [ "ParameterTableModel", "classParameterTableModel.html", null ]
     ] ],
     [ "QAbstractTransition", null, [
-      [ "QGCAbstractTransition", "classQGCAbstractTransition.html", [
-        [ "MachineEventTransition", "classMachineEventTransition.html", null ],
-        [ "NamedEventTransition", "classNamedEventTransition.html", null ]
-      ] ]
+      [ "MachineEventTransition", "classMachineEventTransition.html", null ]
     ] ],
     [ "QAmbientTemperatureFilter", null, [
       [ "QGCSensors::QGCAmbientTemperatureFilter", "classQGCSensors_1_1QGCAmbientTemperatureFilter.html", null ]
@@ -499,9 +509,6 @@ var hierarchy =
     ] ],
     [ "QEvent", null, [
       [ "QGCStateMachineEvent", "classQGCStateMachineEvent.html", null ]
-    ] ],
-    [ "QEventTransition", null, [
-      [ "QGCEventTransition", "classQGCEventTransition.html", null ]
     ] ],
     [ "QFinalState", null, [
       [ "QGCFinalState", "classQGCFinalState.html", null ]
@@ -534,9 +541,6 @@ var hierarchy =
     ] ],
     [ "QGuiApplication", null, [
       [ "QGCApplication", "classQGCApplication.html", null ]
-    ] ],
-    [ "QHistoryState", null, [
-      [ "QGCHistoryState", "classQGCHistoryState.html", null ]
     ] ],
     [ "QHwVideoBuffer", null, [
       [ "GstHwVideoBuffer", "classGstHwVideoBuffer.html", null ]
@@ -852,6 +856,7 @@ var hierarchy =
         [ "QGCRenameTileSetTask", "classQGCRenameTileSetTask.html", null ],
         [ "QGCResetTask", "classQGCResetTask.html", null ],
         [ "QGCSaveTileTask", "classQGCSaveTileTask.html", null ],
+        [ "QGCUpdateDataVersionTask", "classQGCUpdateDataVersionTask.html", null ],
         [ "QGCUpdateTileDownloadStateTask", "classQGCUpdateTileDownloadStateTask.html", null ]
       ] ],
       [ "QGCNetworkAvailabilityMonitor", "classQGCNetworkAvailabilityMonitor.html", null ],
@@ -917,9 +922,6 @@ var hierarchy =
       [ "SignalHandler", "classSignalHandler.html", null ],
       [ "SigningController", "classSigningController.html", null ],
       [ "StandardModes", "classStandardModes.html", null ],
-      [ "StateHistoryRecorder", "classStateHistoryRecorder.html", null ],
-      [ "StateMachineLogger", "classStateMachineLogger.html", null ],
-      [ "StateMachineProfiler", "classStateMachineProfiler.html", null ],
       [ "StatusTextHandler", "classStatusTextHandler.html", null ],
       [ "StreamSupervisor", "classStreamSupervisor.html", null ],
       [ "SubtitleTrack", "classSubtitleTrack.html", null ],
@@ -930,6 +932,7 @@ var hierarchy =
       [ "TerrainAreaQuery", "classTerrainAreaQuery.html", null ],
       [ "TerrainAtCoordinateBatchManager", "classTerrainAtCoordinateBatchManager.html", null ],
       [ "TerrainAtCoordinateQuery", "classTerrainAtCoordinateQuery.html", null ],
+      [ "TerrainDataMonitor", "classTerrainDataMonitor.html", null ],
       [ "TerrainPathQuery", "classTerrainPathQuery.html", null ],
       [ "TerrainPolyPathQuery", "classTerrainPolyPathQuery.html", null ],
       [ "TerrainProtocolHandler", "classTerrainProtocolHandler.html", null ],
@@ -947,7 +950,6 @@ var hierarchy =
       [ "TrajectoryPoints", "classTrajectoryPoints.html", null ],
       [ "TransformPositionController", "classTransformPositionController.html", null ],
       [ "UDPWorker", "classUDPWorker.html", null ],
-      [ "UVCStreamMonitor", "classUVCStreamMonitor.html", null ],
       [ "UdpForwarder", "classUdpForwarder.html", null ],
       [ "VehicleComponent", "classVehicleComponent.html", [
         [ "APMAdvancedTuningCopterComponent", "classAPMAdvancedTuningCopterComponent.html", null ],
@@ -1000,10 +1002,15 @@ var hierarchy =
       ] ],
       [ "VehicleSigningController", "classVehicleSigningController.html", null ],
       [ "VehicleSupports", "classVehicleSupports.html", null ],
+      [ "VehicleVideoStreams", "classVehicleVideoStreams.html", null ],
+      [ "VideoBackendInit", "classVideoBackendInit.html", null ],
       [ "VideoManager", "classVideoManager.html", null ],
       [ "VideoReceiver", "classVideoReceiver.html", [
         [ "GstVideoReceiver", "classGstVideoReceiver.html", null ],
-        [ "QtMultimediaVideoReceiver", "classQtMultimediaVideoReceiver.html", null ],
+        [ "SessionVideoReceiver", "classSessionVideoReceiver.html", [
+          [ "FFmpegVideoReceiver", "classFFmpegVideoReceiver.html", null ],
+          [ "QtMultimediaVideoReceiver", "classQtMultimediaVideoReceiver.html", null ]
+        ] ],
         [ "UVCCameraController", "classUVCCameraController.html", null ]
       ] ],
       [ "VideoRecordingList", "classVideoRecordingList.html", null ],
@@ -1078,45 +1085,25 @@ var hierarchy =
       [ "QGCSerialPortInfo", "classQGCSerialPortInfo.html", null ]
     ] ],
     [ "QSignalTransition", null, [
-      [ "QGCSignalTransition", "classQGCSignalTransition.html", [
-        [ "GuardedTransition", "classGuardedTransition.html", null ],
-        [ "InternalTransition", "classInternalTransition.html", null ],
-        [ "RetryTransition", "classRetryTransition.html", null ],
-        [ "SignalDataTransition< Args >", "classSignalDataTransition.html", null ],
-        [ "TimeoutTransition", "classTimeoutTransition.html", null ]
-      ] ]
+      [ "GuardedTransition", "classGuardedTransition.html", null ],
+      [ "RetryTransition", "classRetryTransition.html", null ]
     ] ],
     [ "QSortFilterProxyModel", null, [
       [ "NTRIPSourceTableSortModel", "classNTRIPSourceTableSortModel.html", null ]
     ] ],
     [ "QState", null, [
-      [ "QGCAbstractState", "classQGCAbstractState.html", [
-        [ "QGCState", "classQGCState.html", [
-          [ "CircuitBreakerState", "classCircuitBreakerState.html", null ],
-          [ "ConditionalState", "classConditionalState.html", null ],
-          [ "DelayState", "classDelayState.html", null ],
-          [ "ErrorRecoveryState", "classErrorRecoveryState.html", null ],
-          [ "FallbackChainState", "classFallbackChainState.html", null ],
-          [ "FunctionState", "classFunctionState.html", null ],
-          [ "LoopState< T >", "classLoopState.html", null ],
-          [ "ParallelState", "classParallelState.html", null ],
-          [ "ProgressState", "classProgressState.html", null ],
-          [ "RetryState", "classRetryState.html", null ],
-          [ "RollbackState", "classRollbackState.html", null ],
-          [ "SendMavlinkMessageState", "classSendMavlinkMessageState.html", null ],
-          [ "SequenceState", "classSequenceState.html", null ],
-          [ "ShowAppMessageState", "classShowAppMessageState.html", null ],
-          [ "SubMachineState", "classSubMachineState.html", null ],
-          [ "WaitStateBase", "classWaitStateBase.html", [
-            [ "AsyncFunctionState", "classAsyncFunctionState.html", null ],
-            [ "EventQueuedState", "classEventQueuedState.html", null ],
-            [ "RequestMessageState", "classRequestMessageState.html", null ],
-            [ "RetryableRequestMessageState", "classRetryableRequestMessageState.html", null ],
-            [ "SendMavlinkCommandState", "classSendMavlinkCommandState.html", null ],
-            [ "SkippableAsyncState", "classSkippableAsyncState.html", null ],
+      [ "QGCState", "classQGCState.html", [
+        [ "DelayState", "classDelayState.html", null ],
+        [ "FunctionState", "classFunctionState.html", null ],
+        [ "WaitStateBase", "classWaitStateBase.html", [
+          [ "CompletionWaitState", "classCompletionWaitState.html", [
+            [ "AsyncFunctionState", "classAsyncFunctionState.html", null ]
+          ] ],
+          [ "RetryableRequestMessageState", "classRetryableRequestMessageState.html", null ],
+          [ "SendMavlinkCommandState", "classSendMavlinkCommandState.html", null ],
+          [ "VehicleMessageWaitState", "classVehicleMessageWaitState.html", [
             [ "WaitForMavlinkMessageState", "classWaitForMavlinkMessageState.html", null ],
-            [ "WaitForParamResponseState", "classWaitForParamResponseState.html", null ],
-            [ "WaitForSignalState", "classWaitForSignalState.html", null ]
+            [ "WaitForParamResponseState", "classWaitForParamResponseState.html", null ]
           ] ]
         ] ]
       ] ]
@@ -1143,8 +1130,8 @@ var hierarchy =
       ] ],
       [ "QGCCacheWorker", "classQGCCacheWorker.html", null ]
     ] ],
-    [ "QVideoFrameTextures", null, [
-      [ "GstHwFrameTexturesBase", "classGstHwFrameTexturesBase.html", null ]
+    [ "QVideoFrameTexturesHandles", null, [
+      [ "GstHwTextureHandles", "classGstHwTextureHandles.html", null ]
     ] ],
     [ "RallyPointData", "structRallyPointData.html", null ],
     [ "GStreamer::RankChange", "structGStreamer_1_1RankChange.html", null ],
@@ -1210,32 +1197,43 @@ var hierarchy =
     [ "SerialPortSettleTracker", "classSerialPortSettleTracker.html", null ],
     [ "MockLinkGimbal::SetAttitudeCommand", "structMockLinkGimbal_1_1SetAttitudeCommand.html", null ],
     [ "Ashtech::Plan::Setting", "structAshtech_1_1Plan_1_1Setting.html", null ],
+    [ "FFmpegStreamSession::Settings", "structFFmpegStreamSession_1_1Settings.html", null ],
     [ "PipelineSession::Settings", "structPipelineSession_1_1Settings.html", null ],
     [ "VideoStreamResolver::Settings", "structVideoStreamResolver_1_1Settings.html", null ],
     [ "SetTotalsResult", "structSetTotalsResult.html", null ],
+    [ "SignalSenderType&lt; Func &gt;", "structSignalSenderType.html", null ],
+    [ "SignalSenderType&lt; Ret(Obj::*)(Args...) const &gt;", "structSignalSenderType_3_01Ret_07Obj_1_1_5_08_07Args_8_8_8_08_01const_01_4.html", null ],
+    [ "SignalSenderType&lt; Ret(Obj::*)(Args...) const noexcept &gt;", "structSignalSenderType_3_01Ret_07Obj_1_1_5_08_07Args_8_8_8_08_01const_01noexcept_01_4.html", null ],
+    [ "SignalSenderType&lt; Ret(Obj::*)(Args...) noexcept &gt;", "structSignalSenderType_3_01Ret_07Obj_1_1_5_08_07Args_8_8_8_08_01noexcept_01_4.html", null ],
+    [ "SignalSenderType&lt; Ret(Obj::*)(Args...)&gt;", "structSignalSenderType_3_01Ret_07Obj_1_1_5_08_07Args_8_8_8_08_4.html", null ],
     [ "SigningChannel", "classSigningChannel.html", null ],
     [ "SigningFailure", "classSigningFailure.html", null ],
     [ "SigningStatus", "structSigningStatus.html", null ],
+    [ "GstQgc::SinkBin", "structGstQgc_1_1SinkBin.html", null ],
+    [ "GStreamer::RecordingSink::SinkBin", "structGStreamer_1_1RecordingSink_1_1SinkBin.html", null ],
+    [ "GstQgc::SinkBinConfig", "structGstQgc_1_1SinkBinConfig.html", null ],
     [ "GstQgc::SinkCapsPolicy", "structGstQgc_1_1SinkCapsPolicy.html", null ],
     [ "GstQgc::SinkCounters", "classGstQgc_1_1SinkCounters.html", null ],
+    [ "GstQgc::SinkEnvironment", "structGstQgc_1_1SinkEnvironment.html", null ],
+    [ "StreamWatchdog::SinkLimits", "structStreamWatchdog_1_1SinkLimits.html", null ],
+    [ "GstQgc::SinkStats", "structGstQgc_1_1SinkStats.html", null ],
     [ "GstQgc::FrameDelivery::Slot", "structGstQgc_1_1FrameDelivery_1_1Slot.html", null ],
     [ "GstHwPathTelemetry::Snapshot", "structGstHwPathTelemetry_1_1Snapshot.html", null ],
-    [ "QtMultimediaVideoReceiver::Source", "structQtMultimediaVideoReceiver_1_1Source.html", null ],
+    [ "FlightPathSegment::SplinePoint", "structFlightPathSegment_1_1SplinePoint.html", null ],
     [ "GPSIntegrityReport::Spoofing", "structGPSIntegrityReport_1_1Spoofing.html", null ],
     [ "GPSCancelToken::State", "structGPSCancelToken_1_1State.html", null ],
     [ "GPSDriver::State", "structGPSDriver_1_1State.html", null ],
-    [ "StateContext", "classStateContext.html", null ],
-    [ "StateMachineProfiler::StateProfile", "structStateMachineProfiler_1_1StateProfile.html", null ],
     [ "DecodingBranch::StatsSample", "structDecodingBranch_1_1StatsSample.html", null ],
     [ "NTRIPHttpDecoder::Status", "structNTRIPHttpDecoder_1_1Status.html", null ],
     [ "StatusText", "classStatusText.html", null ],
-    [ "SequenceState::Step", "structSequenceState_1_1Step.html", null ],
-    [ "FallbackChainState::StrategyEntry", "structFallbackChainState_1_1StrategyEntry.html", null ],
+    [ "FFmpegStreamRecorder::Stream", "structFFmpegStreamRecorder_1_1Stream.html", null ],
+    [ "VehicleVideoStreams::Stream", "structVehicleVideoStreams_1_1Stream.html", null ],
     [ "StreamWatchdog", "classStreamWatchdog.html", null ],
     [ "GPSBaseStationConfig::SurveyIn", "structGPSBaseStationConfig_1_1SurveyIn.html", null ],
     [ "SwitchListItem", "structSwitchListItem.html", null ],
     [ "TeeBranchHead", "classTeeBranchHead.html", null ],
     [ "TelemetryBarValues", "classTelemetryBarValues.html", null ],
+    [ "TerrainDataInfo", "structTerrainDataInfo.html", null ],
     [ "TerrainPathHeightInfo", "structTerrainPathHeightInfo.html", null ],
     [ "TerrainTile", "classTerrainTile.html", [
       [ "TerrainTileCopernicus", "classTerrainTileCopernicus.html", null ]
@@ -1243,6 +1241,7 @@ var hierarchy =
     [ "TerrainTile::TileInfo_t", "structTerrainTile_1_1TileInfo__t.html", null ],
     [ "TileMath::TileKey", "structTileMath_1_1TileKey.html", null ],
     [ "TileSetRecord", "structTileSetRecord.html", null ],
+    [ "RequestMetaDataTypeStateMachine::Timeouts", "structRequestMetaDataTypeStateMachine_1_1Timeouts.html", null ],
     [ "SigningChannel::TimestampSnapshot", "structSigningChannel_1_1TimestampSnapshot.html", null ],
     [ "TotalsResult", "structTotalsResult.html", null ],
     [ "QGCSqlHelper::Transaction", "classQGCSqlHelper_1_1Transaction.html", null ],

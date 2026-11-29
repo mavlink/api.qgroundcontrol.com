@@ -32,8 +32,8 @@ var searchData=
   ['linkinterface_29',['LinkInterface',['../classLinkInterface.html',1,'']]],
   ['linkmanager_30',['LinkManager',['../classLinkManager.html',1,'']]],
   ['linzbasemapmapprovider_31',['LINZBasemapMapProvider',['../classLINZBasemapMapProvider.html',1,'']]],
-  ['listener_32',['Listener',['../classDecodingBranch_1_1Listener.html',1,'DecodingBranch::Listener'],['../classPipelineSession_1_1Listener.html',1,'PipelineSession::Listener'],['../classRecordingBranch_1_1Listener.html',1,'RecordingBranch::Listener']]],
-  ['logentry_33',['LogEntry',['../structLogEntry.html',1,'LogEntry'],['../structStateMachineLogger_1_1LogEntry.html',1,'StateMachineLogger::LogEntry']]],
+  ['listener_32',['Listener',['../classDecodingBranch_1_1Listener.html',1,'DecodingBranch::Listener'],['../classFFmpegStreamRecorder_1_1Listener.html',1,'FFmpegStreamRecorder::Listener'],['../classFFmpegStreamSession_1_1Listener.html',1,'FFmpegStreamSession::Listener'],['../classPipelineSession_1_1Listener.html',1,'PipelineSession::Listener'],['../classRecordingBranch_1_1Listener.html',1,'RecordingBranch::Listener']]],
+  ['logentry_33',['LogEntry',['../structLogEntry.html',1,'']]],
   ['logentrytablemodel_34',['LogEntryTableModel',['../classLogEntryTableModel.html',1,'']]],
   ['logfile_35',['LogFile',['../structMockLinkFTP_1_1LogFile.html',1,'MockLinkFTP']]],
   ['logfileparser_36',['LogFileParser',['../classLogFileParser.html',1,'']]],
@@ -50,6 +50,5 @@ var searchData=
   ['logreplayworker_47',['LogReplayWorker',['../classLogReplayWorker.html',1,'']]],
   ['logviewercontroller_48',['LogViewerController',['../classLogViewerController.html',1,'']]],
   ['logviewerparammetadata_49',['LogViewerParamMetaData',['../classLogViewerParamMetaData.html',1,'']]],
-  ['logviewersettings_50',['LogViewerSettings',['../classLogViewerSettings.html',1,'']]],
-  ['loopstate_51',['LoopState',['../classLoopState.html',1,'']]]
+  ['logviewersettings_50',['LogViewerSettings',['../classLogViewerSettings.html',1,'']]]
 ];

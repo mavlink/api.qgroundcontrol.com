@@ -1,7 +1,5 @@
 var searchData=
 [
-  ['vehiclesummarystate_0',['VehicleSummaryState',['../namespaceVehicleSummaryState.html',1,'']]],
-  ['videoscreenshot_1',['VideoScreenshot',['../namespaceVideoScreenshot.html',1,'']]],
-  ['videostreamresolver_2',['VideoStreamResolver',['../namespaceVideoStreamResolver.html',1,'']]],
-  ['videostreamuri_3',['VideoStreamUri',['../namespaceVideoStreamUri.html',1,'']]]
+  ['wire_0',['Wire',['../namespaceWire.html',1,'']]],
+  ['wire_3a_3adetail_1',['detail',['../namespaceWire_1_1detail.html',1,'Wire']]]
 ];

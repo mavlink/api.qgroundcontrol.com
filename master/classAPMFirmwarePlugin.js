@@ -51,6 +51,8 @@ var classAPMFirmwarePlugin =
     [ "startTakeoff", "classAPMFirmwarePlugin.html#a9a28996cc2598bb72f1d3a55799486e3", null ],
     [ "stopCompensatingBaro", "classAPMFirmwarePlugin.html#a8adadea11a40821fe51405a5ca3b3de3", null ],
     [ "supportedMissionCommands", "classAPMFirmwarePlugin.html#abd844a4dbb1a8bb39e778b5c46c644f8", null ],
+    [ "supportsFenceHomeCircle", "classAPMFirmwarePlugin.html#a5e0277c15e4801eee5a3d379b7f4f4db", null ],
+    [ "supportsSplineWaypoints", "classAPMFirmwarePlugin.html#acd151148ba284793b0c99e24c5a28642", null ],
     [ "toolIndicators", "classAPMFirmwarePlugin.html#ad9e116c851ed2e7c64f6f56079f899c1", null ],
     [ "_autoFlightMode", "classAPMFirmwarePlugin.html#aa9c50e6c9c81c62df44fb91c833c1e2e", null ],
     [ "_coaxialMotors", "classAPMFirmwarePlugin.html#a7c9b3498c377b3aac4e25e42c73ffaab", null ],

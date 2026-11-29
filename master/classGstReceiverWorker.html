@@ -138,20 +138,19 @@ Signals</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a8825b50a2a12875f1322bf74a99cdaf5" id="r_a8825b50a2a12875f1322bf74a99cdaf5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8825b50a2a12875f1322bf74a99cdaf5">GstReceiverWorker</a> (QObject *parent=nullptr)</td></tr>
+<tr class="memitem:ad64edb5e7a145859660d3d58603ecbac" id="r_ad64edb5e7a145859660d3d58603ecbac"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad64edb5e7a145859660d3d58603ecbac">GstReceiverWorker</a> (const <a class="el" href="structGstReceiverTimings.html">GstReceiverTimings</a> &amp;timings={}, QObject *parent=nullptr)</td></tr>
 <tr class="memitem:ae957d6337bc88e0af91b7abce004073b" id="r_ae957d6337bc88e0af91b7abce004073b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae957d6337bc88e0af91b7abce004073b">~GstReceiverWorker</a> () override</td></tr>
 <tr class="memitem:a803e528cffb14781edd5c7243bf9b0d3" id="r_a803e528cffb14781edd5c7243bf9b0d3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a803e528cffb14781edd5c7243bf9b0d3">apply</a> (const <a class="el" href="#a7302d23d2c546a0b089a7728ba671931">Request</a> &amp;request)</td></tr>
 <tr class="memdesc:a803e528cffb14781edd5c7243bf9b0d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Steers the stream towards <code class="param">request</code>, acting on what differs from the previous one.  <br /></td></tr>
 <tr class="memitem:ae39ccb0b89d77a4dc116d335ad2d154b" id="r_ae39ccb0b89d77a4dc116d335ad2d154b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae39ccb0b89d77a4dc116d335ad2d154b">shutdown</a> ()</td></tr>
 <tr class="memdesc:ae39ccb0b89d77a4dc116d335ad2d154b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stops everything and quits the thread.  <br /></td></tr>
-<tr class="memitem:a6ad53c56257dbb07f3f64b9f6c7e1ce1" id="r_a6ad53c56257dbb07f3f64b9f6c7e1ce1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ad53c56257dbb07f3f64b9f6c7e1ce1">setMaxRecordingPartDuration</a> (std::chrono::milliseconds duration)</td></tr>
 <tr class="memitem:aea23a756bb2903c50c21260d87354785" id="r_aea23a756bb2903c50c21260d87354785"><td class="memItemLeft" align="right" valign="top"><a class="el" href="MockVideoStreamServer_8h.html#a8b2d14560b8b4c41de69fe2bd2ce6fa3">GstElement</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea23a756bb2903c50c21260d87354785">pipeline</a> () const</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p><a class="el" href="classGstVideoReceiver.html" title="Also logs the receiver&#39;s worker, its PipelineSession with the branches, and PipelineDotDumper.">GstVideoReceiver</a>'s worker, on a thread of its own: steers a <a class="el" href="classPipelineSession.html" title="One receiver pipeline: source ! tee, with the display and recording branches behind the tee.">PipelineSession</a> towards the receiver's latest <a class="el" href="structGstReceiverRequest.html" title="Everything the receiver asks for, as it stands after each of its requests.">GstReceiverRequest</a> (active, config, video sink, restarts, reconnects, recording), reconnecting after a failure as its <a class="el" href="classStreamSupervisor.html" title="The reconnect policy both receivers share: the phase a stream is in, when a failed one connects again...">StreamSupervisor</a> decides.</p>
+<div class="textblock"><p><a class="el" href="classGstVideoReceiver.html" title="Also logs the receiver&#39;s worker, its PipelineSession with the branches, and PipelineDotDumper.">GstVideoReceiver</a>'s worker, on a thread of its own: steers a <a class="el" href="classPipelineSession.html" title="One receiver pipeline: source ! tee, with the display and recording branches behind the tee.">PipelineSession</a> towards the receiver's latest <a class="el" href="structGstReceiverRequest.html" title="Everything GstVideoReceiver asks of its GstReceiverWorker, handed whole to the worker&#39;s thread after ...">GstReceiverRequest</a> (active, config, video sink, restarts, reconnects, recording), reconnecting after a failure as its <a class="el" href="classStreamSupervisor.html" title="The reconnect policy both receivers share: the phase a stream is in, when a failed one connects again...">StreamSupervisor</a> decides. A stream that only can't be decoded goes on, for its recording: the worker reports <a class="el" href="#a4631612e4c403045980126558ca748ef">errorOccurred()</a> for it, once until the stream is decoded or started anew.</p>
 <p>Reports back through its signals only, so it can outlive a receiver that stopped waiting for it. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstReceiverWorker_8h_source.html#l00026">26</a> of file <a class="el" href="GstReceiverWorker_8h_source.html">GstReceiverWorker.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstReceiverWorker_8h_source.html#l00027">27</a> of file <a class="el" href="GstReceiverWorker_8h_source.html">GstReceiverWorker.h</a>.</p>
 </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a686dbbd10191fc16b8a77888fae6f9f8" name="a686dbbd10191fc16b8a77888fae6f9f8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a686dbbd10191fc16b8a77888fae6f9f8">&#9670;&#160;</a></span>RecordingRequest</h2>
@@ -165,7 +164,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GstReceiverWorker_8h_source.html#l00032">32</a> of file <a class="el" href="GstReceiverWorker_8h_source.html">GstReceiverWorker.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstReceiverWorker_8h_source.html#l00033">33</a> of file <a class="el" href="GstReceiverWorker_8h_source.html">GstReceiverWorker.h</a>.</p>
 
 </div>
 </div>
@@ -181,7 +180,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GstReceiverWorker_8h_source.html#l00031">31</a> of file <a class="el" href="GstReceiverWorker_8h_source.html">GstReceiverWorker.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstReceiverWorker_8h_source.html#l00032">32</a> of file <a class="el" href="GstReceiverWorker_8h_source.html">GstReceiverWorker.h</a>.</p>
 
 </div>
 </div>
@@ -197,13 +196,13 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GstReceiverWorker_8h_source.html#l00033">33</a> of file <a class="el" href="GstReceiverWorker_8h_source.html">GstReceiverWorker.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstReceiverWorker_8h_source.html#l00034">34</a> of file <a class="el" href="GstReceiverWorker_8h_source.html">GstReceiverWorker.h</a>.</p>
 
 </div>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a8825b50a2a12875f1322bf74a99cdaf5" name="a8825b50a2a12875f1322bf74a99cdaf5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8825b50a2a12875f1322bf74a99cdaf5">&#9670;&#160;</a></span>GstReceiverWorker()</h2>
+<a id="ad64edb5e7a145859660d3d58603ecbac" name="ad64edb5e7a145859660d3d58603ecbac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad64edb5e7a145859660d3d58603ecbac">&#9670;&#160;</a></span>GstReceiverWorker()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -214,8 +213,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">GstReceiverWorker::GstReceiverWorker </td>
           <td>(</td>
-          <td class="paramtype">QObject *</td>          <td class="paramname"><span class="paramname"><em>parent</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="structGstReceiverTimings.html">GstReceiverTimings</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>timings</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">QObject *</td>          <td class="paramname"><span class="paramname"><em>parent</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -225,9 +228,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GstReceiverWorker_8cc_source.html#l00023">23</a> of file <a class="el" href="GstReceiverWorker_8cc_source.html">GstReceiverWorker.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstReceiverWorker_8cc_source.html#l00022">22</a> of file <a class="el" href="GstReceiverWorker_8cc_source.html">GstReceiverWorker.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="classStreamSupervisor.html#a7f84c1b2085c8ff8e6d7e5d57e24e558">StreamSupervisor::reconnectDue()</a>, <a class="el" href="GstReceiverRequest_8h_source.html#l00042">GstReceiverStatus::state</a>, and <a class="el" href="classStreamSupervisor.html#afd12d2280e7710d6467ac42c457693d4">StreamSupervisor::stateChanged()</a>.</p>
+<p class="reference">References <a class="el" href="classStreamSupervisor.html#a7f84c1b2085c8ff8e6d7e5d57e24e558">StreamSupervisor::reconnectDue()</a>, <a class="el" href="GstReceiverRequest_8h_source.html#l00041">GstReceiverStatus::state</a>, and <a class="el" href="classStreamSupervisor.html#afd12d2280e7710d6467ac42c457693d4">StreamSupervisor::stateChanged()</a>.</p>
 
 </div>
 </div>
@@ -278,7 +281,7 @@ Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="GstReceiverWorker_8cc_source.html#l00045">45</a> of file <a class="el" href="GstReceiverWorker_8cc_source.html">GstReceiverWorker.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GstReceiverRequest_8h_source.html#l00028">GstReceiverRequest::active</a>, <a class="el" href="GstReceiverRequest_8h_source.html#l00030">GstReceiverRequest::config</a>, <a class="el" href="GstReceiverRequest_8h_source.html#l00035">GstReceiverRequest::reconnects</a>, <a class="el" href="GstReceiverRequest_8h_source.html#l00036">GstReceiverRequest::recording</a>, <a class="el" href="GstReceiverRequest_8h_source.html#l00033">GstReceiverRequest::restarts</a>, and <a class="el" href="GstReceiverRequest_8h_source.html#l00031">GstReceiverRequest::videoSink</a>.</p>
+<p class="reference">References <a class="el" href="GstReceiverRequest_8h_source.html#l00027">GstReceiverRequest::active</a>, <a class="el" href="GstReceiverRequest_8h_source.html#l00029">GstReceiverRequest::config</a>, <a class="el" href="GstReceiverRequest_8h_source.html#l00034">GstReceiverRequest::reconnects</a>, <a class="el" href="GstReceiverRequest_8h_source.html#l00035">GstReceiverRequest::recording</a>, <a class="el" href="GstReceiverRequest_8h_source.html#l00032">GstReceiverRequest::restarts</a>, and <a class="el" href="GstReceiverRequest_8h_source.html#l00030">GstReceiverRequest::videoSink</a>.</p>
 
 </div>
 </div>
@@ -305,7 +308,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">Referenced by <a class="el" href="GstVideoReceiver_8cc_source.html#l00034">GstVideoReceiver::GstVideoReceiver()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstVideoReceiver_8cc_source.html#l00043">GstVideoReceiver::GstVideoReceiver()</a>.</p>
 
 </div>
 </div>
@@ -333,7 +336,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>The graphics device the stream's pipeline was given is gone: the receiver restarts the stream with a new video sink, which lets go of what they hold of it. </p>
 
-<p class="reference">Referenced by <a class="el" href="GstVideoReceiver_8cc_source.html#l00034">GstVideoReceiver::GstVideoReceiver()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstVideoReceiver_8cc_source.html#l00043">GstVideoReceiver::GstVideoReceiver()</a>.</p>
 
 </div>
 </div>
@@ -360,7 +363,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GstReceiverWorker_8h_source.html#l00047">47</a> of file <a class="el" href="GstReceiverWorker_8h_source.html">GstReceiverWorker.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstReceiverWorker_8h_source.html#l00044">44</a> of file <a class="el" href="GstReceiverWorker_8h_source.html">GstReceiverWorker.h</a>.</p>
 
 </div>
 </div>
@@ -391,7 +394,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">Referenced by <a class="el" href="GstVideoReceiver_8cc_source.html#l00034">GstVideoReceiver::GstVideoReceiver()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstVideoReceiver_8cc_source.html#l00043">GstVideoReceiver::GstVideoReceiver()</a>.</p>
 
 </div>
 </div>
@@ -418,35 +421,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">Referenced by <a class="el" href="GstVideoReceiver_8cc_source.html#l00034">GstVideoReceiver::GstVideoReceiver()</a>.</p>
-
-</div>
-</div>
-<a id="a6ad53c56257dbb07f3f64b9f6c7e1ce1" name="a6ad53c56257dbb07f3f64b9f6c7e1ce1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6ad53c56257dbb07f3f64b9f6c7e1ce1">&#9670;&#160;</a></span>setMaxRecordingPartDuration()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void GstReceiverWorker::setMaxRecordingPartDuration </td>
-          <td>(</td>
-          <td class="paramtype">std::chrono::milliseconds</td>          <td class="paramname"><span class="paramname"><em>duration</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>How long a part of the recordings started from now on records, instead of <a class="el" href="classRecordingPlan.html#a922c6a397ccb1954ac5f12ae966bbcd6">RecordingPlan::kMaxPartDuration</a>. For tests, which can't wait that long. </p>
-
-<p class="definition">Definition at line <a class="el" href="GstReceiverWorker_8h_source.html#l00045">45</a> of file <a class="el" href="GstReceiverWorker_8h_source.html">GstReceiverWorker.h</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstVideoReceiver_8cc_source.html#l00043">GstVideoReceiver::GstVideoReceiver()</a>.</p>
 
 </div>
 </div>
@@ -467,9 +442,9 @@ Public Member Functions</h2></td></tr>
 
 <p>Stops everything and quits the thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstReceiverWorker_8cc_source.html#l00146">146</a> of file <a class="el" href="GstReceiverWorker_8cc_source.html">GstReceiverWorker.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstReceiverWorker_8cc_source.html#l00145">145</a> of file <a class="el" href="GstReceiverWorker_8cc_source.html">GstReceiverWorker.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstVideoReceiver_8cc_source.html#l00061">GstVideoReceiver::~GstVideoReceiver()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstVideoReceiver_8cc_source.html#l00071">GstVideoReceiver::~GstVideoReceiver()</a>.</p>
 
 </div>
 </div>
@@ -496,7 +471,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">Referenced by <a class="el" href="GstVideoReceiver_8cc_source.html#l00034">GstVideoReceiver::GstVideoReceiver()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstVideoReceiver_8cc_source.html#l00043">GstVideoReceiver::GstVideoReceiver()</a>.</p>
 
 </div>
 </div>
@@ -524,7 +499,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>A task the receiver posted has run, a request or its heartbeat: the worker still gets to them. Emitted by the receiver's posting, on the worker's thread. </p>
 
-<p class="reference">Referenced by <a class="el" href="GstVideoReceiver_8cc_source.html#l00034">GstVideoReceiver::GstVideoReceiver()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstVideoReceiver_8cc_source.html#l00043">GstVideoReceiver::GstVideoReceiver()</a>.</p>
 
 </div>
 </div>
