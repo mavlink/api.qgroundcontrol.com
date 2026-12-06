@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['z_0',['z',['../structGPSProtocolMath_1_1Ecef.html#aa6b791188ab7e585872fbbf1935148fc',1,'GPSProtocolMath::Ecef::z'],['../structQGCTile.html#a8fd8dbf37b22a19bb3321c98510b7d10',1,'QGCTile::z'],['../classVehicleLocalPositionFactGroup.html#a94393d6d7b11eaba55fa99d812e2dbe8',1,'VehicleLocalPositionFactGroup::z()'],['../classVehicleLocalPositionSetpointFactGroup.html#ae218bb1515fae92cd77e9aa9db28bdf1',1,'VehicleLocalPositionSetpointFactGroup::z()']]],
+  ['z_0',['z',['../structDrapedPolygon_1_1Vertex.html#aa6b3f22731b1d876e2ddc94d651d952c',1,'DrapedPolygon::Vertex::z'],['../structGPSProtocolMath_1_1Ecef.html#aa6b791188ab7e585872fbbf1935148fc',1,'GPSProtocolMath::Ecef::z'],['../structQGCTile.html#a8fd8dbf37b22a19bb3321c98510b7d10',1,'QGCTile::z'],['../classVehicleLocalPositionFactGroup.html#a94393d6d7b11eaba55fa99d812e2dbe8',1,'VehicleLocalPositionFactGroup::z()'],['../classVehicleLocalPositionSetpointFactGroup.html#ae218bb1515fae92cd77e9aa9db28bdf1',1,'VehicleLocalPositionSetpointFactGroup::z()']]],
   ['zaxis_1',['zAxis',['../classVehicleVibrationFactGroup.html#aa9a4c79b40d87cf82a0b8f6414c9962d',1,'VehicleVibrationFactGroup']]],
   ['zda_2',['ZDA',['../structNMEA_1_1ZDA.html',1,'NMEA']]],
   ['zda_3',['zda',['../namespaceNMEA.html#a0b5837b7e93453f1b1bf2176684117df',1,'NMEA']]],
@@ -14,7 +14,7 @@ var searchData=
   ['zigzag_5fsavewp_11',['ZIGZAG_SaveWP',['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03acaf39cd46a1f6839ce36184472a6c5cf',1,'APM']]],
   ['zip_12',['ZIP',['../namespaceQGCCompression.html#a9ed6795a888693588da89174b9f072f5a4348f938bbddd8475e967ccb47ecb234',1,'QGCCompression']]],
   ['zone_13',['zone',['../classTransformPositionController.html#a5e83a942d3475a0112a7744161ba440c',1,'TransformPositionController']]],
-  ['zoom_14',['zoom',['../structTileMath_1_1TileKey.html#a60e3f0444cfc5f888bcc2c06ec323f48',1,'TileMath::TileKey::zoom'],['../structUVCCameraController_1_1Controls.html#a3763fa546136fd9e4f9a25d3ae481635',1,'UVCCameraController::Controls::zoom'],['../classGeoMapCamera.html#a447efecb19bd30c64caf7a8364b0029a',1,'GeoMapCamera::zoom()'],['../classViewer3DCameraController.html#a7b7e1c2b0b1587d94e6ca9c3358b5aaf',1,'Viewer3DCameraController::zoom()']]],
+  ['zoom_14',['zoom',['../structTileMath_1_1TileKey.html#a60e3f0444cfc5f888bcc2c06ec323f48',1,'TileMath::TileKey::zoom'],['../structTerrainTileLoader_1_1TileKey.html#a4023fb8411b8b9547bb6032a05301ad9',1,'TerrainTileLoader::TileKey::zoom'],['../structUVCCameraController_1_1Controls.html#a3763fa546136fd9e4f9a25d3ae481635',1,'UVCCameraController::Controls::zoom'],['../classGeoMapCamera.html#a447efecb19bd30c64caf7a8364b0029a',1,'GeoMapCamera::zoom()'],['../classViewer3DCameraController.html#a7b7e1c2b0b1587d94e6ca9c3358b5aaf',1,'Viewer3DCameraController::zoom()']]],
   ['zoomby_15',['zoomBy',['../classGeoMapCamera.html#a76099bc46a8948e8db3740ea0d894109',1,'GeoMapCamera::zoomBy()'],['../classViewer3DCameraController.html#a178b21f1be4ba68c5d816cfb442fe84f',1,'Viewer3DCameraController::zoomBy()']]],
   ['zoomformetersperpixel_16',['zoomForMetersPerPixel',['../namespaceTileMath.html#aa7f3c0acbb88470b4569da1ebf3047c5',1,'TileMath']]],
   ['zoomlevel_17',['zoomLevel',['../structMockLinkCamera_1_1CameraState.html#a073fe78c923093282f35fdf3c7016ded',1,'MockLinkCamera::CameraState::zoomLevel'],['../structViewer3DTileInfo.html#a54c4cba80f527b51d8398068bb7a377d',1,'Viewer3DTileInfo::zoomLevel'],['../structViewer3DTileStatistics.html#a11f8b0716801ad029a33e2a1348e4678',1,'Viewer3DTileStatistics::zoomLevel'],['../classMavlinkCameraControlInterface.html#aba754be690a19e344afa656e04ac4647',1,'MavlinkCameraControlInterface::zoomLevel()'],['../classSimulatedCameraControl.html#a55d07a5ac58fefcb8df7ef8807968e3c',1,'SimulatedCameraControl::zoomLevel()'],['../classVehicleCameraControl.html#ab784fd11eab9387eb08374a08983313f',1,'VehicleCameraControl::zoomLevel()']]],
@@ -23,10 +23,8 @@ var searchData=
   ['zoomrole_20',['ZoomRole',['../classSurfacePatchModel.html#a9ec2a11be55d2683f02678c16e365f16a6a2713f90ea59cf3fc80b0e0bf1e2b2a',1,'SurfacePatchModel']]],
   ['zordermapitems_21',['zOrderMapItems',['../classQGroundControlQmlGlobal.html#a6c2807a24059b26c2ca82a81cafe6683',1,'QGroundControlQmlGlobal']]],
   ['zordertopmost_22',['zOrderTopMost',['../classQGroundControlQmlGlobal.html#ad1d2d0b74479688820028c2902968623',1,'QGroundControlQmlGlobal']]],
-  ['zordertrajectorylines_23',['zOrderTrajectoryLines',['../classQGroundControlQmlGlobal.html#a97f81ff97b65af709d641da025885de8',1,'QGroundControlQmlGlobal']]],
-  ['zordervehicles_24',['zOrderVehicles',['../classQGroundControlQmlGlobal.html#aa195dc8aea50d64ab5692e3e605d6a91',1,'QGroundControlQmlGlobal']]],
-  ['zorderwaypointindicators_25',['zOrderWaypointIndicators',['../classQGroundControlQmlGlobal.html#ae3856db002d5e34fd1dc2fa3f6ec7ed3',1,'QGroundControlQmlGlobal']]],
-  ['zorderwaypointlines_26',['zOrderWaypointLines',['../classQGroundControlQmlGlobal.html#a6cf0f278f90c249f6aa02da59c763b15',1,'QGroundControlQmlGlobal']]],
-  ['zorderwidgets_27',['zOrderWidgets',['../classQGroundControlQmlGlobal.html#ad871f11af9d5c0e411df478fac6cd81d',1,'QGroundControlQmlGlobal']]],
-  ['zstd_28',['ZSTD',['../namespaceQGCCompression.html#a9ed6795a888693588da89174b9f072f5a8406cc2302e19183037b61249546b234',1,'QGCCompression']]]
+  ['zorderwaypointindicators_23',['zOrderWaypointIndicators',['../classQGroundControlQmlGlobal.html#ae3856db002d5e34fd1dc2fa3f6ec7ed3',1,'QGroundControlQmlGlobal']]],
+  ['zorderwaypointlines_24',['zOrderWaypointLines',['../classQGroundControlQmlGlobal.html#a6cf0f278f90c249f6aa02da59c763b15',1,'QGroundControlQmlGlobal']]],
+  ['zorderwidgets_25',['zOrderWidgets',['../classQGroundControlQmlGlobal.html#ad871f11af9d5c0e411df478fac6cd81d',1,'QGroundControlQmlGlobal']]],
+  ['zstd_26',['ZSTD',['../namespaceQGCCompression.html#a9ed6795a888693588da89174b9f072f5a8406cc2302e19183037b61249546b234',1,'QGCCompression']]]
 ];

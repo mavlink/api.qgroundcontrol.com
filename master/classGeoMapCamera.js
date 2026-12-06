@@ -1,6 +1,7 @@
 var classGeoMapCamera =
 [
     [ "PickRay", "structGeoMapCamera_1_1PickRay.html", "structGeoMapCamera_1_1PickRay" ],
+    [ "ScreenSegment", "structGeoMapCamera_1_1ScreenSegment.html", "structGeoMapCamera_1_1ScreenSegment" ],
     [ "Mode", "classGeoMapCamera.html#a337ea4c411cda34b5d95f0faab2093a1", [
       [ "Mode2D", "classGeoMapCamera.html#a337ea4c411cda34b5d95f0faab2093a1af0b37565f6ddf107bc11db81c56bfd74", null ],
       [ "Mode3D", "classGeoMapCamera.html#a337ea4c411cda34b5d95f0faab2093a1a06281e6e6d43bc2879d68aaa3864a8a0", null ]
@@ -16,6 +17,7 @@ var classGeoMapCamera =
     [ "centerElevation", "classGeoMapCamera.html#a59ffebd97dd226f9145c643a5f753103", null ],
     [ "centerElevationChanged", "classGeoMapCamera.html#a07acb67663154c8d10472afcc85e000b", null ],
     [ "centerForCoordinateAtScreenPoint", "classGeoMapCamera.html#ada0f00e8c3c9781d3eb6fa4d8fa81b5d", null ],
+    [ "clipNear", "classGeoMapCamera.html#a3bf5524a286fbef269eb6a9f1f282390", null ],
     [ "coordinateAtScreenPoint", "classGeoMapCamera.html#a03625d7b29e57461db40ebe70a09971e", null ],
     [ "default3DTilt", "classGeoMapCamera.html#a00215634afe4453bad1b3352e3e7d329", null ],
     [ "distance", "classGeoMapCamera.html#a129dd000795faf2812bee55acd825383", null ],
@@ -64,6 +66,7 @@ var classGeoMapCamera =
     [ "verticalFieldOfViewChanged", "classGeoMapCamera.html#a3201027b1cc3712a4c01691e3143b4eb", null ],
     [ "viewportSize", "classGeoMapCamera.html#a05eb6261c102b37f89efc432c70d90e2", null ],
     [ "viewportSizeChanged", "classGeoMapCamera.html#a9e90bc209b361fb914c9c39ee81a95c2", null ],
+    [ "worldSegmentToScreen", "classGeoMapCamera.html#ae1dcb200a7d9660c266dd88ef79992f5", null ],
     [ "worldToScreen", "classGeoMapCamera.html#a1c115e0bba5f169aa2a1d1d7efaef1e6", null ],
     [ "zoom", "classGeoMapCamera.html#a447efecb19bd30c64caf7a8364b0029a", null ],
     [ "zoomBy", "classGeoMapCamera.html#a76099bc46a8948e8db3740ea0d894109", null ],

@@ -21,5 +21,6 @@ var classVehicleEstimatorStatusFactGroup =
     [ "tasRatio", "classVehicleEstimatorStatusFactGroup.html#a285f4663291e96a47fe6eb65e674789a", null ],
     [ "velRatio", "classVehicleEstimatorStatusFactGroup.html#a3578cd0aad8c130a29a17f9bb5b7dfad", null ],
     [ "vertPosAccuracy", "classVehicleEstimatorStatusFactGroup.html#a1eccfbec288d68390a7aac068ae429f8", null ],
-    [ "vertPosRatio", "classVehicleEstimatorStatusFactGroup.html#a673f41d391cd1b8e679a41349e4a1bd5", null ]
+    [ "vertPosRatio", "classVehicleEstimatorStatusFactGroup.html#a673f41d391cd1b8e679a41349e4a1bd5", null ],
+    [ "kEstimatorStatusPreferredMs", "classVehicleEstimatorStatusFactGroup.html#a91c2f30a9b33f88a9d91cb6a9a3ab82c", null ]
 ];

@@ -124,14 +124,16 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 id="header-signals" class="groupheader"><a id="signals" name="signals"></a>
 Signals</h2></td></tr>
 <tr class="memitem:af5f65bc320ff8f77bc5af69fefcd7f90" id="r_af5f65bc320ff8f77bc5af69fefcd7f90"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5f65bc320ff8f77bc5af69fefcd7f90">dataVersionChanged</a> (const QString &amp;version)</td></tr>
-<tr class="memdesc:af5f65bc320ff8f77bc5af69fefcd7f90"><td class="mdescLeft">&#160;</td><td class="mdescRight">The cached tiles of the previous version are gone: drop anything decoded from them.  <br /></td></tr>
+<tr class="memdesc:af5f65bc320ff8f77bc5af69fefcd7f90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tiles of the previous version were deleted from the cache: drop anything decoded from them.  <br /></td></tr>
+<tr class="memitem:a5bdd9d86516e34fd084735c3631edf33" id="r_a5bdd9d86516e34fd084735c3631edf33"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5bdd9d86516e34fd084735c3631edf33">checkFinished</a> (bool <a class="el" href="#a01f3bc5ca0e3bf3f60e20b6af436d082">versionChecked</a>)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ab1e5de944972c0b7a5fe814162f25b8d" id="r_ab1e5de944972c0b7a5fe814162f25b8d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1e5de944972c0b7a5fe814162f25b8d">TerrainDataMonitor</a> (QObject *parent=nullptr)</td></tr>
-<tr class="memitem:acef3e955af190a56ef297020a405f277" id="r_acef3e955af190a56ef297020a405f277"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acef3e955af190a56ef297020a405f277">start</a> ()</td></tr>
-<tr class="memitem:a16aea52cb19f2807c45bc9cb0a5b2625" id="r_a16aea52cb19f2807c45bc9cb0a5b2625"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16aea52cb19f2807c45bc9cb0a5b2625">processTileJson</a> (const QByteArray &amp;tileJson)</td></tr>
-<tr class="memdesc:a16aea52cb19f2807c45bc9cb0a5b2625"><td class="mdescLeft">&#160;</td><td class="mdescRight">Acts on a fetched tilejson.json.  <br /></td></tr>
+<tr class="memitem:aa59bb7adc7e815c254bdba49cf56cc12" id="r_aa59bb7adc7e815c254bdba49cf56cc12"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa59bb7adc7e815c254bdba49cf56cc12">check</a> ()</td></tr>
+<tr class="memdesc:aa59bb7adc7e815c254bdba49cf56cc12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks the published version, unless this session already has or a check is under way.  <br /></td></tr>
+<tr class="memitem:a01f3bc5ca0e3bf3f60e20b6af436d082" id="r_a01f3bc5ca0e3bf3f60e20b6af436d082"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01f3bc5ca0e3bf3f60e20b6af436d082">versionChecked</a> () const</td></tr>
+<tr class="memitem:a75836e040101962aec39486520626d53" id="r_a75836e040101962aec39486520626d53"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a75836e040101962aec39486520626d53">whenVersionChecked</a> (const QObject *context, std::function&lt; void(bool <a class="el" href="#a01f3bc5ca0e3bf3f60e20b6af436d082">versionChecked</a>)&gt; done)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -141,25 +143,14 @@ Static Public Member Functions</h2></td></tr>
 Protected Member Functions</h2></td></tr>
 <tr class="memitem:adebd508f5bbd719ebba70f84b2622fb8" id="r_adebd508f5bbd719ebba70f84b2622fb8"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adebd508f5bbd719ebba70f84b2622fb8">_fetchTileJson</a> (std::function&lt; void(std::optional&lt; QByteArray &gt; tileJson)&gt; done)</td></tr>
 <tr class="memdesc:adebd508f5bbd719ebba70f84b2622fb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fetches tilejson.json and reports its body, or nothing if the server was not reached.  <br /></td></tr>
-<tr class="memitem:ac40425423fdfe160697ab53fbb4e7421" id="r_ac40425423fdfe160697ab53fbb4e7421"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac40425423fdfe160697ab53fbb4e7421">_updateCachedVersion</a> (const QString &amp;version, std::function&lt; void(std::optional&lt; bool &gt; tilesDeleted)&gt; done)</td></tr>
-<tr class="memitem:ac179556d2e1e4011d7f087fa6fbbff8a" id="r_ac179556d2e1e4011d7f087fa6fbbff8a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac179556d2e1e4011d7f087fa6fbbff8a">_check</a> ()</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
-Protected Attributes</h2></td></tr>
-<tr class="memitem:a64ca6cc9311e705e5657e3288f0b6ba1" id="r_a64ca6cc9311e705e5657e3288f0b6ba1"><td class="memItemLeft" align="right" valign="top">QTimer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64ca6cc9311e705e5657e3288f0b6ba1">_checkTimer</a></td></tr>
-<tr class="memdesc:a64ca6cc9311e705e5657e3288f0b6ba1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Single shot: each check sets the delay to the next one.  <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pro-static-attribs" class="groupheader"><a id="pro-static-attribs" name="pro-static-attribs"></a>
-Static Protected Attributes</h2></td></tr>
-<tr class="memitem:a814ed17beadddd3a91ef4a90e068fce4" id="r_a814ed17beadddd3a91ef4a90e068fce4"><td class="memItemLeft" align="right" valign="top">static constexpr std::chrono::minutes&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a814ed17beadddd3a91ef4a90e068fce4">kCheckInterval</a> {60}</td></tr>
-<tr class="memitem:a81655df5d4ea63da53523aa49027c8c6" id="r_a81655df5d4ea63da53523aa49027c8c6"><td class="memItemLeft" align="right" valign="top">static constexpr std::chrono::minutes&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81655df5d4ea63da53523aa49027c8c6">kFirstRetryDelay</a> {1}</td></tr>
-<tr class="memdesc:a81655df5d4ea63da53523aa49027c8c6"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespaceQGC.html">QGC</a> is often started before the network is up.  <br /></td></tr>
+<tr class="memitem:a5a2d877f52dbcd05d72458dd7f6f63eb" id="r_a5a2d877f52dbcd05d72458dd7f6f63eb"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a2d877f52dbcd05d72458dd7f6f63eb">_updateCachedVersion</a> (const QString &amp;version, std::function&lt; void(std::optional&lt; <a class="el" href="structTerrainCacheUpdate.html">TerrainCacheUpdate</a> &gt; update)&gt; done)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Follows the data version of the <a class="el" href="namespaceQGC.html">QGC</a> terrain tiles (<a class="el" href="classQGCTerrainElevationProvider.html" title="QGC&#39;s own terrain pyramid: Copernicus GLO-30 (GLO-90 where GLO-30 has no cell) as terrarium PNG tiles...">QGCTerrainElevationProvider</a>).</p>
-<p>The tiles are replaced in place when a generator bug is fixed, and the tile cache never expires a tile, so cached tiles of an older version would be used indefinitely. The tile cache records the version its tiles of this provider belong to. When the published version differs, the cache deletes those tiles as it records the new version, and the user is told why with the publisher's notice. A failed check changes nothing: offline users keep their tiles. </p>
+<div class="textblock"><p>Checks the data version of the <a class="el" href="namespaceQGC.html">QGC</a> terrain tiles (<a class="el" href="classQGCTerrainElevationProvider.html" title="QGC&#39;s own terrain pyramid: Copernicus GLO-30 (GLO-90 where GLO-30 has no cell) as terrarium PNG tiles...">QGCTerrainElevationProvider</a>), once a session.</p>
+<p>A new version is published only to correct an error in the data, and the tile cache never expires a tile, so cached tiles of an older version would be used indefinitely. The tile cache records the version its tiles of this provider belong to. When the published version differs, the cache deletes those tiles and the offline terrain tile sets as it records the new version, and the user is told why with the publisher's notice. Nothing is downloaded again in their place.</p>
+<p>Until the check has succeeded, nothing may fetch a tile of this provider from the network (whenVersionChecked): the cache would take it for a tile of the version it has recorded. Cached tiles are used all the while, so a session with no connection keeps its terrain. </p>
 
-<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8h_source.html#l00032">32</a> of file <a class="el" href="TerrainDataMonitor_8h_source.html">TerrainDataMonitor.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8h_source.html#l00042">42</a> of file <a class="el" href="TerrainDataMonitor_8h_source.html">TerrainDataMonitor.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ab1e5de944972c0b7a5fe814162f25b8d" name="ab1e5de944972c0b7a5fe814162f25b8d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab1e5de944972c0b7a5fe814162f25b8d">&#9670;&#160;</a></span>TerrainDataMonitor()</h2>
@@ -184,46 +175,15 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8cc_source.html#l00046">46</a> of file <a class="el" href="TerrainDataMonitor_8cc_source.html">TerrainDataMonitor.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8cc_source.html#l00043">43</a> of file <a class="el" href="TerrainDataMonitor_8cc_source.html">TerrainDataMonitor.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="TerrainDataMonitor_8cc_source.html#l00071">_check()</a>, <a class="el" href="TerrainDataMonitor_8h_source.html#l00064">_checkTimer</a>, and <a class="el" href="QGCNetworkClient_8cc_source.html#l00057">QGCNetworkHelper::configureProxy()</a>.</p>
+<p class="reference">References <a class="el" href="QGCNetworkClient_8cc_source.html#l00057">QGCNetworkHelper::configureProxy()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TerrainDataMonitor_8cc_source.html#l00056">instance()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TerrainDataMonitor_8cc_source.html#l00050">instance()</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="ac179556d2e1e4011d7f087fa6fbbff8a" name="ac179556d2e1e4011d7f087fa6fbbff8a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac179556d2e1e4011d7f087fa6fbbff8a">&#9670;&#160;</a></span>_check()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void TerrainDataMonitor::_check </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8cc_source.html#l00071">71</a> of file <a class="el" href="TerrainDataMonitor_8cc_source.html">TerrainDataMonitor.cc</a>.</p>
-
-<p class="reference">References <a class="el" href="TerrainDataMonitor_8h_source.html#l00064">_checkTimer</a>, <a class="el" href="TerrainDataMonitor_8cc_source.html#l00091">_fetchTileJson()</a>, <a class="el" href="TerrainDataMonitor_8h_source.html#l00068">kCheckInterval</a>, <a class="el" href="TerrainDataMonitor_8h_source.html#l00070">kFirstRetryDelay</a>, and <a class="el" href="TerrainDataMonitor_8cc_source.html#l00107">processTileJson()</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="TerrainDataMonitor_8cc_source.html#l00061">start()</a>, and <a class="el" href="TerrainDataMonitor_8cc_source.html#l00046">TerrainDataMonitor()</a>.</p>
-
-</div>
-</div>
 <a id="adebd508f5bbd719ebba70f84b2622fb8" name="adebd508f5bbd719ebba70f84b2622fb8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adebd508f5bbd719ebba70f84b2622fb8">&#9670;&#160;</a></span>_fetchTileJson()</h2>
 
@@ -249,16 +209,16 @@ Static Protected Attributes</h2></td></tr>
 
 <p>Fetches tilejson.json and reports its body, or nothing if the server was not reached. </p>
 
-<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8cc_source.html#l00091">91</a> of file <a class="el" href="TerrainDataMonitor_8cc_source.html">TerrainDataMonitor.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8cc_source.html#l00107">107</a> of file <a class="el" href="TerrainDataMonitor_8cc_source.html">TerrainDataMonitor.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="QGCNetworkHelper_8cc_source.html#l00540">QGCNetworkHelper::createRequest()</a>, and <a class="el" href="ElevationMapProvider_8h_source.html#l00099">QGCTerrainElevationProvider::kTileJsonURL</a>.</p>
+<p class="reference">References <a class="el" href="QGCNetworkHelper_8cc_source.html#l00540">QGCNetworkHelper::createRequest()</a>, and <a class="el" href="ElevationMapProvider_8h_source.html#l00054">QGCTerrainElevationProvider::kTileJsonURL</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TerrainDataMonitor_8cc_source.html#l00071">_check()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TerrainDataMonitor_8cc_source.html#l00055">check()</a>.</p>
 
 </div>
 </div>
-<a id="ac40425423fdfe160697ab53fbb4e7421" name="ac40425423fdfe160697ab53fbb4e7421"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac40425423fdfe160697ab53fbb4e7421">&#9670;&#160;</a></span>_updateCachedVersion()</h2>
+<a id="a5a2d877f52dbcd05d72458dd7f6f63eb" name="a5a2d877f52dbcd05d72458dd7f6f63eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a2d877f52dbcd05d72458dd7f6f63eb">&#9670;&#160;</a></span>_updateCachedVersion()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -274,7 +234,7 @@ Static Protected Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::function&lt; void(std::optional&lt; bool &gt; tilesDeleted)&gt;</td>          <td class="paramname"><span class="paramname"><em>done</em></span>&#160;)</td>
+          <td class="paramtype">std::function&lt; void(std::optional&lt; <a class="el" href="structTerrainCacheUpdate.html">TerrainCacheUpdate</a> &gt; update)&gt;</td>          <td class="paramname"><span class="paramname"><em>done</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -283,13 +243,67 @@ Static Protected Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Has the tile cache record the published version, deleting the provider's tiles if they belong to another one. Reports whether any were deleted, or nothing if the cache failed. </p>
+<p>Has the tile cache record the published version, deleting the provider's tiles and the offline tile sets if they belong to another one. Reports what was deleted, or nothing if the cache failed. </p>
 
-<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8cc_source.html#l00161">161</a> of file <a class="el" href="TerrainDataMonitor_8cc_source.html">TerrainDataMonitor.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8cc_source.html#l00150">150</a> of file <a class="el" href="TerrainDataMonitor_8cc_source.html">TerrainDataMonitor.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="QGCMapEngine_8cpp_source.html#l00098">QGCMapEngine::ensureInitialized()</a>, <a class="el" href="classQGCMapTask.html#af536a55c8b6ba5b1f15ca7e326030846">QGCMapTask::error()</a>, <a class="el" href="QGCMapEngine_8cpp_source.html#l00018">getQGCMapEngine()</a>, <a class="el" href="ElevationMapProvider_8h_source.html#l00097">QGCTerrainElevationProvider::kProviderKey</a>, and <a class="el" href="classQGCUpdateDataVersionTask.html#a04c6198e158e4a59613c88d84af6f3cf">QGCUpdateDataVersionTask::versionUpdated()</a>.</p>
+<p class="reference">References <a class="el" href="QGCMapEngine_8cpp_source.html#l00100">QGCMapEngine::ensureInitialized()</a>, <a class="el" href="classQGCMapTask.html#af536a55c8b6ba5b1f15ca7e326030846">QGCMapTask::error()</a>, <a class="el" href="QGCMapEngine_8cpp_source.html#l00019">getQGCMapEngine()</a>, <a class="el" href="QGCMapEngineManager_8cc_source.html#l00031">QGCMapEngineManager::instance()</a>, <a class="el" href="ElevationMapProvider_8h_source.html#l00052">QGCTerrainElevationProvider::kProviderKey</a>, <a class="el" href="QGCMapEngineManager_8cc_source.html#l00106">QGCMapEngineManager::removeDeletedTileSets()</a>, and <a class="el" href="classQGCUpdateDataVersionTask.html#aab4c4ef301c2bb814344c741e77b9543">QGCUpdateDataVersionTask::versionUpdated()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TerrainDataMonitor_8cc_source.html#l00107">processTileJson()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TerrainDataMonitor_8cc_source.html#l00055">check()</a>.</p>
+
+</div>
+</div>
+<a id="aa59bb7adc7e815c254bdba49cf56cc12" name="aa59bb7adc7e815c254bdba49cf56cc12"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa59bb7adc7e815c254bdba49cf56cc12">&#9670;&#160;</a></span>check()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TerrainDataMonitor::check </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Checks the published version, unless this session already has or a check is under way. </p>
+
+<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8cc_source.html#l00055">55</a> of file <a class="el" href="TerrainDataMonitor_8cc_source.html">TerrainDataMonitor.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="TerrainDataMonitor_8cc_source.html#l00107">_fetchTileJson()</a>, <a class="el" href="TerrainDataMonitor_8cc_source.html#l00150">_updateCachedVersion()</a>, and <a class="el" href="TerrainDataMonitor_8cc_source.html#l00022">TerrainDataInfo::fromTileJson()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TerrainDataMonitor_8cc_source.html#l00089">whenVersionChecked()</a>.</p>
+
+</div>
+</div>
+<a id="a5bdd9d86516e34fd084735c3631edf33" name="a5bdd9d86516e34fd084735c3631edf33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bdd9d86516e34fd084735c3631edf33">&#9670;&#160;</a></span>checkFinished</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TerrainDataMonitor::checkFinished </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>versionChecked</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="TerrainDataMonitor_8h_source.html#l00054">versionChecked()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TerrainDataMonitor_8cc_source.html#l00089">whenVersionChecked()</a>.</p>
 
 </div>
 </div>
@@ -316,7 +330,9 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The cached tiles of the previous version are gone: drop anything decoded from them. </p>
+<p>Tiles of the previous version were deleted from the cache: drop anything decoded from them. </p>
+
+<p class="reference">Referenced by <a class="el" href="TerrainElevation_8cc_source.html#l00030">TerrainElevation::TerrainElevation()</a>, and <a class="el" href="TerrariumTileFetcher_8cc_source.html#l00126">TerrariumTileFetcher::TerrariumTileFetcher()</a>.</p>
 
 </div>
 </div>
@@ -343,140 +359,71 @@ Static Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8cc_source.html#l00056">56</a> of file <a class="el" href="TerrainDataMonitor_8cc_source.html">TerrainDataMonitor.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8cc_source.html#l00050">50</a> of file <a class="el" href="TerrainDataMonitor_8cc_source.html">TerrainDataMonitor.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="TerrainDataMonitor_8cc_source.html#l00046">TerrainDataMonitor()</a>.</p>
+<p class="reference">References <a class="el" href="TerrainDataMonitor_8cc_source.html#l00043">TerrainDataMonitor()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="TerrariumTileFetcher_8cc_source.html#l00126">TerrariumTileFetcher::TerrariumTileFetcher()</a>.</p>
 
 </div>
 </div>
-<a id="a16aea52cb19f2807c45bc9cb0a5b2625" name="a16aea52cb19f2807c45bc9cb0a5b2625"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a16aea52cb19f2807c45bc9cb0a5b2625">&#9670;&#160;</a></span>processTileJson()</h2>
+<a id="a01f3bc5ca0e3bf3f60e20b6af436d082" name="a01f3bc5ca0e3bf3f60e20b6af436d082"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01f3bc5ca0e3bf3f60e20b6af436d082">&#9670;&#160;</a></span>versionChecked()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void TerrainDataMonitor::processTileJson </td>
-          <td>(</td>
-          <td class="paramtype">const QByteArray &amp;</td>          <td class="paramname"><span class="paramname"><em>tileJson</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Acts on a fetched tilejson.json. </p>
-
-<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8cc_source.html#l00107">107</a> of file <a class="el" href="TerrainDataMonitor_8cc_source.html">TerrainDataMonitor.cc</a>.</p>
-
-<p class="reference">References <a class="el" href="TerrainDataMonitor_8cc_source.html#l00161">_updateCachedVersion()</a>, and <a class="el" href="TerrainDataMonitor_8cc_source.html#l00023">TerrainDataInfo::fromTileJson()</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="TerrainDataMonitor_8cc_source.html#l00071">_check()</a>.</p>
-
-</div>
-</div>
-<a id="acef3e955af190a56ef297020a405f277" name="acef3e955af190a56ef297020a405f277"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acef3e955af190a56ef297020a405f277">&#9670;&#160;</a></span>start()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void TerrainDataMonitor::start </td>
+          <td class="memname">bool TerrainDataMonitor::versionChecked </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8h_source.html#l00054">54</a> of file <a class="el" href="TerrainDataMonitor_8h_source.html">TerrainDataMonitor.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="#a5bdd9d86516e34fd084735c3631edf33">checkFinished()</a>, and <a class="el" href="TerrainDataMonitor_8cc_source.html#l00089">whenVersionChecked()</a>.</p>
+
+</div>
+</div>
+<a id="a75836e040101962aec39486520626d53" name="a75836e040101962aec39486520626d53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75836e040101962aec39486520626d53">&#9670;&#160;</a></span>whenVersionChecked()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TerrainDataMonitor::whenVersionChecked </td>
+          <td>(</td>
+          <td class="paramtype">const QObject *</td>          <td class="paramname"><span class="paramname"><em>context</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">std::function&lt; void(bool <a class="el" href="#a01f3bc5ca0e3bf3f60e20b6af436d082">versionChecked</a>)&gt;</td>          <td class="paramname"><span class="paramname"><em>done</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Checks the published version now, then at every kCheckInterval. A check that cannot reach the server is retried sooner, after kFirstRetryDelay and then twice as long each time. </p>
+<p>Reports whether the version is checked: at once if it is, and otherwise when a check finishes, starting one if need be. That is the only retry of a check that failed. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">context</td><td><em class="arg">done</em> is dropped if this is destroyed first </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8cc_source.html#l00061">61</a> of file <a class="el" href="TerrainDataMonitor_8cc_source.html">TerrainDataMonitor.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8cc_source.html#l00089">89</a> of file <a class="el" href="TerrainDataMonitor_8cc_source.html">TerrainDataMonitor.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="TerrainDataMonitor_8cc_source.html#l00071">_check()</a>.</p>
-
-</div>
-</div>
-<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
-<a id="a64ca6cc9311e705e5657e3288f0b6ba1" name="a64ca6cc9311e705e5657e3288f0b6ba1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a64ca6cc9311e705e5657e3288f0b6ba1">&#9670;&#160;</a></span>_checkTimer</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">QTimer TerrainDataMonitor::_checkTimer</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Single shot: each check sets the delay to the next one. </p>
-
-<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8h_source.html#l00064">64</a> of file <a class="el" href="TerrainDataMonitor_8h_source.html">TerrainDataMonitor.h</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="TerrainDataMonitor_8cc_source.html#l00071">_check()</a>, and <a class="el" href="TerrainDataMonitor_8cc_source.html#l00046">TerrainDataMonitor()</a>.</p>
-
-</div>
-</div>
-<a id="a814ed17beadddd3a91ef4a90e068fce4" name="a814ed17beadddd3a91ef4a90e068fce4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a814ed17beadddd3a91ef4a90e068fce4">&#9670;&#160;</a></span>kCheckInterval</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::chrono::minutes TerrainDataMonitor::kCheckInterval {60}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span><span class="mlabel protected">protected</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>tilejson.json is served with a five-minute max-age; a session that runs for days still sees an update within the hour </p>
-
-<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8h_source.html#l00068">68</a> of file <a class="el" href="TerrainDataMonitor_8h_source.html">TerrainDataMonitor.h</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="TerrainDataMonitor_8cc_source.html#l00071">_check()</a>.</p>
-
-</div>
-</div>
-<a id="a81655df5d4ea63da53523aa49027c8c6" name="a81655df5d4ea63da53523aa49027c8c6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a81655df5d4ea63da53523aa49027c8c6">&#9670;&#160;</a></span>kFirstRetryDelay</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::chrono::minutes TerrainDataMonitor::kFirstRetryDelay {1}</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span><span class="mlabel protected">protected</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p><a class="el" href="namespaceQGC.html">QGC</a> is often started before the network is up. </p>
-
-<p class="definition">Definition at line <a class="el" href="TerrainDataMonitor_8h_source.html#l00070">70</a> of file <a class="el" href="TerrainDataMonitor_8h_source.html">TerrainDataMonitor.h</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="TerrainDataMonitor_8cc_source.html#l00071">_check()</a>.</p>
+<p class="reference">References <a class="el" href="TerrainDataMonitor_8cc_source.html#l00055">check()</a>, <a class="el" href="#a5bdd9d86516e34fd084735c3631edf33">checkFinished()</a>, and <a class="el" href="TerrainDataMonitor_8h_source.html#l00054">versionChecked()</a>.</p>
 
 </div>
 </div>

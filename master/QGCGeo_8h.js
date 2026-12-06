@@ -22,5 +22,6 @@ var QGCGeo_8h =
     [ "QGCGeo::interpolatePath", "namespaceQGCGeo.html#a01481f2e5c5975c44a729fd5e58ffc98", null ],
     [ "QGCGeo::pathLength", "namespaceQGCGeo.html#a618cde7a84cbc81a4651c2b7f762400c", null ],
     [ "QGCGeo::polygonArea", "namespaceQGCGeo.html#a72cfeb7fe2441d5918d832ed1560cfcb", null ],
-    [ "QGCGeo::polygonPerimeter", "namespaceQGCGeo.html#a191021c1a06f8d96b5590c8d325dc558", null ]
+    [ "QGCGeo::polygonPerimeter", "namespaceQGCGeo.html#a191021c1a06f8d96b5590c8d325dc558", null ],
+    [ "QGCGeo::kInterpolatePathMaxPoints", "namespaceQGCGeo.html#ab12be57608ba22abddfaf7b6adedfbd8", null ]
 ];

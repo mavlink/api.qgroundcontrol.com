@@ -20,5 +20,6 @@ var classStatusTextHandler =
     [ "unreadMessageCount", "classStatusTextHandler.html#a393f92b50a827d1c0c1824d85921575c", null ],
     [ "unreadMessageCountChanged", "classStatusTextHandler.html#a35be32ad7d82bc08177273164b8158fd", null ],
     [ "unreadWarningMessageCount", "classStatusTextHandler.html#aa0c7568faf7a8746ef4e11e25794efce", null ],
-    [ "unreadWarningMessageCountChanged", "classStatusTextHandler.html#ab212d7e35436d045dd8d2383b51bc7e0", null ]
+    [ "unreadWarningMessageCountChanged", "classStatusTextHandler.html#ab212d7e35436d045dd8d2383b51bc7e0", null ],
+    [ "kChunkedStatusTextTimeoutMs", "classStatusTextHandler.html#a76d377f3f74d05bbfc8b1f5593ca89bf", null ]
 ];

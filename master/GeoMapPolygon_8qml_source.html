@@ -121,55 +121,71 @@ $(function() {
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>import QGroundControl</div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>import QGroundControl.GeoMap</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>/// Polygon outline/fill from a coordinate list: the GeoMap counterpart of</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>/// QGCMapPolygonVisuals (display only — no drag-to-edit vertices).</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>/// Ground-projected by default; set altitudeMode to GeoMapItem.Absolute to</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>/// render at the vertex coordinates&#39; altitude. Set extrudeHeightMeters to</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>/// also render a 3D fence wall from the terrain up to that AGL height</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>/// (visible in 3D mode only; flattens away in 2D).</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>Item {</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    id: root</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    property var scene</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    property var surfaceModel</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    property var coordinates: []        ///&lt; QGeoCoordinate vertices, unclosed ring</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    property color strokeColor: QGroundControl.globalPalette.mapMissionTrajectory</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    property real strokeWidth: 3</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    property color fillColor: &quot;transparent&quot;</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    property real extrudeHeightMeters: 0    ///&lt; 0 = flat outline only</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    property color extrudeColor: Qt.alpha(strokeColor, 0.25)</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    property alias altitudeMode: pathProjector.altitudeMode</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    GeoMapProjectedPath {</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        id: pathProjector</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        scene: root.scene</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        surfaceModel: root.surfaceModel</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        // Skip the projection work entirely while hidden; close the ring</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        coordinates: (root.visible &amp;&amp; root.coordinates &amp;&amp; root.coordinates.length &gt; 2)</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>                     ? root.coordinates.concat([root.coordinates[0]])</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>                     : []</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    }</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    Shape {</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        visible: pathProjector.projected</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        ShapePath {</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>            strokeColor: root.strokeColor</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>            strokeWidth: root.strokeWidth</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>            fillColor: root.fillColor</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            PathPolyline { path: pathProjector.screenPoints }</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        }</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    }</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    GeoMapFenceWall {</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        visible: root.visible &amp;&amp; root.extrudeHeightMeters &gt; 0</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        scene: root.scene</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        surfaceModel: root.surfaceModel</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        heightAglMeters: root.extrudeHeightMeters</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        color: root.extrudeColor</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        coordinates: root.coordinates</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    }</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>}</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>/// Polygon outline/fill from a coordinate list; GeoMapPolygonVisuals is the</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>/// full QGCMapPolygonVisuals counterpart (adds drag and split handles).</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>/// Lies on the terrain by default, its outline and fill following the ground</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>/// between the vertices (see GeoMapDrapedArea); set altitudeMode to</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>/// GeoMapItem.Absolute to render flat at the vertex coordinates&#39; altitude.</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>/// Set extrudeHeightMeters to also render a 3D fence wall from the terrain</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>/// up to that AGL height (visible in 3D mode only; flattens away in 2D).</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>Item {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    id: root</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    property var scene</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    property var surfaceModel</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    property var coordinates: []        ///&lt; QGeoCoordinate vertices, unclosed ring</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    property color strokeColor: QGroundControl.globalPalette.mapMissionTrajectory</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    property real strokeWidth: 3</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    property color fillColor: &quot;transparent&quot;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    property real extrudeHeightMeters: 0    ///&lt; 0 = flat outline only</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    property color extrudeColor: Qt.alpha(strokeColor, 0.25)</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    property real node3DOpacity: 1          ///&lt; Dimming of the wall, see GeoMapItem.node3DOpacity</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    property int altitudeMode: GeoMapItem.ClampToGround</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    readonly property bool _hasRing: root.visible &amp;&amp; !!root.coordinates &amp;&amp; root.coordinates.length &gt; 2</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    GeoMapDrapedArea {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        id: drapedArea</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        scene: root.scene</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        surfaceModel: root.surfaceModel</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        coordinates: (root._hasRing &amp;&amp; root.altitudeMode === GeoMapItem.ClampToGround) ? root.coordinates : []</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        fillColor: root.fillColor</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        strokeColor: root.strokeColor</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        strokeWidth: root.strokeWidth</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        node3DOpacity: root.node3DOpacity</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    }</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    // A polygon at its own altitude, or one on the ground until its draped area is built: flat between its vertices</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    GeoMapProjectedPath {</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        id: pathProjector</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        scene: root.scene</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        surfaceModel: root.surfaceModel</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        altitudeMode: root.altitudeMode</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        // Skip the projection work entirely while hidden; close the ring</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        coordinates: (root._hasRing &amp;&amp; !drapedArea.draped) ? root.coordinates.concat([root.coordinates[0]]) : []</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    }</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    Shape {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        visible: pathProjector.projected</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        ShapePath {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            strokeColor: root.strokeColor</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            strokeWidth: root.strokeWidth</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            fillColor: root.fillColor</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            PathPolyline { path: pathProjector.screenPoints }</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        }</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    }</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    GeoMapFenceWall {</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        visible: root.visible &amp;&amp; root.extrudeHeightMeters &gt; 0</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        scene: root.scene</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        surfaceModel: root.surfaceModel</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        heightAglMeters: root.extrudeHeightMeters</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        color: root.extrudeColor</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        node3DOpacity: root.node3DOpacity</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        coordinates: root.coordinates</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    }</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>}</div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

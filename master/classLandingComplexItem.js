@@ -94,6 +94,7 @@ var classLandingComplexItem =
     [ "stopTakingPhotos", "classLandingComplexItem.html#a7ef460343f7ce37a970ae265f7a225f2", null ],
     [ "stopTakingVideo", "classLandingComplexItem.html#a1a8e7c656159b32b77a2754ed72efabf", null ],
     [ "stopTakingVideo", "classLandingComplexItem.html#adbfcc9d4894c7d4a81a26714ee42c411", null ],
+    [ "turnFinalApproachTowards", "classLandingComplexItem.html#a5b9360497323d067340d25443d8111e8", null ],
     [ "useDoChangeSpeed", "classLandingComplexItem.html#a7da862c5203caf401294acf0b666ff92", null ],
     [ "useDoChangeSpeed", "classLandingComplexItem.html#a7f212bf177ae4b9df3f87dc6a9a9f241", null ],
     [ "useLoiterToAlt", "classLandingComplexItem.html#aec44e71db96e4ee96c2838013fcfe0a2", null ],

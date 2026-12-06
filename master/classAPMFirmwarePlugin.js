@@ -51,11 +51,11 @@ var classAPMFirmwarePlugin =
     [ "startTakeoff", "classAPMFirmwarePlugin.html#a9a28996cc2598bb72f1d3a55799486e3", null ],
     [ "stopCompensatingBaro", "classAPMFirmwarePlugin.html#a8adadea11a40821fe51405a5ca3b3de3", null ],
     [ "supportedMissionCommands", "classAPMFirmwarePlugin.html#abd844a4dbb1a8bb39e778b5c46c644f8", null ],
+    [ "supportsFenceBreachReturnPoint", "classAPMFirmwarePlugin.html#a2c7d0da6462f63c419af7c92f2ca1124", null ],
     [ "supportsFenceHomeCircle", "classAPMFirmwarePlugin.html#a5e0277c15e4801eee5a3d379b7f4f4db", null ],
     [ "supportsSplineWaypoints", "classAPMFirmwarePlugin.html#acd151148ba284793b0c99e24c5a28642", null ],
     [ "toolIndicators", "classAPMFirmwarePlugin.html#ad9e116c851ed2e7c64f6f56079f899c1", null ],
     [ "_autoFlightMode", "classAPMFirmwarePlugin.html#aa9c50e6c9c81c62df44fb91c833c1e2e", null ],
-    [ "_coaxialMotors", "classAPMFirmwarePlugin.html#a7c9b3498c377b3aac4e25e42c73ffaab", null ],
     [ "_guidedFlightMode", "classAPMFirmwarePlugin.html#a6b027e2e3442afec70bd8c6ac1b172d7", null ],
     [ "_rtlFlightMode", "classAPMFirmwarePlugin.html#afd88d76c8d2de041c9f50e653a96eb63", null ],
     [ "_smartRtlFlightMode", "classAPMFirmwarePlugin.html#abf17f3a8f46ac50940e037368b5738b7", null ]

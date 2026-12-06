@@ -113,7 +113,7 @@ $(function() {
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="AppMessages_8h.html">AppMessages.h</a>&quot;</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;MAVLinkEnums.h&quot;</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="QGCLoggingCategory_8h.html">QGCLoggingCategory.h</a>&quot;</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="TerrainQuery_8h.html">TerrainQuery.h</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="TerrainElevation_8h.html">TerrainElevation.h</a>&quot;</span></div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="Vehicle_8h.html">Vehicle.h</a>&quot;</span></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><a class="code hl_define" href="QGCLoggingCategory_8h.html#abdf3c7daa4a36f86394810fac97c4a81">QGC_LOGGING_CATEGORY</a>(TerrainQueryCoordinatorLog, <span class="stringliteral">&quot;Vehicle.TerrainQueryCoordinator&quot;</span>)</div>
@@ -145,130 +145,107 @@ $(function() {
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    }</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="comment">// If a prior query is still in-flight, disconnect it and start a new one. TerrainQuery</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="comment">// auto-deletes the old query; we just let it go. This matters when two doSetHome</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="comment">// commands arrive back-to-back: only the most recent should drive the outbound command.</span></div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordflow">if</span> (_doSetHomeQuery) {</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        disconnect(_doSetHomeQuery, &amp;<a class="code hl_signal" href="classTerrainAtCoordinateQuery.html#a102f88be0ac810131ed6e69e426e3ede">TerrainAtCoordinateQuery::terrainDataReceived</a>,</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>                   <span class="keyword">this</span>, &amp;TerrainQueryCoordinator::_doSetHomeTerrainReceived);</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        _doSetHomeQuery = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    }</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    _doSetHomeCoordinate = coord;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    _doSetHomeQuery = <span class="keyword">new</span> <a class="code hl_class" href="classTerrainAtCoordinateQuery.html">TerrainAtCoordinateQuery</a>(<span class="keyword">true</span> <span class="comment">/* autoDelete */</span>);</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    connect(_doSetHomeQuery, &amp;<a class="code hl_signal" href="classTerrainAtCoordinateQuery.html#a102f88be0ac810131ed6e69e426e3ede">TerrainAtCoordinateQuery::terrainDataReceived</a>,</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>            <span class="keyword">this</span>, &amp;TerrainQueryCoordinator::_doSetHomeTerrainReceived);</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    QList&lt;QGeoCoordinate&gt; rgCoord;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    rgCoord.append(coord);</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    _doSetHomeQuery-&gt;requestData(rgCoord);</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>}</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    _doSetHomeCoordinate = coord;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="comment">// Replaces a request still in flight: when two doSetHome commands arrive back-to-back,</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="comment">// only the most recent should drive the outbound command.</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    _doSetHomeRequest = <a class="code hl_function" href="classTerrainElevation.html#afb814ab9e3497789ab15838cdd8907df">TerrainElevation::instance</a>()-&gt;<a class="code hl_function" href="classTerrainElevation.html#a16b315891a10ce550a22458d84691c56">requestHeights</a>(</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        {coord}, <span class="keyword">this</span>, [<span class="keyword">this</span>](<span class="keyword">const</span> <a class="code hl_struct" href="structTerrainHeights.html">TerrainHeights</a>&amp; result) { _doSetHomeTerrainReceived(result); });</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>}</div>
 </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keywordtype">void</span> TerrainQueryCoordinator::_doSetHomeTerrainReceived(<span class="keywordtype">bool</span> success, QList&lt;double&gt; heights)</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>{</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordflow">if</span> (success) {</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> terrainAltitude = heights[0];</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <span class="keywordflow">if</span> (_doSetHomeCoordinate.isValid()</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            &amp;&amp; terrainAltitude &lt;= kSetHomeTerrainAltMax</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            &amp;&amp; terrainAltitude &gt;= kSetHomeTerrainAltMin) {</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            <span class="keywordflow">if</span> (_vehicle-&gt;<a class="code hl_function" href="classVehicle.html#a4655c179c93ce6fca1afb8796721e06b">capabilityBits</a>() &amp; MAV_PROTOCOL_CAPABILITY_COMMAND_INT) {</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>                _vehicle-&gt;<a class="code hl_function" href="classVehicle.html#a572f69961f93d33937df5d631817ad80">sendMavCommandInt</a>(_vehicle-&gt;<a class="code hl_function" href="classVehicle.html#abd629bcd6b55fe32efeed3321e4b0545">defaultComponentId</a>(), MAV_CMD_DO_SET_HOME, MAV_FRAME_GLOBAL,</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>                                            <span class="keyword">true</span>,  <span class="comment">// show error if fails</span></div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>                                            0, 0, 0, <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(qQNaN()), _doSetHomeCoordinate.latitude(),</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>                                            _doSetHomeCoordinate.longitude(), <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(terrainAltitude));</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>                _vehicle-&gt;sendMavCommand(_vehicle-&gt;defaultComponentId(), MAV_CMD_DO_SET_HOME,</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>                                         <span class="keyword">true</span>,  <span class="comment">// show error if fails</span></div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>                                         0, 0, 0, <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(qQNaN()), _doSetHomeCoordinate.latitude(),</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>                                         _doSetHomeCoordinate.longitude(), terrainAltitude);</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            }</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (_doSetHomeCoordinate.isValid()) {</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            qCDebug(TerrainQueryCoordinatorLog) &lt;&lt; <span class="stringliteral">&quot;_doSetHomeTerrainReceived: elevation data out of limits&quot;</span>;</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            qCDebug(TerrainQueryCoordinatorLog) &lt;&lt; <span class="stringliteral">&quot;_doSetHomeTerrainReceived: cached home coordinate not valid&quot;</span>;</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        }</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <a class="code hl_function" href="namespaceQGC.html#ae41a6cbf29b27a1b592d9d4cfde85975">QGC::showAppMessage</a>(tr(<span class="stringliteral">&quot;Set Home failed, terrain data not available for selected coordinate&quot;</span>));</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    }</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    _doSetHomeQuery = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    _doSetHomeCoordinate = QGeoCoordinate(); <span class="comment">// Invalidate for extra safety</span></div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>}</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keywordtype">void</span> TerrainQueryCoordinator::_doSetHomeTerrainReceived(<span class="keyword">const</span> <a class="code hl_struct" href="structTerrainHeights.html">TerrainHeights</a>&amp; result)</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>{</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordflow">if</span> (result.<a class="code hl_function" href="structTerrainHeights.html#a5568bd543264db4adf901ba9f888b602">ok</a>()) {</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> terrainAltitude = result.<a class="code hl_variable" href="structTerrainHeights.html#a2fd77128fbcdd0e39cb76aee841b76a4">heights</a>.first();</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="keywordflow">if</span> (_doSetHomeCoordinate.isValid()</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>            &amp;&amp; terrainAltitude &lt;= kSetHomeTerrainAltMax</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>            &amp;&amp; terrainAltitude &gt;= kSetHomeTerrainAltMin) {</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            <span class="keywordflow">if</span> (_vehicle-&gt;<a class="code hl_function" href="classVehicle.html#a4655c179c93ce6fca1afb8796721e06b">capabilityBits</a>() &amp; MAV_PROTOCOL_CAPABILITY_COMMAND_INT) {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>                _vehicle-&gt;<a class="code hl_function" href="classVehicle.html#a572f69961f93d33937df5d631817ad80">sendMavCommandInt</a>(_vehicle-&gt;<a class="code hl_function" href="classVehicle.html#abd629bcd6b55fe32efeed3321e4b0545">defaultComponentId</a>(), MAV_CMD_DO_SET_HOME, MAV_FRAME_GLOBAL,</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>                                            <span class="keyword">true</span>,  <span class="comment">// show error if fails</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                                            0, 0, 0, <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(qQNaN()), _doSetHomeCoordinate.latitude(),</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>                                            _doSetHomeCoordinate.longitude(), <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(terrainAltitude));</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                _vehicle-&gt;sendMavCommand(_vehicle-&gt;defaultComponentId(), MAV_CMD_DO_SET_HOME,</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>                                         <span class="keyword">true</span>,  <span class="comment">// show error if fails</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                                         0, 0, 0, <span class="keyword">static_cast&lt;</span><span class="keywordtype">float</span><span class="keyword">&gt;</span>(qQNaN()), _doSetHomeCoordinate.latitude(),</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                                         _doSetHomeCoordinate.longitude(), terrainAltitude);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (_doSetHomeCoordinate.isValid()) {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            qCDebug(TerrainQueryCoordinatorLog) &lt;&lt; <span class="stringliteral">&quot;_doSetHomeTerrainReceived: elevation data out of limits&quot;</span>;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            qCDebug(TerrainQueryCoordinatorLog) &lt;&lt; <span class="stringliteral">&quot;_doSetHomeTerrainReceived: cached home coordinate not valid&quot;</span>;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        }</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <a class="code hl_function" href="namespaceQGC.html#ae41a6cbf29b27a1b592d9d4cfde85975">QGC::showAppMessage</a>(tr(<span class="stringliteral">&quot;Set Home failed, terrain data not available for selected coordinate&quot;</span>));</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    _doSetHomeCoordinate = QGeoCoordinate(); <span class="comment">// Invalidate for extra safety</span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>}</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="foldopen" id="foldopen00075" data-start="{" data-end="}">
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="classTerrainQueryCoordinator.html#a21eb96b03374eed92f14298355f2a326">   75</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classTerrainQueryCoordinator.html#a21eb96b03374eed92f14298355f2a326">TerrainQueryCoordinator::updateAltAboveTerrain</a>()</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>{</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="comment">// Throttle: no query sooner than 500 ms after the last one. Any requests that miss</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="comment">// this window are fine — the next coordinateChanged will re-trigger us.</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordflow">if</span> (_altQueryTimer.elapsed() &lt; kAltQueryMinIntervalMs) {</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    }</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keyword">const</span> QGeoCoordinate currentCoord = _vehicle-&gt;coordinate();</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordflow">if</span> (!currentCoord.isValid()) {</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    }</div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
-<div class="foldopen" id="foldopen00088" data-start="{" data-end="}">
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classTerrainQueryCoordinator.html#a21eb96b03374eed92f14298355f2a326">   88</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classTerrainQueryCoordinator.html#a21eb96b03374eed92f14298355f2a326">TerrainQueryCoordinator::updateAltAboveTerrain</a>()</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>{</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="comment">// Throttle: no query sooner than 500 ms after the last one. Any requests that miss</span></div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="comment">// this window are fine — the next coordinateChanged will re-trigger us.</span></div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordflow">if</span> (_altQueryTimer.elapsed() &lt; kAltQueryMinIntervalMs) {</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    }</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keyword">const</span> QGeoCoordinate currentCoord = _vehicle-&gt;coordinate();</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordflow">if</span> (!currentCoord.isValid()) {</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    }</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="comment">// Throttle: require minimum distance/altitude deltas to avoid pounding the</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="comment">// terrain service with near-identical queries.</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> currentRelAlt = _vehicle-&gt;altitudeRelative()-&gt;rawValue().toFloat();</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordflow">if</span> (_altLastCoord.isValid() &amp;&amp; !qIsNaN(_altLastRelAlt)) {</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keywordflow">if</span> (_altLastCoord.distanceTo(currentCoord) &lt; kAltMinDistanceTraveled</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>            &amp;&amp; std::fabs(currentRelAlt - _altLastRelAlt) &lt; kAltMinAltitudeChanged) {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        }</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    }</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    _altLastCoord  = currentCoord;</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    _altLastRelAlt = currentRelAlt;</div>
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="comment">// Throttle: require minimum distance/altitude deltas to avoid pounding the</span></div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="comment">// terrain service with near-identical queries.</span></div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> currentRelAlt = _vehicle-&gt;altitudeRelative()-&gt;rawValue().toFloat();</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordflow">if</span> (_altLastCoord.isValid() &amp;&amp; !qIsNaN(_altLastRelAlt)) {</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <span class="keywordflow">if</span> (_altLastCoord.distanceTo(currentCoord) &lt; kAltMinDistanceTraveled</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            &amp;&amp; std::fabs(currentRelAlt - _altLastRelAlt) &lt; kAltMinAltitudeChanged) {</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        }</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    }</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    _altLastCoord  = currentCoord;</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    _altLastRelAlt = currentRelAlt;</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="keywordflow">if</span> (_altQuery) {</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        disconnect(_altQuery, &amp;<a class="code hl_signal" href="classTerrainAtCoordinateQuery.html#a102f88be0ac810131ed6e69e426e3ede">TerrainAtCoordinateQuery::terrainDataReceived</a>,</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>                   <span class="keyword">this</span>, &amp;TerrainQueryCoordinator::_altitudeAboveTerrainReceived);</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        _altQuery = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    }</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    _altQuery = <span class="keyword">new</span> <a class="code hl_class" href="classTerrainAtCoordinateQuery.html">TerrainAtCoordinateQuery</a>(<span class="keyword">true</span> <span class="comment">/* autoDelete */</span>);</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    connect(_altQuery, &amp;<a class="code hl_signal" href="classTerrainAtCoordinateQuery.html#a102f88be0ac810131ed6e69e426e3ede">TerrainAtCoordinateQuery::terrainDataReceived</a>,</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>            <span class="keyword">this</span>, &amp;TerrainQueryCoordinator::_altitudeAboveTerrainReceived);</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    QList&lt;QGeoCoordinate&gt; rgCoord;</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    rgCoord.append(currentCoord);</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    _altQuery-&gt;requestData(rgCoord);</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    _altQueryTimer.restart();</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>}</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    _altRequest = <a class="code hl_function" href="classTerrainElevation.html#afb814ab9e3497789ab15838cdd8907df">TerrainElevation::instance</a>()-&gt;<a class="code hl_function" href="classTerrainElevation.html#a16b315891a10ce550a22458d84691c56">requestHeights</a>(</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        {currentCoord}, <span class="keyword">this</span>, [<span class="keyword">this</span>](<span class="keyword">const</span> <a class="code hl_struct" href="structTerrainHeights.html">TerrainHeights</a>&amp; result) { _altitudeAboveTerrainReceived(result); });</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    _altQueryTimer.restart();</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>}</div>
 </div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span><span class="keywordtype">void</span> TerrainQueryCoordinator::_altitudeAboveTerrainReceived(<span class="keywordtype">bool</span> success, QList&lt;double&gt; heights)</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>{</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keywordflow">if</span> (!success) {</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        qCDebug(TerrainQueryCoordinatorLog) &lt;&lt; <span class="stringliteral">&quot;_altitudeAboveTerrainReceived: terrain data not available&quot;</span>;</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> terrainAltitude     = heights[0];</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> altitudeAboveTerrain = _vehicle-&gt;altitudeAMSL()-&gt;rawValue().toDouble() - terrainAltitude;</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        _vehicle-&gt;altitudeAboveTerr()-&gt;setRawValue(altitudeAboveTerrain);</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    }</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span> </div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    _altQuery = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>}</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="keywordtype">void</span> TerrainQueryCoordinator::_altitudeAboveTerrainReceived(<span class="keyword">const</span> <a class="code hl_struct" href="structTerrainHeights.html">TerrainHeights</a>&amp; result)</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>{</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keywordflow">if</span> (!result.<a class="code hl_function" href="structTerrainHeights.html#a5568bd543264db4adf901ba9f888b602">ok</a>()) {</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        qCDebug(TerrainQueryCoordinatorLog) &lt;&lt; <span class="stringliteral">&quot;_altitudeAboveTerrainReceived: terrain data not available&quot;</span>;</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> terrainAltitude = result.<a class="code hl_variable" href="structTerrainHeights.html#a2fd77128fbcdd0e39cb76aee841b76a4">heights</a>.first();</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        <span class="keyword">const</span> <span class="keywordtype">double</span> altitudeAboveTerrain = _vehicle-&gt;altitudeAMSL()-&gt;rawValue().toDouble() - terrainAltitude;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        _vehicle-&gt;altitudeAboveTerr()-&gt;setRawValue(altitudeAboveTerrain);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    }</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>}</div>
 <div class="ttc" id="aAppMessages_8h_html"><div class="ttname"><a href="AppMessages_8h.html">AppMessages.h</a></div></div>
 <div class="ttc" id="aQGCLoggingCategory_8h_html"><div class="ttname"><a href="QGCLoggingCategory_8h.html">QGCLoggingCategory.h</a></div></div>
 <div class="ttc" id="aQGCLoggingCategory_8h_html_abdf3c7daa4a36f86394810fac97c4a81"><div class="ttname"><a href="QGCLoggingCategory_8h.html#abdf3c7daa4a36f86394810fac97c4a81">QGC_LOGGING_CATEGORY</a></div><div class="ttdeci">#define QGC_LOGGING_CATEGORY(name, categoryStr)</div><div class="ttdef"><b>Definition</b> <a href="QGCLoggingCategory_8h_source.html#l00011">QGCLoggingCategory.h:11</a></div></div>
+<div class="ttc" id="aTerrainElevation_8h_html"><div class="ttname"><a href="TerrainElevation_8h.html">TerrainElevation.h</a></div></div>
 <div class="ttc" id="aTerrainQueryCoordinator_8h_html"><div class="ttname"><a href="TerrainQueryCoordinator_8h.html">TerrainQueryCoordinator.h</a></div></div>
-<div class="ttc" id="aTerrainQuery_8h_html"><div class="ttname"><a href="TerrainQuery_8h.html">TerrainQuery.h</a></div></div>
 <div class="ttc" id="aVehicle_8h_html"><div class="ttname"><a href="Vehicle_8h.html">Vehicle.h</a></div></div>
-<div class="ttc" id="aclassTerrainAtCoordinateQuery_html"><div class="ttname"><a href="classTerrainAtCoordinateQuery.html">TerrainAtCoordinateQuery</a></div><div class="ttdoc">NOTE: TerrainAtCoordinateQuery is not thread safe. All instances/calls to ElevationProvider must be o...</div><div class="ttdef"><b>Definition</b> <a href="TerrainQuery_8h_source.html#l00069">TerrainQuery.h:70</a></div></div>
-<div class="ttc" id="aclassTerrainAtCoordinateQuery_html_a102f88be0ac810131ed6e69e426e3ede"><div class="ttname"><a href="classTerrainAtCoordinateQuery.html#a102f88be0ac810131ed6e69e426e3ede">TerrainAtCoordinateQuery::terrainDataReceived</a></div><div class="ttdeci">void terrainDataReceived(bool success, const QList&lt; double &gt; &amp;heights)</div></div>
-<div class="ttc" id="aclassTerrainQueryCoordinator_html_a21eb96b03374eed92f14298355f2a326"><div class="ttname"><a href="classTerrainQueryCoordinator.html#a21eb96b03374eed92f14298355f2a326">TerrainQueryCoordinator::updateAltAboveTerrain</a></div><div class="ttdeci">void updateAltAboveTerrain()</div><div class="ttdef"><b>Definition</b> <a href="#l00088">TerrainQueryCoordinator.cc:88</a></div></div>
+<div class="ttc" id="aclassTerrainElevation_html_a16b315891a10ce550a22458d84691c56"><div class="ttname"><a href="classTerrainElevation.html#a16b315891a10ce550a22458d84691c56">TerrainElevation::requestHeights</a></div><div class="ttdeci">TerrainRequest requestHeights(const QList&lt; QGeoCoordinate &gt; &amp;coordinates, const QObject *context, std::function&lt; void(const TerrainHeights &amp;result)&gt; done)</div><div class="ttdef"><b>Definition</b> <a href="TerrainElevation_8cc_source.html#l00100">TerrainElevation.cc:100</a></div></div>
+<div class="ttc" id="aclassTerrainElevation_html_afb814ab9e3497789ab15838cdd8907df"><div class="ttname"><a href="classTerrainElevation.html#afb814ab9e3497789ab15838cdd8907df">TerrainElevation::instance</a></div><div class="ttdeci">static TerrainElevation * instance()</div><div class="ttdef"><b>Definition</b> <a href="TerrainElevation_8cc_source.html#l00025">TerrainElevation.cc:25</a></div></div>
+<div class="ttc" id="aclassTerrainQueryCoordinator_html_a21eb96b03374eed92f14298355f2a326"><div class="ttname"><a href="classTerrainQueryCoordinator.html#a21eb96b03374eed92f14298355f2a326">TerrainQueryCoordinator::updateAltAboveTerrain</a></div><div class="ttdeci">void updateAltAboveTerrain()</div><div class="ttdef"><b>Definition</b> <a href="#l00075">TerrainQueryCoordinator.cc:75</a></div></div>
 <div class="ttc" id="aclassTerrainQueryCoordinator_html_a9dee6ad9d9dea33d5c70f87e571897c8"><div class="ttname"><a href="classTerrainQueryCoordinator.html#a9dee6ad9d9dea33d5c70f87e571897c8">TerrainQueryCoordinator::doSetHomeWithTerrain</a></div><div class="ttdeci">void doSetHomeWithTerrain(const QGeoCoordinate &amp;coord)</div><div class="ttdef"><b>Definition</b> <a href="#l00031">TerrainQueryCoordinator.cc:31</a></div></div>
 <div class="ttc" id="aclassTerrainQueryCoordinator_html_ab6f65254381c77401e40a24855d45654"><div class="ttname"><a href="classTerrainQueryCoordinator.html#ab6f65254381c77401e40a24855d45654">TerrainQueryCoordinator::TerrainQueryCoordinator</a></div><div class="ttdeci">TerrainQueryCoordinator(Vehicle *vehicle)</div><div class="ttdef"><b>Definition</b> <a href="#l00024">TerrainQueryCoordinator.cc:24</a></div></div>
-<div class="ttc" id="aclassVehicle_html"><div class="ttname"><a href="classVehicle.html">Vehicle</a></div><div class="ttdef"><b>Definition</b> <a href="Vehicle_8h_source.html#l00085">Vehicle.h:86</a></div></div>
-<div class="ttc" id="aclassVehicle_html_a4655c179c93ce6fca1afb8796721e06b"><div class="ttname"><a href="classVehicle.html#a4655c179c93ce6fca1afb8796721e06b">Vehicle::capabilityBits</a></div><div class="ttdeci">uint64_t capabilityBits() const</div><div class="ttdef"><b>Definition</b> <a href="Vehicle_8h_source.html#l00736">Vehicle.h:736</a></div></div>
-<div class="ttc" id="aclassVehicle_html_a572f69961f93d33937df5d631817ad80"><div class="ttname"><a href="classVehicle.html#a572f69961f93d33937df5d631817ad80">Vehicle::sendMavCommandInt</a></div><div class="ttdeci">void sendMavCommandInt(int compId, MAV_CMD command, MAV_FRAME frame, bool showError, float param1, float param2, float param3, float param4, double param5, double param6, float param7)</div><div class="ttdef"><b>Definition</b> <a href="Vehicle_8cc_source.html#l02219">Vehicle.cc:2219</a></div></div>
-<div class="ttc" id="aclassVehicle_html_abd629bcd6b55fe32efeed3321e4b0545"><div class="ttname"><a href="classVehicle.html#abd629bcd6b55fe32efeed3321e4b0545">Vehicle::defaultComponentId</a></div><div class="ttdeci">int defaultComponentId() const</div><div class="ttdef"><b>Definition</b> <a href="Vehicle_8h_source.html#l00709">Vehicle.h:709</a></div></div>
+<div class="ttc" id="aclassVehicle_html"><div class="ttname"><a href="classVehicle.html">Vehicle</a></div><div class="ttdef"><b>Definition</b> <a href="Vehicle_8h_source.html#l00084">Vehicle.h:85</a></div></div>
+<div class="ttc" id="aclassVehicle_html_a4655c179c93ce6fca1afb8796721e06b"><div class="ttname"><a href="classVehicle.html#a4655c179c93ce6fca1afb8796721e06b">Vehicle::capabilityBits</a></div><div class="ttdeci">uint64_t capabilityBits() const</div><div class="ttdef"><b>Definition</b> <a href="Vehicle_8h_source.html#l00727">Vehicle.h:727</a></div></div>
+<div class="ttc" id="aclassVehicle_html_a572f69961f93d33937df5d631817ad80"><div class="ttname"><a href="classVehicle.html#a572f69961f93d33937df5d631817ad80">Vehicle::sendMavCommandInt</a></div><div class="ttdeci">void sendMavCommandInt(int compId, MAV_CMD command, MAV_FRAME frame, bool showError, float param1, float param2, float param3, float param4, double param5, double param6, float param7)</div><div class="ttdef"><b>Definition</b> <a href="Vehicle_8cc_source.html#l02208">Vehicle.cc:2208</a></div></div>
+<div class="ttc" id="aclassVehicle_html_abd629bcd6b55fe32efeed3321e4b0545"><div class="ttname"><a href="classVehicle.html#abd629bcd6b55fe32efeed3321e4b0545">Vehicle::defaultComponentId</a></div><div class="ttdeci">int defaultComponentId() const</div><div class="ttdef"><b>Definition</b> <a href="Vehicle_8h_source.html#l00706">Vehicle.h:706</a></div></div>
 <div class="ttc" id="anamespaceQGC_html_ae41a6cbf29b27a1b592d9d4cfde85975"><div class="ttname"><a href="namespaceQGC.html#ae41a6cbf29b27a1b592d9d4cfde85975">QGC::showAppMessage</a></div><div class="ttdeci">void showAppMessage(const QString &amp;message, const QString &amp;title)</div><div class="ttdoc">Modal application message. Queued if the UI isn&#39;t ready yet.</div><div class="ttdef"><b>Definition</b> <a href="AppMessages_8cc_source.html#l00009">AppMessages.cc:9</a></div></div>
+<div class="ttc" id="astructTerrainHeights_html"><div class="ttname"><a href="structTerrainHeights.html">TerrainHeights</a></div><div class="ttdef"><b>Definition</b> <a href="TerrainRequest_8h_source.html#l00019">TerrainRequest.h:20</a></div></div>
+<div class="ttc" id="astructTerrainHeights_html_a2fd77128fbcdd0e39cb76aee841b76a4"><div class="ttname"><a href="structTerrainHeights.html#a2fd77128fbcdd0e39cb76aee841b76a4">TerrainHeights::heights</a></div><div class="ttdeci">QList&lt; double &gt; heights</div><div class="ttdoc">meters above mean sea level, one per coordinate asked for; empty unless ok()</div><div class="ttdef"><b>Definition</b> <a href="TerrainRequest_8h_source.html#l00022">TerrainRequest.h:22</a></div></div>
+<div class="ttc" id="astructTerrainHeights_html_a5568bd543264db4adf901ba9f888b602"><div class="ttname"><a href="structTerrainHeights.html#a5568bd543264db4adf901ba9f888b602">TerrainHeights::ok</a></div><div class="ttdeci">bool ok() const</div><div class="ttdef"><b>Definition</b> <a href="TerrainRequest_8h_source.html#l00024">TerrainRequest.h:24</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

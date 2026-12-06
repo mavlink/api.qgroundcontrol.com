@@ -41,6 +41,12 @@ var annotated_dup =
         [ "Setting", "structAshtech_1_1Plan_1_1Setting.html", "structAshtech_1_1Plan_1_1Setting" ]
       ] ]
     ] ],
+    [ "DrapedPolygon", "namespaceDrapedPolygon.html", [
+      [ "Vertex", "structDrapedPolygon_1_1Vertex.html", "structDrapedPolygon_1_1Vertex" ],
+      [ "Crossing", "structDrapedPolygon_1_1Crossing.html", "structDrapedPolygon_1_1Crossing" ],
+      [ "Piece", "structDrapedPolygon_1_1Piece.html", "structDrapedPolygon_1_1Piece" ],
+      [ "Shape", "classDrapedPolygon_1_1Shape.html", "classDrapedPolygon_1_1Shape" ]
+    ] ],
     [ "Femto", "namespaceFemto.html", [
       [ "Plan", "namespaceFemto_1_1Plan.html", [
         [ "Command", "structFemto_1_1Plan_1_1Command.html", "structFemto_1_1Plan_1_1Command" ]
@@ -169,6 +175,10 @@ var annotated_dup =
       [ "ZDA", "structNMEA_1_1ZDA.html", "structNMEA_1_1ZDA" ],
       [ "NavigationStatus", "structNMEA_1_1NavigationStatus.html", "structNMEA_1_1NavigationStatus" ],
       [ "GST", "structNMEA_1_1GST.html", "structNMEA_1_1GST" ]
+    ] ],
+    [ "PatchMesh", "namespacePatchMesh.html", [
+      [ "Triangle", "structPatchMesh_1_1Triangle.html", "structPatchMesh_1_1Triangle" ],
+      [ "RenderedPatch", "structPatchMesh_1_1RenderedPatch.html", "structPatchMesh_1_1RenderedPatch" ]
     ] ],
     [ "PX4FlightModeConfig", "namespacePX4FlightModeConfig.html", [
       [ "Choice", "structPX4FlightModeConfig_1_1Choice.html", "structPX4FlightModeConfig_1_1Choice" ]
@@ -380,6 +390,7 @@ var annotated_dup =
     [ "APMLoggingComponent", "classAPMLoggingComponent.html", "classAPMLoggingComponent" ],
     [ "APMMavlinkStreamRateSettings", "classAPMMavlinkStreamRateSettings.html", "classAPMMavlinkStreamRateSettings" ],
     [ "APMMotorComponent", "classAPMMotorComponent.html", "classAPMMotorComponent" ],
+    [ "APMMotorIdentificationController", "classAPMMotorIdentificationController.html", "classAPMMotorIdentificationController" ],
     [ "APMParameterMetaData", "classAPMParameterMetaData.html", "classAPMParameterMetaData" ],
     [ "APMPlaneMode", "structAPMPlaneMode.html", "structAPMPlaneMode" ],
     [ "APMPowerComponent", "classAPMPowerComponent.html", "classAPMPowerComponent" ],
@@ -444,7 +455,6 @@ var annotated_dup =
     [ "ComponentInformationManager", "classComponentInformationManager.html", "classComponentInformationManager" ],
     [ "ComponentInformationTranslation", "classComponentInformationTranslation.html", "classComponentInformationTranslation" ],
     [ "Condition", "classCondition.html", "classCondition" ],
-    [ "CopernicusElevationProvider", "classCopernicusElevationProvider.html", "classCopernicusElevationProvider" ],
     [ "CorridorScanComplexItem", "classCorridorScanComplexItem.html", "classCorridorScanComplexItem" ],
     [ "CorridorScanPlanCreator", "classCorridorScanPlanCreator.html", "classCorridorScanPlanCreator" ],
     [ "CustomURLMapProvider", "classCustomURLMapProvider.html", "classCustomURLMapProvider" ],
@@ -454,6 +464,8 @@ var annotated_dup =
     [ "DebugHeightSource", "classDebugHeightSource.html", "classDebugHeightSource" ],
     [ "DecodingBranch", "classDecodingBranch.html", "classDecodingBranch" ],
     [ "DelayState", "classDelayState.html", "classDelayState" ],
+    [ "DeletedTileSet", "structDeletedTileSet.html", "structDeletedTileSet" ],
+    [ "DrapedPolygonGeometry", "classDrapedPolygonGeometry.html", "classDrapedPolygonGeometry" ],
     [ "ElevationProvider", "classElevationProvider.html", "classElevationProvider" ],
     [ "ElevationTilePyramid", "classElevationTilePyramid.html", "classElevationTilePyramid" ],
     [ "EniroMapProvider", "classEniroMapProvider.html", "classEniroMapProvider" ],
@@ -982,26 +994,20 @@ var annotated_dup =
     [ "TCPWorker", "classTCPWorker.html", "classTCPWorker" ],
     [ "TeeBranchHead", "classTeeBranchHead.html", "classTeeBranchHead" ],
     [ "TelemetryBarValues", "classTelemetryBarValues.html", "classTelemetryBarValues" ],
-    [ "TerrainAreaQuery", "classTerrainAreaQuery.html", "classTerrainAreaQuery" ],
-    [ "TerrainAtCoordinateBatchManager", "classTerrainAtCoordinateBatchManager.html", "classTerrainAtCoordinateBatchManager" ],
-    [ "TerrainAtCoordinateQuery", "classTerrainAtCoordinateQuery.html", "classTerrainAtCoordinateQuery" ],
+    [ "TerrainCacheUpdate", "structTerrainCacheUpdate.html", "structTerrainCacheUpdate" ],
     [ "TerrainDataInfo", "structTerrainDataInfo.html", "structTerrainDataInfo" ],
     [ "TerrainDataMonitor", "classTerrainDataMonitor.html", "classTerrainDataMonitor" ],
+    [ "TerrainElevation", "classTerrainElevation.html", "classTerrainElevation" ],
     [ "TerrainFactGroup", "classTerrainFactGroup.html", "classTerrainFactGroup" ],
-    [ "TerrainOfflineQuery", "classTerrainOfflineQuery.html", "classTerrainOfflineQuery" ],
-    [ "TerrainOnlineQuery", "classTerrainOnlineQuery.html", "classTerrainOnlineQuery" ],
-    [ "TerrainPathHeightInfo", "structTerrainPathHeightInfo.html", "structTerrainPathHeightInfo" ],
-    [ "TerrainPathQuery", "classTerrainPathQuery.html", "classTerrainPathQuery" ],
-    [ "TerrainPolyPathQuery", "classTerrainPolyPathQuery.html", "classTerrainPolyPathQuery" ],
+    [ "TerrainHeights", "structTerrainHeights.html", "structTerrainHeights" ],
+    [ "TerrainPathHeights", "structTerrainPathHeights.html", "structTerrainPathHeights" ],
     [ "TerrainProfile", "classTerrainProfile.html", "classTerrainProfile" ],
     [ "TerrainProtocolHandler", "classTerrainProtocolHandler.html", "classTerrainProtocolHandler" ],
     [ "TerrainQueryCoordinator", "classTerrainQueryCoordinator.html", "classTerrainQueryCoordinator" ],
-    [ "TerrainQueryCopernicus", "classTerrainQueryCopernicus.html", "classTerrainQueryCopernicus" ],
-    [ "TerrainQueryInterface", "classTerrainQueryInterface.html", "classTerrainQueryInterface" ],
+    [ "TerrainRequest", "classTerrainRequest.html", "classTerrainRequest" ],
+    [ "TerrainSample", "classTerrainSample.html", "classTerrainSample" ],
     [ "TerrainTile", "classTerrainTile.html", "classTerrainTile" ],
-    [ "TerrainTileCopernicus", "classTerrainTileCopernicus.html", "classTerrainTileCopernicus" ],
-    [ "TerrainTileManager", "classTerrainTileManager.html", "classTerrainTileManager" ],
-    [ "TerrariumElevationProvider", "classTerrariumElevationProvider.html", "classTerrariumElevationProvider" ],
+    [ "TerrainTileLoader", "classTerrainTileLoader.html", "classTerrainTileLoader" ],
     [ "TerrariumTileFetcher", "classTerrariumTileFetcher.html", "classTerrariumTileFetcher" ],
     [ "TianDiTuProvider", "classTianDiTuProvider.html", "classTianDiTuProvider" ],
     [ "TianDiTuRoadProvider", "classTianDiTuRoadProvider.html", "classTianDiTuRoadProvider" ],

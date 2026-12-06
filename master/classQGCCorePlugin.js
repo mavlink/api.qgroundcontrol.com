@@ -13,7 +13,6 @@ var classQGCCorePlugin =
     [ "createRootWindow", "classQGCCorePlugin.html#aa7cecb111c55ea6b208f7df1921489d0", null ],
     [ "createVideoReceiver", "classQGCCorePlugin.html#aadf64a10162d22ada71d86cf2b6c2e5f", null ],
     [ "customGeoMapItems", "classQGCCorePlugin.html#ab9898de74538d7acf8b48ccc10d8b215", null ],
-    [ "customMapItems", "classQGCCorePlugin.html#ad1d6bfa9996601d488638de4e7800e5d", null ],
     [ "defaultSettings", "classQGCCorePlugin.html#a2e927641790eb8b2a77575ff19fd1b74", null ],
     [ "destroyQmlApplicationEngine", "classQGCCorePlugin.html#adfad507af89aa3140902e4ec002faba3", null ],
     [ "factValueGridCreateDefaultSettings", "classQGCCorePlugin.html#a51596e1b406700eaaac8d4049e84214a", null ],

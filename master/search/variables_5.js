@@ -7,7 +7,7 @@ var searchData=
   ['ecefzoralt_4',['ecefZOrAlt',['../structUBX_1_1CfgTmode3.html#a7703e1f2eeb2a31e6247d38c98224a3d',1,'UBX::CfgTmode3']]],
   ['ecefzoralthp_5',['ecefZOrAltHP',['../structUBX_1_1CfgTmode3.html#a81e12b8bf5f56ccfdfbae82ba83fa732',1,'UBX::CfgTmode3']]],
   ['echotocallbacks_6',['echoToCallbacks',['../structAndroidSerial_1_1JniMethodCache.html#a796c54b0d1901e8aaddea257b2ed8aea',1,'AndroidSerial::JniMethodCache']]],
-  ['edge_7',['edge',['../structSurfaceAnalysis_1_1Seam.html#a8a8919e14474218c9053b254749f4bca',1,'SurfaceAnalysis::Seam']]],
+  ['edge_7',['edge',['../structDrapedPolygon_1_1Crossing.html#a863692efbcd479430b6e855548b61699',1,'DrapedPolygon::Crossing::edge'],['../structSurfaceAnalysis_1_1Seam.html#a8a8919e14474218c9053b254749f4bca',1,'SurfaceAnalysis::Seam::edge']]],
   ['edgecliff_8',['edgeCliff',['../structSurfaceModel_1_1Patch.html#a75f9cc22f6d3e0eb3b84f13b89f5c887',1,'SurfaceModel::Patch']]],
   ['edgestep_9',['edgeStep',['../structSurfaceModel_1_1Patch.html#a568edd2be764e6cb413f30f4c3e3b3cb',1,'SurfaceModel::Patch']]],
   ['edgestepat_10',['edgeStepAt',['../structSurfaceModel_1_1Patch.html#a7fb2e3eef5632f0553bcf89b9d6844c9',1,'SurfaceModel::Patch']]],

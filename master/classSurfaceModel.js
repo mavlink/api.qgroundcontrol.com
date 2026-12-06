@@ -2,6 +2,7 @@ var classSurfaceModel =
 [
     [ "Patch", "structSurfaceModel_1_1Patch.html", "structSurfaceModel_1_1Patch" ],
     [ "UpdateStats", "structSurfaceModel_1_1UpdateStats.html", "structSurfaceModel_1_1UpdateStats" ],
+    [ "RenderedPatch", "classSurfaceModel.html#a73129ea719878408dcca8bd5a2836484", null ],
     [ "SurfaceModel", "classSurfaceModel.html#a25ccb54503d2c30b01128f93216db16f", null ],
     [ "edgeLodDeltas", "classSurfaceModel.html#aaa6c8d5e7a92c13b0597f3efb695d509", null ],
     [ "patch", "classSurfaceModel.html#a506e535805432d223ceb4202c07f7ef7", null ],
@@ -13,6 +14,8 @@ var classSurfaceModel =
     [ "patchRemoved", "classSurfaceModel.html#aabc252bca7f765b29a170188666e5506", null ],
     [ "pendingCount", "classSurfaceModel.html#aba9b50c1f08aa7d74776f34870d1877a", null ],
     [ "renderedHeightAt", "classSurfaceModel.html#a92296ef844e195610d48f701a3c85d72", null ],
+    [ "renderedPatches", "classSurfaceModel.html#aaf404f9650fb7d1d10e836cf667cc8cc", null ],
+    [ "renderedTriangles", "classSurfaceModel.html#a15c042cac03576ea2cb52d015326cb3e", null ],
     [ "surfaceHeightsChanged", "classSurfaceModel.html#a4011b8d6c7f614ca668d6ead322bb1d1", null ],
     [ "takeUpdateStats", "classSurfaceModel.html#afbda5faaefc4f69f571843ca8ff0a20b", null ],
     [ "update", "classSurfaceModel.html#ae77ffc926fa58aebde64140541d21c08", null ],

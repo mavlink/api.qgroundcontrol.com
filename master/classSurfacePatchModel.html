@@ -140,6 +140,7 @@ Public Types</h2></td></tr>
 , <a class="el" href="#a9ec2a11be55d2683f02678c16e365f16a762f7c5c236454c1f473695a06e3e0c3">TileYRole</a>
 <br />
  }</td></tr>
+<tr class="memitem:ab768e4439deffcca61410ab84e2d2ff5" id="r_ab768e4439deffcca61410ab84e2d2ff5"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab768e4439deffcca61410ab84e2d2ff5">RenderedPatch</a> = <a class="el" href="structPatchMesh_1_1RenderedPatch.html">PatchMesh::RenderedPatch</a>&lt;<a class="el" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&gt;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-signals" class="groupheader"><a id="signals" name="signals"></a>
 Signals</h2></td></tr>
@@ -171,6 +172,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab6c51a034d0598e47737c952d5db98dc" id="r_ab6c51a034d0598e47737c952d5db98dc"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab6c51a034d0598e47737c952d5db98dc">gridSize</a> () const</td></tr>
 <tr class="memitem:a64b5b361c3cd65bd8e734059c7a74dbc" id="r_a64b5b361c3cd65bd8e734059c7a74dbc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classHeightField.html">HeightField</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64b5b361c3cd65bd8e734059c7a74dbc">heightField</a> () const</td></tr>
 <tr class="memitem:aebba686a35ebee1bcef3cd7491efb48b" id="r_aebba686a35ebee1bcef3cd7491efb48b"><td class="memItemLeft" align="right" valign="top">Q_INVOKABLE double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aebba686a35ebee1bcef3cd7491efb48b">terrainHeightAt</a> (const QGeoCoordinate &amp;coordinate) const</td></tr>
+<tr class="memitem:a576caf1819b7bb72bd569ed353184fba" id="r_a576caf1819b7bb72bd569ed353184fba"><td class="memItemLeft" align="right" valign="top">QList&lt; <a class="el" href="#ab768e4439deffcca61410ab84e2d2ff5">RenderedPatch</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a576caf1819b7bb72bd569ed353184fba">renderedPatches</a> (const QRectF &amp;region) const</td></tr>
+<tr class="memitem:acbceaa88c38c8c446cef8e2c3c84d93d" id="r_acbceaa88c38c8c446cef8e2c3c84d93d"><td class="memItemLeft" align="right" valign="top">QList&lt; <a class="el" href="structPatchMesh_1_1Triangle.html">PatchMesh::Triangle</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acbceaa88c38c8c446cef8e2c3c84d93d">renderedTriangles</a> (const <a class="el" href="#ab768e4439deffcca61410ab84e2d2ff5">RenderedPatch</a> &amp;patch, const QRectF &amp;region) const</td></tr>
 <tr class="memitem:a46e15f76aa3cd5a5d11dbda736acfa71" id="r_a46e15f76aa3cd5a5d11dbda736acfa71"><td class="memItemLeft" align="right" valign="top">Q_INVOKABLE double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46e15f76aa3cd5a5d11dbda736acfa71">terrainDataHeightAt</a> (const QGeoCoordinate &amp;coordinate) const</td></tr>
 <tr class="memitem:a849c1e899c18e46bff1378b49cf3454b" id="r_a849c1e899c18e46bff1378b49cf3454b"><td class="memItemLeft" align="right" valign="top">Q_INVOKABLE bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a849c1e899c18e46bff1378b49cf3454b">segmentBelowTerrain</a> (const QGeoCoordinate &amp;from, const QGeoCoordinate &amp;to, double ignoreStartMeters, double ignoreEndMeters) const</td></tr>
 <tr class="memitem:a64b5c0ace2b67b88f0df9e4bbc79dc2b" id="r_a64b5c0ace2b67b88f0df9e4bbc79dc2b"><td class="memItemLeft" align="right" valign="top">Q_INVOKABLE QGeoCoordinate&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64b5c0ace2b67b88f0df9e4bbc79dc2b">surfaceCoordinateAtScreenPoint</a> (const <a class="el" href="classGeoMapCamera.html">GeoMapCamera</a> *camera, const QPointF &amp;screenPos, double zScale) const</td></tr>
@@ -197,8 +200,25 @@ Public Member Functions</h2></td></tr>
 <div class="textblock"><p>QML bridge between <a class="el" href="classSurfaceModel.html">SurfaceModel</a> and the Repeater3D that renders the surface: one row per active patch, updated incrementally (no model resets on pan/zoom).</p>
 <p>Patch positions are exposed in scene coordinates (see <a class="el" href="classGeoScene.html">GeoScene</a>): world mercator meters relative to the scene's re-anchorable origin. </p>
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00043">43</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
-</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00045">45</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
+<a id="ab768e4439deffcca61410ab84e2d2ff5" name="ab768e4439deffcca61410ab84e2d2ff5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab768e4439deffcca61410ab84e2d2ff5">&#9670;&#160;</a></span>RenderedPatch</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ab768e4439deffcca61410ab84e2d2ff5">SurfacePatchModel::RenderedPatch</a> = <a class="el" href="structPatchMesh_1_1RenderedPatch.html">PatchMesh::RenderedPatch</a>&lt;<a class="el" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00114">114</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
 <a id="a9ec2a11be55d2683f02678c16e365f16" name="a9ec2a11be55d2683f02678c16e365f16"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9ec2a11be55d2683f02678c16e365f16">&#9670;&#160;</a></span>Roles</h2>
 
@@ -236,7 +256,7 @@ Public Member Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00064">64</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00066">66</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
 
 </div>
 </div>
@@ -314,9 +334,9 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Diagnostic pass over the current patch set: reports coverage holes, boundary height cliffs, and bad height data, with the reason each exists (see <a class="el" href="namespaceSurfaceAnalysis.html">SurfaceAnalysis</a>). The report goes to the debug output. </p>
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00647">647</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00660">660</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SurfaceAnalysis_8cc_source.html#l00389">SurfaceAnalysis::analyze()</a>, <a class="el" href="SurfaceAnalysis_8h_source.html#l00078">SurfaceAnalysis::ViewState::cameraGround</a>, <a class="el" href="GeoMapCamera_8cc_source.html#l00254">GeoMapCamera::cameraGroundPosition()</a>, <a class="el" href="SurfaceAnalysis_8h_source.html#l00079">SurfaceAnalysis::ViewState::cameraHeight</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00104">GeoMapCamera::centerElevation()</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00095">GeoMapCamera::distance()</a>, <a class="el" href="GeoMapCamera_8cc_source.html#l00325">GeoMapCamera::groundPointCapped()</a>, <a class="el" href="SurfaceAnalysis_8h_source.html#l00077">SurfaceAnalysis::ViewState::groundSamples</a>, <a class="el" href="SurfaceAnalysis_8h_source.html#l00080">SurfaceAnalysis::ViewState::heightScale</a>, <a class="el" href="SurfaceModel_8h_source.html#l00054">SurfaceModel::kGridSize</a>, <a class="el" href="SurfaceModel_8h_source.html#l00071">SurfaceModel::kMaxRangeMultiplier</a>, <a class="el" href="SurfaceAnalysis_8cc_source.html#l00270">SurfaceAnalysis::Report::text()</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00091">GeoMapCamera::tilt()</a>, and <a class="el" href="GeoMapCamera_8h_source.html#l00108">GeoMapCamera::viewportSize()</a>.</p>
+<p class="reference">References <a class="el" href="SurfaceAnalysis_8cc_source.html#l00389">SurfaceAnalysis::analyze()</a>, <a class="el" href="SurfaceAnalysis_8h_source.html#l00078">SurfaceAnalysis::ViewState::cameraGround</a>, <a class="el" href="GeoMapCamera_8cc_source.html#l00265">GeoMapCamera::cameraGroundPosition()</a>, <a class="el" href="SurfaceAnalysis_8h_source.html#l00079">SurfaceAnalysis::ViewState::cameraHeight</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00105">GeoMapCamera::centerElevation()</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00096">GeoMapCamera::distance()</a>, <a class="el" href="GeoMapCamera_8cc_source.html#l00336">GeoMapCamera::groundPointCapped()</a>, <a class="el" href="SurfaceAnalysis_8h_source.html#l00077">SurfaceAnalysis::ViewState::groundSamples</a>, <a class="el" href="SurfaceAnalysis_8h_source.html#l00080">SurfaceAnalysis::ViewState::heightScale</a>, <a class="el" href="SurfaceModel_8h_source.html#l00055">SurfaceModel::kGridSize</a>, <a class="el" href="SurfaceModel_8h_source.html#l00072">SurfaceModel::kMaxRangeMultiplier</a>, <a class="el" href="SurfaceAnalysis_8cc_source.html#l00270">SurfaceAnalysis::Report::text()</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00092">GeoMapCamera::tilt()</a>, and <a class="el" href="GeoMapCamera_8h_source.html#l00109">GeoMapCamera::viewportSize()</a>.</p>
 
 </div>
 </div>
@@ -343,7 +363,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00162">162</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00172">172</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
 
 </div>
 </div>
@@ -370,7 +390,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">Referenced by <a class="el" href="SurfacePatchModel_8cc_source.html#l00572">startCapture()</a>, and <a class="el" href="SurfacePatchModel_8cc_source.html#l00593">stopCapture()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SurfacePatchModel_8cc_source.html#l00585">startCapture()</a>, and <a class="el" href="SurfacePatchModel_8cc_source.html#l00606">stopCapture()</a>.</p>
 
 </div>
 </div>
@@ -401,11 +421,11 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00697">697</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00710">710</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SurfacePatchModel_8h_source.html#l00066">CenterXRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00067">CenterYRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00072">CoveredRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00075">EdgeLodDeltasRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00074">HasTileImageRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00070">HeightsRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00071">ReadyRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00068">SpanRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00073">TileImageRole</a>, <a class="el" href="TileMath_8cc_source.html#l00058">TileMath::tileMinCorner()</a>, <a class="el" href="TileMath_8cc_source.html#l00053">TileMath::tileSpanAtZoom()</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00076">TileXRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00077">TileYRole</a>, <a class="el" href="TileMath_8h_source.html#l00036">TileMath::TileKey::x</a>, <a class="el" href="TileMath_8h_source.html#l00037">TileMath::TileKey::y</a>, <a class="el" href="TileMath_8h_source.html#l00038">TileMath::TileKey::zoom</a>, and <a class="el" href="SurfacePatchModel_8h_source.html#l00069">ZoomRole</a>.</p>
+<p class="reference">References <a class="el" href="SurfacePatchModel_8h_source.html#l00068">CenterXRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00069">CenterYRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00074">CoveredRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00077">EdgeLodDeltasRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00076">HasTileImageRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00072">HeightsRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00073">ReadyRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00070">SpanRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00075">TileImageRole</a>, <a class="el" href="TileMath_8cc_source.html#l00058">TileMath::tileMinCorner()</a>, <a class="el" href="TileMath_8cc_source.html#l00053">TileMath::tileSpanAtZoom()</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00078">TileXRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00079">TileYRole</a>, <a class="el" href="TileMath_8h_source.html#l00036">TileMath::TileKey::x</a>, <a class="el" href="TileMath_8h_source.html#l00037">TileMath::TileKey::y</a>, <a class="el" href="TileMath_8h_source.html#l00038">TileMath::TileKey::zoom</a>, and <a class="el" href="SurfacePatchModel_8h_source.html#l00071">ZoomRole</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SurfacePatchModel_8cc_source.html#l00593">stopCapture()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SurfacePatchModel_8cc_source.html#l00606">stopCapture()</a>.</p>
 
 </div>
 </div>
@@ -432,7 +452,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00090">90</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00092">92</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SurfacePatchModel_8cc_source.html#l00102">setDebugHills()</a>.</p>
 
@@ -480,9 +500,9 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00469">469</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00482">482</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SurfaceModel_8h_source.html#l00054">SurfaceModel::kGridSize</a>.</p>
+<p class="reference">References <a class="el" href="SurfaceModel_8h_source.html#l00055">SurfaceModel::kGridSize</a>.</p>
 
 </div>
 </div>
@@ -510,7 +530,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>The shared terrain field patches sample from. Owned here; replaced whenever the surface model is rebuilt. </p>
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00104">104</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00106">106</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
 
 </div>
 </div>
@@ -537,7 +557,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00094">94</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00096">96</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SurfacePatchModel_8cc_source.html#l00113">setMapType()</a>.</p>
 
@@ -586,9 +606,9 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p><a class="el" href="classSurfaceModel.html#a4dafbcd34143e9a1366eba95f2068320" title="visible-range cap in camera distances">SurfaceModel::kMaxRangeMultiplier</a>, exposed so the scene camera's far clip plane can cover the full retained patch range </p>
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00474">474</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00487">487</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SurfaceModel_8h_source.html#l00071">SurfaceModel::kMaxRangeMultiplier</a>.</p>
+<p class="reference">References <a class="el" href="SurfaceModel_8h_source.html#l00072">SurfaceModel::kMaxRangeMultiplier</a>.</p>
 
 </div>
 </div>
@@ -607,7 +627,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00484">484</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00497">497</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="TileMath_8h_source.html#l00038">TileMath::TileKey::zoom</a>.</p>
 
@@ -636,7 +656,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00139">139</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00149">149</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
 
 </div>
 </div>
@@ -655,7 +675,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00479">479</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00492">492</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
 </div>
 </div>
@@ -684,7 +704,50 @@ Public Member Functions</h2></td></tr>
 
 <p>Tile image requests awaiting delivery or failure. </p>
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00145">145</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00155">155</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
+
+</div>
+</div>
+<a id="a576caf1819b7bb72bd569ed353184fba" name="a576caf1819b7bb72bd569ed353184fba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a576caf1819b7bb72bd569ed353184fba">&#9670;&#160;</a></span>renderedPatches()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">QList&lt; <a class="el" href="#ab768e4439deffcca61410ab84e2d2ff5">SurfacePatchModel::RenderedPatch</a> &gt; SurfacePatchModel::renderedPatches </td>
+          <td>(</td>
+          <td class="paramtype">const QRectF &amp;</td>          <td class="paramname"><span class="paramname"><em>region</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The patches that draw the surface in a world region and each one's triangles there (see <a class="el" href="classSurfaceModel.html#aaf404f9650fb7d1d10e836cf667cc8cc" title="The patches that draw the surface in a world region.">SurfaceModel::renderedPatches</a>), for items drawn on the surface itself. terrainHeightsChanged is emitted when they may have changed. </p>
+
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00335">335</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
+
+</div>
+</div>
+<a id="acbceaa88c38c8c446cef8e2c3c84d93d" name="acbceaa88c38c8c446cef8e2c3c84d93d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbceaa88c38c8c446cef8e2c3c84d93d">&#9670;&#160;</a></span>renderedTriangles()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">QList&lt; <a class="el" href="structPatchMesh_1_1Triangle.html">PatchMesh::Triangle</a> &gt; SurfacePatchModel::renderedTriangles </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#ab768e4439deffcca61410ab84e2d2ff5">RenderedPatch</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>patch</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QRectF &amp;</td>          <td class="paramname"><span class="paramname"><em>region</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00340">340</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
 </div>
 </div>
@@ -711,9 +774,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00833">833</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00846">846</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SurfacePatchModel_8h_source.html#l00066">CenterXRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00067">CenterYRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00072">CoveredRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00075">EdgeLodDeltasRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00074">HasTileImageRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00070">HeightsRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00071">ReadyRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00068">SpanRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00073">TileImageRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00076">TileXRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00077">TileYRole</a>, and <a class="el" href="SurfacePatchModel_8h_source.html#l00069">ZoomRole</a>.</p>
+<p class="reference">References <a class="el" href="SurfacePatchModel_8h_source.html#l00068">CenterXRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00069">CenterYRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00074">CoveredRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00077">EdgeLodDeltasRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00076">HasTileImageRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00072">HeightsRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00073">ReadyRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00070">SpanRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00075">TileImageRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00078">TileXRole</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00079">TileYRole</a>, and <a class="el" href="SurfacePatchModel_8h_source.html#l00071">ZoomRole</a>.</p>
 
 </div>
 </div>
@@ -740,7 +803,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00692">692</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00705">705</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
 </div>
 </div>
@@ -767,7 +830,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00080">80</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00082">82</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SurfacePatchModel_8cc_source.html#l00039">setScene()</a>.</p>
 
@@ -830,7 +893,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>True when the straight segment from -&gt; to (altitude linear along it, in the field's frame) passes strictly below the field's estimate anywhere outside the first ignoreStartMeters and last ignoreEndMeters. False when either end has no altitude. </p>
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00340">340</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00353">353</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="TileMath_8cc_source.html#l00023">TileMath::geoToWorld()</a>.</p>
 
@@ -853,7 +916,7 @@ Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00102">102</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SurfacePatchModel_8h_source.html#l00090">debugHills()</a>, and <a class="el" href="#a099c6daebcd0168f25bdb54ebaf70a2f">debugHillsChanged()</a>.</p>
+<p class="reference">References <a class="el" href="SurfacePatchModel_8h_source.html#l00092">debugHills()</a>, and <a class="el" href="#a099c6daebcd0168f25bdb54ebaf70a2f">debugHillsChanged()</a>.</p>
 
 </div>
 </div>
@@ -875,7 +938,7 @@ Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00113">113</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SurfacePatchModel_8h_source.html#l00094">mapType()</a>, <a class="el" href="#acd6706ca2b5a97b45e27855ace020439">mapTypeChanged()</a>, <a class="el" href="classTileImageSource.html#a03c7ae04a302e0f403cacbee3ac25d42">TileImageSource::tileImageFailed()</a>, and <a class="el" href="classTileImageSource.html#aa097a20f39fea812654f586900c4b152">TileImageSource::tileImageReady()</a>.</p>
+<p class="reference">References <a class="el" href="SurfacePatchModel_8h_source.html#l00096">mapType()</a>, <a class="el" href="#acd6706ca2b5a97b45e27855ace020439">mapTypeChanged()</a>, <a class="el" href="classTileImageSource.html#a03c7ae04a302e0f403cacbee3ac25d42">TileImageSource::tileImageFailed()</a>, and <a class="el" href="classTileImageSource.html#aa097a20f39fea812654f586900c4b152">TileImageSource::tileImageReady()</a>.</p>
 
 </div>
 </div>
@@ -896,7 +959,7 @@ Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00039">39</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="classGeoScene.html#a84e4b2e3a1006072365870e82361b5a8">GeoScene::cameraChanged()</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00080">scene()</a>, <a class="el" href="#a994f693b651ee21e4624a05cbff92368">sceneChanged()</a>, and <a class="el" href="classGeoScene.html#a4351823f0f3b6274d81eb4fc457661c3">GeoScene::sceneOriginChanged()</a>.</p>
+<p class="reference">References <a class="el" href="classGeoScene.html#a84e4b2e3a1006072365870e82361b5a8">GeoScene::cameraChanged()</a>, <a class="el" href="SurfacePatchModel_8h_source.html#l00082">scene()</a>, <a class="el" href="#a994f693b651ee21e4624a05cbff92368">sceneChanged()</a>, and <a class="el" href="classGeoScene.html#a4351823f0f3b6274d81eb4fc457661c3">GeoScene::sceneOriginChanged()</a>.</p>
 
 </div>
 </div>
@@ -916,7 +979,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Enables the once-per-second perf counter sampling behind statsText: model update rate/duration, patch churn, and fallback composites </p>
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00510">510</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00523">523</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="#a1a981e50396bdd38349ca840748380ae">statsEnabledChanged()</a>, and <a class="el" href="#aa83b59da11f992fc54ebd77fd308c483">statsTextChanged()</a>.</p>
 
@@ -940,7 +1003,7 @@ Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00091">91</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SurfacePatchModel_8h_source.html#l00084">terrain()</a>, and <a class="el" href="#a69b17fb177776d28bf3633add4bcf3b5">terrainChanged()</a>.</p>
+<p class="reference">References <a class="el" href="SurfacePatchModel_8h_source.html#l00086">terrain()</a>, and <a class="el" href="#a69b17fb177776d28bf3633add4bcf3b5">terrainChanged()</a>.</p>
 
 </div>
 </div>
@@ -968,7 +1031,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Network manager for tile imagery fetches, applied at the next setMapType (test injection seam) </p>
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00149">149</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00159">159</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
 
 </div>
 </div>
@@ -989,7 +1052,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Starts recording the per-second perf samples (plus camera context). </p>
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00572">572</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00585">585</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="#a1e2b120632c308900e2ba14723f5521b">capturingChanged()</a>.</p>
 
@@ -1043,7 +1106,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00154">154</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00164">164</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
 
 </div>
 </div>
@@ -1070,7 +1133,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">Referenced by <a class="el" href="SurfacePatchModel_8cc_source.html#l00510">setStatsEnabled()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SurfacePatchModel_8cc_source.html#l00523">setStatsEnabled()</a>.</p>
 
 </div>
 </div>
@@ -1097,7 +1160,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00160">160</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00170">170</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
 
 </div>
 </div>
@@ -1124,7 +1187,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">Referenced by <a class="el" href="SurfacePatchModel_8cc_source.html#l00510">setStatsEnabled()</a>, and <a class="el" href="SurfacePatchModel_8cc_source.html#l00593">stopCapture()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SurfacePatchModel_8cc_source.html#l00523">setStatsEnabled()</a>, and <a class="el" href="SurfacePatchModel_8cc_source.html#l00606">stopCapture()</a>.</p>
 
 </div>
 </div>
@@ -1144,9 +1207,9 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Stops recording and writes the samples as CSV; returns the file path (empty on write failure) </p>
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00593">593</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00606">606</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="#a1e2b120632c308900e2ba14723f5521b">capturingChanged()</a>, <a class="el" href="SurfacePatchModel_8cc_source.html#l00697">data()</a>, and <a class="el" href="#aa83b59da11f992fc54ebd77fd308c483">statsTextChanged()</a>.</p>
+<p class="reference">References <a class="el" href="#a1e2b120632c308900e2ba14723f5521b">capturingChanged()</a>, <a class="el" href="SurfacePatchModel_8cc_source.html#l00710">data()</a>, and <a class="el" href="#aa83b59da11f992fc54ebd77fd308c483">statsTextChanged()</a>.</p>
 
 </div>
 </div>
@@ -1175,9 +1238,9 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Coordinate of the rendered surface under screenPos: marches the camera's pick ray to its first crossing of z = terrain height(x, y) * zScale, so the pick lands on the visible front surface and ridges occlude the ground behind them. zScale is the height-to-scene-z factor (verticalScale * terrainScale, never negative); 0 reduces to a flat z=0 plane pick. The march is capped at the rendered range (maxRangeMultiplier * camera distance). Invalid coordinate when nothing is hit (sky pick) or camera is null. </p>
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00376">376</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00389">389</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GeoMapCamera_8h_source.html#l00259">GeoMapCamera::PickRay::dirX</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00260">GeoMapCamera::PickRay::dirY</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00261">GeoMapCamera::PickRay::dirZ</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00095">GeoMapCamera::distance()</a>, <a class="el" href="SurfaceModel_8h_source.html#l00071">SurfaceModel::kMaxRangeMultiplier</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00256">GeoMapCamera::PickRay::originX</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00257">GeoMapCamera::PickRay::originY</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00258">GeoMapCamera::PickRay::originZ</a>, <a class="el" href="GeoMapCamera_8cc_source.html#l00286">GeoMapCamera::pickRayAt()</a>, and <a class="el" href="TileMath_8cc_source.html#l00031">TileMath::worldToGeo()</a>.</p>
+<p class="reference">References <a class="el" href="GeoMapCamera_8h_source.html#l00264">GeoMapCamera::PickRay::dirX</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00265">GeoMapCamera::PickRay::dirY</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00266">GeoMapCamera::PickRay::dirZ</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00096">GeoMapCamera::distance()</a>, <a class="el" href="SurfaceModel_8h_source.html#l00072">SurfaceModel::kMaxRangeMultiplier</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00261">GeoMapCamera::PickRay::originX</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00262">GeoMapCamera::PickRay::originY</a>, <a class="el" href="GeoMapCamera_8h_source.html#l00263">GeoMapCamera::PickRay::originZ</a>, <a class="el" href="GeoMapCamera_8cc_source.html#l00297">GeoMapCamera::pickRayAt()</a>, and <a class="el" href="TileMath_8cc_source.html#l00031">TileMath::worldToGeo()</a>.</p>
 
 </div>
 </div>
@@ -1204,7 +1267,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00084">84</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8h_source.html#l00086">86</a> of file <a class="el" href="SurfacePatchModel_8h_source.html">SurfacePatchModel.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="SurfacePatchModel_8cc_source.html#l00091">setTerrain()</a>.</p>
 
@@ -1280,7 +1343,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>The field's estimate alone (see <a class="el" href="classHeightField.html">HeightField</a>), independent of the drawn detail level: for the camera pivot and altitude datums, where following the mesh would couple them to patch churn. Emits terrainDataChanged when it changes. </p>
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00332">332</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00345">345</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="TileMath_8cc_source.html#l00023">TileMath::geoToWorld()</a>.</p>
 
@@ -1302,7 +1365,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Terrain height (true meters) at a coordinate as rendered: the patch mesh where a patch draws, else the field's estimate (real data, coarser estimate, or 0; see <a class="el" href="classHeightField.html">HeightField</a>). Emits terrainHeightsChanged when either changes. </p>
 
-<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00323">323</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SurfacePatchModel_8cc_source.html#l00326">326</a> of file <a class="el" href="SurfacePatchModel_8cc_source.html">SurfacePatchModel.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="TileMath_8cc_source.html#l00023">TileMath::geoToWorld()</a>.</p>
 
@@ -1333,7 +1396,7 @@ Public Member Functions</h2></td></tr>
 
 <p>terrainHeightAt answers changed somewhere: consumers re-query </p>
 
-<p class="reference">Referenced by <a class="el" href="FenceWallGeometry_8cc_source.html#l00055">FenceWallGeometry::setSurfaceModel()</a>, <a class="el" href="GeoMapItem_8cc_source.html#l00088">GeoMapItem::setSurfaceModel()</a>, <a class="el" href="GeoMapProjectedPath_8cc_source.html#l00054">GeoMapProjectedPath::setSurfaceModel()</a>, and <a class="el" href="GeoMapSpriteLayer_8cc_source.html#l00059">GeoMapSpriteLayer::setSurfaceModel()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="DrapedPolygonGeometry_8cc_source.html#l00043">DrapedPolygonGeometry::setSurfaceModel()</a>, <a class="el" href="FenceWallGeometry_8cc_source.html#l00055">FenceWallGeometry::setSurfaceModel()</a>, <a class="el" href="GeoMapItem_8cc_source.html#l00088">GeoMapItem::setSurfaceModel()</a>, <a class="el" href="GeoMapProjectedPath_8cc_source.html#l00055">GeoMapProjectedPath::setSurfaceModel()</a>, and <a class="el" href="GeoMapSpriteLayer_8cc_source.html#l00059">GeoMapSpriteLayer::setSurfaceModel()</a>.</p>
 
 </div>
 </div>

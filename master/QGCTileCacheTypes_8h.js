@@ -1,6 +1,7 @@
 var QGCTileCacheTypes_8h =
 [
     [ "TileSetRecord", "structTileSetRecord.html", "structTileSetRecord" ],
+    [ "DeletedTileSet", "structDeletedTileSet.html", "structDeletedTileSet" ],
     [ "TotalsResult", "structTotalsResult.html", "structTotalsResult" ],
     [ "SetTotalsResult", "structSetTotalsResult.html", "structSetTotalsResult" ],
     [ "DatabaseResult", "structDatabaseResult.html", "structDatabaseResult" ],

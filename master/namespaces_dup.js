@@ -204,6 +204,7 @@ var namespaces_dup =
       [ "getTagsFromLog", "namespaceDataFlashParser.html#a7a0426b74551d4bfeaeb44cd36974048", null ],
       [ "parseFile", "namespaceDataFlashParser.html#aa096f89dbb718cc816e4439af61f0a7a", null ]
     ] ],
+    [ "DrapedPolygon", "namespaceDrapedPolygon.html", "namespaceDrapedPolygon" ],
     [ "events", "namespaceevents.html", "namespaceevents" ],
     [ "ExifParser", "namespaceExifParser.html", [
       [ "readTime", "namespaceExifParser.html#a0e03f0642823c54b2f647350cee2344b", null ],
@@ -425,11 +426,7 @@ var namespaces_dup =
     [ "Passive", "namespacePassive.html", [
       [ "FAMILY", "namespacePassive.html#a0e9553a8acdab2d6614e716faa18e984", null ]
     ] ],
-    [ "PatchMesh", "namespacePatchMesh.html", [
-      [ "LodDeltas", "namespacePatchMesh.html#ab11ac4ff9bb01bfdd4083128bd220946", null ],
-      [ "surfaceHeight", "namespacePatchMesh.html#a5394223f92030204e882c4fb35ba9ca9", null ],
-      [ "vertexHeight", "namespacePatchMesh.html#adde85b6cc6935a4eacf71f1c910b33af", null ]
-    ] ],
+    [ "PatchMesh", "namespacePatchMesh.html", "namespacePatchMesh" ],
     [ "Platform", "namespacePlatform.html", [
       [ "checkSingleInstance", "namespacePlatform.html#a46580111c8b49c9f9ce7e495f637ae11", null ],
       [ "initialize", "namespacePlatform.html#a7a8cdd24323060a25af6d64764743c8c", null ],
@@ -495,7 +492,8 @@ var namespaces_dup =
       [ "interpolatePath", "namespaceQGCGeo.html#a01481f2e5c5975c44a729fd5e58ffc98", null ],
       [ "pathLength", "namespaceQGCGeo.html#a618cde7a84cbc81a4651c2b7f762400c", null ],
       [ "polygonArea", "namespaceQGCGeo.html#a72cfeb7fe2441d5918d832ed1560cfcb", null ],
-      [ "polygonPerimeter", "namespaceQGCGeo.html#a191021c1a06f8d96b5590c8d325dc558", null ]
+      [ "polygonPerimeter", "namespaceQGCGeo.html#a191021c1a06f8d96b5590c8d325dc558", null ],
+      [ "kInterpolatePathMaxPoints", "namespaceQGCGeo.html#ab12be57608ba22abddfaf7b6adedfbd8", null ]
     ] ],
     [ "QGClibarchive", "namespaceQGClibarchive.html", "namespaceQGClibarchive" ],
     [ "QGCNetworkHelper", "namespaceQGCNetworkHelper.html", "namespaceQGCNetworkHelper" ],
@@ -562,18 +560,6 @@ var namespaces_dup =
       [ "loadPolylinesFromFile", "namespaceSHPFileHelper.html#add1961e24f59063ab573a21912b86de4", null ]
     ] ],
     [ "SurfaceAnalysis", "namespaceSurfaceAnalysis.html", "namespaceSurfaceAnalysis" ],
-    [ "TerrainQuery", "namespaceTerrainQuery.html", [
-      [ "QueryMode", "namespaceTerrainQuery.html#ab0e1050d84b12995d2e2a0fc896775a8", [
-        [ "QueryModeNone", "namespaceTerrainQuery.html#ab0e1050d84b12995d2e2a0fc896775a8a5548f0c8b1d1e4c077eb31534be1181a", null ],
-        [ "QueryModeCoordinates", "namespaceTerrainQuery.html#ab0e1050d84b12995d2e2a0fc896775a8a7885bd7942dca0c39c17f2ca0bc8f16d", null ],
-        [ "QueryModePath", "namespaceTerrainQuery.html#ab0e1050d84b12995d2e2a0fc896775a8a81becf5d46021fdeadde60b47046ec2c", null ],
-        [ "QueryModeCarpet", "namespaceTerrainQuery.html#ab0e1050d84b12995d2e2a0fc896775a8af0dca6035c794edf7d167e04b819b8f1", null ]
-      ] ],
-      [ "State", "namespaceTerrainQuery.html#ae7bc82310721c6cdfb6eff221ff6781c", [
-        [ "Idle", "namespaceTerrainQuery.html#ae7bc82310721c6cdfb6eff221ff6781cae599161956d626eda4cb0a5ffb85271c", null ],
-        [ "Downloading", "namespaceTerrainQuery.html#ae7bc82310721c6cdfb6eff221ff6781cac7e71badf20a04f36d11be557ceb7a5b", null ]
-      ] ]
-    ] ],
     [ "TileMath", "namespaceTileMath.html", "namespaceTileMath" ],
     [ "UBX", "namespaceUBX.html", "namespaceUBX" ],
     [ "ULogParser", "namespaceULogParser.html", [

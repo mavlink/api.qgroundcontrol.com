@@ -16,6 +16,7 @@ var classSurveyComplexItem =
     [ "commandDescription", "classSurveyComplexItem.html#ad12c42d4453eb39891c3ec9938e40efe", null ],
     [ "commandName", "classSurveyComplexItem.html#a6c568a561061e45ce30c423fe3eaccf2", null ],
     [ "flyAlternateTransects", "classSurveyComplexItem.html#a3744136fdadf665a70abf4455cd56ced", null ],
+    [ "geoMapVisualQML", "classSurveyComplexItem.html#a8d91d97ba4be41f953263083c6cae127", null ],
     [ "gridAngle", "classSurveyComplexItem.html#aefbdc55b42ce5e115011cc3135d25a0c", null ],
     [ "isSurveyItem", "classSurveyComplexItem.html#ab92e4b5e097fd581486934c4c45efce3", null ],
     [ "load", "classSurveyComplexItem.html#a9e719c109546dae0a4ac231e6c0a867b", null ],

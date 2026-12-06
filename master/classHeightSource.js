@@ -8,5 +8,6 @@ var classHeightSource =
     [ "requestPatchHeights", "classHeightSource.html#a3d7ac5cf92e9ae5f98218ad40b15992e", null ],
     [ "requestTile", "classHeightSource.html#a720fbf6a41354a110ef6236395a34ed6", null ],
     [ "setHeightField", "classHeightSource.html#abc87ac11603727bd5cb64bc4e1ad2bf7", null ],
+    [ "sourceDataReplaced", "classHeightSource.html#afdc590aafb2f16e133d77df5fbfadfd0", null ],
     [ "_heightField", "classHeightSource.html#aaa21cae2e01f838dcd423267be919159", null ]
 ];

@@ -109,48 +109,47 @@ $(function() {
 <a href="TerrainQueryCoordinator_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;QtCore/QElapsedTimer&gt;</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;QtCore/QList&gt;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;QtCore/QObject&gt;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;QtCore/QPointer&gt;</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;QtPositioning/QGeoCoordinate&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;QtCore/QObject&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;QtPositioning/QGeoCoordinate&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="TerrainRequest_8h.html">TerrainRequest.h</a>&quot;</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">class </span><a class="code hl_class" href="classTerrainAtCoordinateQuery.html">TerrainAtCoordinateQuery</a>;</div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">class </span><a class="code hl_class" href="classVehicle.html">Vehicle</a>;</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span></div>
-<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="classTerrainQueryCoordinator.html">   23</a></span><span class="keyword">class </span><a class="code hl_function" href="classTerrainQueryCoordinator.html#ab6f65254381c77401e40a24855d45654">TerrainQueryCoordinator</a> : <span class="keyword">public</span> QObject</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>{</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    Q_OBJECT</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classTerrainQueryCoordinator.html#ab6f65254381c77401e40a24855d45654">TerrainQueryCoordinator</a>(<a class="code hl_class" href="classVehicle.html">Vehicle</a>* vehicle);</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classTerrainQueryCoordinator.html#a9dee6ad9d9dea33d5c70f87e571897c8">doSetHomeWithTerrain</a>(<span class="keyword">const</span> QGeoCoordinate&amp; coord);</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classTerrainQueryCoordinator.html#a21eb96b03374eed92f14298355f2a326">updateAltAboveTerrain</a>();</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keyword">private</span> slots:</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordtype">void</span> _doSetHomeTerrainReceived(<span class="keywordtype">bool</span> success, QList&lt;double&gt; heights);</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordtype">void</span> _altitudeAboveTerrainReceived(<span class="keywordtype">bool</span> success, QList&lt;double&gt; heights);</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <a class="code hl_class" href="classVehicle.html">Vehicle</a>* _vehicle = <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="comment">// QPointer: TerrainAtCoordinateQuery self-deletes after its signal (autoDelete=true).</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    QPointer&lt;TerrainAtCoordinateQuery&gt; _doSetHomeQuery;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    QGeoCoordinate                     _doSetHomeCoordinate;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    QElapsedTimer                      _altQueryTimer;</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    QPointer&lt;TerrainAtCoordinateQuery&gt; _altQuery;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    QGeoCoordinate                     _altLastCoord;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordtype">float</span>                              _altLastRelAlt = qQNaN();</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>};</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">class </span><a class="code hl_class" href="classVehicle.html">Vehicle</a>;</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span></div>
+<div class="foldopen" id="foldopen00022" data-start="{" data-end="};">
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="classTerrainQueryCoordinator.html">   22</a></span><span class="keyword">class </span><a class="code hl_function" href="classTerrainQueryCoordinator.html#ab6f65254381c77401e40a24855d45654">TerrainQueryCoordinator</a> : <span class="keyword">public</span> QObject</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>{</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    Q_OBJECT</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classTerrainQueryCoordinator.html#ab6f65254381c77401e40a24855d45654">TerrainQueryCoordinator</a>(<a class="code hl_class" href="classVehicle.html">Vehicle</a>* vehicle);</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classTerrainQueryCoordinator.html#a9dee6ad9d9dea33d5c70f87e571897c8">doSetHomeWithTerrain</a>(<span class="keyword">const</span> QGeoCoordinate&amp; coord);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classTerrainQueryCoordinator.html#a21eb96b03374eed92f14298355f2a326">updateAltAboveTerrain</a>();</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordtype">void</span> _doSetHomeTerrainReceived(<span class="keyword">const</span> <a class="code hl_struct" href="structTerrainHeights.html">TerrainHeights</a>&amp; result);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordtype">void</span> _altitudeAboveTerrainReceived(<span class="keyword">const</span> <a class="code hl_struct" href="structTerrainHeights.html">TerrainHeights</a>&amp; result);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <a class="code hl_class" href="classVehicle.html">Vehicle</a>* _vehicle = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <a class="code hl_class" href="classTerrainRequest.html">TerrainRequest</a> _doSetHomeRequest;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    QGeoCoordinate _doSetHomeCoordinate;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    QElapsedTimer _altQueryTimer;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <a class="code hl_class" href="classTerrainRequest.html">TerrainRequest</a> _altRequest;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    QGeoCoordinate _altLastCoord;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordtype">float</span> _altLastRelAlt = qQNaN();</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>};</div>
 </div>
-<div class="ttc" id="aclassTerrainAtCoordinateQuery_html"><div class="ttname"><a href="classTerrainAtCoordinateQuery.html">TerrainAtCoordinateQuery</a></div><div class="ttdoc">NOTE: TerrainAtCoordinateQuery is not thread safe. All instances/calls to ElevationProvider must be o...</div><div class="ttdef"><b>Definition</b> <a href="TerrainQuery_8h_source.html#l00069">TerrainQuery.h:70</a></div></div>
-<div class="ttc" id="aclassTerrainQueryCoordinator_html_a21eb96b03374eed92f14298355f2a326"><div class="ttname"><a href="classTerrainQueryCoordinator.html#a21eb96b03374eed92f14298355f2a326">TerrainQueryCoordinator::updateAltAboveTerrain</a></div><div class="ttdeci">void updateAltAboveTerrain()</div><div class="ttdef"><b>Definition</b> <a href="TerrainQueryCoordinator_8cc_source.html#l00088">TerrainQueryCoordinator.cc:88</a></div></div>
+<div class="ttc" id="aTerrainRequest_8h_html"><div class="ttname"><a href="TerrainRequest_8h.html">TerrainRequest.h</a></div></div>
+<div class="ttc" id="aclassTerrainQueryCoordinator_html_a21eb96b03374eed92f14298355f2a326"><div class="ttname"><a href="classTerrainQueryCoordinator.html#a21eb96b03374eed92f14298355f2a326">TerrainQueryCoordinator::updateAltAboveTerrain</a></div><div class="ttdeci">void updateAltAboveTerrain()</div><div class="ttdef"><b>Definition</b> <a href="TerrainQueryCoordinator_8cc_source.html#l00075">TerrainQueryCoordinator.cc:75</a></div></div>
 <div class="ttc" id="aclassTerrainQueryCoordinator_html_a9dee6ad9d9dea33d5c70f87e571897c8"><div class="ttname"><a href="classTerrainQueryCoordinator.html#a9dee6ad9d9dea33d5c70f87e571897c8">TerrainQueryCoordinator::doSetHomeWithTerrain</a></div><div class="ttdeci">void doSetHomeWithTerrain(const QGeoCoordinate &amp;coord)</div><div class="ttdef"><b>Definition</b> <a href="TerrainQueryCoordinator_8cc_source.html#l00031">TerrainQueryCoordinator.cc:31</a></div></div>
 <div class="ttc" id="aclassTerrainQueryCoordinator_html_ab6f65254381c77401e40a24855d45654"><div class="ttname"><a href="classTerrainQueryCoordinator.html#ab6f65254381c77401e40a24855d45654">TerrainQueryCoordinator::TerrainQueryCoordinator</a></div><div class="ttdeci">TerrainQueryCoordinator(Vehicle *vehicle)</div><div class="ttdef"><b>Definition</b> <a href="TerrainQueryCoordinator_8cc_source.html#l00024">TerrainQueryCoordinator.cc:24</a></div></div>
-<div class="ttc" id="aclassVehicle_html"><div class="ttname"><a href="classVehicle.html">Vehicle</a></div><div class="ttdef"><b>Definition</b> <a href="Vehicle_8h_source.html#l00085">Vehicle.h:86</a></div></div>
+<div class="ttc" id="aclassTerrainRequest_html"><div class="ttname"><a href="classTerrainRequest.html">TerrainRequest</a></div><div class="ttdef"><b>Definition</b> <a href="TerrainRequest_8h_source.html#l00045">TerrainRequest.h:46</a></div></div>
+<div class="ttc" id="aclassVehicle_html"><div class="ttname"><a href="classVehicle.html">Vehicle</a></div><div class="ttdef"><b>Definition</b> <a href="Vehicle_8h_source.html#l00084">Vehicle.h:85</a></div></div>
+<div class="ttc" id="astructTerrainHeights_html"><div class="ttname"><a href="structTerrainHeights.html">TerrainHeights</a></div><div class="ttdef"><b>Definition</b> <a href="TerrainRequest_8h_source.html#l00019">TerrainRequest.h:20</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

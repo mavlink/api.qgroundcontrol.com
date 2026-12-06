@@ -5,7 +5,9 @@ var namespaceAndroidInterface =
       [ "VehicleLink", "namespaceAndroidInterface.html#aaa72e9b566ac813df3bd4754206c9930ae22b63ffbbf06f774344ab04a3899f8d", null ],
       [ "VideoRecording", "namespaceAndroidInterface.html#aaa72e9b566ac813df3bd4754206c9930ae1ff48054403b149f903eb40e16ec86e", null ]
     ] ],
+    [ "activityStringMethod", "namespaceAndroidInterface.html#a49a8f7b2e6127c262e7a0d5bad3b175c", null ],
     [ "checkStoragePermissions", "namespaceAndroidInterface.html#a1de144acd3a125271bdc37028e50e01d", null ],
+    [ "getDocumentsPath", "namespaceAndroidInterface.html#ac8934464128f014bf90f8a61745e9939", null ],
     [ "getSDCardPath", "namespaceAndroidInterface.html#a703f485cd79da09c6010b4f7c67b24e1", null ],
     [ "javaLogCategory", "namespaceAndroidInterface.html#a3c2c5a9887509e3bf63cba3455c32e84", null ],
     [ "jniLogDebug", "namespaceAndroidInterface.html#a20c48a7f792ff325b881df0b323900f0", null ],

@@ -12,9 +12,7 @@ var searchData=
   ['zoomlevelfordistance_9',['zoomLevelForDistance',['../classGeoMapCamera.html#a1611edbaaf78451879d1640b5474cc9c',1,'GeoMapCamera']]],
   ['zordermapitems_10',['zOrderMapItems',['../classQGroundControlQmlGlobal.html#a6c2807a24059b26c2ca82a81cafe6683',1,'QGroundControlQmlGlobal']]],
   ['zordertopmost_11',['zOrderTopMost',['../classQGroundControlQmlGlobal.html#ad1d2d0b74479688820028c2902968623',1,'QGroundControlQmlGlobal']]],
-  ['zordertrajectorylines_12',['zOrderTrajectoryLines',['../classQGroundControlQmlGlobal.html#a97f81ff97b65af709d641da025885de8',1,'QGroundControlQmlGlobal']]],
-  ['zordervehicles_13',['zOrderVehicles',['../classQGroundControlQmlGlobal.html#aa195dc8aea50d64ab5692e3e605d6a91',1,'QGroundControlQmlGlobal']]],
-  ['zorderwaypointindicators_14',['zOrderWaypointIndicators',['../classQGroundControlQmlGlobal.html#ae3856db002d5e34fd1dc2fa3f6ec7ed3',1,'QGroundControlQmlGlobal']]],
-  ['zorderwaypointlines_15',['zOrderWaypointLines',['../classQGroundControlQmlGlobal.html#a6cf0f278f90c249f6aa02da59c763b15',1,'QGroundControlQmlGlobal']]],
-  ['zorderwidgets_16',['zOrderWidgets',['../classQGroundControlQmlGlobal.html#ad871f11af9d5c0e411df478fac6cd81d',1,'QGroundControlQmlGlobal']]]
+  ['zorderwaypointindicators_12',['zOrderWaypointIndicators',['../classQGroundControlQmlGlobal.html#ae3856db002d5e34fd1dc2fa3f6ec7ed3',1,'QGroundControlQmlGlobal']]],
+  ['zorderwaypointlines_13',['zOrderWaypointLines',['../classQGroundControlQmlGlobal.html#a6cf0f278f90c249f6aa02da59c763b15',1,'QGroundControlQmlGlobal']]],
+  ['zorderwidgets_14',['zOrderWidgets',['../classQGroundControlQmlGlobal.html#ad871f11af9d5c0e411df478fac6cd81d',1,'QGroundControlQmlGlobal']]]
 ];

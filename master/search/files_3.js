@@ -11,8 +11,12 @@ var searchData=
   ['defaultchecklist_2eqml_8',['DefaultChecklist.qml',['../DefaultChecklist_8qml.html',1,'']]],
   ['delaystate_2ecc_9',['DelayState.cc',['../DelayState_8cc.html',1,'']]],
   ['delaystate_2eh_10',['DelayState.h',['../DelayState_8h.html',1,'']]],
-  ['dronemodeldjif450_2eqml_11',['DroneModelDjiF450.qml',['../DroneModelDjiF450_8qml.html',1,'']]],
-  ['dronepart_2eqml_12',['DronePart.qml',['../DronePart_8qml.html',1,'']]],
-  ['dropbutton_2eqml_13',['DropButton.qml',['../DropButton_8qml.html',1,'']]],
-  ['droppanel_2eqml_14',['DropPanel.qml',['../DropPanel_8qml.html',1,'']]]
+  ['drapedpolygon_2ecc_11',['DrapedPolygon.cc',['../DrapedPolygon_8cc.html',1,'']]],
+  ['drapedpolygon_2eh_12',['DrapedPolygon.h',['../DrapedPolygon_8h.html',1,'']]],
+  ['drapedpolygongeometry_2ecc_13',['DrapedPolygonGeometry.cc',['../DrapedPolygonGeometry_8cc.html',1,'']]],
+  ['drapedpolygongeometry_2eh_14',['DrapedPolygonGeometry.h',['../DrapedPolygonGeometry_8h.html',1,'']]],
+  ['dronemodeldjif450_2eqml_15',['DroneModelDjiF450.qml',['../DroneModelDjiF450_8qml.html',1,'']]],
+  ['dronepart_2eqml_16',['DronePart.qml',['../DronePart_8qml.html',1,'']]],
+  ['dropbutton_2eqml_17',['DropButton.qml',['../DropButton_8qml.html',1,'']]],
+  ['droppanel_2eqml_18',['DropPanel.qml',['../DropPanel_8qml.html',1,'']]]
 ];

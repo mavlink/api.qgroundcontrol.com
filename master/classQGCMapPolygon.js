@@ -1,5 +1,6 @@
 var classQGCMapPolygon =
 [
+    [ "DefaultShape", "structQGCMapPolygon_1_1DefaultShape.html", "structQGCMapPolygon_1_1DefaultShape" ],
     [ "QGCMapPolygon", "classQGCMapPolygon.html#afc3556b2b741446975d5e6f9741a31e2", null ],
     [ "QGCMapPolygon", "classQGCMapPolygon.html#a93f2431276095274a65a98899380265a", null ],
     [ "~QGCMapPolygon", "classQGCMapPolygon.html#a0e1104592691daf5c0ca96396ebf1f02", null ],
@@ -19,6 +20,8 @@ var classQGCMapPolygon =
     [ "coordinateList", "classQGCMapPolygon.html#a63145b618e4931f9646c7161481d0267", null ],
     [ "count", "classQGCMapPolygon.html#acb35edd44563fdc38d96f120ed3f2574", null ],
     [ "countChanged", "classQGCMapPolygon.html#ac9fd99c411590f0f4cc05ced87a34c14", null ],
+    [ "defaultShape", "classQGCMapPolygon.html#a9732a338a37089df1c68711ac034ded4", null ],
+    [ "defaultShapeForBounds", "classQGCMapPolygon.html#a5d690380f96664db2f017b66240164d3", null ],
     [ "dirty", "classQGCMapPolygon.html#a7cfb8c61ad2e020004f6b65e8cb12046", null ],
     [ "dirtyChanged", "classQGCMapPolygon.html#a1773cd6ee3477c885adbe4b2dea714d1", null ],
     [ "dragCenterChanged", "classQGCMapPolygon.html#aa22241f66e8fc6e68c45782df247b23f", null ],

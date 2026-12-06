@@ -10,6 +10,8 @@ var classGeoMapProjectedPath =
     [ "projectedChanged", "classGeoMapProjectedPath.html#a013f4d036ccb6a243fa0361e0d737c6a", null ],
     [ "scene", "classGeoMapProjectedPath.html#a669242ee183befb9a1ea67fc987ff3aa", null ],
     [ "sceneChanged", "classGeoMapProjectedPath.html#abb896d51ebe59b4c88ae3db2e89459a7", null ],
+    [ "screenLines", "classGeoMapProjectedPath.html#a0b7b0344c93605b9717cda7615949a25", null ],
+    [ "screenLinesChanged", "classGeoMapProjectedPath.html#a5eabb96db40abaf69f12b0861c6d85f0", null ],
     [ "screenPoints", "classGeoMapProjectedPath.html#a1b26337a1d65818ccf66b5c563203071", null ],
     [ "screenPointsChanged", "classGeoMapProjectedPath.html#aee7298e72047a01c771f393f37cc0d1e", null ],
     [ "setAltitudeMode", "classGeoMapProjectedPath.html#afaa32ab210b414f1c5dd36b2ffbc28de", null ],

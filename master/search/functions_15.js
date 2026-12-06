@@ -62,7 +62,7 @@ var searchData=
   ['updatecamerastats_59',['updateCameraStats',['../classCameraCalc.html#a3002412ee94de6cc99abd4f9ba3d361c',1,'CameraCalc']]],
   ['updatecomplete_60',['updateComplete',['../classJoystick.html#a5d11d17634352d7e9b83194358e506f2',1,'Joystick']]],
   ['updated_61',['updated',['../classHealthAndArmingCheckReport.html#a6e5da6426d7d5d4e1c47496620dc496c',1,'HealthAndArmingCheckReport']]],
-  ['updatedataversion_62',['updateDataVersion',['../classQGCTileCacheDatabase.html#a2315aaa6f8ac2c0ab232f534cd0cbd84',1,'QGCTileCacheDatabase']]],
+  ['updatedataversion_62',['updateDataVersion',['../classQGCTileCacheDatabase.html#aa5a9e98443421b10349743edf9b26845',1,'QGCTileCacheDatabase']]],
   ['updatedistance_63',['updateDistance',['../structNTRIPMountpoint.html#a2e251c69523c507ff11f4f37363a1834',1,'NTRIPMountpoint']]],
   ['updatedistances_64',['updateDistances',['../classNTRIPSourceTableModel.html#a483671ebcc1f67bfaf9c3f7d31553b50',1,'NTRIPSourceTableModel']]],
   ['updateearthdata_65',['updateEarthData',['../classViewer3DTerrainGeometry.html#a48f035208e3671756cd72bf15fef34fe',1,'Viewer3DTerrainGeometry']]],

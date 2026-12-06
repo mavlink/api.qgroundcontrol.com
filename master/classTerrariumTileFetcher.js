@@ -1,6 +1,6 @@
 var classTerrariumTileFetcher =
 [
-    [ "TerrariumTileFetcher", "classTerrariumTileFetcher.html#aac6a91bcd4ff4c370607eae62171c5f6", null ],
+    [ "TerrariumTileFetcher", "classTerrariumTileFetcher.html#a7085d8228552b9928e2e7be6e28ef74e", null ],
     [ "cancelRequest", "classTerrariumTileFetcher.html#ae8a08bed0d43421965df61551c1477b7", null ],
     [ "lastFetchKey", "classTerrariumTileFetcher.html#a986b923d2d2b793d07a747a4a584aeb6", null ],
     [ "pendingCount", "classTerrariumTileFetcher.html#ab3c27f31f73b1296412c5e33b6ccec15", null ],

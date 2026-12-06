@@ -20,5 +20,9 @@ var classUrlFactory =
     [ "lat2tileY", "classUrlFactory.html#a8c999c3d5db65c1908ef01e20e472319", null ],
     [ "long2tileX", "classUrlFactory.html#ad0f7623d8b883ac416e484154465e3d9", null ],
     [ "providerTypeFromCacheId", "classUrlFactory.html#acea5915a0b2d9fb1eef3eb300a8a3023", null ],
-    [ "tileHashToType", "classUrlFactory.html#acf910bd82b12b1f28bf6b06336403219", null ]
+    [ "tileHashToType", "classUrlFactory.html#acf910bd82b12b1f28bf6b06336403219", null ],
+    [ "kHashCacheIdDigits", "classUrlFactory.html#a85731bd446d9f486d7ee1750db8741c7", null ],
+    [ "kHashXYDigits", "classUrlFactory.html#ab126e95c913d1fa2976b0bc937f49dd8", null ],
+    [ "kHashZoomDigits", "classUrlFactory.html#af51223428c8d6190b74b7103b279e5a9", null ],
+    [ "kRetiredCacheIds", "classUrlFactory.html#a6c649a02be82d13ebb5d266a2e44e043", null ]
 ];

@@ -1,7 +1,7 @@
 var searchData=
 [
   ['landingcomplexitem_0',['LandingComplexItem',['../classLandingComplexItem.html',1,'']]],
-  ['layout_1',['Layout',['../structWire_1_1Layout.html',1,'Wire']]],
+  ['layout_1',['Layout',['../structAPMMotorIdentificationController_1_1Layout.html',1,'APMMotorIdentificationController::Layout'],['../structWire_1_1Layout.html',1,'Wire::Layout&lt; T &gt;']]],
   ['layout_3c_20sbf_3a_3ablockheader_20_3e_2',['Layout&lt; SBF::BlockHeader &gt;',['../structWire_1_1Layout_3_01SBF_1_1BlockHeader_01_4.html',1,'Wire']]],
   ['layout_3c_20sbf_3a_3apvtgeodetic_20_3e_3',['Layout&lt; SBF::PVTGeodetic &gt;',['../structWire_1_1Layout_3_01SBF_1_1PVTGeodetic_01_4.html',1,'Wire']]],
   ['layout_3c_20ubx_3a_3aack_20_3e_4',['Layout&lt; UBX::Ack &gt;',['../structWire_1_1Layout_3_01UBX_1_1Ack_01_4.html',1,'Wire']]],

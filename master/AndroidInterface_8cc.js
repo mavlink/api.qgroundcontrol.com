@@ -1,6 +1,8 @@
 var AndroidInterface_8cc =
 [
+    [ "AndroidInterface::activityStringMethod", "namespaceAndroidInterface.html#a49a8f7b2e6127c262e7a0d5bad3b175c", null ],
     [ "AndroidInterface::checkStoragePermissions", "namespaceAndroidInterface.html#a1de144acd3a125271bdc37028e50e01d", null ],
+    [ "AndroidInterface::getDocumentsPath", "namespaceAndroidInterface.html#ac8934464128f014bf90f8a61745e9939", null ],
     [ "AndroidInterface::getSDCardPath", "namespaceAndroidInterface.html#a703f485cd79da09c6010b4f7c67b24e1", null ],
     [ "AndroidInterface::javaLogCategory", "namespaceAndroidInterface.html#a3c2c5a9887509e3bf63cba3455c32e84", null ],
     [ "AndroidInterface::jniLogDebug", "namespaceAndroidInterface.html#a20c48a7f792ff325b881df0b323900f0", null ],

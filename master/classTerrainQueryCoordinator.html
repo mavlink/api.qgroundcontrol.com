@@ -136,9 +136,9 @@ Public Member Functions</h2></td></tr>
 <li>DO_SET_HOME: query terrain altitude for the target coord, then send MAV_CMD_DO_SET_HOME with a sanity-checked AMSL altitude.</li>
 <li>Altitude-above-terrain polling: on <a class="el" href="classVehicle.html">Vehicle</a> coordinate updates, query terrain and update the vehicle's altitudeAboveTerr fact, throttled by time/distance.</li>
 </ol>
-<p>Each workflow owns a single outstanding <a class="el" href="classTerrainAtCoordinateQuery.html" title="NOTE: TerrainAtCoordinateQuery is not thread safe. All instances/calls to ElevationProvider must be o...">TerrainAtCoordinateQuery</a>; starting a new request while one is in-flight disconnects the previous one (auto-deleted by <a class="el" href="namespaceTerrainQuery.html">TerrainQuery</a>). Callbacks access the <a class="el" href="classVehicle.html">Vehicle</a> to send commands or write facts. </p>
+<p>Each workflow owns a single outstanding <a class="el" href="classTerrainRequest.html">TerrainRequest</a>; starting a new request while one is in flight cancels the previous one. Callbacks access the <a class="el" href="classVehicle.html">Vehicle</a> to send commands or write facts. </p>
 
-<p class="definition">Definition at line <a class="el" href="TerrainQueryCoordinator_8h_source.html#l00023">23</a> of file <a class="el" href="TerrainQueryCoordinator_8h_source.html">TerrainQueryCoordinator.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TerrainQueryCoordinator_8h_source.html#l00022">22</a> of file <a class="el" href="TerrainQueryCoordinator_8h_source.html">TerrainQueryCoordinator.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ab6f65254381c77401e40a24855d45654" name="ab6f65254381c77401e40a24855d45654"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab6f65254381c77401e40a24855d45654">&#9670;&#160;</a></span>TerrainQueryCoordinator()</h2>
@@ -186,7 +186,7 @@ Public Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="TerrainQueryCoordinator_8cc_source.html#l00031">31</a> of file <a class="el" href="TerrainQueryCoordinator_8cc_source.html">TerrainQueryCoordinator.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="classTerrainAtCoordinateQuery.html#a102f88be0ac810131ed6e69e426e3ede">TerrainAtCoordinateQuery::terrainDataReceived()</a>.</p>
+<p class="reference">References <a class="el" href="TerrainElevation_8cc_source.html#l00025">TerrainElevation::instance()</a>, and <a class="el" href="TerrainElevation_8cc_source.html#l00100">TerrainElevation::requestHeights()</a>.</p>
 
 </div>
 </div>
@@ -206,9 +206,9 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Periodic altitude-above-terrain query. Connected to <a class="el" href="classVehicle.html#a6ee34bff80044420b85875a5eacdef92">Vehicle::coordinateChanged</a>. Throttled by time (500 ms min) and distance/altitude deltas (2 m / 0.5 m). </p>
 
-<p class="definition">Definition at line <a class="el" href="TerrainQueryCoordinator_8cc_source.html#l00088">88</a> of file <a class="el" href="TerrainQueryCoordinator_8cc_source.html">TerrainQueryCoordinator.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TerrainQueryCoordinator_8cc_source.html#l00075">75</a> of file <a class="el" href="TerrainQueryCoordinator_8cc_source.html">TerrainQueryCoordinator.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="classTerrainAtCoordinateQuery.html#a102f88be0ac810131ed6e69e426e3ede">TerrainAtCoordinateQuery::terrainDataReceived()</a>.</p>
+<p class="reference">References <a class="el" href="TerrainElevation_8cc_source.html#l00025">TerrainElevation::instance()</a>, and <a class="el" href="TerrainElevation_8cc_source.html#l00100">TerrainElevation::requestHeights()</a>.</p>
 
 </div>
 </div>

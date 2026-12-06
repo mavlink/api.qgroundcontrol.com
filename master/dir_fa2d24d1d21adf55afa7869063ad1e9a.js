@@ -17,7 +17,6 @@ var dir_fa2d24d1d21adf55afa7869063ad1e9a =
     [ "FlyViewGripperButton.qml", "FlyViewGripperButton_8qml.html", null ],
     [ "FlyViewGripperDropPanel.qml", "FlyViewGripperDropPanel_8qml.html", null ],
     [ "FlyViewInstrumentPanel.qml", "FlyViewInstrumentPanel_8qml.html", null ],
-    [ "FlyViewMap.qml", "FlyViewMap_8qml.html", null ],
     [ "FlyViewMapClickDropPanel.qml", "FlyViewMapClickDropPanel_8qml.html", null ],
     [ "FlyViewMissionCompleteDialog.qml", "FlyViewMissionCompleteDialog_8qml.html", null ],
     [ "FlyViewOccluders.qml", "FlyViewOccluders_8qml.html", null ],

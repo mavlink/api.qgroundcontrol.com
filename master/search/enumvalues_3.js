@@ -49,7 +49,7 @@ var searchData=
   ['dmabuforglupload_46',['DmaBufOrGlUpload',['../namespaceGstQgc.html#a6e3d0b2e760e050e2069da8ed06b7841ae83f7f870d49e6a1d1bacc07b8bdd66b',1,'GstQgc']]],
   ['do_5fnothing_47',['DO_NOTHING',['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03a85152588b78f266b9072a73b607c7e1e',1,'APM']]],
   ['dock_48',['DOCK',['../structAPMRoverMode.html#a3c23194f39dd10536fc1689c921607f0af77540aab5060c3080f475392a304e28',1,'APMRoverMode']]],
-  ['downloading_49',['Downloading',['../classQGCFileDownload.html#a0bddc2ccc72e7491ed2301f79f6b19c7ac7e71badf20a04f36d11be557ceb7a5b',1,'QGCFileDownload::Downloading'],['../namespaceTerrainQuery.html#ae7bc82310721c6cdfb6eff221ff6781cac7e71badf20a04f36d11be557ceb7a5b',1,'TerrainQuery::Downloading']]],
+  ['downloading_49',['Downloading',['../classQGCFileDownload.html#a0bddc2ccc72e7491ed2301f79f6b19c7ac7e71badf20a04f36d11be557ceb7a5b',1,'QGCFileDownload']]],
   ['downwards_50',['Downwards',['../classMixer_1_1ChannelConfigInstanceVirtualAxis.html#a85506649c884d92e1ce683949a4dcf2ca1e3063889fbbe92f54f8389239c094ee',1,'Mixer::ChannelConfigInstanceVirtualAxis']]],
   ['drift_51',['DRIFT',['../structAPMCopterMode.html#a0c1acd0660670de405dbcb9ed0587ea0a189c37b95b8f4f4ed6805f9fdbcbc961',1,'APMCopterMode::DRIFT'],['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03a8bce595eeb1eabc5caaea933eb45d009',1,'APM::DRIFT']]],
   ['drop_52',['Drop',['../classGstQgc_1_1PathSession.html#a12f664dbb54bcd7edf24876031f0d265a3e679cff5b3a6f6f8f32aead541a0a12',1,'GstQgc::PathSession']]],

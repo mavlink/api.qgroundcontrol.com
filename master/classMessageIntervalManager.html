@@ -132,7 +132,7 @@ Signals</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a48d1202a18baab17924399db92fb26ac" id="r_a48d1202a18baab17924399db92fb26ac"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a48d1202a18baab17924399db92fb26ac">MessageIntervalManager</a> (<a class="el" href="classVehicle.html">Vehicle</a> *vehicle, <a class="el" href="classMavCommandQueue.html">MavCommandQueue</a> *commandQueue, <a class="el" href="classRequestMessageCoordinator.html">RequestMessageCoordinator</a> *reqMsgCoord)</td></tr>
 <tr class="memitem:a75432eb15f42c8c4e37aa72f8740ac16" id="r_a75432eb15f42c8c4e37aa72f8740ac16"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a75432eb15f42c8c4e37aa72f8740ac16">getMessageRate</a> (uint8_t compId, uint16_t msgId)</td></tr>
-<tr class="memitem:a2dbcaba1e33c0f96eb4449359a667fb1" id="r_a2dbcaba1e33c0f96eb4449359a667fb1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2dbcaba1e33c0f96eb4449359a667fb1">setMessageRate</a> (uint8_t compId, uint16_t msgId, int32_t rate)</td></tr>
+<tr class="memitem:af82f021d923d26618613c006bc5639af" id="r_af82f021d923d26618613c006bc5639af"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af82f021d923d26618613c006bc5639af">setMessageRate</a> (uint8_t compId, uint16_t msgId, int32_t rate, bool retryRefused=false)</td></tr>
 <tr class="memitem:a01d367b6e8de8ec25dc150d9a2a50b46" id="r_a01d367b6e8de8ec25dc150d9a2a50b46"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01d367b6e8de8ec25dc150d9a2a50b46">handleMessageInterval</a> (const <a class="el" href="QGCCorePlugin_8h.html#a2c54d7cd4caccb07d328e60c00f6147c">mavlink_message_t</a> &amp;message)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
@@ -166,7 +166,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><p>Tracks per-component MAVLink message intervals and mediates SET_MESSAGE_INTERVAL commands plus MESSAGE_INTERVAL request/response flows. </p>
 <p>Layers on top of <a class="el" href="classMavCommandQueue.html" title="Owns the COMMAND_LONG / COMMAND_INT send/retry/ack pipeline for a single Vehicle.">MavCommandQueue</a> (for SET_MESSAGE_INTERVAL) and <a class="el" href="classRequestMessageCoordinator.html" title="Coordinates MAV_CMD_REQUEST_MESSAGE workflows: per-component queueing, ack/message correlation,...">RequestMessageCoordinator</a> (for MESSAGE_INTERVAL queries). </p>
 
-<p class="definition">Definition at line <a class="el" href="MessageIntervalManager_8h_source.html#l00021">21</a> of file <a class="el" href="MessageIntervalManager_8h_source.html">MessageIntervalManager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessageIntervalManager_8h_source.html#l00022">22</a> of file <a class="el" href="MessageIntervalManager_8h_source.html">MessageIntervalManager.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a48d1202a18baab17924399db92fb26ac" name="a48d1202a18baab17924399db92fb26ac"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a48d1202a18baab17924399db92fb26ac">&#9670;&#160;</a></span>MessageIntervalManager()</h2>
@@ -192,7 +192,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MessageIntervalManager_8cc_source.html#l00032">32</a> of file <a class="el" href="MessageIntervalManager_8cc_source.html">MessageIntervalManager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessageIntervalManager_8cc_source.html#l00034">34</a> of file <a class="el" href="MessageIntervalManager_8cc_source.html">MessageIntervalManager.cc</a>.</p>
 
 </div>
 </div>
@@ -217,7 +217,7 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 <p>Returns the last-known rate (Hz) for (compId, msgId). If unknown, issues an asynchronous MESSAGE_INTERVAL request and returns 0. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessageIntervalManager_8cc_source.html#l00082">82</a> of file <a class="el" href="MessageIntervalManager_8cc_source.html">MessageIntervalManager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessageIntervalManager_8cc_source.html#l00116">116</a> of file <a class="el" href="MessageIntervalManager_8cc_source.html">MessageIntervalManager.cc</a>.</p>
 
 </div>
 </div>
@@ -237,7 +237,7 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 <p>Decode a MESSAGE_INTERVAL message and update the cache, emitting a change signal if the rate changed. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessageIntervalManager_8cc_source.html#l00040">40</a> of file <a class="el" href="MessageIntervalManager_8cc_source.html">MessageIntervalManager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessageIntervalManager_8cc_source.html#l00042">42</a> of file <a class="el" href="MessageIntervalManager_8cc_source.html">MessageIntervalManager.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="#a23f54f166cc5a341fe49abb862629350">mavlinkMsgIntervalsChanged()</a>.</p>
 
@@ -275,12 +275,12 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">Referenced by <a class="el" href="MessageIntervalManager_8cc_source.html#l00040">handleMessageInterval()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="MessageIntervalManager_8cc_source.html#l00042">handleMessageInterval()</a>.</p>
 
 </div>
 </div>
-<a id="a2dbcaba1e33c0f96eb4449359a667fb1" name="a2dbcaba1e33c0f96eb4449359a667fb1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2dbcaba1e33c0f96eb4449359a667fb1">&#9670;&#160;</a></span>setMessageRate()</h2>
+<a id="af82f021d923d26618613c006bc5639af" name="af82f021d923d26618613c006bc5639af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af82f021d923d26618613c006bc5639af">&#9670;&#160;</a></span>setMessageRate()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -298,13 +298,18 @@ Additional Inherited Members</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int32_t</td>          <td class="paramname"><span class="paramname"><em>rate</em></span>&#160;)</td>
+          <td class="paramtype">int32_t</td>          <td class="paramname"><span class="paramname"><em>rate</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>retryRefused</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sends MAV_CMD_SET_MESSAGE_INTERVAL to update the rate for the given message id, then requests MESSAGE_INTERVAL on ack to confirm the new rate. </p>
+<p>Sends MAV_CMD_SET_MESSAGE_INTERVAL to update the rate for the given message id, then requests MESSAGE_INTERVAL on ack to confirm the new rate. Requests to a component are sent one at a time, so that each ack can be attributed. Does nothing for a rate the component has already refused (MAV_RESULT_DENIED or MAV_RESULT_UNSUPPORTED), so callers can repeat requests without re-asking for messages the vehicle can't send. Set retryRefused for a request the user made, which is sent regardless; the refusal is forgotten if the component now accepts it. </p>
 
-<p class="definition">Definition at line <a class="el" href="MessageIntervalManager_8cc_source.html#l00107">107</a> of file <a class="el" href="MessageIntervalManager_8cc_source.html">MessageIntervalManager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MessageIntervalManager_8cc_source.html#l00173">173</a> of file <a class="el" href="MessageIntervalManager_8cc_source.html">MessageIntervalManager.cc</a>.</p>
 
 </div>
 </div>

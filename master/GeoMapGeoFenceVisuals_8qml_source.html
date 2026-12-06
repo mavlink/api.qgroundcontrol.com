@@ -121,78 +121,104 @@ $(function() {
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>import QGroundControl</div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>import QGroundControl.GeoMap</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>/// GeoFence visuals for the GeoMap engine (display only, no editing):</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>/// inclusion/exclusion polygons and circles, the parameter-driven circular</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>/// fence around home, and the breach return point. Same colors and</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>/// conventions as the QtLocation GeoFenceMapVisuals.</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>Item {</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    id: root</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    property var scene</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    property var surfaceModel</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    property var geoFenceController</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    property var homePosition           ///&lt; QGeoCoordinate; param circular fence centers here</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    readonly property color _borderColor: &quot;orange&quot;</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    readonly property int _borderWidthInclusion: 2</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    readonly property color _interiorColorExclusion: Qt.alpha(&quot;orange&quot;, 0.2)</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    readonly property real _fenceWallHeightMeters: 121.92   // 400 ft AGL</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    readonly property color _fenceWallColor: Qt.alpha(&quot;orange&quot;, 0.25)</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    Repeater {</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        model: root.geoFenceController ? root.geoFenceController.polygons : undefined</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>/// GeoFence visuals for the GeoMap engine: inclusion/exclusion polygons and</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>/// circles, the parameter-driven circular fence around home, and the breach</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>/// return point. While interactive, the selected polygon or circle fence can be</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>/// edited on the map and the breach return point dragged. Same colors and</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>/// conventions as the QtLocation GeoFenceMapVisuals.</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>Item {</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    id: root</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    property var scene</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    property var surfaceModel</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    property var geoFenceController</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    property var homePosition           ///&lt; QGeoCoordinate; param circular fence centers here</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    property bool interactive: false    ///&lt; The fence the controller marks interactive can be edited</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    property var mapView                ///&lt; GeoMapView for the polygon tools toolbar, see GeoMapPolygonVisuals</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    readonly property color _borderColor: &quot;orange&quot;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    readonly property int _borderWidthInclusion: 2</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    readonly property color _interiorColorExclusion: Qt.alpha(&quot;orange&quot;, 0.2)</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    readonly property real _fenceWallHeightMeters: 121.92   // 400 ft AGL</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    readonly property color _fenceWallColor: Qt.alpha(&quot;orange&quot;, 0.25)</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        GeoMapPolygon {</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>            scene: root.scene</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>            surfaceModel: root.surfaceModel</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>            coordinates: object.path</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>            strokeColor: object.inclusion ? root._borderColor : &quot;transparent&quot;</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>            strokeWidth: root._borderWidthInclusion</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>            fillColor: object.inclusion ? &quot;transparent&quot; : root._interiorColorExclusion</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>            extrudeHeightMeters: root._fenceWallHeightMeters</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>            extrudeColor: root._fenceWallColor</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        }</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    }</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    Repeater {</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        model: root.geoFenceController ? root.geoFenceController.circles : undefined</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        GeoMapCircle {</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>            scene: root.scene</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>            surfaceModel: root.surfaceModel</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>            center: object.center</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>            radiusMeters: object.radius.rawValue</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>            visible: !object.homeCentered || root.homePosition.isValid</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>            strokeColor: object.inclusion ? root._borderColor : &quot;transparent&quot;</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            strokeWidth: root._borderWidthInclusion</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>            fillColor: object.inclusion ? &quot;transparent&quot; : root._interiorColorExclusion</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            extrudeHeightMeters: root._fenceWallHeightMeters</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            extrudeColor: root._fenceWallColor</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        }</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    }</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    // Circular geofence specified from vehicle parameter, centered on home</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    GeoMapCircle {</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        scene: root.scene</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        surfaceModel: root.surfaceModel</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        center: root.homePosition</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        radiusMeters: root.geoFenceController ? root.geoFenceController.paramCircularFence : 0</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        strokeColor: root._borderColor</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        strokeWidth: root._borderWidthInclusion</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        extrudeHeightMeters: root._fenceWallHeightMeters</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        extrudeColor: root._fenceWallColor</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    }</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    /// The breach return point marker was clicked while interactive</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    signal breachReturnPointClicked()</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    /// An interactive circle handle was clicked</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    signal fenceClicked()</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    Repeater {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        model: root.geoFenceController ? root.geoFenceController.polygons : undefined</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        GeoMapPolygonVisuals {</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>            scene: root.scene</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>            surfaceModel: root.surfaceModel</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>            mapPolygon: object</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>            mapView: root.mapView</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>            interactive: root.interactive &amp;&amp; object.interactive</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>            borderColor: object.inclusion ? root._borderColor : &quot;transparent&quot;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            borderWidth: root._borderWidthInclusion</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>            fillColor: object.inclusion ? &quot;transparent&quot; : root._interiorColorExclusion</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>            extrudeHeightMeters: root._fenceWallHeightMeters</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>            extrudeColor: root._fenceWallColor</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>            // The 3D wall does not follow this item&#39;s opacity</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>            node3DOpacity: root.opacity</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        }</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    }</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    Repeater {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        model: root.geoFenceController ? root.geoFenceController.circles : undefined</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        GeoMapCircleVisuals {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            scene: root.scene</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            surfaceModel: root.surfaceModel</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            mapCircle: object</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>            interactive: root.interactive &amp;&amp; object.interactive</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            centerDragHandleVisible: !object.homeCentered</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            visible: !object.homeCentered || root.homePosition.isValid</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>            borderColor: object.inclusion ? root._borderColor : &quot;transparent&quot;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            borderWidth: root._borderWidthInclusion</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            fillColor: object.inclusion ? &quot;transparent&quot; : root._interiorColorExclusion</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            extrudeHeightMeters: root._fenceWallHeightMeters</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>            extrudeColor: root._fenceWallColor</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            node3DOpacity: root.opacity</div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    // Breach return point</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    GeoMapMissionLabel {</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        scene: root.scene</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        surfaceModel: root.surfaceModel</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        coordinate: root.geoFenceController ? root.geoFenceController.breachReturnPoint : QtPositioning.coordinate()</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        visible: root.geoFenceController &amp;&amp; root.geoFenceController.breachReturnPoint.isValid</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        checked: true</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        label: qsTr(&quot;B&quot;, &quot;Breach Return Point item indicator&quot;)</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    }</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>}</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            onClicked: root.fenceClicked()</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        }</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    }</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    // Circular geofence specified from vehicle parameter, centered on home</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    GeoMapCircle {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        scene: root.scene</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        surfaceModel: root.surfaceModel</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        center: root.homePosition</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        radiusMeters: root.geoFenceController ? root.geoFenceController.paramCircularFence : 0</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        strokeColor: root._borderColor</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        strokeWidth: root._borderWidthInclusion</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        extrudeHeightMeters: root._fenceWallHeightMeters</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        extrudeColor: root._fenceWallColor</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        node3DOpacity: root.opacity</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    }</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    // Breach return point</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    GeoMapMissionLabel {</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        objectName: &quot;geoMapBreachReturnPoint&quot;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        scene: root.scene</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        surfaceModel: root.surfaceModel</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        coordinate: root.geoFenceController ? root.geoFenceController.breachReturnPoint : QtPositioning.coordinate()</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        visible: root.geoFenceController &amp;&amp; root.geoFenceController.breachReturnSupported</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>                 &amp;&amp; root.geoFenceController.breachReturnPoint.isValid</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        checked: true</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        label: qsTr(&quot;B&quot;, &quot;Breach Return Point item indicator&quot;)</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        node3DOpacity: root.opacity</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        pickable: root.interactive</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        draggable: root.interactive</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        onClicked: root.breachReturnPointClicked()</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        // The drag only moves the point horizontally, keeping its altitude</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        onDragged: (coordinate) =&gt; root.geoFenceController.breachReturnPoint = QtPositioning.coordinate(</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>                       coordinate.latitude, coordinate.longitude, root.geoFenceController.breachReturnPoint.altitude)</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    }</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>}</div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

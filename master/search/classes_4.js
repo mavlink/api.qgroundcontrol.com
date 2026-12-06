@@ -8,9 +8,12 @@ var searchData=
   ['decoderinfo_5',['DecoderInfo',['../structFFmpegStreamSession_1_1DecoderInfo.html',1,'FFmpegStreamSession::DecoderInfo'],['../structGStreamer_1_1DecoderInfo.html',1,'GStreamer::DecoderInfo']]],
   ['decoderrankapplier_6',['DecoderRankApplier',['../classGStreamer_1_1DecoderRankApplier.html',1,'GStreamer']]],
   ['decodingbranch_7',['DecodingBranch',['../classDecodingBranch.html',1,'']]],
-  ['delaystate_8',['DelayState',['../classDelayState.html',1,'']]],
-  ['detectsnapshot_9',['DetectSnapshot',['../structMAVLinkSigning_1_1DetectSnapshot.html',1,'MAVLinkSigning']]],
-  ['devicesnapshot_10',['DeviceSnapshot',['../structQGCRhiCapture_1_1DeviceSnapshot.html',1,'QGCRhiCapture']]],
-  ['devicewatcher_11',['DeviceWatcher',['../classAndroidSerial_1_1DeviceWatcher.html',1,'AndroidSerial']]],
-  ['displayconfig_12',['DisplayConfig',['../structVideoReceiver_1_1DisplayConfig.html',1,'VideoReceiver']]]
+  ['defaultshape_8',['DefaultShape',['../structQGCMapPolygon_1_1DefaultShape.html',1,'QGCMapPolygon']]],
+  ['delaystate_9',['DelayState',['../classDelayState.html',1,'']]],
+  ['deletedtileset_10',['DeletedTileSet',['../structDeletedTileSet.html',1,'']]],
+  ['detectsnapshot_11',['DetectSnapshot',['../structMAVLinkSigning_1_1DetectSnapshot.html',1,'MAVLinkSigning']]],
+  ['devicesnapshot_12',['DeviceSnapshot',['../structQGCRhiCapture_1_1DeviceSnapshot.html',1,'QGCRhiCapture']]],
+  ['devicewatcher_13',['DeviceWatcher',['../classAndroidSerial_1_1DeviceWatcher.html',1,'AndroidSerial']]],
+  ['displayconfig_14',['DisplayConfig',['../structVideoReceiver_1_1DisplayConfig.html',1,'VideoReceiver']]],
+  ['drapedpolygongeometry_15',['DrapedPolygonGeometry',['../classDrapedPolygonGeometry.html',1,'']]]
 ];

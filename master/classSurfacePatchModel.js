@@ -1,5 +1,6 @@
 var classSurfacePatchModel =
 [
+    [ "RenderedPatch", "classSurfacePatchModel.html#ab768e4439deffcca61410ab84e2d2ff5", null ],
     [ "Roles", "classSurfacePatchModel.html#a9ec2a11be55d2683f02678c16e365f16", [
       [ "CenterXRole", "classSurfacePatchModel.html#a9ec2a11be55d2683f02678c16e365f16ace6cdbe2163738717b1f9036c8a03d3b", null ],
       [ "CenterYRole", "classSurfacePatchModel.html#a9ec2a11be55d2683f02678c16e365f16a8cb51127281fa6a1c8a6cb148bb1a454", null ],
@@ -31,6 +32,8 @@ var classSurfacePatchModel =
     [ "patchCount", "classSurfacePatchModel.html#a5185b26f7001f31c185cd2227168f792", null ],
     [ "pendingCount", "classSurfacePatchModel.html#ad0b8fd0674922e6cc0f51fce8edc8e63", null ],
     [ "pendingImageCount", "classSurfacePatchModel.html#aa688a1c69b2fc8a95203038ab38cb0ed", null ],
+    [ "renderedPatches", "classSurfacePatchModel.html#a576caf1819b7bb72bd569ed353184fba", null ],
+    [ "renderedTriangles", "classSurfacePatchModel.html#acbceaa88c38c8c446cef8e2c3c84d93d", null ],
     [ "roleNames", "classSurfacePatchModel.html#ac184169fe27cedf556908e45a01d2051", null ],
     [ "rowCount", "classSurfacePatchModel.html#a4357f2e1b1c84246f3b917961948a65f", null ],
     [ "scene", "classSurfacePatchModel.html#ab3bc8344b8936a2710d553a071519441", null ],

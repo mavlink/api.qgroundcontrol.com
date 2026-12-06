@@ -132,6 +132,11 @@ Functions</h2></td></tr>
 <tr class="memitem:a191021c1a06f8d96b5590c8d325dc558" id="r_a191021c1a06f8d96b5590c8d325dc558"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a191021c1a06f8d96b5590c8d325dc558">polygonPerimeter</a> (const QList&lt; QGeoCoordinate &gt; &amp;polygon)</td></tr>
 <tr class="memitem:a01481f2e5c5975c44a729fd5e58ffc98" id="r_a01481f2e5c5975c44a729fd5e58ffc98"><td class="memItemLeft" align="right" valign="top">QList&lt; QGeoCoordinate &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01481f2e5c5975c44a729fd5e58ffc98">interpolatePath</a> (const QGeoCoordinate &amp;from, const QGeoCoordinate &amp;to, int numPoints)</td></tr>
 <tr class="memitem:aef843f4826acab595730866577f1c32f" id="r_aef843f4826acab595730866577f1c32f"><td class="memItemLeft" align="right" valign="top">QGeoCoordinate&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef843f4826acab595730866577f1c32f">interpolateAtDistance</a> (const QGeoCoordinate &amp;from, const QGeoCoordinate &amp;to, double distance)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ab12be57608ba22abddfaf7b6adedfbd8" id="r_ab12be57608ba22abddfaf7b6adedfbd8"><td class="memItemLeft" align="right" valign="top">constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab12be57608ba22abddfaf7b6adedfbd8">kInterpolatePathMaxPoints</a> = 10000</td></tr>
+<tr class="memdesc:ab12be57608ba22abddfaf7b6adedfbd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most points interpolatePath returns.  <br /></td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="aec10f88430227d3c67a98487db2a2baa" name="aec10f88430227d3c67a98487db2a2baa"></a>
@@ -826,7 +831,7 @@ Functions</h2></td></tr>
 
 <p class="reference">References <a class="el" href="QGCGeo_8cc_source.html#l00337">geodesicDistance()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="QGCGeo_8cc_source.html#l00337">geodesicDistance()</a>, and <a class="el" href="QGCGeo_8cc_source.html#l00369">pathLength()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="QGCGeo_8cc_source.html#l00337">geodesicDistance()</a>, <a class="el" href="QGCGeo_8cc_source.html#l00369">pathLength()</a>, and <a class="el" href="TerrainElevation_8cc_source.html#l00109">TerrainElevation::requestPathHeights()</a>.</p>
 
 </div>
 </div>
@@ -899,7 +904,7 @@ Functions</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">from</td><td>Starting coordinate. </td></tr>
     <tr><td class="paramname">to</td><td>Ending coordinate. </td></tr>
-    <tr><td class="paramname">numPoints</td><td>Number of points to generate (must be &gt;= 2). </td></tr>
+    <tr><td class="paramname">numPoints</td><td>Number of points to generate (must be &gt;= 2, clamped to kInterpolatePathMaxPoints with a warning). </td></tr>
   </table>
   </dd>
 </dl>
@@ -908,9 +913,9 @@ Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="QGCGeo_8cc_source.html#l00416">416</a> of file <a class="el" href="QGCGeo_8cc_source.html">QGCGeo.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="QGCGeo_8cc_source.html#l00416">interpolatePath()</a>.</p>
+<p class="reference">References <a class="el" href="QGCGeo_8cc_source.html#l00416">interpolatePath()</a>, and <a class="el" href="QGCGeo_8h_source.html#l00205">kInterpolatePathMaxPoints</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="QGCGeo_8cc_source.html#l00416">interpolatePath()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="QGCGeo_8cc_source.html#l00416">interpolatePath()</a>, and <a class="el" href="TerrainElevation_8cc_source.html#l00109">TerrainElevation::requestPathHeights()</a>.</p>
 
 </div>
 </div>
@@ -1002,6 +1007,35 @@ Functions</h2></td></tr>
 <p class="reference">References <a class="el" href="QGCGeo_8cc_source.html#l00400">polygonPerimeter()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="QGCGeo_8cc_source.html#l00400">polygonPerimeter()</a>.</p>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="ab12be57608ba22abddfaf7b6adedfbd8" name="ab12be57608ba22abddfaf7b6adedfbd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab12be57608ba22abddfaf7b6adedfbd8">&#9670;&#160;</a></span>kInterpolatePathMaxPoints</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int QGCGeo::kInterpolatePathMaxPoints = 10000</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The most points interpolatePath returns. </p>
+
+<p class="definition">Definition at line <a class="el" href="QGCGeo_8h_source.html#l00205">205</a> of file <a class="el" href="QGCGeo_8h_source.html">QGCGeo.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="QGCGeo_8cc_source.html#l00416">interpolatePath()</a>, and <a class="el" href="TerrainElevation_8cc_source.html#l00109">TerrainElevation::requestPathHeights()</a>.</p>
 
 </div>
 </div>
