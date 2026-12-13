@@ -121,28 +121,27 @@ $(function() {
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword"></span>{</div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    <span class="comment">// Not for a setup function that has completed or failed the state already, which removes the connection</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="classWaitStateBase.html#ac1da42b87b87c4fa360b16dae5ea5f07">waitEnded</a>() &amp;&amp; _completionConnections.isEmpty() &amp;&amp; (<a class="code hl_function" href="classWaitStateBase.html#a5822ec952e3276df453e2b6f73e47e3c">timeoutMsecs</a>() == 0)) {</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>        qCCritical(QGCStateMachineLog) &lt;&lt; <a class="code hl_function" href="classQGCState.html#a104be9c50cde5913996e6dcb1c428029">stateName</a>()</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>                                       &lt;&lt; <span class="stringliteral">&quot;has no completion connection and no timeout - state may hang indefinitely&quot;</span>;</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    }</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>}</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>        qCCritical(QGCStateMachineLog) &lt;&lt; <a class="code hl_function" href="classQGCState.html#a104be9c50cde5913996e6dcb1c428029">stateName</a>() &lt;&lt; <span class="stringliteral">&quot;has no completion connection and no timeout - state may hang indefinitely&quot;</span>;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    }</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>}</div>
 </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="foldopen" id="foldopen00018" data-start="{" data-end="}">
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="classCompletionWaitState.html#aefe8b929fcb49a468334a3d0aeb77a28">   18</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classCompletionWaitState.html#aefe8b929fcb49a468334a3d0aeb77a28">CompletionWaitState::disconnectWaitSignal</a>()</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>{</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> QMetaObject::Connection&amp; connection : std::as_const(_completionConnections)) {</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        disconnect(connection);</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    }</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> QMetaObject::Connection&amp; connection : std::as_const(_otherConnections)) {</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        disconnect(connection);</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    }</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    _completionConnections.clear();</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    _otherConnections.clear();</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>}</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="foldopen" id="foldopen00017" data-start="{" data-end="}">
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="classCompletionWaitState.html#aefe8b929fcb49a468334a3d0aeb77a28">   17</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classCompletionWaitState.html#aefe8b929fcb49a468334a3d0aeb77a28">CompletionWaitState::disconnectWaitSignal</a>()</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>{</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> QMetaObject::Connection&amp; connection : std::as_const(_completionConnections)) {</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        disconnect(connection);</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    }</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> QMetaObject::Connection&amp; connection : std::as_const(_otherConnections)) {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        disconnect(connection);</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    }</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    _completionConnections.clear();</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    _otherConnections.clear();</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>}</div>
 </div>
 <div class="ttc" id="aCompletionWaitState_8h_html"><div class="ttname"><a href="CompletionWaitState_8h.html">CompletionWaitState.h</a></div></div>
 <div class="ttc" id="aclassCompletionWaitState_html_a9283e39e81f1c860ab51693aa091f9ed"><div class="ttname"><a href="classCompletionWaitState.html#a9283e39e81f1c860ab51693aa091f9ed">CompletionWaitState::CompletionWaitState</a></div><div class="ttdeci">CompletionWaitState(const QString &amp;stateName, QState *parent, int timeoutMsecs)</div><div class="ttdef"><b>Definition</b> <a href="#l00005">CompletionWaitState.cc:5</a></div></div>
-<div class="ttc" id="aclassCompletionWaitState_html_aefe8b929fcb49a468334a3d0aeb77a28"><div class="ttname"><a href="classCompletionWaitState.html#aefe8b929fcb49a468334a3d0aeb77a28">CompletionWaitState::disconnectWaitSignal</a></div><div class="ttdeci">void disconnectWaitSignal() override</div><div class="ttdoc">Subclasses override to tear down their signal connections.</div><div class="ttdef"><b>Definition</b> <a href="#l00018">CompletionWaitState.cc:18</a></div></div>
+<div class="ttc" id="aclassCompletionWaitState_html_aefe8b929fcb49a468334a3d0aeb77a28"><div class="ttname"><a href="classCompletionWaitState.html#aefe8b929fcb49a468334a3d0aeb77a28">CompletionWaitState::disconnectWaitSignal</a></div><div class="ttdeci">void disconnectWaitSignal() override</div><div class="ttdoc">Subclasses override to tear down their signal connections.</div><div class="ttdef"><b>Definition</b> <a href="#l00017">CompletionWaitState.cc:17</a></div></div>
 <div class="ttc" id="aclassCompletionWaitState_html_afb5dc54b718137125c194d748fda6632"><div class="ttname"><a href="classCompletionWaitState.html#afb5dc54b718137125c194d748fda6632">CompletionWaitState::checkWaitCanEnd</a></div><div class="ttdeci">void checkWaitCanEnd() const</div><div class="ttdef"><b>Definition</b> <a href="#l00009">CompletionWaitState.cc:9</a></div></div>
 <div class="ttc" id="aclassQGCState_html_a104be9c50cde5913996e6dcb1c428029"><div class="ttname"><a href="classQGCState.html#a104be9c50cde5913996e6dcb1c428029">QGCState::stateName</a></div><div class="ttdeci">QString stateName() const</div><div class="ttdef"><b>Definition</b> <a href="QGCState_8cc_source.html#l00023">QGCState.cc:23</a></div></div>
 <div class="ttc" id="aclassWaitStateBase_html_a363373fa1dbe4980594f124afd0830ba"><div class="ttname"><a href="classWaitStateBase.html#a363373fa1dbe4980594f124afd0830ba">WaitStateBase::WaitStateBase</a></div><div class="ttdeci">WaitStateBase(const QString &amp;stateName, QState *parent, int timeoutMsecs=0)</div><div class="ttdef"><b>Definition</b> <a href="WaitStateBase_8cc_source.html#l00007">WaitStateBase.cc:7</a></div></div>

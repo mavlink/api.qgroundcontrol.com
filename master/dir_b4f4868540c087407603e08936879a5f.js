@@ -1,5 +1,7 @@
 var dir_b4f4868540c087407603e08936879a5f =
 [
+    [ "AudioBranch.cc", "AudioBranch_8cc.html", null ],
+    [ "AudioBranch.h", "AudioBranch_8h.html", "AudioBranch_8h" ],
     [ "BranchContext.h", "BranchContext_8h.html", "BranchContext_8h" ],
     [ "DecodingBranch.cc", "DecodingBranch_8cc.html", null ],
     [ "DecodingBranch.h", "DecodingBranch_8h.html", "DecodingBranch_8h" ],

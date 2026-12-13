@@ -107,6 +107,9 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="LogManager_8h_source.html">LogManager.h</a>&quot;</code><br />
+<code>#include &lt;atomic&gt;</code><br />
+<code>#include &lt;cstdio&gt;</code><br />
+<code>#include &lt;cstring&gt;</code><br />
 <code>#include &lt;QtConcurrent/QtConcurrentRun&gt;</code><br />
 <code>#include &lt;QtCore/QCoreApplication&gt;</code><br />
 <code>#include &lt;QtCore/QElapsedTimer&gt;</code><br />
@@ -116,15 +119,12 @@ $(function() {
 <code>#include &lt;QtCore/QSaveFile&gt;</code><br />
 <code>#include &lt;QtCore/QThread&gt;</code><br />
 <code>#include &lt;QtQml/QJSEngine&gt;</code><br />
-<code>#include &lt;atomic&gt;</code><br />
-<code>#include &lt;cstdio&gt;</code><br />
-<code>#include &lt;cstring&gt;</code><br />
+<code>#include &quot;<a class="el" href="AppSettings_8h_source.html">AppSettings.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="LogFormatter_8h_source.html">LogFormatter.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="LogManagerSettings_8h_source.html">LogManagerSettings.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="LogModel_8h_source.html">LogModel.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="QGCFileWriter_8h_source.html">QGCFileWriter.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="QGCLoggingCategory_8h_source.html">QGCLoggingCategory.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="AppSettings_8h_source.html">AppSettings.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="LogManagerSettings_8h_source.html">LogManagerSettings.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="SettingsManager_8h_source.html">SettingsManager.h</a>&quot;</code><br />
 </div><div class="textblock"><div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Include dependency graph for LogManager.cc:</div>
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
@@ -141,7 +141,7 @@ Variables</h2></td></tr>
 <tr class="memitem:a179c8f40f12fd8b4af99c13061bb2d38" id="r_a179c8f40f12fd8b4af99c13061bb2d38"><td class="memItemLeft" align="right" valign="top">static std::atomic&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a179c8f40f12fd8b4af99c13061bb2d38">s_captureEnabled</a> {false}</td></tr>
 <tr class="memitem:ab2f363bf4ad16c0322bbf3463cee766d" id="r_ab2f363bf4ad16c0322bbf3463cee766d"><td class="memItemLeft" align="right" valign="top">static QMutex&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2f363bf4ad16c0322bbf3463cee766d">s_captureMutex</a></td></tr>
 <tr class="memitem:ace9de5e80c1df708077da23266662a4a" id="r_ace9de5e80c1df708077da23266662a4a"><td class="memItemLeft" align="right" valign="top">static QList&lt; <a class="el" href="structLogEntry.html">LogEntry</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace9de5e80c1df708077da23266662a4a">s_capturedMessages</a></td></tr>
-<tr class="memitem:afb63f60a764dd52c284babbbed5323c5" id="r_afb63f60a764dd52c284babbbed5323c5"><td class="memItemLeft" align="right" valign="top">static QElapsedTimer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb63f60a764dd52c284babbbed5323c5">s_elapsedTimer</a> = []() { QElapsedTimer t; t.start(); return t; }()</td></tr>
+<tr class="memitem:afb63f60a764dd52c284babbbed5323c5" id="r_afb63f60a764dd52c284babbbed5323c5"><td class="memItemLeft" align="right" valign="top">static QElapsedTimer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb63f60a764dd52c284babbbed5323c5">s_elapsedTimer</a></td></tr>
 <tr class="memitem:a57240ac4d908484060c0342c448db6b9" id="r_a57240ac4d908484060c0342c448db6b9"><td class="memItemLeft" align="right" valign="top">static QtMessageHandler&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57240ac4d908484060c0342c448db6b9">s_defaultHandler</a> = nullptr</td></tr>
 <tr class="memitem:a155260a9772b34bdee8c90606883ebc8" id="r_a155260a9772b34bdee8c90606883ebc8"><td class="memItemLeft" align="right" valign="top">static std::atomic&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a155260a9772b34bdee8c90606883ebc8">s_echoToStderr</a> {false}</td></tr>
 </table>
@@ -166,9 +166,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="LogManager_8cc_source.html#l00034">34</a> of file <a class="el" href="LogManager_8cc_source.html">LogManager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LogManager_8cc_source.html#l00035">35</a> of file <a class="el" href="LogManager_8cc_source.html">LogManager.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="LogManager_8cc_source.html#l00477">LogManager::capturedMessages()</a>, <a class="el" href="LogManager_8cc_source.html#l00526">LogManager::captureIfEnabled()</a>, <a class="el" href="LogManager_8cc_source.html#l00471">LogManager::clearCapturedMessages()</a>, <a class="el" href="LogManager_8cc_source.html#l00494">LogManager::hasCapturedMessage()</a>, and <a class="el" href="LogManager_8cc_source.html#l00515">LogManager::hasCapturedUncategorizedMessage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="LogManager_8cc_source.html#l00473">LogManager::capturedMessages()</a>, <a class="el" href="LogManager_8cc_source.html#l00522">LogManager::captureIfEnabled()</a>, <a class="el" href="LogManager_8cc_source.html#l00467">LogManager::clearCapturedMessages()</a>, <a class="el" href="LogManager_8cc_source.html#l00490">LogManager::hasCapturedMessage()</a>, and <a class="el" href="LogManager_8cc_source.html#l00511">LogManager::hasCapturedUncategorizedMessage()</a>.</p>
 
 </div>
 </div>
@@ -192,9 +192,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="LogManager_8cc_source.html#l00032">32</a> of file <a class="el" href="LogManager_8cc_source.html">LogManager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LogManager_8cc_source.html#l00033">33</a> of file <a class="el" href="LogManager_8cc_source.html">LogManager.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="LogManager_8cc_source.html#l00526">LogManager::captureIfEnabled()</a>, and <a class="el" href="LogManager_8cc_source.html#l00466">LogManager::setCaptureEnabled()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="LogManager_8cc_source.html#l00522">LogManager::captureIfEnabled()</a>, and <a class="el" href="LogManager_8cc_source.html#l00462">LogManager::setCaptureEnabled()</a>.</p>
 
 </div>
 </div>
@@ -218,9 +218,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="LogManager_8cc_source.html#l00033">33</a> of file <a class="el" href="LogManager_8cc_source.html">LogManager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LogManager_8cc_source.html#l00034">34</a> of file <a class="el" href="LogManager_8cc_source.html">LogManager.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="LogManager_8cc_source.html#l00477">LogManager::capturedMessages()</a>, <a class="el" href="LogManager_8cc_source.html#l00526">LogManager::captureIfEnabled()</a>, <a class="el" href="LogManager_8cc_source.html#l00471">LogManager::clearCapturedMessages()</a>, <a class="el" href="LogManager_8cc_source.html#l00494">LogManager::hasCapturedMessage()</a>, and <a class="el" href="LogManager_8cc_source.html#l00515">LogManager::hasCapturedUncategorizedMessage()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="LogManager_8cc_source.html#l00473">LogManager::capturedMessages()</a>, <a class="el" href="LogManager_8cc_source.html#l00522">LogManager::captureIfEnabled()</a>, <a class="el" href="LogManager_8cc_source.html#l00467">LogManager::clearCapturedMessages()</a>, <a class="el" href="LogManager_8cc_source.html#l00490">LogManager::hasCapturedMessage()</a>, and <a class="el" href="LogManager_8cc_source.html#l00511">LogManager::hasCapturedUncategorizedMessage()</a>.</p>
 
 </div>
 </div>
@@ -244,9 +244,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="LogManager_8cc_source.html#l00043">43</a> of file <a class="el" href="LogManager_8cc_source.html">LogManager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LogManager_8cc_source.html#l00048">48</a> of file <a class="el" href="LogManager_8cc_source.html">LogManager.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="LogManager_8cc_source.html#l00130">LogManager::installHandler()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="LogManager_8cc_source.html#l00136">LogManager::installHandler()</a>.</p>
 
 </div>
 </div>
@@ -270,9 +270,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="LogManager_8cc_source.html#l00044">44</a> of file <a class="el" href="LogManager_8cc_source.html">LogManager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LogManager_8cc_source.html#l00049">49</a> of file <a class="el" href="LogManager_8cc_source.html">LogManager.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="LogManager_8cc_source.html#l00130">LogManager::installHandler()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="LogManager_8cc_source.html#l00136">LogManager::installHandler()</a>.</p>
 
 </div>
 </div>
@@ -286,7 +286,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">QElapsedTimer s_elapsedTimer = []() { QElapsedTimer t; t.start(); return t; }()</td>
+          <td class="memname">QElapsedTimer s_elapsedTimer</td>
         </tr>
       </table>
   </td>
@@ -295,8 +295,13 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="LogManager_8cc_source.html#l00037">37</a> of file <a class="el" href="LogManager_8cc_source.html">LogManager.cc</a>.</p>
+<b>Initial value:</b><div class="fragment"><div class="line">= []() {</div>
+<div class="line">    QElapsedTimer t;</div>
+<div class="line">    t.start();</div>
+<div class="line">    <span class="keywordflow">return</span> t;</div>
+<div class="line">}()</div>
+</div><!-- fragment -->
+<p class="definition">Definition at line <a class="el" href="LogManager_8cc_source.html#l00038">38</a> of file <a class="el" href="LogManager_8cc_source.html">LogManager.cc</a>.</p>
 
 </div>
 </div>
@@ -320,9 +325,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="LogManager_8cc_source.html#l00026">26</a> of file <a class="el" href="LogManager_8cc_source.html">LogManager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="LogManager_8cc_source.html#l00027">27</a> of file <a class="el" href="LogManager_8cc_source.html">LogManager.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="LogManager_8cc_source.html#l00130">LogManager::installHandler()</a>, <a class="el" href="LogManager_8cc_source.html#l00076">LogManager::instance()</a>, and <a class="el" href="LogManager_8cc_source.html#l00111">LogManager::~LogManager()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="LogManager_8cc_source.html#l00136">LogManager::installHandler()</a>, <a class="el" href="LogManager_8cc_source.html#l00081">LogManager::instance()</a>, and <a class="el" href="LogManager_8cc_source.html#l00117">LogManager::~LogManager()</a>.</p>
 
 </div>
 </div>

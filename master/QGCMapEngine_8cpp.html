@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>QGroundControl: src/QtLocationPlugin/QGCMapEngine.cpp File Reference</title>
+<title>QGroundControl: src/MapTiles/QGCMapEngine.cpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">var page_layout=1;</script>
 <script type="text/javascript" src="jquery.js"></script>
@@ -107,28 +107,37 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="QGCMapEngine_8h_source.html">QGCMapEngine.h</a>&quot;</code><br />
+<code>#include &lt;mutex&gt;</code><br />
 <code>#include &lt;QtCore/QApplicationStatic&gt;</code><br />
+<code>#include &lt;QtCore/QDir&gt;</code><br />
+<code>#include &lt;QtCore/QFile&gt;</code><br />
+<code>#include &lt;QtCore/QStandardPaths&gt;</code><br />
+<code>#include &quot;<a class="el" href="AppMessages_8h_source.html">AppMessages.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="AppSettings_8h_source.html">AppSettings.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="MapsSettings_8h_source.html">MapsSettings.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="QGCApplication_8h_source.html">QGCApplication.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="QGCCachedTileSet_8h_source.html">QGCCachedTileSet.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="QGCCacheTile_8h_source.html">QGCCacheTile.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="QGCCachedTileSet_8h_source.html">QGCCachedTileSet.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="QGCFileHelper_8h_source.html">QGCFileHelper.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="QGCLoggingCategory_8h_source.html">QGCLoggingCategory.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="QGCMapTasks_8h_source.html">QGCMapTasks.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="QGCMapUrlEngine_8h_source.html">QGCMapUrlEngine.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="QGCTile_8h_source.html">QGCTile.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="QGCTileCacheWorker_8h_source.html">QGCTileCacheWorker.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="QGCTileSet_8h_source.html">QGCTileSet.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="QGeoFileTileCacheQGC_8h_source.html">QGeoFileTileCacheQGC.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="SettingsManager_8h_source.html">SettingsManager.h</a>&quot;</code><br />
 </div><div class="textblock"><div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Include dependency graph for QGCMapEngine.cpp:</div>
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-0-content" class="dyncontent" style="display:none;">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="QGCMapEngine_8cpp__incl.svg" width="100%" height="525"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="QGCMapEngine_8cpp__incl.svg" width="100%" height="499"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div>
 <p><a href="QGCMapEngine_8cpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a179f8c2b9e516dab6eae7a5213c0b667" id="r_a179f8c2b9e516dab6eae7a5213c0b667"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a179f8c2b9e516dab6eae7a5213c0b667">Q_APPLICATION_STATIC</a> (<a class="el" href="classQGCMapEngine.html">QGCMapEngine</a>, _mapEngine)</td></tr>
+<tr class="memitem:afc44c9028ec7f404fed49321bcbe6d82" id="r_afc44c9028ec7f404fed49321bcbe6d82"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc44c9028ec7f404fed49321bcbe6d82">Q_APPLICATION_STATIC</a> (<a class="el" href="classQGCMapEngine.html">QGCMapEngine</a>, qgcMapEngineInstance)</td></tr>
 <tr class="memitem:ab09e9c4023ab7003619cdce55949d386" id="r_ab09e9c4023ab7003619cdce55949d386"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classQGCMapEngine.html">QGCMapEngine</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab09e9c4023ab7003619cdce55949d386">getQGCMapEngine</a> ()</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -147,16 +156,16 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="QGCMapEngine_8cpp_source.html#l00019">19</a> of file <a class="el" href="QGCMapEngine_8cpp_source.html">QGCMapEngine.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="QGCMapEngine_8cpp_source.html#l00032">32</a> of file <a class="el" href="QGCMapEngine_8cpp_source.html">QGCMapEngine.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="QGCMapEngine_8cpp_source.html#l00019">getQGCMapEngine()</a>, and <a class="el" href="QGCMapEngine_8cpp_source.html#l00075">QGCMapEngine::instance()</a>.</p>
+<p class="reference">References <a class="el" href="QGCMapEngine_8cpp_source.html#l00032">getQGCMapEngine()</a>, and <a class="el" href="QGCMapEngine_8cpp_source.html#l00088">QGCMapEngine::instance()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TerrainDataMonitor_8cc_source.html#l00150">TerrainDataMonitor::_updateCachedVersion()</a>, <a class="el" href="QGeoFileTileCacheQGC_8cpp_source.html#l00100">QGeoFileTileCacheQGC::cacheTile()</a>, <a class="el" href="QGCCachedTileSet_8cpp_source.html#l00048">QGCCachedTileSet::createDownloadTask()</a>, <a class="el" href="QGCMapEngineManager_8cc_source.html#l00253">QGCMapEngineManager::deleteTileSet()</a>, <a class="el" href="QGCMapEngineManager_8cc_source.html#l00446">QGCMapEngineManager::exportSets()</a>, <a class="el" href="QGCMapEngine_8cpp_source.html#l00019">getQGCMapEngine()</a>, <a class="el" href="QGCMapEngineManager_8cc_source.html#l00425">QGCMapEngineManager::importSets()</a>, <a class="el" href="QGeoMapReplyQGC_8cpp_source.html#l00042">QGeoTiledMapReplyQGC::init()</a>, <a class="el" href="TerrainTileLoader_8cc_source.html#l00047">TerrainTileLoader::load()</a>, <a class="el" href="QGCMapEngineManager_8cc_source.html#l00036">QGCMapEngineManager::QGCMapEngineManager()</a>, <a class="el" href="QGeoTiledMappingManagerEngineQGC_8cpp_source.html#l00028">QGeoTiledMappingManagerEngineQGC::QGeoTiledMappingManagerEngineQGC()</a>, <a class="el" href="QGCMapEngineManager_8cc_source.html#l00294">QGCMapEngineManager::renameTileSet()</a>, <a class="el" href="TileImageSource_8cc_source.html#l00064">TileImageSource::requestTileImage()</a>, <a class="el" href="QGCCachedTileSet_8cpp_source.html#l00109">QGCCachedTileSet::resumeDownloadTask()</a>, <a class="el" href="QGCMapEngineManager_8cc_source.html#l00169">QGCMapEngineManager::startDownload()</a>, <a class="el" href="TerrainTileLoader_8cc_source.html#l00020">TerrainTileLoader::TerrainTileLoader()</a>, <a class="el" href="QGCCachedTileSet_8cpp_source.html#l00316">QGCCachedTileSet::tileDownloaded()</a>, and <a class="el" href="TileImageSource_8cc_source.html#l00050">TileImageSource::TileImageSource()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TerrainDataMonitor_8cc_source.html#l00149">TerrainDataMonitor::_updateCachedVersion()</a>, <a class="el" href="QGCMapEngine_8cpp_source.html#l00129">QGCMapEngine::cacheTile()</a>, <a class="el" href="QGCCachedTileSet_8cpp_source.html#l00046">QGCCachedTileSet::createDownloadTask()</a>, <a class="el" href="QGCMapEngineManager_8cc_source.html#l00255">QGCMapEngineManager::deleteTileSet()</a>, <a class="el" href="QGCMapEngineManager_8cc_source.html#l00446">QGCMapEngineManager::exportSets()</a>, <a class="el" href="QGCMapEngine_8cpp_source.html#l00032">getQGCMapEngine()</a>, <a class="el" href="QGCMapEngineManager_8cc_source.html#l00425">QGCMapEngineManager::importSets()</a>, <a class="el" href="TerrainTileLoader_8cc_source.html#l00043">TerrainTileLoader::load()</a>, <a class="el" href="QGCMapEngineManager_8cc_source.html#l00035">QGCMapEngineManager::QGCMapEngineManager()</a>, <a class="el" href="QGCMapEngineManager_8cc_source.html#l00296">QGCMapEngineManager::renameTileSet()</a>, <a class="el" href="QGCCachedTileSet_8cpp_source.html#l00107">QGCCachedTileSet::resumeDownloadTask()</a>, <a class="el" href="QGCMapEngineManager_8cc_source.html#l00168">QGCMapEngineManager::startDownload()</a>, <a class="el" href="TerrainTileLoader_8cc_source.html#l00018">TerrainTileLoader::TerrainTileLoader()</a>, <a class="el" href="QGCCachedTileSet_8cpp_source.html#l00314">QGCCachedTileSet::tileDownloaded()</a>, and <a class="el" href="TileImageSource_8cc_source.html#l00048">TileImageSource::TileImageSource()</a>.</p>
 
 </div>
 </div>
-<a id="a179f8c2b9e516dab6eae7a5213c0b667" name="a179f8c2b9e516dab6eae7a5213c0b667"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a179f8c2b9e516dab6eae7a5213c0b667">&#9670;&#160;</a></span>Q_APPLICATION_STATIC()</h2>
+<a id="afc44c9028ec7f404fed49321bcbe6d82" name="afc44c9028ec7f404fed49321bcbe6d82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc44c9028ec7f404fed49321bcbe6d82">&#9670;&#160;</a></span>Q_APPLICATION_STATIC()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -169,7 +178,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">_mapEngine</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+          <td class="paramtype">qgcMapEngineInstance</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -191,7 +200,7 @@ Functions</h2></td></tr>
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_b65c89e2d6b2a8a756744f99b41d1c7e.html">QtLocationPlugin</a></li><li class="navelem"><a href="QGCMapEngine_8cpp.html">QGCMapEngine.cpp</a></li>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_556ede2e01b5e5548f8329f81c4d0f9f.html">MapTiles</a></li><li class="navelem"><a href="QGCMapEngine_8cpp.html">QGCMapEngine.cpp</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
   </ul>
 </div>

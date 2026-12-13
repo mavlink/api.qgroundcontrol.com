@@ -94,7 +94,7 @@ var searchData=
   ['joystickmanagersettings_2eh_91',['JoystickManagerSettings.h',['../JoystickManagerSettings_8h.html',1,'']]],
   ['joystickmode_92',['joystickMode',['../classRemoteControlCalibrationController.html#a5dfed274e71b6900529a17de838eb394',1,'RemoteControlCalibrationController']]],
   ['joystickmodechanged_93',['joystickModeChanged',['../classRemoteControlCalibrationController.html#a0b7840e02dfcf55c200bbda36663a6d0',1,'RemoteControlCalibrationController']]],
-  ['joysticksdl_94',['JoystickSDL',['../classJoystickSDL.html',1,'JoystickSDL'],['../classJoystickSDL.html#a48484d7746455865418f8aac73c5c3b9',1,'JoystickSDL::JoystickSDL()']]],
+  ['joysticksdl_94',['JoystickSDL',['../classJoystickSDL.html',1,'JoystickSDL'],['../classJoystickSDL.html#af20618c818ae7195cb4d74189321e1b1',1,'JoystickSDL::JoystickSDL()']]],
   ['joysticksdl_2ecc_95',['JoystickSDL.cc',['../JoystickSDL_8cc.html',1,'']]],
   ['joysticksdl_2eh_96',['JoystickSDL.h',['../JoystickSDL_8h.html',1,'']]],
   ['joysticksettings_97',['JoystickSettings',['../classJoystickSettings.html',1,'JoystickSettings'],['../classJoystickSettings.html#a7aee274cb8bb2aef07f5773f5b46792f',1,'JoystickSettings::JoystickSettings()']]],
@@ -127,5 +127,6 @@ var searchData=
   ['jsonv3complexitemtypevalue_124',['jsonV3ComplexItemTypeValue',['../classSurveyComplexItem.html#addbe5c384f0b35ca57f68e3a8ccb37a8',1,'SurveyComplexItem']]],
   ['jsonvalidation_2ecc_125',['JsonValidation.cc',['../JsonValidation_8cc.html',1,'']]],
   ['jsonvalidation_2eh_126',['JsonValidation.h',['../JsonValidation_8h.html',1,'']]],
-  ['jsonversionkey_127',['jsonVersionKey',['../namespaceJsonParsing.html#af984a2314a00790e8d50fd24af083959',1,'JsonParsing']]]
+  ['jsonvaluetypetostring_127',['jsonValueTypeToString',['../namespaceJsonParsing.html#a59de5665dcc8d9595e23810e69b90dc2',1,'JsonParsing']]],
+  ['jsonversionkey_128',['jsonVersionKey',['../namespaceJsonParsing.html#af984a2314a00790e8d50fd24af083959',1,'JsonParsing']]]
 ];

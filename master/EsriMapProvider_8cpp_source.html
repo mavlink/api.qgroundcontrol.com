@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>QGroundControl: src/QtLocationPlugin/Providers/EsriMapProvider.cpp Source File</title>
+<title>QGroundControl: src/MapTiles/Providers/EsriMapProvider.cpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">var page_layout=1;</script>
 <script type="text/javascript" src="jquery.js"></script>
@@ -107,33 +107,34 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 <a href="EsriMapProvider_8cpp.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="EsriMapProvider_8h.html">EsriMapProvider.h</a>&quot;</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &quot;<a class="code" href="SettingsManager_8h.html">SettingsManager.h</a>&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;<a class="code" href="AppSettings_8h.html">AppSettings.h</a>&quot;</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
-<div class="foldopen" id="foldopen00005" data-start="{" data-end="}">
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno"><a class="line" href="classEsriMapProvider.html#ae4f0e5ca6073cbead24307ffb808eff9">    5</a></span>QByteArray <a class="code hl_function" href="classEsriMapProvider.html#ae4f0e5ca6073cbead24307ffb808eff9">EsriMapProvider::getToken</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="classSettingsManager.html#a70509f6304c076e2cceea0445951c324">SettingsManager::instance</a>()-&gt;<a class="code hl_function" href="classSettingsManager.html#ab674f8beaaa671be59cc6624cda10f0a">appSettings</a>()-&gt;esriToken()-&gt;rawValue().toString().toUtf8();</div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>}</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="SettingsManager_8h.html">SettingsManager.h</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="foldopen" id="foldopen00006" data-start="{" data-end="}">
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno"><a class="line" href="classEsriMapProvider.html#ae4f0e5ca6073cbead24307ffb808eff9">    6</a></span>QByteArray <a class="code hl_function" href="classEsriMapProvider.html#ae4f0e5ca6073cbead24307ffb808eff9">EsriMapProvider::getToken</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="classSettingsManager.html#a70509f6304c076e2cceea0445951c324">SettingsManager::instance</a>()-&gt;<a class="code hl_function" href="classSettingsManager.html#ab674f8beaaa671be59cc6624cda10f0a">appSettings</a>()-&gt;esriToken()-&gt;rawValue().toString().toUtf8();</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>}</div>
 </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>QString EsriMapProvider::_getURL(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y, <span class="keywordtype">int</span> zoom)<span class="keyword"> const</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="keywordflow">return</span> _mapUrl.arg(_mapTypeId).arg(zoom).arg(y).arg(x);</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>}</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>QString EsriMapProvider::_getURL(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y, <span class="keywordtype">int</span> zoom)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    <span class="keywordflow">return</span> _mapUrl.arg(_mapTypeId).arg(zoom).arg(y).arg(x);</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>}</div>
 <div class="ttc" id="aAppSettings_8h_html"><div class="ttname"><a href="AppSettings_8h.html">AppSettings.h</a></div></div>
 <div class="ttc" id="aEsriMapProvider_8h_html"><div class="ttname"><a href="EsriMapProvider_8h.html">EsriMapProvider.h</a></div></div>
 <div class="ttc" id="aSettingsManager_8h_html"><div class="ttname"><a href="SettingsManager_8h.html">SettingsManager.h</a></div></div>
-<div class="ttc" id="aclassEsriMapProvider_html_ae4f0e5ca6073cbead24307ffb808eff9"><div class="ttname"><a href="classEsriMapProvider.html#ae4f0e5ca6073cbead24307ffb808eff9">EsriMapProvider::getToken</a></div><div class="ttdeci">QByteArray getToken() const final</div><div class="ttdef"><b>Definition</b> <a href="#l00005">EsriMapProvider.cpp:5</a></div></div>
+<div class="ttc" id="aclassEsriMapProvider_html_ae4f0e5ca6073cbead24307ffb808eff9"><div class="ttname"><a href="classEsriMapProvider.html#ae4f0e5ca6073cbead24307ffb808eff9">EsriMapProvider::getToken</a></div><div class="ttdeci">QByteArray getToken() const final</div><div class="ttdef"><b>Definition</b> <a href="#l00006">EsriMapProvider.cpp:6</a></div></div>
 <div class="ttc" id="aclassSettingsManager_html_a70509f6304c076e2cceea0445951c324"><div class="ttname"><a href="classSettingsManager.html#a70509f6304c076e2cceea0445951c324">SettingsManager::instance</a></div><div class="ttdeci">static SettingsManager * instance()</div><div class="ttdef"><b>Definition</b> <a href="SettingsManager_8cc_source.html#l00052">SettingsManager.cc:52</a></div></div>
-<div class="ttc" id="aclassSettingsManager_html_ab674f8beaaa671be59cc6624cda10f0a"><div class="ttname"><a href="classSettingsManager.html#ab674f8beaaa671be59cc6624cda10f0a">SettingsManager::appSettings</a></div><div class="ttdeci">AppSettings * appSettings() const</div><div class="ttdef"><b>Definition</b> <a href="SettingsManager_8cc_source.html#l00121">SettingsManager.cc:121</a></div></div>
+<div class="ttc" id="aclassSettingsManager_html_ab674f8beaaa671be59cc6624cda10f0a"><div class="ttname"><a href="classSettingsManager.html#ab674f8beaaa671be59cc6624cda10f0a">SettingsManager::appSettings</a></div><div class="ttdeci">AppSettings * appSettings() const</div><div class="ttdef"><b>Definition</b> <a href="SettingsManager_8cc_source.html#l00127">SettingsManager.cc:127</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_b65c89e2d6b2a8a756744f99b41d1c7e.html">QtLocationPlugin</a></li><li class="navelem"><a href="dir_4d725574c5c6cd2cd2498d6d82174d90.html">Providers</a></li><li class="navelem"><a href="EsriMapProvider_8cpp.html">EsriMapProvider.cpp</a></li>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_556ede2e01b5e5548f8329f81c4d0f9f.html">MapTiles</a></li><li class="navelem"><a href="dir_0dd37031337216247f3e269512d92f8a.html">Providers</a></li><li class="navelem"><a href="EsriMapProvider_8cpp.html">EsriMapProvider.cpp</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
   </ul>
 </div>

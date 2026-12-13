@@ -132,29 +132,85 @@ $(function() {
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    property var fromCoord: QtPositioning.coordinate()</div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    property var toCoord: QtPositioning.coordinate()</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    property real fraction: 0.75   ///&lt; 0..1 along fromCoord -&gt; toCoord</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    GeoMapProjectedPath {</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        id: segmentPath</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        scene: root.scene</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        surfaceModel: root.surfaceModel</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        altitudeMode: GeoMapItem.Absolute</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        coordinates: [root.fromCoord, root.toCoord]</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    }</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    readonly property bool _ready: segmentPath.projected &amp;&amp; segmentPath.screenPoints.length &gt; 1</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    GeoMapMissionArrow {</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        visible: root._ready</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        screenPoint: root._ready</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>            ? Qt.point(segmentPath.screenPoints[0].x + (segmentPath.screenPoints[1].x - segmentPath.screenPoints[0].x) * root.fraction,</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>                       segmentPath.screenPoints[0].y + (segmentPath.screenPoints[1].y - segmentPath.screenPoints[0].y) * root.fraction)</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>            : Qt.point(0, 0)</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        heading: root._ready</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>            ? Math.atan2(segmentPath.screenPoints[1].x - segmentPath.screenPoints[0].x,</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>                         -(segmentPath.screenPoints[1].y - segmentPath.screenPoints[0].y)) * 180 / Math.PI</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>            : 0</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    /// Hides the chevron where the terrain is in front of it, for a segment drawn in the scene, which the terrain</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    /// hides too</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    property bool hideBehindTerrain: false</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    // surfaceHidesPoint does not notify: bumped as the terrain drawn changes</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    property int _terrainRev: 0</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    /// The point of the segment the chevron is at: fraction of the way along it in mercator, which the segment is</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    /// drawn straight in. Its projection is on the segment on screen, but in a tilted view not fraction of the way</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    /// between the projected ends.</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    readonly property var _anchor: {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        const from = root.fromCoord</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        const to = root.toCoord</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        if (!from.isValid || !to.isValid) {</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>            return QtPositioning.coordinate()</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        }</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        const mercatorY = (latitude) =&gt; Math.log(Math.tan(Math.PI / 4 + latitude * Math.PI / 360))</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        const y = mercatorY(from.latitude) + (mercatorY(to.latitude) - mercatorY(from.latitude)) * root.fraction</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        return QtPositioning.coordinate((2 * Math.atan(Math.exp(y)) - Math.PI / 2) * 180 / Math.PI,</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>                                        from.longitude + (to.longitude - from.longitude) * root.fraction,</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>                                        from.altitude + (to.altitude - from.altitude) * root.fraction)</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    }</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>}</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    function _terrainChanged() {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        root._terrainRev++</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    GeoMapProjectedPath {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        id: segmentPath</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        scene: root.scene</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        surfaceModel: root.surfaceModel</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        altitudeMode: GeoMapItem.Absolute</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        coordinates: [root.fromCoord, root.toCoord, root._anchor]</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    }</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    readonly property bool _ready: segmentPath.projected &amp;&amp; segmentPath.screenPoints.length &gt; 2</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    readonly property bool _onScreen: {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        if (!root._ready) {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            return false</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        }</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        const point = segmentPath.screenPoints[2]</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        const viewport = root.scene.camera.viewportSize</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        // The chevron turns around its screen point</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        const margin = chevron.width</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        return point.x &gt;= -margin &amp;&amp; point.x &lt;= viewport.width + margin</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>               &amp;&amp; point.y &gt;= -margin &amp;&amp; point.y &lt;= viewport.height + margin</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    }</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    // Reads the screen points to be evaluated again when the camera moves. A chevron off screen is not checked: the</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    // terrain would be sampled on every camera move for nothing that shows.</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    readonly property bool _hidden: {</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        root._terrainRev</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        segmentPath.screenPoints</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        if (!root.hideBehindTerrain || !root._onScreen || !root.surfaceModel) {</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            return false</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        }</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        return root.surfaceModel.surfaceHidesPoint(root.scene.camera, root._anchor,</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>                                                   root.scene.verticalScale * root.scene.terrainScale)</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    }</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    GeoMapMissionArrow {</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        id: chevron</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        objectName: &quot;geoMapSegmentArrowChevron&quot;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        visible: root._ready &amp;&amp; !root._hidden</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        screenPoint: root._ready ? segmentPath.screenPoints[2] : Qt.point(0, 0)</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        heading: root._ready</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            ? Math.atan2(segmentPath.screenPoints[1].x - segmentPath.screenPoints[0].x,</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>                         -(segmentPath.screenPoints[1].y - segmentPath.screenPoints[0].y)) * 180 / Math.PI</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            : 0</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    Connections {</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        target: root.hideBehindTerrain &amp;&amp; root.surfaceModel ? root.surfaceModel : null</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        // Terrain patches arrive in bursts</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        function onTerrainHeightsChanged() {</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>            Qt.callLater(root._terrainChanged)</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        }</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    }</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>}</div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

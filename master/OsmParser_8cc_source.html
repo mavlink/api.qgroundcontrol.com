@@ -108,22 +108,22 @@ $(function() {
 <div class="contents">
 <a href="OsmParser_8cc.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="OsmParser_8h.html">OsmParser.h</a>&quot;</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;<a class="code" href="Fact_8h.html">Fact.h</a>&quot;</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="OsmParserThread_8h.html">OsmParserThread.h</a>&quot;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="QGCLoggingCategory_8h.html">QGCLoggingCategory.h</a>&quot;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="SettingsManager_8h.html">SettingsManager.h</a>&quot;</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="Viewer3DSettings_8h.html">Viewer3DSettings.h</a>&quot;</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;array&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;mapbox/earcut.hpp&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;QtCore/QThread&gt;</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;QtCore/QThread&gt;</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;mapbox/earcut.hpp&gt;</span></div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;array&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="Fact_8h.html">Fact.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="OsmParserThread_8h.html">OsmParserThread.h</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="QGCLoggingCategory_8h.html">QGCLoggingCategory.h</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="SettingsManager_8h.html">SettingsManager.h</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="Viewer3DSettings_8h.html">Viewer3DSettings.h</a>&quot;</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><a class="code hl_define" href="QGCLoggingCategory_8h.html#abdf3c7daa4a36f86394810fac97c4a81">QGC_LOGGING_CATEGORY</a>(OsmParserLog, <span class="stringliteral">&quot;Viewer3d.OsmParser&quot;</span>)</div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
 <div class="foldopen" id="foldopen00017" data-start="{" data-end="}">
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="classOsmParser.html#abd7d9be0222ecda85d27c844824d3abe">   17</a></span><a class="code hl_function" href="classOsmParser.html#abd7d9be0222ecda85d27c844824d3abe">OsmParser</a>::<a class="code hl_function" href="classOsmParser.html#abd7d9be0222ecda85d27c844824d3abe">OsmParser</a>(QObject *parent)</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="classOsmParser.html#abd7d9be0222ecda85d27c844824d3abe">   17</a></span><a class="code hl_function" href="classOsmParser.html#abd7d9be0222ecda85d27c844824d3abe">OsmParser</a>::<a class="code hl_function" href="classOsmParser.html#abd7d9be0222ecda85d27c844824d3abe">OsmParser</a>(QObject* parent)</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    : <a class="code hl_function" href="classViewer3DMapProvider.html#a070aa85135813d603d1b517557c1155d">Viewer3DMapProvider</a>{parent}</div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    , _osmParserWorker(<span class="keyword">new</span> <a class="code hl_class" href="classOsmParserThread.html">OsmParserThread</a>(<span class="keyword">this</span>))</div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>{</div>
@@ -147,7 +147,7 @@ $(function() {
 </div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
 <div class="foldopen" id="foldopen00037" data-start="{" data-end="}">
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="classOsmParser.html#afbec87a2abfd36fd550370369295733d">   37</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classOsmParser.html#afbec87a2abfd36fd550370369295733d">OsmParser::setGpsRef</a>(<span class="keyword">const</span> QGeoCoordinate &amp;<a class="code hl_function" href="classOsmParser.html#a9540861ddb1cb7416a0d8211de4694f2">gpsRef</a>)</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="classOsmParser.html#afbec87a2abfd36fd550370369295733d">   37</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classOsmParser.html#afbec87a2abfd36fd550370369295733d">OsmParser::setGpsRef</a>(<span class="keyword">const</span> QGeoCoordinate&amp; <a class="code hl_function" href="classOsmParser.html#a9540861ddb1cb7416a0d8211de4694f2">gpsRef</a>)</div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>{</div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    _gpsRefPoint = <a class="code hl_function" href="classOsmParser.html#a9540861ddb1cb7416a0d8211de4694f2">gpsRef</a>;</div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    _gpsRefSet = <span class="keyword">true</span>;</div>
@@ -164,7 +164,7 @@ $(function() {
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>}</div>
 </div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="keywordtype">void</span> OsmParser::_setBuildingLevelHeight(<span class="keyword">const</span> QVariant &amp;value)</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="keywordtype">void</span> OsmParser::_setBuildingLevelHeight(<span class="keyword">const</span> QVariant&amp; value)</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>{</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    _buildingLevelHeight = value.toFloat();</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    emit <a class="code hl_signal" href="classOsmParser.html#a077ba0799e12acfa82990098b5c1a1a3">buildingLevelHeightChanged</a>();</div>
@@ -186,7 +186,7 @@ $(function() {
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>}</div>
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
 <div class="foldopen" id="foldopen00072" data-start="{" data-end="}">
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="classOsmParser.html#a06e4d0f6e764a799cab73a5a67b9097e">   72</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classOsmParser.html#a06e4d0f6e764a799cab73a5a67b9097e">OsmParser::parseOsmFile</a>(<span class="keyword">const</span> QString &amp;filePath)</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="classOsmParser.html#a06e4d0f6e764a799cab73a5a67b9097e">   72</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classOsmParser.html#a06e4d0f6e764a799cab73a5a67b9097e">OsmParser::parseOsmFile</a>(<span class="keyword">const</span> QString&amp; filePath)</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>{</div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    _gpsRefSet = <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordflow">if</span> (_mapLoadedFlag) {</div>
@@ -203,11 +203,11 @@ $(function() {
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="classOsmParser.html#ad09252664beb4d05ea15cb9e0d412cd4">   84</a></span>QByteArray <a class="code hl_function" href="classOsmParser.html#ad09252664beb4d05ea15cb9e0d412cd4">OsmParser::buildingToMesh</a>()</div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>{</div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    QByteArray vertexData;</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keyword">const</span> <span class="keyword">auto</span> &amp;buildings = _osmParserWorker-&gt;mapBuildings();</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keyword">const</span> <span class="keyword">auto</span>&amp; buildings = _osmParserWorker-&gt;mapBuildings();</div>
 <div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    vertexData.reserve(<span class="keyword">static_cast&lt;</span>qsizetype<span class="keyword">&gt;</span>(buildings.size()) * 1000);</div>
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keywordflow">for</span> (<span class="keyword">auto</span> it = buildings.begin(), end = buildings.end(); it != end; ++it) {</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="keyword">const</span> <span class="keyword">auto</span> &amp;building = it.value();</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="keyword">const</span> <span class="keyword">auto</span>&amp; building = it.value();</div>
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="keywordtype">float</span> buildingHeight = 0;</div>
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        std::vector&lt;std::array&lt;float, 2&gt;&gt; allPoints;</div>
@@ -223,14 +223,14 @@ $(function() {
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>            <span class="keywordflow">continue</span>;</div>
 <div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        }</div>
 <div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> &amp;pt : building.points_local) {</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; pt : building.points_local) {</div>
 <div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>            ringPoints.push_back({pt.x(), pt.y()});</div>
 <div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>            allPoints.push_back({pt.x(), pt.y()});</div>
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        }</div>
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        polygon.push_back(ringPoints);</div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
 <div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        ringPoints.clear();</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> &amp;pt : building.points_local_inner) {</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; pt : building.points_local_inner) {</div>
 <div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>            ringPoints.push_back({pt.x(), pt.y()});</div>
 <div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>            allPoints.push_back({pt.x(), pt.y()});</div>
 <div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        }</div>
@@ -265,9 +265,9 @@ $(function() {
 <div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        }</div>
 <div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
 <div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        QByteArray buildingData(mesh.size() * 3 * <span class="keyword">sizeof</span>(<span class="keywordtype">float</span>), Qt::Initialization::Uninitialized);</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        <span class="keywordtype">float</span> *p = <span class="keyword">reinterpret_cast&lt;</span><span class="keywordtype">float</span> *<span class="keyword">&gt;</span>(buildingData.data());</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        <span class="keywordtype">float</span>* p = <span class="keyword">reinterpret_cast&lt;</span><span class="keywordtype">float</span>*<span class="keyword">&gt;</span>(buildingData.data());</div>
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> &amp;vertex : mesh) {</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; vertex : mesh) {</div>
 <div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>            *p++ = vertex.x();</div>
 <div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>            *p++ = vertex.y();</div>
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>            *p++ = vertex.z();</div>
@@ -279,7 +279,7 @@ $(function() {
 <div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>}</div>
 </div>
 <div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span><span class="keywordtype">void</span> OsmParser::_triangulateWallsExtrudedPolygon(std::vector&lt;QVector3D&gt; &amp;triangulatedMesh, <span class="keyword">const</span> std::vector&lt;QVector2D&gt; &amp;verticesCcw, <span class="keywordtype">float</span> h, <span class="keywordtype">bool</span> inverseOrder)</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span><span class="keywordtype">void</span> OsmParser::_triangulateWallsExtrudedPolygon(std::vector&lt;QVector3D&gt;&amp; triangulatedMesh, <span class="keyword">const</span> std::vector&lt;QVector2D&gt;&amp; verticesCcw, <span class="keywordtype">float</span> h, <span class="keywordtype">bool</span> inverseOrder)</div>
 <div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>{</div>
 <div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    std::vector&lt;QVector3D&gt; quad(4);</div>
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <span class="keyword">const</span> <span class="keywordtype">size_t</span> verticesSize = verticesCcw.size();</div>
@@ -307,7 +307,7 @@ $(function() {
 <div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    }</div>
 <div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>}</div>
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span> </div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span><span class="keywordtype">void</span> OsmParser::_triangulateRectangle(std::vector&lt;QVector3D&gt; &amp;triangulatedMesh, <span class="keyword">const</span> std::vector&lt;QVector3D&gt; &amp;verticesCcw, <span class="keywordtype">bool</span> invertNormal)</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span><span class="keywordtype">void</span> OsmParser::_triangulateRectangle(std::vector&lt;QVector3D&gt;&amp; triangulatedMesh, <span class="keyword">const</span> std::vector&lt;QVector3D&gt;&amp; verticesCcw, <span class="keywordtype">bool</span> invertNormal)</div>
 <div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>{</div>
 <div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    <span class="keyword">using </span>Vec3i = std::array&lt;unsigned int, 3&gt;;</div>
 <div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    std::array&lt;Vec3i, 2&gt; meshIndices;</div>
@@ -320,7 +320,7 @@ $(function() {
 <div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        meshIndices[1] = {1, 2, 3};</div>
 <div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    }</div>
 <div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span> </div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span> &amp;tri : meshIndices) {</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; tri : meshIndices) {</div>
 <div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        <span class="keywordflow">for</span> (<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> vi : tri) {</div>
 <div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>            triangulatedMesh.push_back(verticesCcw[vi]);</div>
 <div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        }</div>
@@ -344,9 +344,9 @@ $(function() {
 <div class="ttc" id="aclassOsmParser_html_ac556c411bddecdf3012bbac2bd472d18"><div class="ttname"><a href="classOsmParser.html#ac556c411bddecdf3012bbac2bd472d18">OsmParser::~OsmParser</a></div><div class="ttdeci">~OsmParser() override</div><div class="ttdef"><b>Definition</b> <a href="#l00027">OsmParser.cc:27</a></div></div>
 <div class="ttc" id="aclassOsmParser_html_ad09252664beb4d05ea15cb9e0d412cd4"><div class="ttname"><a href="classOsmParser.html#ad09252664beb4d05ea15cb9e0d412cd4">OsmParser::buildingToMesh</a></div><div class="ttdeci">QByteArray buildingToMesh()</div><div class="ttdef"><b>Definition</b> <a href="#l00084">OsmParser.cc:84</a></div></div>
 <div class="ttc" id="aclassOsmParser_html_afbec87a2abfd36fd550370369295733d"><div class="ttname"><a href="classOsmParser.html#afbec87a2abfd36fd550370369295733d">OsmParser::setGpsRef</a></div><div class="ttdeci">void setGpsRef(const QGeoCoordinate &amp;gpsRef)</div><div class="ttdef"><b>Definition</b> <a href="#l00037">OsmParser.cc:37</a></div></div>
-<div class="ttc" id="aclassSettingsManager_html_a0d021401d16701daf93a48f9f06a0403"><div class="ttname"><a href="classSettingsManager.html#a0d021401d16701daf93a48f9f06a0403">SettingsManager::viewer3DSettings</a></div><div class="ttdeci">Viewer3DSettings * viewer3DSettings() const</div><div class="ttdef"><b>Definition</b> <a href="SettingsManager_8cc_source.html#l00148">SettingsManager.cc:148</a></div></div>
+<div class="ttc" id="aclassSettingsManager_html_a0d021401d16701daf93a48f9f06a0403"><div class="ttname"><a href="classSettingsManager.html#a0d021401d16701daf93a48f9f06a0403">SettingsManager::viewer3DSettings</a></div><div class="ttdeci">Viewer3DSettings * viewer3DSettings() const</div><div class="ttdef"><b>Definition</b> <a href="SettingsManager_8cc_source.html#l00217">SettingsManager.cc:217</a></div></div>
 <div class="ttc" id="aclassSettingsManager_html_a70509f6304c076e2cceea0445951c324"><div class="ttname"><a href="classSettingsManager.html#a70509f6304c076e2cceea0445951c324">SettingsManager::instance</a></div><div class="ttdeci">static SettingsManager * instance()</div><div class="ttdef"><b>Definition</b> <a href="SettingsManager_8cc_source.html#l00052">SettingsManager.cc:52</a></div></div>
-<div class="ttc" id="aclassViewer3DMapProvider_html_a070aa85135813d603d1b517557c1155d"><div class="ttname"><a href="classViewer3DMapProvider.html#a070aa85135813d603d1b517557c1155d">Viewer3DMapProvider::Viewer3DMapProvider</a></div><div class="ttdeci">Viewer3DMapProvider(QObject *parent=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="Viewer3DMapProvider_8h_source.html#l00018">Viewer3DMapProvider.h:18</a></div></div>
+<div class="ttc" id="aclassViewer3DMapProvider_html_a070aa85135813d603d1b517557c1155d"><div class="ttname"><a href="classViewer3DMapProvider.html#a070aa85135813d603d1b517557c1155d">Viewer3DMapProvider::Viewer3DMapProvider</a></div><div class="ttdeci">Viewer3DMapProvider(QObject *parent=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="Viewer3DMapProvider_8h_source.html#l00020">Viewer3DMapProvider.h:20</a></div></div>
 <div class="ttc" id="aclassViewer3DMapProvider_html_a4e2989c6879b10e5a6fdecdb0c2c45e9"><div class="ttname"><a href="classViewer3DMapProvider.html#a4e2989c6879b10e5a6fdecdb0c2c45e9">Viewer3DMapProvider::mapChanged</a></div><div class="ttdeci">void mapChanged()</div></div>
 <div class="ttc" id="aclassViewer3DMapProvider_html_af00b69ab1d3114aef9bd9e5aa1d7f6fa"><div class="ttname"><a href="classViewer3DMapProvider.html#af00b69ab1d3114aef9bd9e5aa1d7f6fa">Viewer3DMapProvider::gpsRefChanged</a></div><div class="ttdeci">void gpsRefChanged(QGeoCoordinate newGpsRef, bool isRefSet)</div></div>
 <div class="ttc" id="aclassViewer3DSettings_html"><div class="ttname"><a href="classViewer3DSettings.html">Viewer3DSettings</a></div><div class="ttdef"><b>Definition</b> <a href="Viewer3DSettings_8h_source.html#l00007">Viewer3DSettings.h:8</a></div></div>

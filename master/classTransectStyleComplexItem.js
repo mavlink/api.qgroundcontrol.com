@@ -67,7 +67,6 @@ var classTransectStyleComplexItem =
     [ "isStandaloneCoordinate", "classTransectStyleComplexItem.html#ad349257ebfe5aac36f4183c022da8c86", null ],
     [ "lastSequenceNumber", "classTransectStyleComplexItem.html#a37f98ee224e78d63f4246de43d74f63e", null ],
     [ "load", "classTransectStyleComplexItem.html#ae9d0676b323d71017fab21adb2c39c41", null ],
-    [ "mapVisualQML", "classTransectStyleComplexItem.html#ada1419bb36de7e84f17fdc198a13bf41", null ],
     [ "maxAMSLAltitude", "classTransectStyleComplexItem.html#a49a4ff56f258fcc2ac4f39303d1f7fe4", null ],
     [ "minAMSLAltitude", "classTransectStyleComplexItem.html#a0d713f29d6533ed041b10ecae777adf8", null ],
     [ "readyForSaveState", "classTransectStyleComplexItem.html#a9676092c3e061668641309232b3e39bf", null ],

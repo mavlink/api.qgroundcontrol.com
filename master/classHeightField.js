@@ -3,7 +3,7 @@ var classHeightField =
     [ "HeightField", "classHeightField.html#a6949eaeea089e392be8e6a9395df10c4", null ],
     [ "backingKeyFor", "classHeightField.html#acaab782c438ed6ab1089b1f8bbd9a131", null ],
     [ "hasTile", "classHeightField.html#a569f1c8cada8ceacbc756d8a0a0d312e", null ],
-    [ "heightAt", "classHeightField.html#a93c08455035929e201c4743a32005e8f", null ],
+    [ "heightAt", "classHeightField.html#ac0b5eb7cccb954e40988e08b21d5c863", null ],
     [ "insertTile", "classHeightField.html#a3cbe6eb0a13722255dc79b27a265f906", null ],
     [ "lookupCountForTest", "classHeightField.html#a4820c16bbd0bf46b5d529ad4867bb8af", null ],
     [ "regionChanged", "classHeightField.html#ac60ca2b8531ff398b017ce98e5b3ed97", null ],

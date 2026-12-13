@@ -107,35 +107,39 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 <a href="MavlinkActionsSettings_8cc.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="MavlinkActionsSettings_8h.html">MavlinkActionsSettings.h</a>&quot;</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#include &quot;<a class="code" href="AppMessages_8h.html">AppMessages.h</a>&quot;</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;QtCore/QFile&gt;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;QtCore/QSettings&gt;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
-<div class="foldopen" id="foldopen00007" data-start="{" data-end="}">
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="MavlinkActionsSettings_8cc.html#a18f7b770ee637cab68b5c8634cb14a07">    7</a></span><a class="code hl_define" href="SettingsGroup_8h.html#abe10d6e5a582a5f5e4c5036bf99146fa">DECLARE_SETTINGGROUP</a>(MavlinkActions, <span class="stringliteral">&quot;MavlinkActions&quot;</span>)</div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>{</div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>    <span class="comment">// Notify the user of new Fly View mavlink actions support</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>    QSettings deprecatedSettings;</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* deprecatedKey1 = <span class="stringliteral">&quot;enableCustomActions&quot;</span>;</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* deprecatedKey2 = <span class="stringliteral">&quot;customActionsDefinitions&quot;</span>;</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    deprecatedSettings.beginGroup(<span class="stringliteral">&quot;FlyView&quot;</span>);</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keywordflow">if</span> (deprecatedSettings.contains(deprecatedKey1) || deprecatedSettings.contains(deprecatedKey2)) {</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>        deprecatedSettings.remove(deprecatedKey1);</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>        deprecatedSettings.remove(deprecatedKey2);</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>        <a class="code hl_function" href="namespaceQGC.html#ae41a6cbf29b27a1b592d9d4cfde85975">QGC::showAppMessage</a>(MavlinkActionsSettings::tr(<span class="stringliteral">&quot;Support for Fly View custom actions has changed. The location of the files has changed. You will need to setup up your settings again from Fly View Settings.&quot;</span>));</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    }</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="comment">// Notify the user of new Joystick custom actions support</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* joystickFileName = <span class="stringliteral">&quot;JoystickMavCommands.json&quot;</span>;</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordflow">if</span> (QFile(joystickFileName).exists()) {</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        <a class="code hl_function" href="namespaceQGC.html#ae41a6cbf29b27a1b592d9d4cfde85975">QGC::showAppMessage</a>(MavlinkActionsSettings::tr(<span class="stringliteral">&quot;Support for Joystick custom actions has changed. The format and location of the files has changed. New setting is available from Fly View Settings. File format is documented in user guide. Delete the %1 file to disable this warning&quot;</span>).arg(joystickFileName));</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    }</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>}</div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;QtCore/QFile&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;QtCore/QSettings&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="AppMessages_8h.html">AppMessages.h</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="foldopen" id="foldopen00008" data-start="{" data-end="}">
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="MavlinkActionsSettings_8cc.html#a18f7b770ee637cab68b5c8634cb14a07">    8</a></span><a class="code hl_define" href="SettingsGroup_8h.html#abe10d6e5a582a5f5e4c5036bf99146fa">DECLARE_SETTINGGROUP</a>(MavlinkActions, <span class="stringliteral">&quot;MavlinkActions&quot;</span>)</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>{</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>    <span class="comment">// Notify the user of new Fly View mavlink actions support</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    QSettings deprecatedSettings;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* deprecatedKey1 = <span class="stringliteral">&quot;enableCustomActions&quot;</span>;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* deprecatedKey2 = <span class="stringliteral">&quot;customActionsDefinitions&quot;</span>;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    deprecatedSettings.beginGroup(<span class="stringliteral">&quot;FlyView&quot;</span>);</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keywordflow">if</span> (deprecatedSettings.contains(deprecatedKey1) || deprecatedSettings.contains(deprecatedKey2)) {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>        deprecatedSettings.remove(deprecatedKey1);</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>        deprecatedSettings.remove(deprecatedKey2);</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>        <a class="code hl_function" href="namespaceQGC.html#ae41a6cbf29b27a1b592d9d4cfde85975">QGC::showAppMessage</a>(MavlinkActionsSettings::tr(</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>            <span class="stringliteral">&quot;Support for Fly View custom actions has changed. The location of the files has changed. You will need to setup up your settings again from Fly View Settings.&quot;</span>));</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    }</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="comment">// Notify the user of new Joystick custom actions support</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keyword">static</span> <span class="keyword">constexpr</span> <span class="keyword">const</span> <span class="keywordtype">char</span>* joystickFileName = <span class="stringliteral">&quot;JoystickMavCommands.json&quot;</span>;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keywordflow">if</span> (QFile(joystickFileName).exists()) {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        <a class="code hl_function" href="namespaceQGC.html#ae41a6cbf29b27a1b592d9d4cfde85975">QGC::showAppMessage</a>(MavlinkActionsSettings::tr(<span class="stringliteral">&quot;Support for Joystick custom actions has changed. The format and location of the files has changed. New setting is &quot;</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>                                                       <span class="stringliteral">&quot;available from Fly View Settings. File format is documented in user guide. Delete the %1 file to disable this warning&quot;</span>)</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>                                .arg(joystickFileName));</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    }</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>}</div>
 </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><a class="code hl_define" href="SettingsGroup_8h.html#a8d7b3fa9e351fa62a2f32ae6043c6cff">DECLARE_SETTINGSFACT</a>(<a class="code hl_class" href="classMavlinkActionsSettings.html">MavlinkActionsSettings</a>, flyViewActionsFile)</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><a class="code hl_define" href="SettingsGroup_8h.html#a8d7b3fa9e351fa62a2f32ae6043c6cff">DECLARE_SETTINGSFACT</a>(<a class="code hl_class" href="classMavlinkActionsSettings.html">MavlinkActionsSettings</a>, joystickActionsFile)</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><a class="code hl_define" href="SettingsGroup_8h.html#a8d7b3fa9e351fa62a2f32ae6043c6cff">DECLARE_SETTINGSFACT</a>(<a class="code hl_class" href="classMavlinkActionsSettings.html">MavlinkActionsSettings</a>, flyViewActionsFile)</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><a class="code hl_define" href="SettingsGroup_8h.html#a8d7b3fa9e351fa62a2f32ae6043c6cff">DECLARE_SETTINGSFACT</a>(<a class="code hl_class" href="classMavlinkActionsSettings.html">MavlinkActionsSettings</a>, joystickActionsFile)</div>
 <div class="ttc" id="aAppMessages_8h_html"><div class="ttname"><a href="AppMessages_8h.html">AppMessages.h</a></div></div>
 <div class="ttc" id="aMavlinkActionsSettings_8h_html"><div class="ttname"><a href="MavlinkActionsSettings_8h.html">MavlinkActionsSettings.h</a></div></div>
 <div class="ttc" id="aSettingsGroup_8h_html_a8d7b3fa9e351fa62a2f32ae6043c6cff"><div class="ttname"><a href="SettingsGroup_8h.html#a8d7b3fa9e351fa62a2f32ae6043c6cff">DECLARE_SETTINGSFACT</a></div><div class="ttdeci">#define DECLARE_SETTINGSFACT(CLASS, NAME)</div><div class="ttdef"><b>Definition</b> <a href="SettingsGroup_8h_source.html#l00017">SettingsGroup.h:17</a></div></div>

@@ -292,119 +292,118 @@ $(function() {
 <div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>                    styleRead = <span class="keyword">true</span>;</div>
 <div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>                    <span class="keywordtype">bool</span> fontSizeOk = <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>                    <span class="keyword">const</span> <span class="keywordtype">double</span> <a class="code hl_function" href="classSubtitleTrack.html#a9cd5200b99046f0ec3ac1def68013220">fontSize</a> = field(QStringLiteral(<span class="stringliteral">&quot;Fontsize&quot;</span>)).toDouble(&amp;fontSizeOk);</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>                    _fontSize =</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>                        (fontSizeOk &amp;&amp; (<a class="code hl_function" href="classSubtitleTrack.html#a9cd5200b99046f0ec3ac1def68013220">fontSize</a> &gt; 0) &amp;&amp; (<a class="code hl_function" href="classSubtitleTrack.html#a9cd5200b99046f0ec3ac1def68013220">fontSize</a> &lt;= kMaxResolution)) ? <a class="code hl_function" href="classSubtitleTrack.html#a9cd5200b99046f0ec3ac1def68013220">fontSize</a> : kDefaultFontSize;</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>                    styleAlignment = field(QStringLiteral(<span class="stringliteral">&quot;Alignment&quot;</span>)).toInt();</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>                    marginL = field(QStringLiteral(<span class="stringliteral">&quot;MarginL&quot;</span>)).toInt();</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                    marginR = field(QStringLiteral(<span class="stringliteral">&quot;MarginR&quot;</span>)).toInt();</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>                    marginV = field(QStringLiteral(<span class="stringliteral">&quot;MarginV&quot;</span>)).toInt();</div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>                }</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>            }</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (section == QStringLiteral(<span class="stringliteral">&quot;[events]&quot;</span>)) {</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>            <span class="keywordflow">if</span> (key == QStringLiteral(<span class="stringliteral">&quot;Format&quot;</span>)) {</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>                eventFormat = formatFields(values);</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (key == QStringLiteral(<span class="stringliteral">&quot;Dialogue&quot;</span>)) {</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>                dialogues.append({<a class="code hl_function" href="namespaceNMEA.html#afc53552f644dff9eabd6ac13fb7c2c37">splitFields</a>(values, eventFormat.size()), eventFormat});</div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>            }</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        }</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    }</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="comment">// As the ASS renderers do: a missing resolution follows the other in 4:3, or both default to 384 × 288.</span></div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="keywordflow">if</span> ((_playResX &lt;= 0) &amp;&amp; (_playResY &lt;= 0)) {</div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        _playResX = 384;</div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>        _playResY = 288;</div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (_playResX &lt;= 0) {</div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>        _playResX = std::max(1, (_playResY * 4) / 3);</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (_playResY &lt;= 0) {</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>        _playResY = std::max(1, (_playResX * 3) / 4);</div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    }</div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    <span class="keywordflow">if</span> ((styleAlignment &lt; 1) || (styleAlignment &gt; 9)) {</div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>        styleAlignment = 2;</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    }</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span> </div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> Dialogue&amp; dialogue : std::as_const(dialogues)) {</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        <span class="keyword">const</span> <span class="keyword">auto</span> field = [&amp;dialogue](<span class="keyword">const</span> QString&amp; name) {</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>            <span class="keyword">const</span> qsizetype index = dialogue.format.indexOf(name);</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>            <span class="keywordflow">return</span> ((index &gt;= 0) &amp;&amp; (index &lt; dialogue.fields.size())) ? dialogue.fields.at(index) : QString();</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        };</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        Event event;</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        <span class="keyword">event</span>.startMs = parseTime(field(QStringLiteral(<span class="stringliteral">&quot;Start&quot;</span>)));</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        <span class="keyword">event</span>.endMs = parseTime(field(QStringLiteral(<span class="stringliteral">&quot;End&quot;</span>)));</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>        <span class="keywordflow">if</span> ((event.startMs &lt; 0) || (event.endMs &lt;= event.startMs)) {</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>            <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        }</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        <span class="keyword">event</span>.alignment = styleAlignment;</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        <span class="keywordtype">bool</span> positioned = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        QString text = field(QStringLiteral(<span class="stringliteral">&quot;Text&quot;</span>));</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        QRegularExpressionMatchIterator blocks = overrideBlock.globalMatch(text);</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        <span class="keywordflow">while</span> (blocks.hasNext()) {</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>            <span class="keyword">const</span> QString tags = blocks.next().captured(1);</div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>            <span class="keywordflow">if</span> (<span class="keyword">const</span> QRegularExpressionMatch alignment = alignmentTag.match(tags); alignment.hasMatch()) {</div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>                <span class="keyword">event</span>.alignment = alignment.captured(1).toInt();</div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>            }</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>            <span class="keywordflow">if</span> (<span class="keyword">const</span> QRegularExpressionMatch <a class="code hl_function" href="classSubtitleTrack.html#aa50b96e6b4e503d9d2890f53d95fcff3">position</a> = positionTag.match(tags); <a class="code hl_function" href="classSubtitleTrack.html#aa50b96e6b4e503d9d2890f53d95fcff3">position</a>.hasMatch()) {</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>                <span class="keyword">event</span>.x = <a class="code hl_function" href="classSubtitleTrack.html#aa50b96e6b4e503d9d2890f53d95fcff3">position</a>.captured(1).toDouble();</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>                <span class="keyword">event</span>.y = <a class="code hl_function" href="classSubtitleTrack.html#aa50b96e6b4e503d9d2890f53d95fcff3">position</a>.captured(2).toDouble();</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>                positioned = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>            }</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>        }</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        text.remove(overrideBlock);</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        text.replace(QStringLiteral(<span class="stringliteral">&quot;\\N&quot;</span>), QStringLiteral(<span class="stringliteral">&quot;\n&quot;</span>));</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        text.replace(QStringLiteral(<span class="stringliteral">&quot;\\n&quot;</span>), QStringLiteral(<span class="stringliteral">&quot;\n&quot;</span>));</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        text.replace(QStringLiteral(<span class="stringliteral">&quot;\\h&quot;</span>), QString(QChar::Nbsp));</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        <span class="keyword">event</span>.text = text;</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        <span class="keywordflow">if</span> (!positioned) {</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>            <span class="comment">// Placed by the alignment within the style&#39;s margins.</span></div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>            <span class="keyword">const</span> <span class="keywordtype">int</span> column = (<span class="keyword">event</span>.alignment - 1) % 3;</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>            <span class="keyword">const</span> <span class="keywordtype">int</span> row = (<span class="keyword">event</span>.alignment - 1) / 3;</div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>            <span class="keyword">event</span>.x = (column == 0) ? marginL : ((column == 1) ? (_playResX / 2.0) : (_playResX - marginR));</div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>            <span class="keyword">event</span>.y = (row == 0) ? (_playResY - marginV) : ((row == 1) ? (_playResY / 2.0) : marginV);</div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>        }</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>        _events.append(event);</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    }</div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    qCDebug(SubtitleTrackLog) &lt;&lt; <span class="stringliteral">&quot;Read&quot;</span> &lt;&lt; _events.size() &lt;&lt; <span class="stringliteral">&quot;events from&quot;</span> &lt;&lt; _source;</div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>}</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span> </div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span><span class="keywordtype">void</span> SubtitleTrack::_updateShown()</div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>{</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    QList&lt;qsizetype&gt; shownIndexes;</div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    <span class="keywordflow">for</span> (qsizetype i = 0; i &lt; _events.size(); i++) {</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        <span class="keyword">const</span> Event&amp; <span class="keyword">event</span> = _events.at(i);</div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        <span class="keywordflow">if</span> ((event.startMs &lt;= _position) &amp;&amp; (_position &lt; event.endMs)) {</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>            shownIndexes.append(i);</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        }</div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    }</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    <span class="keywordflow">if</span> (shownIndexes == _shownIndexes) {</div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    }</div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    _shownIndexes = shownIndexes;</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    _shown.clear();</div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> qsizetype index : std::as_const(_shownIndexes)) {</div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>        <span class="keyword">const</span> Event&amp; <span class="keyword">event</span> = _events.at(index);</div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        _shown.append(QVariantMap{</div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>            {QStringLiteral(<span class="stringliteral">&quot;text&quot;</span>), <span class="keyword">event</span>.text},</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>            {QStringLiteral(<span class="stringliteral">&quot;x&quot;</span>), <span class="keyword">event</span>.x},</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>            {QStringLiteral(<span class="stringliteral">&quot;y&quot;</span>), <span class="keyword">event</span>.y},</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>            {QStringLiteral(<span class="stringliteral">&quot;alignment&quot;</span>), <span class="keyword">event</span>.alignment},</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>        });</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    }</div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    emit <a class="code hl_signal" href="classSubtitleTrack.html#afd5431d8fafe455c35bf764dbc9642a2">eventsChanged</a>();</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>}</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>                    _fontSize = (fontSizeOk &amp;&amp; (<a class="code hl_function" href="classSubtitleTrack.html#a9cd5200b99046f0ec3ac1def68013220">fontSize</a> &gt; 0) &amp;&amp; (<a class="code hl_function" href="classSubtitleTrack.html#a9cd5200b99046f0ec3ac1def68013220">fontSize</a> &lt;= kMaxResolution)) ? <a class="code hl_function" href="classSubtitleTrack.html#a9cd5200b99046f0ec3ac1def68013220">fontSize</a> : kDefaultFontSize;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>                    styleAlignment = field(QStringLiteral(<span class="stringliteral">&quot;Alignment&quot;</span>)).toInt();</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>                    marginL = field(QStringLiteral(<span class="stringliteral">&quot;MarginL&quot;</span>)).toInt();</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>                    marginR = field(QStringLiteral(<span class="stringliteral">&quot;MarginR&quot;</span>)).toInt();</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>                    marginV = field(QStringLiteral(<span class="stringliteral">&quot;MarginV&quot;</span>)).toInt();</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>                }</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>            }</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (section == QStringLiteral(<span class="stringliteral">&quot;[events]&quot;</span>)) {</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>            <span class="keywordflow">if</span> (key == QStringLiteral(<span class="stringliteral">&quot;Format&quot;</span>)) {</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>                eventFormat = formatFields(values);</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>            } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (key == QStringLiteral(<span class="stringliteral">&quot;Dialogue&quot;</span>)) {</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>                dialogues.append({<a class="code hl_function" href="namespaceNMEA.html#afc53552f644dff9eabd6ac13fb7c2c37">splitFields</a>(values, eventFormat.size()), eventFormat});</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>            }</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        }</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    }</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span> </div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="comment">// As the ASS renderers do: a missing resolution follows the other in 4:3, or both default to 384 × 288.</span></div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="keywordflow">if</span> ((_playResX &lt;= 0) &amp;&amp; (_playResY &lt;= 0)) {</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>        _playResX = 384;</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        _playResY = 288;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (_playResX &lt;= 0) {</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        _playResX = std::max(1, (_playResY * 4) / 3);</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (_playResY &lt;= 0) {</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>        _playResY = std::max(1, (_playResX * 3) / 4);</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    }</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    <span class="keywordflow">if</span> ((styleAlignment &lt; 1) || (styleAlignment &gt; 9)) {</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>        styleAlignment = 2;</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    }</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span> </div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> Dialogue&amp; dialogue : std::as_const(dialogues)) {</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>        <span class="keyword">const</span> <span class="keyword">auto</span> field = [&amp;dialogue](<span class="keyword">const</span> QString&amp; name) {</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>            <span class="keyword">const</span> qsizetype index = dialogue.format.indexOf(name);</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>            <span class="keywordflow">return</span> ((index &gt;= 0) &amp;&amp; (index &lt; dialogue.fields.size())) ? dialogue.fields.at(index) : QString();</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        };</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        Event event;</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        <span class="keyword">event</span>.startMs = parseTime(field(QStringLiteral(<span class="stringliteral">&quot;Start&quot;</span>)));</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        <span class="keyword">event</span>.endMs = parseTime(field(QStringLiteral(<span class="stringliteral">&quot;End&quot;</span>)));</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        <span class="keywordflow">if</span> ((event.startMs &lt; 0) || (event.endMs &lt;= event.startMs)) {</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>            <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        }</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        <span class="keyword">event</span>.alignment = styleAlignment;</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        <span class="keywordtype">bool</span> positioned = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        QString text = field(QStringLiteral(<span class="stringliteral">&quot;Text&quot;</span>));</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        QRegularExpressionMatchIterator blocks = overrideBlock.globalMatch(text);</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        <span class="keywordflow">while</span> (blocks.hasNext()) {</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>            <span class="keyword">const</span> QString tags = blocks.next().captured(1);</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>            <span class="keywordflow">if</span> (<span class="keyword">const</span> QRegularExpressionMatch alignment = alignmentTag.match(tags); alignment.hasMatch()) {</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>                <span class="keyword">event</span>.alignment = alignment.captured(1).toInt();</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>            }</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>            <span class="keywordflow">if</span> (<span class="keyword">const</span> QRegularExpressionMatch <a class="code hl_function" href="classSubtitleTrack.html#aa50b96e6b4e503d9d2890f53d95fcff3">position</a> = positionTag.match(tags); <a class="code hl_function" href="classSubtitleTrack.html#aa50b96e6b4e503d9d2890f53d95fcff3">position</a>.hasMatch()) {</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>                <span class="keyword">event</span>.x = <a class="code hl_function" href="classSubtitleTrack.html#aa50b96e6b4e503d9d2890f53d95fcff3">position</a>.captured(1).toDouble();</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>                <span class="keyword">event</span>.y = <a class="code hl_function" href="classSubtitleTrack.html#aa50b96e6b4e503d9d2890f53d95fcff3">position</a>.captured(2).toDouble();</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>                positioned = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>            }</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>        }</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>        text.remove(overrideBlock);</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        text.replace(QStringLiteral(<span class="stringliteral">&quot;\\N&quot;</span>), QStringLiteral(<span class="stringliteral">&quot;\n&quot;</span>));</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        text.replace(QStringLiteral(<span class="stringliteral">&quot;\\n&quot;</span>), QStringLiteral(<span class="stringliteral">&quot;\n&quot;</span>));</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        text.replace(QStringLiteral(<span class="stringliteral">&quot;\\h&quot;</span>), QString(QChar::Nbsp));</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        <span class="keyword">event</span>.text = text;</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        <span class="keywordflow">if</span> (!positioned) {</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>            <span class="comment">// Placed by the alignment within the style&#39;s margins.</span></div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>            <span class="keyword">const</span> <span class="keywordtype">int</span> column = (<span class="keyword">event</span>.alignment - 1) % 3;</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>            <span class="keyword">const</span> <span class="keywordtype">int</span> row = (<span class="keyword">event</span>.alignment - 1) / 3;</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>            <span class="keyword">event</span>.x = (column == 0) ? marginL : ((column == 1) ? (_playResX / 2.0) : (_playResX - marginR));</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>            <span class="keyword">event</span>.y = (row == 0) ? (_playResY - marginV) : ((row == 1) ? (_playResY / 2.0) : marginV);</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>        }</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>        _events.append(event);</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    }</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>    qCDebug(SubtitleTrackLog) &lt;&lt; <span class="stringliteral">&quot;Read&quot;</span> &lt;&lt; _events.size() &lt;&lt; <span class="stringliteral">&quot;events from&quot;</span> &lt;&lt; _source;</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>}</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span> </div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span><span class="keywordtype">void</span> SubtitleTrack::_updateShown()</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>{</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    QList&lt;qsizetype&gt; shownIndexes;</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    <span class="keywordflow">for</span> (qsizetype i = 0; i &lt; _events.size(); i++) {</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        <span class="keyword">const</span> Event&amp; <span class="keyword">event</span> = _events.at(i);</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        <span class="keywordflow">if</span> ((event.startMs &lt;= _position) &amp;&amp; (_position &lt; event.endMs)) {</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>            shownIndexes.append(i);</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        }</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    }</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    <span class="keywordflow">if</span> (shownIndexes == _shownIndexes) {</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    }</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    _shownIndexes = shownIndexes;</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    _shown.clear();</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> qsizetype index : std::as_const(_shownIndexes)) {</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        <span class="keyword">const</span> Event&amp; <span class="keyword">event</span> = _events.at(index);</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>        _shown.append(QVariantMap{</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>            {QStringLiteral(<span class="stringliteral">&quot;text&quot;</span>), <span class="keyword">event</span>.text},</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>            {QStringLiteral(<span class="stringliteral">&quot;x&quot;</span>), <span class="keyword">event</span>.x},</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>            {QStringLiteral(<span class="stringliteral">&quot;y&quot;</span>), <span class="keyword">event</span>.y},</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>            {QStringLiteral(<span class="stringliteral">&quot;alignment&quot;</span>), <span class="keyword">event</span>.alignment},</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>        });</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    }</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    emit <a class="code hl_signal" href="classSubtitleTrack.html#afd5431d8fafe455c35bf764dbc9642a2">eventsChanged</a>();</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>}</div>
 <div class="ttc" id="aQGCLoggingCategory_8h_html"><div class="ttname"><a href="QGCLoggingCategory_8h.html">QGCLoggingCategory.h</a></div></div>
 <div class="ttc" id="aQGCLoggingCategory_8h_html_abdf3c7daa4a36f86394810fac97c4a81"><div class="ttname"><a href="QGCLoggingCategory_8h.html#abdf3c7daa4a36f86394810fac97c4a81">QGC_LOGGING_CATEGORY</a></div><div class="ttdeci">#define QGC_LOGGING_CATEGORY(name, categoryStr)</div><div class="ttdef"><b>Definition</b> <a href="QGCLoggingCategory_8h_source.html#l00011">QGCLoggingCategory.h:11</a></div></div>
 <div class="ttc" id="aSubtitleTrack_8h_html"><div class="ttname"><a href="SubtitleTrack_8h.html">SubtitleTrack.h</a></div></div>
 <div class="ttc" id="aclassSubtitleTrack_html_a3eeae70efc2491797cbddd28de7ab0ca"><div class="ttname"><a href="classSubtitleTrack.html#a3eeae70efc2491797cbddd28de7ab0ca">SubtitleTrack::positionChanged</a></div><div class="ttdeci">void positionChanged()</div></div>
-<div class="ttc" id="aclassSubtitleTrack_html_a475203330cf523b95b3200e9b8a2a37d"><div class="ttname"><a href="classSubtitleTrack.html#a475203330cf523b95b3200e9b8a2a37d">SubtitleTrack::source</a></div><div class="ttdeci">QUrl source() const</div><div class="ttdoc">A local file; empty for none.</div><div class="ttdef"><b>Definition</b> <a href="SubtitleTrack_8h_source.html#l00035">SubtitleTrack.h:35</a></div></div>
+<div class="ttc" id="aclassSubtitleTrack_html_a475203330cf523b95b3200e9b8a2a37d"><div class="ttname"><a href="classSubtitleTrack.html#a475203330cf523b95b3200e9b8a2a37d">SubtitleTrack::source</a></div><div class="ttdeci">QUrl source() const</div><div class="ttdoc">A local file; empty for none.</div><div class="ttdef"><b>Definition</b> <a href="SubtitleTrack_8h_source.html#l00037">SubtitleTrack.h:37</a></div></div>
 <div class="ttc" id="aclassSubtitleTrack_html_a696e1206fe2b05cb53b1f8a7b481fc30"><div class="ttname"><a href="classSubtitleTrack.html#a696e1206fe2b05cb53b1f8a7b481fc30">SubtitleTrack::setSource</a></div><div class="ttdeci">void setSource(const QUrl &amp;source)</div><div class="ttdef"><b>Definition</b> <a href="#l00086">SubtitleTrack.cc:86</a></div></div>
-<div class="ttc" id="aclassSubtitleTrack_html_a915ec5517dca0440f30319360dd156ae"><div class="ttname"><a href="classSubtitleTrack.html#a915ec5517dca0440f30319360dd156ae">SubtitleTrack::kMaxFileBytes</a></div><div class="ttdeci">static constexpr qint64 kMaxFileBytes</div><div class="ttdoc">A larger file isn&#39;t read: about a day of what SubtitleWriter writes.</div><div class="ttdef"><b>Definition</b> <a href="SubtitleTrack_8h_source.html#l00032">SubtitleTrack.h:32</a></div></div>
+<div class="ttc" id="aclassSubtitleTrack_html_a915ec5517dca0440f30319360dd156ae"><div class="ttname"><a href="classSubtitleTrack.html#a915ec5517dca0440f30319360dd156ae">SubtitleTrack::kMaxFileBytes</a></div><div class="ttdeci">static constexpr qint64 kMaxFileBytes</div><div class="ttdoc">A larger file isn&#39;t read: about a day of what SubtitleWriter writes.</div><div class="ttdef"><b>Definition</b> <a href="SubtitleTrack_8h_source.html#l00034">SubtitleTrack.h:34</a></div></div>
 <div class="ttc" id="aclassSubtitleTrack_html_a93a7e50f24e23df86abadf3d1d3d16fe"><div class="ttname"><a href="classSubtitleTrack.html#a93a7e50f24e23df86abadf3d1d3d16fe">SubtitleTrack::sourceChanged</a></div><div class="ttdeci">void sourceChanged()</div></div>
 <div class="ttc" id="aclassSubtitleTrack_html_a9a9d42f9f3d056ad65662fb6e77ed202"><div class="ttname"><a href="classSubtitleTrack.html#a9a9d42f9f3d056ad65662fb6e77ed202">SubtitleTrack::setPosition</a></div><div class="ttdeci">void setPosition(qint64 position)</div><div class="ttdef"><b>Definition</b> <a href="#l00117">SubtitleTrack.cc:117</a></div></div>
-<div class="ttc" id="aclassSubtitleTrack_html_a9cd5200b99046f0ec3ac1def68013220"><div class="ttname"><a href="classSubtitleTrack.html#a9cd5200b99046f0ec3ac1def68013220">SubtitleTrack::fontSize</a></div><div class="ttdeci">double fontSize() const</div><div class="ttdef"><b>Definition</b> <a href="SubtitleTrack_8h_source.html#l00048">SubtitleTrack.h:48</a></div></div>
-<div class="ttc" id="aclassSubtitleTrack_html_aa50b96e6b4e503d9d2890f53d95fcff3"><div class="ttname"><a href="classSubtitleTrack.html#aa50b96e6b4e503d9d2890f53d95fcff3">SubtitleTrack::position</a></div><div class="ttdeci">qint64 position() const</div><div class="ttdoc">Milliseconds from the start of the recording.</div><div class="ttdef"><b>Definition</b> <a href="SubtitleTrack_8h_source.html#l00040">SubtitleTrack.h:40</a></div></div>
+<div class="ttc" id="aclassSubtitleTrack_html_a9cd5200b99046f0ec3ac1def68013220"><div class="ttname"><a href="classSubtitleTrack.html#a9cd5200b99046f0ec3ac1def68013220">SubtitleTrack::fontSize</a></div><div class="ttdeci">double fontSize() const</div><div class="ttdef"><b>Definition</b> <a href="SubtitleTrack_8h_source.html#l00050">SubtitleTrack.h:50</a></div></div>
+<div class="ttc" id="aclassSubtitleTrack_html_aa50b96e6b4e503d9d2890f53d95fcff3"><div class="ttname"><a href="classSubtitleTrack.html#aa50b96e6b4e503d9d2890f53d95fcff3">SubtitleTrack::position</a></div><div class="ttdeci">qint64 position() const</div><div class="ttdoc">Milliseconds from the start of the recording.</div><div class="ttdef"><b>Definition</b> <a href="SubtitleTrack_8h_source.html#l00042">SubtitleTrack.h:42</a></div></div>
 <div class="ttc" id="aclassSubtitleTrack_html_ae52631085bb0ae04f650918037c6d7b2"><div class="ttname"><a href="classSubtitleTrack.html#ae52631085bb0ae04f650918037c6d7b2">SubtitleTrack::SubtitleTrack</a></div><div class="ttdeci">SubtitleTrack(QObject *parent=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="#l00082">SubtitleTrack.cc:82</a></div></div>
 <div class="ttc" id="aclassSubtitleTrack_html_afd5431d8fafe455c35bf764dbc9642a2"><div class="ttname"><a href="classSubtitleTrack.html#afd5431d8fafe455c35bf764dbc9642a2">SubtitleTrack::eventsChanged</a></div><div class="ttdeci">void eventsChanged()</div></div>
 <div class="ttc" id="anamespaceAshtech_1_1Plan_html_abe171f6ea1f4f0b748813ee36a07ff3d"><div class="ttname"><a href="namespaceAshtech_1_1Plan.html#abe171f6ea1f4f0b748813ee36a07ff3d">Ashtech::Plan::line</a></div><div class="ttdeci">QByteArray line(std::string_view command)</div><div class="ttdoc">command as one CR/LF-terminated line.</div><div class="ttdef"><b>Definition</b> <a href="AshtechPlan_8cc_source.html#l00034">AshtechPlan.cc:34</a></div></div>
-<div class="ttc" id="anamespaceNMEA_html_afc53552f644dff9eabd6ac13fb7c2c37"><div class="ttname"><a href="namespaceNMEA.html#afc53552f644dff9eabd6ac13fb7c2c37">NMEA::splitFields</a></div><div class="ttdeci">size_t splitFields(std::string_view text, std::span&lt; std::string_view &gt; fields)</div><div class="ttdoc">Preserve empty fields, including the final field. Return zero on storage overflow.</div><div class="ttdef"><b>Definition</b> <a href="NMEASentence_8cc_source.html#l00070">NMEASentence.cc:70</a></div></div>
+<div class="ttc" id="anamespaceNMEA_html_afc53552f644dff9eabd6ac13fb7c2c37"><div class="ttname"><a href="namespaceNMEA.html#afc53552f644dff9eabd6ac13fb7c2c37">NMEA::splitFields</a></div><div class="ttdeci">size_t splitFields(std::string_view text, std::span&lt; std::string_view &gt; fields)</div><div class="ttdoc">Preserve empty fields, including the final field. Return zero on storage overflow.</div><div class="ttdef"><b>Definition</b> <a href="NMEASentence_8cc_source.html#l00073">NMEASentence.cc:73</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

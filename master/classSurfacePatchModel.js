@@ -53,6 +53,7 @@ var classSurfacePatchModel =
     [ "statsTextChanged", "classSurfacePatchModel.html#aa83b59da11f992fc54ebd77fd308c483", null ],
     [ "stopCapture", "classSurfacePatchModel.html#aa419fe94c204dfda0ca19f5d3ada059d", null ],
     [ "surfaceCoordinateAtScreenPoint", "classSurfacePatchModel.html#a64b5c0ace2b67b88f0df9e4bbc79dc2b", null ],
+    [ "surfaceHidesPoint", "classSurfacePatchModel.html#a51f56de92136d1c8a1147d403c7130e7", null ],
     [ "terrain", "classSurfacePatchModel.html#ad520cf1a3073f417a7bbf2ed48b75557", null ],
     [ "terrainChanged", "classSurfacePatchModel.html#a69b17fb177776d28bf3633add4bcf3b5", null ],
     [ "terrainDataChanged", "classSurfacePatchModel.html#a08fa5121312bd68f2bc2300e4a02334e", null ],

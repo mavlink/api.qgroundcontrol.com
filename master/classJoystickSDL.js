@@ -1,6 +1,6 @@
 var classJoystickSDL =
 [
-    [ "JoystickSDL", "classJoystickSDL.html#a48484d7746455865418f8aac73c5c3b9", null ],
+    [ "JoystickSDL", "classJoystickSDL.html#af20618c818ae7195cb4d74189321e1b1", null ],
     [ "~JoystickSDL", "classJoystickSDL.html#a7278d1d4b0aec6172a039aa2abea5f97", null ],
     [ "accelerometerData", "classJoystickSDL.html#ab52b2cef9170ce8cf4005782a8548abd", null ],
     [ "accelerometerDataRate", "classJoystickSDL.html#adf7e6439c2e09b927c0a854a9a94f914", null ],
@@ -18,6 +18,8 @@ var classJoystickSDL =
     [ "deviceType", "classJoystickSDL.html#a5e08d442d0e43a14811c5be2216970ca", null ],
     [ "discover", "classJoystickSDL.html#a998545ab1e212ed425cf54f60c2ed013", null ],
     [ "firmwareVersion", "classJoystickSDL.html#af05a83900ec685842264b4c3b2edc003", null ],
+    [ "gamepadMappingAvailable", "classJoystickSDL.html#ae1f62b4dd4f684a71e2ac6433c54ea62", null ],
+    [ "gamepadMappingSuspect", "classJoystickSDL.html#a2b3eef77bb68442bc2faefb361934644", null ],
     [ "gamepadType", "classJoystickSDL.html#a810d9eb6b44775924a5c6c7bd5d40788", null ],
     [ "getAxisBinding", "classJoystickSDL.html#abb665dbd8892edcb7af83ee5cf36f690", null ],
     [ "getAxisInitialState", "classJoystickSDL.html#a6973a398e1230135c5d16954ae0dda95", null ],
@@ -29,6 +31,7 @@ var classJoystickSDL =
     [ "guid", "classJoystickSDL.html#ac62d21f45224d4693de7ac9394d8af00", null ],
     [ "gyroscopeData", "classJoystickSDL.html#a36019fc4b2c6b857f4c654e8b2853a9c", null ],
     [ "gyroscopeDataRate", "classJoystickSDL.html#ad913319ec282a45adeb427494eb5f2e9", null ],
+    [ "halfRangeTriggerChannels", "classJoystickSDL.html#a0ce24b957436c7fac6d63d74abae556b", null ],
     [ "hapticEffectsCount", "classJoystickSDL.html#af368676b4a030a0192e0cb6e56947ba7", null ],
     [ "hapticRumbleInit", "classJoystickSDL.html#afc0c0c67b44c9b9fe4efde53aff0f7dd", null ],
     [ "hapticRumblePlay", "classJoystickSDL.html#aaf9b1fd24b191c6e66b9271a7fd5892c", null ],
@@ -53,6 +56,7 @@ var classJoystickSDL =
     [ "playerIndex", "classJoystickSDL.html#a4fbcd94be7c15c53df36ee0b90c8c81f", null ],
     [ "powerState", "classJoystickSDL.html#a0a573480989352bb8e399510f1f6f82f", null ],
     [ "productId", "classJoystickSDL.html#a7940665a01927983e5c25b7a40134b0d", null ],
+    [ "rawJoystickMode", "classJoystickSDL.html#a1c398ef4c2e5b25e646ea36847d10c3f", null ],
     [ "realGamepadType", "classJoystickSDL.html#a60245002a50f411de08c03cd9bbf800a", null ],
     [ "requiresCalibration", "classJoystickSDL.html#a9c6533068a69ae1791f53a0aaa3950e5", null ],
     [ "rumble", "classJoystickSDL.html#a842ad276d9635abeb9ea3a10468b839d", null ],

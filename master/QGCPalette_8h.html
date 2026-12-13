@@ -106,9 +106,9 @@ $(function() {
   <div class="headertitle"><div class="title">QGCPalette.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;QtCore/QObject&gt;</code><br />
+<div class="textblock"><code>#include &lt;QtCore/QMap&gt;</code><br />
+<code>#include &lt;QtCore/QObject&gt;</code><br />
 <code>#include &lt;QtGui/QColor&gt;</code><br />
-<code>#include &lt;QtCore/QMap&gt;</code><br />
 <code>#include &lt;QtQmlIntegration/QtQmlIntegration&gt;</code><br />
 </div><div class="textblock"><div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Include dependency graph for QGCPalette.h:</div>
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
@@ -171,17 +171,14 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">    { \</div>
-<div class="line">        PaletteColorInfo_t colorInfo = { \</div>
-<div class="line">            { QColor(lightDisabled), QColor(lightEnabled) }, \</div>
-<div class="line">            { QColor(darkDisabled), QColor(darkEnabled) } \</div>
-<div class="line">        }; \</div>
-<div class="line">        QGCCorePlugin::instance()-&gt;paletteOverride(#name, colorInfo); \</div>
-<div class="line">        _colorInfoMap[Light][ColorGroupEnabled][QStringLiteral(#name)] = colorInfo[Light][ColorGroupEnabled]; \</div>
-<div class="line">        _colorInfoMap[Light][ColorGroupDisabled][QStringLiteral(#name)] = colorInfo[Light][ColorGroupDisabled]; \</div>
-<div class="line">        _colorInfoMap[Dark][ColorGroupEnabled][QStringLiteral(#name)] = colorInfo[Dark][ColorGroupEnabled]; \</div>
-<div class="line">        _colorInfoMap[Dark][ColorGroupDisabled][QStringLiteral(#name)] = colorInfo[Dark][ColorGroupDisabled]; \</div>
-<div class="line">        _colors &lt;&lt; #name; \</div>
+<b>Value:</b><div class="fragment"><div class="line">    {                                                                                                                                \</div>
+<div class="line">        PaletteColorInfo_t colorInfo = {{QColor(lightDisabled), QColor(lightEnabled)}, {QColor(darkDisabled), QColor(darkEnabled)}}; \</div>
+<div class="line">        QGCCorePlugin::instance()-&gt;paletteOverride(#name, colorInfo);                                                                \</div>
+<div class="line">        _colorInfoMap[Light][ColorGroupEnabled][QStringLiteral(#name)] = colorInfo[Light][ColorGroupEnabled];                        \</div>
+<div class="line">        _colorInfoMap[Light][ColorGroupDisabled][QStringLiteral(#name)] = colorInfo[Light][ColorGroupDisabled];                      \</div>
+<div class="line">        _colorInfoMap[Dark][ColorGroupEnabled][QStringLiteral(#name)] = colorInfo[Dark][ColorGroupEnabled];                          \</div>
+<div class="line">        _colorInfoMap[Dark][ColorGroupDisabled][QStringLiteral(#name)] = colorInfo[Dark][ColorGroupDisabled];                        \</div>
+<div class="line">        _colors &lt;&lt; #name;                                                                                                            \</div>
 <div class="line">    }</div>
 </div><!-- fragment -->
 <p class="definition">Definition at line <a class="el" href="QGCPalette_8h_source.html#l00008">8</a> of file <a class="el" href="QGCPalette_8h_source.html">QGCPalette.h</a>.</p>
@@ -211,20 +208,17 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">    { \</div>
-<div class="line">        PaletteColorInfo_t colorInfo = { \</div>
-<div class="line">            { QColor(disabledColor), QColor(enabledColor) }, \</div>
-<div class="line">            { QColor(disabledColor), QColor(enabledColor) } \</div>
-<div class="line">        }; \</div>
-<div class="line">        QGCCorePlugin::instance()-&gt;paletteOverride(#name, colorInfo); \</div>
-<div class="line">        _colorInfoMap[Light][ColorGroupEnabled][QStringLiteral(#name)] = colorInfo[Light][ColorGroupEnabled]; \</div>
-<div class="line">        _colorInfoMap[Light][ColorGroupDisabled][QStringLiteral(#name)] = colorInfo[Light][ColorGroupDisabled]; \</div>
-<div class="line">        _colorInfoMap[Dark][ColorGroupEnabled][QStringLiteral(#name)] = colorInfo[Dark][ColorGroupEnabled]; \</div>
-<div class="line">        _colorInfoMap[Dark][ColorGroupDisabled][QStringLiteral(#name)] = colorInfo[Dark][ColorGroupDisabled]; \</div>
-<div class="line">        _colors &lt;&lt; #name; \</div>
+<b>Value:</b><div class="fragment"><div class="line">    {                                                                                                                                  \</div>
+<div class="line">        PaletteColorInfo_t colorInfo = {{QColor(disabledColor), QColor(enabledColor)}, {QColor(disabledColor), QColor(enabledColor)}}; \</div>
+<div class="line">        QGCCorePlugin::instance()-&gt;paletteOverride(#name, colorInfo);                                                                  \</div>
+<div class="line">        _colorInfoMap[Light][ColorGroupEnabled][QStringLiteral(#name)] = colorInfo[Light][ColorGroupEnabled];                          \</div>
+<div class="line">        _colorInfoMap[Light][ColorGroupDisabled][QStringLiteral(#name)] = colorInfo[Light][ColorGroupDisabled];                        \</div>
+<div class="line">        _colorInfoMap[Dark][ColorGroupEnabled][QStringLiteral(#name)] = colorInfo[Dark][ColorGroupEnabled];                            \</div>
+<div class="line">        _colorInfoMap[Dark][ColorGroupDisabled][QStringLiteral(#name)] = colorInfo[Dark][ColorGroupDisabled];                          \</div>
+<div class="line">        _colors &lt;&lt; #name;                                                                                                              \</div>
 <div class="line">    }</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="QGCPalette_8h_source.html#l00022">22</a> of file <a class="el" href="QGCPalette_8h_source.html">QGCPalette.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="QGCPalette_8h_source.html#l00019">19</a> of file <a class="el" href="QGCPalette_8h_source.html">QGCPalette.h</a>.</p>
 
 </div>
 </div>
@@ -246,20 +240,17 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">    { \</div>
-<div class="line">        PaletteColorInfo_t colorInfo = { \</div>
-<div class="line">            { QColor(color), QColor(color) }, \</div>
-<div class="line">            { QColor(color), QColor(color) } \</div>
-<div class="line">        }; \</div>
-<div class="line">        QGCCorePlugin::instance()-&gt;paletteOverride(#name, colorInfo); \</div>
-<div class="line">        _colorInfoMap[Light][ColorGroupEnabled][QStringLiteral(#name)] = colorInfo[Light][ColorGroupEnabled]; \</div>
+<b>Value:</b><div class="fragment"><div class="line">    {                                                                                                           \</div>
+<div class="line">        PaletteColorInfo_t colorInfo = {{QColor(color), QColor(color)}, {QColor(color), QColor(color)}};        \</div>
+<div class="line">        QGCCorePlugin::instance()-&gt;paletteOverride(#name, colorInfo);                                           \</div>
+<div class="line">        _colorInfoMap[Light][ColorGroupEnabled][QStringLiteral(#name)] = colorInfo[Light][ColorGroupEnabled];   \</div>
 <div class="line">        _colorInfoMap[Light][ColorGroupDisabled][QStringLiteral(#name)] = colorInfo[Light][ColorGroupDisabled]; \</div>
-<div class="line">        _colorInfoMap[Dark][ColorGroupEnabled][QStringLiteral(#name)] = colorInfo[Dark][ColorGroupEnabled]; \</div>
-<div class="line">        _colorInfoMap[Dark][ColorGroupDisabled][QStringLiteral(#name)] = colorInfo[Dark][ColorGroupDisabled]; \</div>
-<div class="line">        _colors &lt;&lt; #name; \</div>
+<div class="line">        _colorInfoMap[Dark][ColorGroupEnabled][QStringLiteral(#name)] = colorInfo[Dark][ColorGroupEnabled];     \</div>
+<div class="line">        _colorInfoMap[Dark][ColorGroupDisabled][QStringLiteral(#name)] = colorInfo[Dark][ColorGroupDisabled];   \</div>
+<div class="line">        _colors &lt;&lt; #name;                                                                                       \</div>
 <div class="line">    }</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="QGCPalette_8h_source.html#l00036">36</a> of file <a class="el" href="QGCPalette_8h_source.html">QGCPalette.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="QGCPalette_8h_source.html#l00030">30</a> of file <a class="el" href="QGCPalette_8h_source.html">QGCPalette.h</a>.</p>
 
 </div>
 </div>
@@ -281,20 +272,28 @@ Macros</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">    Q_PROPERTY(QColor NAME READ NAME WRITE SETNAME NOTIFY paletteChanged) \</div>
-<div class="line">    Q_PROPERTY(QStringList NAME ## Colors READ NAME ## Colors NOTIFY paletteChanged) \</div>
-<div class="line">    QColor NAME()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> _colorInfoMap[_theme][_colorGroupEnabled  ? ColorGroupEnabled : ColorGroupDisabled][QStringLiteral(#NAME)]; } \</div>
-<div class="line">    QStringList NAME ## Colors()<span class="keyword"> const </span>{ \</div>
-<div class="line">        QStringList c; \</div>
-<div class="line">        c &lt;&lt; _colorInfoMap[Light][ColorGroupEnabled][QStringLiteral(#NAME)].name(QColor::HexRgb); \</div>
-<div class="line">        c &lt;&lt; _colorInfoMap[Light][ColorGroupDisabled][QStringLiteral(#NAME)].name(QColor::HexRgb); \</div>
-<div class="line">        c &lt;&lt; _colorInfoMap[Dark][ColorGroupEnabled][QStringLiteral(#NAME)].name(QColor::HexRgb); \</div>
-<div class="line">        c &lt;&lt; _colorInfoMap[Dark][ColorGroupDisabled][QStringLiteral(#NAME)].name(QColor::HexRgb); \</div>
-<div class="line">        <span class="keywordflow">return</span> c; \</div>
-<div class="line">    } \</div>
-<div class="line">    <span class="keywordtype">void</span> SETNAME(<span class="keyword">const</span> QColor&amp; color) { _colorInfoMap[_theme][_colorGroupEnabled  ? ColorGroupEnabled : ColorGroupDisabled][QStringLiteral(#NAME)] = color; _signalPaletteChangeToAll(); }</div>
+<b>Value:</b><div class="fragment"><div class="line">    Q_PROPERTY(QColor NAME READ NAME WRITE SETNAME NOTIFY paletteChanged)                                                  \</div>
+<div class="line">    Q_PROPERTY(QStringList NAME##Colors READ NAME##Colors NOTIFY paletteChanged)                                           \</div>
+<div class="line">    QColor NAME() const                                                                                                    \</div>
+<div class="line">    {                                                                                                                      \</div>
+<div class="line">        <span class="keywordflow">return</span> _colorInfoMap[_theme][_colorGroupEnabled ? ColorGroupEnabled : ColorGroupDisabled][QStringLiteral(#NAME)];  \</div>
+<div class="line">    }                                                                                                                      \</div>
+<div class="line">    QStringList NAME##Colors() const                                                                                       \</div>
+<div class="line">    {                                                                                                                      \</div>
+<div class="line">        QStringList c;                                                                                                     \</div>
+<div class="line">        c &lt;&lt; _colorInfoMap[Light][ColorGroupEnabled][QStringLiteral(#NAME)].name(QColor::HexRgb);                          \</div>
+<div class="line">        c &lt;&lt; _colorInfoMap[Light][ColorGroupDisabled][QStringLiteral(#NAME)].name(QColor::HexRgb);                         \</div>
+<div class="line">        c &lt;&lt; _colorInfoMap[Dark][ColorGroupEnabled][QStringLiteral(#NAME)].name(QColor::HexRgb);                           \</div>
+<div class="line">        c &lt;&lt; _colorInfoMap[Dark][ColorGroupDisabled][QStringLiteral(#NAME)].name(QColor::HexRgb);                          \</div>
+<div class="line">        <span class="keywordflow">return</span> c;                                                                                                          \</div>
+<div class="line">    }                                                                                                                      \</div>
+<div class="line">    <span class="keywordtype">void</span> SETNAME(<span class="keyword">const</span> QColor&amp; color)                                                                                      \</div>
+<div class="line">    {                                                                                                                      \</div>
+<div class="line">        _colorInfoMap[_theme][_colorGroupEnabled ? ColorGroupEnabled : ColorGroupDisabled][QStringLiteral(#NAME)] = color; \</div>
+<div class="line">        _signalPaletteChangeToAll();                                                                                       \</div>
+<div class="line">    }</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="QGCPalette_8h_source.html#l00050">50</a> of file <a class="el" href="QGCPalette_8h_source.html">QGCPalette.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="QGCPalette_8h_source.html#l00041">41</a> of file <a class="el" href="QGCPalette_8h_source.html">QGCPalette.h</a>.</p>
 
 </div>
 </div>

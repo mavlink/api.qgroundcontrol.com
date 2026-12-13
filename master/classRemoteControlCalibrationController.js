@@ -107,6 +107,7 @@ var classRemoteControlCalibrationController =
     [ "channelCount", "classRemoteControlCalibrationController.html#a19d66d9ef96b3e81b434cd7c1482b6c5", null ],
     [ "channelCountChanged", "classRemoteControlCalibrationController.html#a195c8a0c9331a0b61a96d1a98c3d06a1", null ],
     [ "copyTrims", "classRemoteControlCalibrationController.html#ab8a74f64afb0af90e0abc126ac7b65ef", null ],
+    [ "halfRangeStickSuspected", "classRemoteControlCalibrationController.html#a2758fb6af6b19d304c78e09b718ae6ac", null ],
     [ "joystickMode", "classRemoteControlCalibrationController.html#a5dfed274e71b6900529a17de838eb394", null ],
     [ "joystickModeChanged", "classRemoteControlCalibrationController.html#a0b7840e02dfcf55c200bbda36663a6d0", null ],
     [ "nextButtonClicked", "classRemoteControlCalibrationController.html#a39c9d6cf29462ac114414136053fe6c7", null ],
@@ -175,6 +176,7 @@ var classRemoteControlCalibrationController =
     [ "_chanCount", "classRemoteControlCalibrationController.html#ad9dc10b636faceb708c24ed63112f213", null ],
     [ "_chanMax", "classRemoteControlCalibrationController.html#a5764d12fbecf6d3811dbf061126f0f67", null ],
     [ "_chanMinimum", "classRemoteControlCalibrationController.html#a1dc4f3633b4d97d0560bd09b77e6fb54", null ],
+    [ "_halfRangeCandidateChannels", "classRemoteControlCalibrationController.html#aac508ba595a869cff42844f027842eb8", null ],
     [ "_rgChannelInfo", "classRemoteControlCalibrationController.html#ab837375fa5bf112a7d40e3cde7e27ddf", null ],
     [ "_rgFunctionChannelMapping", "classRemoteControlCalibrationController.html#acc6c81766bf876bf5a969113873a3cfb", null ],
     [ "_stickDetectSettleMSecs", "classRemoteControlCalibrationController.html#a61cee5bf7e1a1f7b93d9f63ac8333fa4", null ]

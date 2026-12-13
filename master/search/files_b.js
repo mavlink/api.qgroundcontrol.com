@@ -54,13 +54,14 @@ var searchData=
   ['logviewerdataflashparser_2ecc_51',['LogViewerDataFlashParser.cc',['../LogViewerDataFlashParser_8cc.html',1,'']]],
   ['logviewerdataflashparser_2eh_52',['LogViewerDataFlashParser.h',['../LogViewerDataFlashParser_8h.html',1,'']]],
   ['logviewerfieldspanel_2eqml_53',['LogViewerFieldsPanel.qml',['../LogViewerFieldsPanel_8qml.html',1,'']]],
-  ['logviewermessagestab_2eqml_54',['LogViewerMessagesTab.qml',['../LogViewerMessagesTab_8qml.html',1,'']]],
-  ['logviewerpage_2eqml_55',['LogViewerPage.qml',['../LogViewerPage_8qml.html',1,'']]],
-  ['logviewerparameterstab_2eqml_56',['LogViewerParametersTab.qml',['../LogViewerParametersTab_8qml.html',1,'']]],
-  ['logviewerparammetadata_2ecc_57',['LogViewerParamMetaData.cc',['../LogViewerParamMetaData_8cc.html',1,'']]],
-  ['logviewerparammetadata_2eh_58',['LogViewerParamMetaData.h',['../LogViewerParamMetaData_8h.html',1,'']]],
-  ['logviewersettings_2ecc_59',['LogViewerSettings.cc',['../LogViewerSettings_8cc.html',1,'']]],
-  ['logviewersettings_2eh_60',['LogViewerSettings.h',['../LogViewerSettings_8h.html',1,'']]],
-  ['logviewerulogparser_2ecc_61',['LogViewerULogParser.cc',['../LogViewerULogParser_8cc.html',1,'']]],
-  ['logviewerulogparser_2eh_62',['LogViewerULogParser.h',['../LogViewerULogParser_8h.html',1,'']]]
+  ['logviewermap_2eqml_54',['LogViewerMap.qml',['../LogViewerMap_8qml.html',1,'']]],
+  ['logviewermessagestab_2eqml_55',['LogViewerMessagesTab.qml',['../LogViewerMessagesTab_8qml.html',1,'']]],
+  ['logviewerpage_2eqml_56',['LogViewerPage.qml',['../LogViewerPage_8qml.html',1,'']]],
+  ['logviewerparameterstab_2eqml_57',['LogViewerParametersTab.qml',['../LogViewerParametersTab_8qml.html',1,'']]],
+  ['logviewerparammetadata_2ecc_58',['LogViewerParamMetaData.cc',['../LogViewerParamMetaData_8cc.html',1,'']]],
+  ['logviewerparammetadata_2eh_59',['LogViewerParamMetaData.h',['../LogViewerParamMetaData_8h.html',1,'']]],
+  ['logviewersettings_2ecc_60',['LogViewerSettings.cc',['../LogViewerSettings_8cc.html',1,'']]],
+  ['logviewersettings_2eh_61',['LogViewerSettings.h',['../LogViewerSettings_8h.html',1,'']]],
+  ['logviewerulogparser_2ecc_62',['LogViewerULogParser.cc',['../LogViewerULogParser_8cc.html',1,'']]],
+  ['logviewerulogparser_2eh_63',['LogViewerULogParser.h',['../LogViewerULogParser_8h.html',1,'']]]
 ];

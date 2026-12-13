@@ -4,7 +4,7 @@ var SDLJoystick_8cc =
     [ "SDLJoystick::addMappingPersistent", "namespaceSDLJoystick.html#aa9a68874c737fdb2f39d5bfd738cb872", null ],
     [ "SDLJoystick::addMappingsFromFile", "namespaceSDLJoystick.html#a63fc29ac3f7b13620905b4d08f5df600", null ],
     [ "SDLJoystick::connectionStateToString", "namespaceSDLJoystick.html#a0cb76d6a72dfe7cb27e68fd9dc853abf", null ],
-    [ "SDLJoystick::createVirtualJoystick", "namespaceSDLJoystick.html#aa422815d4a7296c8b14a5a15589e54e9", null ],
+    [ "SDLJoystick::createVirtualJoystick", "namespaceSDLJoystick.html#aef99bf7fc21fd771ba0e0f98bd088bca", null ],
     [ "SDLJoystick::destroyVirtualJoystick", "namespaceSDLJoystick.html#a05d2b83ef1b51944e52c4f1a36ae7f82", null ],
     [ "SDLJoystick::findBinding", "namespaceSDLJoystick.html#aa841efef1ebfe66703f527d5aa65fd4b", null ],
     [ "SDLJoystick::gamepadAxisFromString", "namespaceSDLJoystick.html#aebefd745b701d7fec700722d6987dddd", null ],

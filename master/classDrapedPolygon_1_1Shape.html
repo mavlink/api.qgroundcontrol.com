@@ -111,7 +111,7 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a396431be08cadd4b8169c87178d1089b" id="r_a396431be08cadd4b8169c87178d1089b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a396431be08cadd4b8169c87178d1089b">Shape</a> (const QList&lt; QPointF &gt; &amp;ring={})</td></tr>
+<tr class="memitem:aa8edecf714f171bd9ee032411889455d" id="r_aa8edecf714f171bd9ee032411889455d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8edecf714f171bd9ee032411889455d">Shape</a> (const QList&lt; QPointF &gt; &amp;ring={}, bool closed=true, const QList&lt; QList&lt; QPointF &gt; &gt; &amp;holes={})</td></tr>
 <tr class="memitem:a8d601a8a9cf86281e87f258310485517" id="r_a8d601a8a9cf86281e87f258310485517"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d601a8a9cf86281e87f258310485517">isValid</a> () const</td></tr>
 <tr class="memitem:a4b3b3a518b5db7b3ecfbf8d433aaa5b6" id="r_a4b3b3a518b5db7b3ecfbf8d433aaa5b6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structDrapedPolygon_1_1Piece.html">Piece</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b3b3a518b5db7b3ecfbf8d433aaa5b6">drape</a> (const QList&lt; <a class="el" href="structPatchMesh_1_1Triangle.html">PatchMesh::Triangle</a> &gt; &amp;surface, bool withArea=true) const</td></tr>
 <tr class="memdesc:a4b3b3a518b5db7b3ecfbf8d433aaa5b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">withArea false leaves the area out, for a polygon that is only outlined  <br /></td></tr>
@@ -119,10 +119,10 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="DrapedPolygon_8h_source.html#l00040">40</a> of file <a class="el" href="DrapedPolygon_8h_source.html">DrapedPolygon.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DrapedPolygon_8h_source.html#l00045">45</a> of file <a class="el" href="DrapedPolygon_8h_source.html">DrapedPolygon.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a396431be08cadd4b8169c87178d1089b" name="a396431be08cadd4b8169c87178d1089b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a396431be08cadd4b8169c87178d1089b">&#9670;&#160;</a></span>Shape()</h2>
+<a id="aa8edecf714f171bd9ee032411889455d" name="aa8edecf714f171bd9ee032411889455d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8edecf714f171bd9ee032411889455d">&#9670;&#160;</a></span>Shape()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -133,8 +133,17 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">DrapedPolygon::Shape::Shape </td>
           <td>(</td>
-          <td class="paramtype">const QList&lt; QPointF &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>ring</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span></td><td>)</td>
+          <td class="paramtype">const QList&lt; QPointF &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>ring</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>closed</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QList&lt; QList&lt; QPointF &gt; &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>holes</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -143,11 +152,11 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>ring is the polygon's vertices in world meters, unclosed, in either winding; it may be concave. One that crosses itself, as a vertex dragged over an edge leaves it, is outlined but has no area. A vertex that repeats the one before it, or the last one the first, is left out. Fewer than three vertices is no polygon. </p>
+<p>ring is the polygon's vertices in world meters, unclosed, in either winding; it may be concave. One that crosses itself, as a vertex dragged over an edge leaves it, is outlined but has no area. A vertex that repeats the one before it, or the last one the first, is left out. Fewer than three vertices is no polygon. closed false makes ring an open path: its line ends at the last vertex and it has no area, so two vertices are enough and one that ends where it starts keeps its last vertex. holes are rings inside a closed ring that its area leaves out, each as ring is given. One with fewer than three vertices is left out. A hole that crosses the ring, or another hole, leaves the polygon without an area. </p>
 
-<p class="definition">Definition at line <a class="el" href="DrapedPolygon_8cc_source.html#l00191">191</a> of file <a class="el" href="DrapedPolygon_8cc_source.html">DrapedPolygon.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DrapedPolygon_8cc_source.html#l00194">194</a> of file <a class="el" href="DrapedPolygon_8cc_source.html">DrapedPolygon.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="DrapedPolygon_8h_source.html#l00048">isValid()</a>.</p>
+<p class="reference">References <a class="el" href="DrapedPolygon_8h_source.html#l00057">isValid()</a>.</p>
 
 </div>
 </div>
@@ -173,9 +182,9 @@ Public Member Functions</h2></td></tr>
 
 <p>withArea false leaves the area out, for a polygon that is only outlined </p>
 
-<p class="definition">Definition at line <a class="el" href="DrapedPolygon_8cc_source.html#l00303">303</a> of file <a class="el" href="DrapedPolygon_8cc_source.html">DrapedPolygon.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DrapedPolygon_8cc_source.html#l00322">322</a> of file <a class="el" href="DrapedPolygon_8cc_source.html">DrapedPolygon.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="DrapedPolygon_8h_source.html#l00036">DrapedPolygon::Piece::area</a>, <a class="el" href="PatchMesh_8h_source.html#l00070">PatchMesh::Triangle::corners</a>, <a class="el" href="DrapedPolygon_8h_source.html#l00037">DrapedPolygon::Piece::crossings</a>, <a class="el" href="PatchMesh_8h_source.html#l00071">PatchMesh::Triangle::heights</a>, and <a class="el" href="DrapedPolygon_8h_source.html#l00048">isValid()</a>.</p>
+<p class="reference">References <a class="el" href="DrapedPolygon_8h_source.html#l00041">DrapedPolygon::Piece::area</a>, <a class="el" href="PatchMesh_8h_source.html#l00070">PatchMesh::Triangle::corners</a>, <a class="el" href="DrapedPolygon_8h_source.html#l00042">DrapedPolygon::Piece::crossings</a>, <a class="el" href="PatchMesh_8h_source.html#l00071">PatchMesh::Triangle::heights</a>, and <a class="el" href="DrapedPolygon_8h_source.html#l00057">isValid()</a>.</p>
 
 </div>
 </div>
@@ -202,9 +211,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="DrapedPolygon_8h_source.html#l00048">48</a> of file <a class="el" href="DrapedPolygon_8h_source.html">DrapedPolygon.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DrapedPolygon_8h_source.html#l00057">57</a> of file <a class="el" href="DrapedPolygon_8h_source.html">DrapedPolygon.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="DrapedPolygon_8cc_source.html#l00303">drape()</a>, <a class="el" href="DrapedPolygon_8cc_source.html#l00412">outline()</a>, and <a class="el" href="DrapedPolygon_8cc_source.html#l00191">Shape()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="DrapedPolygon_8cc_source.html#l00322">drape()</a>, <a class="el" href="DrapedPolygon_8cc_source.html#l00428">outline()</a>, and <a class="el" href="DrapedPolygon_8cc_source.html#l00194">Shape()</a>.</p>
 
 </div>
 </div>
@@ -226,11 +235,11 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>The polygon's edges as a closed line (first vertex repeated) with a point wherever an edge crosses from one surface triangle to another, from the crossings of every piece. heightAt answers the height of ring vertices no surface triangle covers. Empty without a polygon. </p>
+<p>The polygon's edges as a closed line (first vertex repeated), or an open path's as the line through its vertices, with a point wherever an edge crosses from one surface triangle to another, from the crossings of every piece. heightAt answers the height of ring vertices no surface triangle covers. Empty without a polygon. Each hole follows as a closed line of its own, after a vertex that isBreak(). </p>
 
-<p class="definition">Definition at line <a class="el" href="DrapedPolygon_8cc_source.html#l00412">412</a> of file <a class="el" href="DrapedPolygon_8cc_source.html">DrapedPolygon.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="DrapedPolygon_8cc_source.html#l00428">428</a> of file <a class="el" href="DrapedPolygon_8cc_source.html">DrapedPolygon.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="DrapedPolygon_8h_source.html#l00029">DrapedPolygon::Crossing::fraction</a>, <a class="el" href="DrapedPolygon_8h_source.html#l00030">DrapedPolygon::Crossing::height</a>, and <a class="el" href="DrapedPolygon_8h_source.html#l00048">isValid()</a>.</p>
+<p class="reference">References <a class="el" href="DrapedPolygon_8h_source.html#l00034">DrapedPolygon::Crossing::fraction</a>, <a class="el" href="DrapedPolygon_8h_source.html#l00035">DrapedPolygon::Crossing::height</a>, and <a class="el" href="DrapedPolygon_8h_source.html#l00057">isValid()</a>.</p>
 
 </div>
 </div>

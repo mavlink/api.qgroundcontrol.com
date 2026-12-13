@@ -5,7 +5,7 @@ var namespaceSDLJoystick =
     [ "addMappingPersistent", "namespaceSDLJoystick.html#aa9a68874c737fdb2f39d5bfd738cb872", null ],
     [ "addMappingsFromFile", "namespaceSDLJoystick.html#a63fc29ac3f7b13620905b4d08f5df600", null ],
     [ "connectionStateToString", "namespaceSDLJoystick.html#a0cb76d6a72dfe7cb27e68fd9dc853abf", null ],
-    [ "createVirtualJoystick", "namespaceSDLJoystick.html#aa422815d4a7296c8b14a5a15589e54e9", null ],
+    [ "createVirtualJoystick", "namespaceSDLJoystick.html#aef99bf7fc21fd771ba0e0f98bd088bca", null ],
     [ "destroyVirtualJoystick", "namespaceSDLJoystick.html#a05d2b83ef1b51944e52c4f1a36ae7f82", null ],
     [ "findBinding", "namespaceSDLJoystick.html#aa841efef1ebfe66703f527d5aa65fd4b", null ],
     [ "gamepadAxisFromString", "namespaceSDLJoystick.html#aebefd745b701d7fec700722d6987dddd", null ],
@@ -45,5 +45,6 @@ var namespaceSDLJoystick =
     [ "updateGamepads", "namespaceSDLJoystick.html#af3195d1ca485de6b83e04e487e4dd607", null ],
     [ "updateJoysticks", "namespaceSDLJoystick.html#a478828cafc1837246f14e3bfa5107d3d", null ],
     [ "userMappingsFilePath", "namespaceSDLJoystick.html#a1fcda213100f35d9820dc7b20a0f69e5", null ],
+    [ "kSixAxisGamepadMask", "namespaceSDLJoystick.html#aa36269f840c858ad92b7e21c0de8601c", null ],
     [ "s_virtualJoystickNames", "namespaceSDLJoystick.html#a803fd6205c503e8170afe39a0bfacdce", null ]
 ];

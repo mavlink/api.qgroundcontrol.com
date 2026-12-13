@@ -1,7 +1,6 @@
 var dir_32d2cd8fc3b2cc872cfffd0a8c6bb4d4 =
 [
     [ "CenterMapDropButton.qml", "CenterMapDropButton_8qml.html", null ],
-    [ "CenterMapDropPanel.qml", "CenterMapDropPanel_8qml.html", null ],
     [ "CompassDial.qml", "CompassDial_8qml.html", null ],
     [ "CompassHeadingIndicator.qml", "CompassHeadingIndicator_8qml.html", null ],
     [ "HorizontalCompassAttitude.qml", "HorizontalCompassAttitude_8qml.html", null ],

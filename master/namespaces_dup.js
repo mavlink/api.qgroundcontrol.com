@@ -236,24 +236,6 @@ var namespaces_dup =
       [ "completeHardwareFrame", "namespaceFFmpegQtInternals.html#aaf4d03fb89934e031d94a2e27b8b1d2c", null ],
       [ "videoFrame", "namespaceFFmpegQtInternals.html#aa0f7bef5cb9f7424db7e4f6d04b0899e", null ]
     ] ],
-    [ "GeoJsonHelper", "namespaceGeoJsonHelper.html", [
-      [ "_extractShapeValues", "namespaceGeoJsonHelper.html#a487d612096a806b98b5708eed7c4bd69", null ],
-      [ "_extractShapeValuesRecursive", "namespaceGeoJsonHelper.html#afabea51f8938342b2cef6e79f3763154", null ],
-      [ "_loadFile", "namespaceGeoJsonHelper.html#adec76da270bf7dd2d110a9eba0993971", null ],
-      [ "determineShapeType", "namespaceGeoJsonHelper.html#a7cf0dc5c0700f165a0fa761244657a7a", null ],
-      [ "loadGeoCoordinate", "namespaceGeoJsonHelper.html#a6fa72832795dc37692f2260382cf6afd", null ],
-      [ "loadGeoCoordinateArray", "namespaceGeoJsonHelper.html#ab484e1d84aba7ff66c1d71bc25330e11", null ],
-      [ "loadGeoCoordinateArray", "namespaceGeoJsonHelper.html#a0ef515bd3922a5008843a7bfd2f5ed52", null ],
-      [ "loadGeoJsonCoordinate", "namespaceGeoJsonHelper.html#aae3d5b513e8c1a48be2d1d7716fba1c1", null ],
-      [ "loadPolygonFromFile", "namespaceGeoJsonHelper.html#ae992868855aeb9655d73af80ac76321b", null ],
-      [ "loadPolylineFromFile", "namespaceGeoJsonHelper.html#a7f44e907f7ca17a69e8aa2b0efe0c525", null ],
-      [ "saveGeoCoordinate", "namespaceGeoJsonHelper.html#adb96fd37154b1ce06998b1d7b07d462c", null ],
-      [ "saveGeoCoordinateArray", "namespaceGeoJsonHelper.html#ad269a09284a1e8a87e08d6fbf2b06b68", null ],
-      [ "saveGeoCoordinateArray", "namespaceGeoJsonHelper.html#a27e366cec4b8d19d6aa7a7c7975b7a2b", null ],
-      [ "saveGeoJsonCoordinate", "namespaceGeoJsonHelper.html#abfdc332131ef0e9f199730fdf29d98ff", null ],
-      [ "_errorPrefix", "namespaceGeoJsonHelper.html#a50d7113569308c8ddd7b44c5b334cbf7", null ],
-      [ "_maxRecursionDepth", "namespaceGeoJsonHelper.html#af5f9d8ad8d92d996711933d47cf533d6", null ]
-    ] ],
     [ "GeometryImage", "namespaceGeometryImage.html", "namespaceGeometryImage" ],
     [ "GeoTagCalibrator", "namespaceGeoTagCalibrator.html", [
       [ "calibrate", "namespaceGeoTagCalibrator.html#a56084f8bcd0394c49fbe0ea590f840f0", null ]

@@ -146,63 +146,64 @@ $(function() {
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>                    text:  sensorParams.rgCompassAvailable[index] ?</div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>                                (sensorParams.rgCompassCalibrated[index] ?</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>                                     getPriority(index) +</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>                                     (sensorParams.rgCompassExternalParamAvailable[index] ?</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>                                          (sensorParams.rgCompassExternal[index] ? &quot;, External&quot; : &quot;, Internal&quot; ) :</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>                                          &quot;&quot;) :</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>                                     qsTr(&quot;Setup required&quot;)) :</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>                                qsTr(&quot;Not installed&quot;)</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>                    function getPriority (index) {</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>                        if (sensorParams.rgCompassId[index].value == sensorParams.rgCompassPrio[0].value) {</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>                            return &quot;Primary&quot;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>                        }</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>                        if (sensorParams.rgCompassId[index].value == sensorParams.rgCompassPrio[1].value) {</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>                            return &quot;Secondary&quot;</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>                        }</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                        if (sensorParams.rgCompassId[index].value == sensorParams.rgCompassPrio[2].value) {</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>                            return &quot;Tertiary&quot;</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                        }</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                        return &quot;Unused&quot;</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>                    }</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                }</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>                APMSensorIdDecoder {</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>                    horizontalAlignment:    Text.AlignRight</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>                    Layout.alignment:       Qt.AlignRight</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>                    fact: sensorParams.rgCompassPrio[index]</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>                }</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>            }</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        }</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        VehicleSummaryRow {</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            labelText: qsTr(&quot;Accelerometer(s):&quot;)</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            valueText: controller.accelSetupNeeded ? qsTr(&quot;Setup required&quot;) : qsTr(&quot;Ready&quot;)</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        }</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        Repeater {</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>            model: sensorParams.rgInsId.length</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            APMSensorIdDecoder {</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>                fact:          sensorParams.rgInsId[index]</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                Layout.alignment: Qt.AlignRight</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            }</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        }</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        VehicleSummaryRow {</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>            labelText: qsTr(&quot;Barometer(s):&quot;)</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            valueText: sensorParams.baroIdAvailable ? &quot;&quot; : qsTr(&quot;Not Supported(Over APM 4.1)&quot;)</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        }</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        Repeater {</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>            model: sensorParams.rgBaroId.length</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            APMSensorIdDecoder {</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>                fact:          sensorParams.rgBaroId[index]</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>                Layout.alignment: Qt.AlignRight</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            }</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        }</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    }</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>}</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>                                     (sensorParams.rgCompassExternalParamAvailable[index] ?</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>                                          qsTr(&quot;%1, %2&quot;, &quot;compass priority, then External or Internal&quot;)</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>                                              .arg(getPriority(index))</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>                                              .arg(sensorParams.rgCompassExternal[index] ? qsTr(&quot;External&quot;) : qsTr(&quot;Internal&quot;)) :</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>                                          getPriority(index)) :</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>                                     qsTr(&quot;Setup required&quot;)) :</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>                                qsTr(&quot;Not installed&quot;)</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>                    function getPriority (index) {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>                        if (sensorParams.rgCompassId[index].value == sensorParams.rgCompassPrio[0].value) {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>                            return qsTr(&quot;Primary&quot;)</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>                        }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>                        if (sensorParams.rgCompassId[index].value == sensorParams.rgCompassPrio[1].value) {</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>                            return qsTr(&quot;Secondary&quot;)</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                        }</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>                        if (sensorParams.rgCompassId[index].value == sensorParams.rgCompassPrio[2].value) {</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                            return qsTr(&quot;Tertiary&quot;)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                        }</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>                        return qsTr(&quot;Unused&quot;)</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>                    }</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>                }</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>                APMSensorIdDecoder {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>                    horizontalAlignment:    Text.AlignRight</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>                    Layout.alignment:       Qt.AlignRight</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>                    fact: sensorParams.rgCompassPrio[index]</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>                }</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            }</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        VehicleSummaryRow {</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            labelText: qsTr(&quot;Accelerometer(s):&quot;)</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            valueText: controller.accelSetupNeeded ? qsTr(&quot;Setup required&quot;) : qsTr(&quot;Ready&quot;)</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        }</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        Repeater {</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>            model: sensorParams.rgInsId.length</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>            APMSensorIdDecoder {</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                fact:          sensorParams.rgInsId[index]</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>                Layout.alignment: Qt.AlignRight</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>            }</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        }</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        VehicleSummaryRow {</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>            labelText: qsTr(&quot;Barometer(s):&quot;)</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            valueText: sensorParams.baroIdAvailable ? &quot;&quot; : qsTr(&quot;Not Supported(Over APM 4.1)&quot;)</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        }</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        Repeater {</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            model: sensorParams.rgBaroId.length</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            APMSensorIdDecoder {</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>                fact:          sensorParams.rgBaroId[index]</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>                Layout.alignment: Qt.AlignRight</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            }</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        }</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    }</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>}</div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

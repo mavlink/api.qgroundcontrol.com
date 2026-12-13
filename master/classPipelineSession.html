@@ -107,7 +107,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>One receiver pipeline: source ! tee, with the display and recording branches behind the tee.  
+<p>One receiver pipeline: source ! tee, with the display and recording branches behind the tee, and for an RTSP stream whose audio is wanted (<a class="el" href="structPipelineSession_1_1Settings.html#a73c4f8d0cf2ded74df0df4757fe2ad05" title="Plays the RTSP stream&#39;s audio through an AudioBranch.">Settings::audio</a>) the <a class="el" href="classAudioBranch.html" title="Plays an RTSP stream&#39;s audio: the source bin&#39;s audio pad ! queue ! decodebin ! audioconvert !...">AudioBranch</a> behind the source's audio pad.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="PipelineSession_8h_source.html">PipelineSession.h</a>&gt;</code></p>
@@ -149,12 +149,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a9af631b0954fec09355e6ee219bf4a29" id="r_a9af631b0954fec09355e6ee219bf4a29"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9af631b0954fec09355e6ee219bf4a29">shutdown</a> ()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>One receiver pipeline: source ! tee, with the display and recording branches behind the tee. </p>
+<div class="textblock"><p>One receiver pipeline: source ! tee, with the display and recording branches behind the tee, and for an RTSP stream whose audio is wanted (<a class="el" href="structPipelineSession_1_1Settings.html#a73c4f8d0cf2ded74df0df4757fe2ad05" title="Plays the RTSP stream&#39;s audio through an AudioBranch.">Settings::audio</a>) the <a class="el" href="classAudioBranch.html" title="Plays an RTSP stream&#39;s audio: the source bin&#39;s audio pad ! queue ! decodebin ! audioconvert !...">AudioBranch</a> behind the source's audio pad. </p>
 <p>Lives on the receiver's worker thread and owns everything about its pipeline: the elements, the bus, the probes and the branches. Streaming threads hand their work to the session as queued calls, so once <a class="el" href="#a9af631b0954fec09355e6ee219bf4a29">shutdown()</a> has stopped the pipeline and detached the bus, deleting the session drops whatever they left behind.</p>
 <p>Bus handling, through a <a class="el" href="classGstBusPump.html" title="A pipeline&#39;s bus, handled from the thread the pump lives on.">GstBusPump</a>: a sync handler does only what can't wait, closing the valve in front of a failing branch; everything else is popped on the worker, where the bus's poll fd wakes it up.</p>
 <p>The session recovers its branches from their errors itself: a failing decoder is replaced, or given up for a while when it keeps failing or misses a plugin, and a failing recorder ends the recording. A stalled decoder is the listener's to notice, and to replace through <a class="el" href="#a4020dc7630ac825ef0a1cc72b47b2370" title="DecodingBranch::restartDecoder().">restartDecoder()</a>. Failures of the stream as a whole go to the <a class="el" href="classPipelineSession_1_1Listener.html">Listener</a>, which decides whether to reconnect: a stream that only can't be decoded hasn't failed. </p>
 
-<p class="definition">Definition at line <a class="el" href="PipelineSession_8h_source.html#l00039">39</a> of file <a class="el" href="PipelineSession_8h_source.html">PipelineSession.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PipelineSession_8h_source.html#l00043">43</a> of file <a class="el" href="PipelineSession_8h_source.html">PipelineSession.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ad35b717a3d303bb02811483f65f508d8" name="ad35b717a3d303bb02811483f65f508d8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad35b717a3d303bb02811483f65f508d8">&#9670;&#160;</a></span>PipelineSession()</h2>
@@ -190,7 +190,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00150">150</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00146">146</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
 
 </div>
 </div>
@@ -217,9 +217,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00159">159</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00154">154</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="PipelineSession_8cc_source.html#l00298">shutdown()</a>.</p>
+<p class="reference">References <a class="el" href="PipelineSession_8cc_source.html#l00287">shutdown()</a>.</p>
 
 </div>
 </div>
@@ -239,7 +239,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00267">267</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00256">256</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
 
 </div>
 </div>
@@ -266,7 +266,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PipelineSession_8h_source.html#l00098">98</a> of file <a class="el" href="PipelineSession_8h_source.html">PipelineSession.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PipelineSession_8h_source.html#l00103">103</a> of file <a class="el" href="PipelineSession_8h_source.html">PipelineSession.h</a>.</p>
 
 </div>
 </div>
@@ -291,7 +291,7 @@ Public Member Functions</h2></td></tr>
 
 <p><a class="el" href="classDecodingBranch.html#aa2cc6913162d87d10b0733bdddc4b58a">DecodingBranch::restartDecoder()</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00260">260</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00249">249</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
 
 </div>
 </div>
@@ -315,9 +315,9 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Measures the stream for <a class="el" href="structVideoStreamStats.html">VideoStreamStats</a>: its cumulative counters into <code class="param">counters</code>, for <a class="el" href="classVideoStreamStatsMeter.html">VideoStreamStatsMeter</a>, and what it is now into <code class="param">stats</code> (latency, RTP jitter, codec, decoder and display path). Not const: the display path is the one most frames took since the previous call. </p>
 
-<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00277">277</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00266">266</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="VideoStreamStats_8h_source.html#l00082">VideoStreamStats::decoder</a>, <a class="el" href="DecodingBranch_8h_source.html#l00075">DecodingBranch::StatsSample::decoderRestarts</a>, <a class="el" href="VideoStreamStats_8h_source.html#l00094">VideoStreamStats::decoderRestarts</a>, <a class="el" href="DecodingBranch_8h_source.html#l00071">DecodingBranch::StatsSample::displayPath</a>, <a class="el" href="DecodingBranch_8h_source.html#l00065">DecodingBranch::StatsSample::framesDisplayed</a>, <a class="el" href="VideoStreamStatsMeter_8h_source.html#l00035">VideoStreamStatsMeter::Counters::framesDisplayed</a>, <a class="el" href="DecodingBranch_8h_source.html#l00068">DecodingBranch::StatsSample::framesDropped</a>, <a class="el" href="VideoStreamStatsMeter_8h_source.html#l00038">VideoStreamStatsMeter::Counters::framesDropped</a>, <a class="el" href="DecodingBranch_8h_source.html#l00073">DecodingBranch::StatsSample::gpuFallbacks</a>, <a class="el" href="VideoStreamStats_8h_source.html#l00092">VideoStreamStats::gpuFallbacks</a>, <a class="el" href="VideoStreamStats_8h_source.html#l00086">VideoStreamStats::gpuPath</a>, and <a class="el" href="VideoStreamStats_8h_source.html#l00083">VideoStreamStats::hardwareDecoder</a>.</p>
+<p class="reference">References <a class="el" href="VideoStreamStats_8h_source.html#l00085">VideoStreamStats::decoder</a>, <a class="el" href="DecodingBranch_8h_source.html#l00078">DecodingBranch::StatsSample::decoderRestarts</a>, <a class="el" href="VideoStreamStats_8h_source.html#l00097">VideoStreamStats::decoderRestarts</a>, <a class="el" href="DecodingBranch_8h_source.html#l00074">DecodingBranch::StatsSample::displayPath</a>, <a class="el" href="DecodingBranch_8h_source.html#l00068">DecodingBranch::StatsSample::framesDisplayed</a>, <a class="el" href="VideoStreamStatsMeter_8h_source.html#l00035">VideoStreamStatsMeter::Counters::framesDisplayed</a>, <a class="el" href="DecodingBranch_8h_source.html#l00071">DecodingBranch::StatsSample::framesDropped</a>, <a class="el" href="VideoStreamStatsMeter_8h_source.html#l00038">VideoStreamStatsMeter::Counters::framesDropped</a>, <a class="el" href="DecodingBranch_8h_source.html#l00076">DecodingBranch::StatsSample::gpuFallbacks</a>, <a class="el" href="VideoStreamStats_8h_source.html#l00095">VideoStreamStats::gpuFallbacks</a>, <a class="el" href="VideoStreamStats_8h_source.html#l00089">VideoStreamStats::gpuPath</a>, and <a class="el" href="VideoStreamStats_8h_source.html#l00086">VideoStreamStats::hardwareDecoder</a>.</p>
 
 </div>
 </div>
@@ -336,7 +336,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00253">253</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00242">242</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
 
 </div>
 </div>
@@ -355,7 +355,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00246">246</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00235">235</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
 
 </div>
 </div>
@@ -375,11 +375,11 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Drains an open recording into its file (at most <a class="el" href="classRecordingBranch.html#a2c9faf5cf69513ab932bbc461e9f8b56">RecordingBranch::kFinalizeTimeout</a>), stops the pipeline and detaches the bus: nothing the pipeline does reaches the session afterwards. Reports the end of decoding and of the recording to the listener. Idempotent; the destructor calls it too. </p>
 
-<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00298">298</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00287">287</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="RecordingBranch_8h_source.html#l00073">RecordingBranch::kFinalizeTimeout</a>, <a class="el" href="GstQgcSinkStats_8h_source.html#l00048">GstQgc::PathStats::line</a>, <a class="el" href="PipelineSession_8cc_source.html#l00272">sinkPathStats()</a>, and <a class="el" href="GstQgcSinkStats_8h_source.html#l00049">GstQgc::PathStats::totalDelivered</a>.</p>
+<p class="reference">References <a class="el" href="RecordingBranch_8h_source.html#l00073">RecordingBranch::kFinalizeTimeout</a>, <a class="el" href="GstQgcSinkStats_8h_source.html#l00048">GstQgc::PathStats::line</a>, <a class="el" href="PipelineSession_8cc_source.html#l00261">sinkPathStats()</a>, and <a class="el" href="GstQgcSinkStats_8h_source.html#l00049">GstQgc::PathStats::totalDelivered</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PipelineSession_8cc_source.html#l00159">~PipelineSession()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PipelineSession_8cc_source.html#l00154">~PipelineSession()</a>.</p>
 
 </div>
 </div>
@@ -398,9 +398,9 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00272">272</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00261">261</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="PipelineSession_8cc_source.html#l00298">shutdown()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="PipelineSession_8cc_source.html#l00287">shutdown()</a>.</p>
 
 </div>
 </div>
@@ -421,7 +421,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Writes <a class="el" href="classPipelineDotDumper.html#a9d54bcf374bb5dba91ca14b71328ec86">PipelineDotDumper::snapshot()</a> of the pipeline under <code class="param">tag</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00293">293</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00282">282</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
 
 </div>
 </div>
@@ -450,7 +450,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Builds the pipeline and sets it PLAYING. Returns why when it can't; shut the session down then. </p>
 
-<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00164">164</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="PipelineSession_8cc_source.html#l00159">159</a> of file <a class="el" href="PipelineSession_8cc_source.html">PipelineSession.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="GstScoped_8h_source.html#l00171">GStreamer::adoptFloating()</a>.</p>
 

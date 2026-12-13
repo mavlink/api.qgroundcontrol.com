@@ -108,13 +108,15 @@ $(function() {
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="JoystickSDL_8h_source.html">JoystickSDL.h</a>&quot;</code><br />
 <code>#include &lt;array&gt;</code><br />
+<code>#include &lt;SDL3/SDL.h&gt;</code><br />
 <code>#include &lt;QtCore/QMetaObject&gt;</code><br />
 <code>#include &lt;QtCore/QMutex&gt;</code><br />
+<code>#include &lt;QtCore/QSettings&gt;</code><br />
 <code>#include &lt;QtCore/QThread&gt;</code><br />
 <code>#include &quot;<a class="el" href="JoystickManager_8h_source.html">JoystickManager.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="JoystickSettings_8h_source.html">JoystickSettings.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="QGCLoggingCategory_8h_source.html">QGCLoggingCategory.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="SDLJoystick_8h_source.html">SDLJoystick.h</a>&quot;</code><br />
-<code>#include &lt;SDL3/SDL.h&gt;</code><br />
 </div><div class="textblock"><div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Include dependency graph for JoystickSDL.cc:</div>
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
 </div>
@@ -164,11 +166,11 @@ Variables</h2></td></tr>
 
 <p>SDL event watcher - uses Qt::QueuedConnection for thread safety. </p>
 
-<p class="definition">Definition at line <a class="el" href="JoystickSDL_8cc_source.html#l00030">30</a> of file <a class="el" href="JoystickSDL_8cc_source.html">JoystickSDL.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="JoystickSDL_8cc_source.html#l00033">33</a> of file <a class="el" href="JoystickSDL_8cc_source.html">JoystickSDL.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="JoystickManager_8cc_source.html#l00081">JoystickManager::instance()</a>, and <a class="el" href="JoystickSDL_8cc_source.html#l00030">sdlEventWatcher()</a>.</p>
+<p class="reference">References <a class="el" href="JoystickManager_8cc_source.html#l00081">JoystickManager::instance()</a>, and <a class="el" href="JoystickSDL_8cc_source.html#l00033">sdlEventWatcher()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00162">JoystickSDL::init()</a>, <a class="el" href="JoystickSDL_8cc_source.html#l00030">sdlEventWatcher()</a>, and <a class="el" href="JoystickSDL_8cc_source.html#l00172">JoystickSDL::shutdown()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00154">JoystickSDL::init()</a>, <a class="el" href="JoystickSDL_8cc_source.html#l00033">sdlEventWatcher()</a>, and <a class="el" href="JoystickSDL_8cc_source.html#l00164">JoystickSDL::shutdown()</a>.</p>
 
 </div>
 </div>
@@ -194,9 +196,9 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Discovery cache - the last discover()'s joysticks. Only the main thread changes it; shutdown() empties it. The mutex guards the map alone, for the copy discover() returns off the main thread. Lock order: the SDL joystick lock, if held, comes first, and nothing that can block or re-enter runs under the mutex (only a copy, swap or assignment of the map). </p>
 
-<p class="definition">Definition at line <a class="el" href="JoystickSDL_8cc_source.html#l00026">26</a> of file <a class="el" href="JoystickSDL_8cc_source.html">JoystickSDL.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="JoystickSDL_8cc_source.html#l00029">29</a> of file <a class="el" href="JoystickSDL_8cc_source.html">JoystickSDL.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00187">JoystickSDL::discover()</a>, and <a class="el" href="JoystickSDL_8cc_source.html#l00172">JoystickSDL::shutdown()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00244">JoystickSDL::discover()</a>, and <a class="el" href="JoystickSDL_8cc_source.html#l00164">JoystickSDL::shutdown()</a>.</p>
 
 </div>
 </div>
@@ -220,9 +222,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="JoystickSDL_8cc_source.html#l00027">27</a> of file <a class="el" href="JoystickSDL_8cc_source.html">JoystickSDL.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="JoystickSDL_8cc_source.html#l00030">30</a> of file <a class="el" href="JoystickSDL_8cc_source.html">JoystickSDL.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00187">JoystickSDL::discover()</a>, and <a class="el" href="JoystickSDL_8cc_source.html#l00172">JoystickSDL::shutdown()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00244">JoystickSDL::discover()</a>, and <a class="el" href="JoystickSDL_8cc_source.html#l00164">JoystickSDL::shutdown()</a>.</p>
 
 </div>
 </div>

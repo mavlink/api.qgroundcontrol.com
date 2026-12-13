@@ -125,245 +125,243 @@ $(function() {
 </div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
 <div class="foldopen" id="foldopen00017" data-start="{" data-end="}">
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a6a0c2eaff7733408612825d5a2209504">   17</a></span><a class="code hl_function" href="classGPSProtocolRuntime.html#ac28ec87394436665c7ba5688f24a1913">GPSProtocolRuntime::GPSProtocolRuntime</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structGPSReceiverFamily.html">GPSReceiverFamily</a>&amp; <a class="code hl_function" href="classGPSProtocolRuntime.html#a44a4bfa6e7f4cb2676ef7a4eecdd9444">family</a>, std::unique_ptr&lt;GPSFamilyProtocol&gt; <a class="code hl_function" href="classGPSProtocolRuntime.html#a3ccd5b1f007c29ec83774407396f95d7">protocol</a>,</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>                                       <a class="code hl_struct" href="structGPSRuntimeIO.html">GPSRuntimeIO</a> io, <a class="code hl_struct" href="structGPSRuntimeObserver.html">GPSRuntimeObserver</a> observer)</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    : _family(<a class="code hl_function" href="classGPSProtocolRuntime.html#a44a4bfa6e7f4cb2676ef7a4eecdd9444">family</a>)</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    , _io(std::move(io))</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    , _observer(std::move(observer))</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    , _demux(<a class="code hl_function" href="classGPSProtocolRuntime.html#a44a4bfa6e7f4cb2676ef7a4eecdd9444">family</a>.<a class="code hl_function" href="classGPSProtocolRuntime.html#aa2679e0d12fb5522aa1b63aae21d76cc">stream</a>)</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    , _protocol(std::move(<a class="code hl_function" href="classGPSProtocolRuntime.html#a3ccd5b1f007c29ec83774407396f95d7">protocol</a>))</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    , _channel(*this)</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    , _context(_channel)</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>{</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordflow">if</span> (!_io.read) {</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        _io.read = [](std::span&lt;uint8_t&gt;, GPSDeadline) { return GPSReadResult{GPSReadStatus::Error}; };</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    }</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordflow">if</span> (!_io.write) {</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        _io.write = [](std::span&lt;const uint8_t&gt;, GPSDeadline) { return GPSWriteResult{}; };</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    }</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keywordflow">if</span> (!_io.setBaudrate) {</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        _io.setBaudrate = [](unsigned) { return GPSBaudStatus::Unsupported; };</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    }</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordflow">if</span> (!_io.clock.wait) {</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        _io.clock.wait = [token = _io.cancelToken](std::chrono::microseconds duration) {</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>            const auto stopped = [&amp;token] { return token.isCancelled(); };</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>            const auto until = std::chrono::steady_clock::now() + duration;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>            while (!stopped() &amp;&amp; std::chrono::steady_clock::now() &lt; until) {</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>                std::this_thread::sleep_for(</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>                    std::min&lt;std::chrono::steady_clock::duration&gt;(until - std::chrono::steady_clock::now(), 20ms));</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>            }</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>            return !stopped();</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        };</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    }</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordflow">if</span> (!_protocol) {</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        qCWarning(logCategory()) &lt;&lt; <span class="stringliteral">&quot;No protocol for receiver family&quot;</span> &lt;&lt; _family.type;</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    }</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>}</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a6a0c2eaff7733408612825d5a2209504">   17</a></span><a class="code hl_function" href="classGPSProtocolRuntime.html#ac28ec87394436665c7ba5688f24a1913">GPSProtocolRuntime::GPSProtocolRuntime</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structGPSReceiverFamily.html">GPSReceiverFamily</a>&amp; <a class="code hl_function" href="classGPSProtocolRuntime.html#a44a4bfa6e7f4cb2676ef7a4eecdd9444">family</a>, std::unique_ptr&lt;GPSFamilyProtocol&gt; <a class="code hl_function" href="classGPSProtocolRuntime.html#a3ccd5b1f007c29ec83774407396f95d7">protocol</a>, <a class="code hl_struct" href="structGPSRuntimeIO.html">GPSRuntimeIO</a> io, <a class="code hl_struct" href="structGPSRuntimeObserver.html">GPSRuntimeObserver</a> observer)</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    : _family(<a class="code hl_function" href="classGPSProtocolRuntime.html#a44a4bfa6e7f4cb2676ef7a4eecdd9444">family</a>)</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    , _io(std::move(io))</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    , _observer(std::move(observer))</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    , _demux(<a class="code hl_function" href="classGPSProtocolRuntime.html#a44a4bfa6e7f4cb2676ef7a4eecdd9444">family</a>.<a class="code hl_function" href="classGPSProtocolRuntime.html#aa2679e0d12fb5522aa1b63aae21d76cc">stream</a>)</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    , _protocol(std::move(<a class="code hl_function" href="classGPSProtocolRuntime.html#a3ccd5b1f007c29ec83774407396f95d7">protocol</a>))</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    , _channel(*this)</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    , _context(_channel)</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>{</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordflow">if</span> (!_io.read) {</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        _io.read = [](std::span&lt;uint8_t&gt;, GPSDeadline) { return GPSReadResult{GPSReadStatus::Error}; };</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    }</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordflow">if</span> (!_io.write) {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        _io.write = [](std::span&lt;const uint8_t&gt;, GPSDeadline) { return GPSWriteResult{}; };</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    }</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordflow">if</span> (!_io.setBaudrate) {</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        _io.setBaudrate = [](unsigned) { return GPSBaudStatus::Unsupported; };</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    }</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordflow">if</span> (!_io.clock.wait) {</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        _io.clock.wait = [token = _io.cancelToken](std::chrono::microseconds duration) {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>            const auto stopped = [&amp;token] { return token.isCancelled(); };</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>            const auto until = std::chrono::steady_clock::now() + duration;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>            while (!stopped() &amp;&amp; std::chrono::steady_clock::now() &lt; until) {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>                std::this_thread::sleep_for(std::min&lt;std::chrono::steady_clock::duration&gt;(until - std::chrono::steady_clock::now(), 20ms));</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>            }</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>            return !stopped();</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        };</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    }</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordflow">if</span> (!_protocol) {</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        qCWarning(logCategory()) &lt;&lt; <span class="stringliteral">&quot;No protocol for receiver family&quot;</span> &lt;&lt; _family.type;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    }</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>}</div>
 </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><a class="code hl_function" href="classGPSProtocolRuntime.html#a97795cccc9e33147fa867b86f1ead19f">GPSProtocolRuntime::~GPSProtocolRuntime</a>() = <span class="keywordflow">default</span>;</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><a class="code hl_function" href="classGPSProtocolRuntime.html#a97795cccc9e33147fa867b86f1ead19f">GPSProtocolRuntime::~GPSProtocolRuntime</a>() = <span class="keywordflow">default</span>;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
-<div class="foldopen" id="foldopen00054" data-start="{" data-end="}">
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#aa714c05b4d0727e169bcb071f97f7bdc">   54</a></span><a class="code hl_typedef" href="GPSFamilyProtocol_8h.html#a5cc975bbcbe460da978bf0f4a06fc4fe">GPSLogCategory</a> <a class="code hl_function" href="classGPSProtocolRuntime.html#aa714c05b4d0727e169bcb071f97f7bdc">GPSProtocolRuntime::logCategory</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordflow">return</span> _family.logCategory ? _family.logCategory : &amp;GPSProtocolRuntimeLog;</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>}</div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="}">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#aa714c05b4d0727e169bcb071f97f7bdc">   52</a></span><a class="code hl_typedef" href="GPSFamilyProtocol_8h.html#a5cc975bbcbe460da978bf0f4a06fc4fe">GPSLogCategory</a> <a class="code hl_function" href="classGPSProtocolRuntime.html#aa714c05b4d0727e169bcb071f97f7bdc">GPSProtocolRuntime::logCategory</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordflow">return</span> _family.logCategory ? _family.logCategory : &amp;GPSProtocolRuntimeLog;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>}</div>
 </div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
-<div class="foldopen" id="foldopen00059" data-start="{" data-end="}">
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#af41e8def25680ccd049c5cb5096688fc">   59</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classGPSProtocolRuntime.html#af41e8def25680ccd049c5cb5096688fc">GPSProtocolRuntime::configure</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structGPSConfig.html">GPSConfig</a>&amp; config, <span class="keywordtype">unsigned</span>&amp; baud)</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>{</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    _channel._resetError();</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordflow">if</span> (!_protocol) {</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    }</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    _channel._detectedBaud = config.<a class="code hl_variable" href="structGPSConfig.html#ab0b42ca3be263957c2608dc10e45e1b6">detectedBaud</a>;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> configured = _protocol-&gt;configure(_channel, config, baud);</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    _channel.finishCommand(<a class="code hl_enumvalue" href="GPSCommand_8h.html#a2a7dc0431ba489af2f1ea100397a3fe2a685710b38fa0c2510fc1079843dec6b9">GPSCommandOutcome::Written</a>);</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordflow">if</span> (configured) {</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        (void) <a class="code hl_function" href="classGPSProtocolRuntime.html#a5dce0ac8efce6384d7335f3a67e14ad8">consume</a>({});</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        <span class="comment">// Every failed configuration reports a failure, keeping the detail the family left.</span></div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        _channel._describeFailure();</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        _channel.failControl(_channel.errorDetail());</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    }</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordflow">return</span> configured;</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>}</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#af41e8def25680ccd049c5cb5096688fc">   57</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classGPSProtocolRuntime.html#af41e8def25680ccd049c5cb5096688fc">GPSProtocolRuntime::configure</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structGPSConfig.html">GPSConfig</a>&amp; config, <span class="keywordtype">unsigned</span>&amp; baud)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>{</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    _channel._resetError();</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">if</span> (!_protocol) {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    _channel._detectedBaud = config.<a class="code hl_variable" href="structGPSConfig.html#ab0b42ca3be263957c2608dc10e45e1b6">detectedBaud</a>;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> configured = _protocol-&gt;configure(_channel, config, baud);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    _channel.finishCommand(<a class="code hl_enumvalue" href="GPSCommand_8h.html#a2a7dc0431ba489af2f1ea100397a3fe2a685710b38fa0c2510fc1079843dec6b9">GPSCommandOutcome::Written</a>);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordflow">if</span> (configured) {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        (void) <a class="code hl_function" href="classGPSProtocolRuntime.html#a5dce0ac8efce6384d7335f3a67e14ad8">consume</a>({});</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="comment">// Every failed configuration reports a failure, keeping the detail the family left.</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        _channel._describeFailure();</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        _channel.failControl(_channel.errorDetail());</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    }</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordflow">return</span> configured;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>}</div>
 </div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
-<div class="foldopen" id="foldopen00078" data-start="{" data-end="}">
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#aa01d413b665b7c8b07a9a54c9ecb41eb">   78</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classGPSProtocolRuntime.html#aa01d413b665b7c8b07a9a54c9ecb41eb">GPSProtocolRuntime::probe</a>(std::chrono::milliseconds budget)</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>{</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    _channel._resetError();</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordflow">if</span> (!_protocol) {</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    }</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordtype">bool</span> answered = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    {</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keyword">const</span> <span class="keyword">auto</span> scope = _channel.deadlineScope(budget);</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        answered = _protocol-&gt;probe(_channel);</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    }</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    _channel.finishCommand(<a class="code hl_enumvalue" href="GPSCommand_8h.html#a2a7dc0431ba489af2f1ea100397a3fe2a685710b38fa0c2510fc1079843dec6b9">GPSCommandOutcome::Written</a>);</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keywordflow">return</span> answered;</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>}</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="foldopen" id="foldopen00076" data-start="{" data-end="}">
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#aa01d413b665b7c8b07a9a54c9ecb41eb">   76</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classGPSProtocolRuntime.html#aa01d413b665b7c8b07a9a54c9ecb41eb">GPSProtocolRuntime::probe</a>(std::chrono::milliseconds budget)</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>{</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    _channel._resetError();</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordflow">if</span> (!_protocol) {</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    }</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordtype">bool</span> answered = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keyword">const</span> <span class="keyword">auto</span> scope = _channel.deadlineScope(budget);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        answered = _protocol-&gt;probe(_channel);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    }</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    _channel.finishCommand(<a class="code hl_enumvalue" href="GPSCommand_8h.html#a2a7dc0431ba489af2f1ea100397a3fe2a685710b38fa0c2510fc1079843dec6b9">GPSCommandOutcome::Written</a>);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keywordflow">return</span> answered;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>}</div>
 </div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
-<div class="foldopen" id="foldopen00093" data-start="{" data-end="}">
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a6b1a99ed03ac6ce13700d0e3e4952a64">   93</a></span>GPSReceiveUpdates <a class="code hl_function" href="classGPSProtocolRuntime.html#a6b1a99ed03ac6ce13700d0e3e4952a64">GPSProtocolRuntime::receive</a>(std::chrono::milliseconds timeout)</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>{</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keywordflow">if</span> (!_protocol) {</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keywordflow">return</span> {};</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    }</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keywordflow">return</span> _protocol-&gt;receive(_channel, timeout);</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>}</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="foldopen" id="foldopen00091" data-start="{" data-end="}">
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a6b1a99ed03ac6ce13700d0e3e4952a64">   91</a></span>GPSReceiveUpdates <a class="code hl_function" href="classGPSProtocolRuntime.html#a6b1a99ed03ac6ce13700d0e3e4952a64">GPSProtocolRuntime::receive</a>(std::chrono::milliseconds timeout)</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>{</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keywordflow">if</span> (!_protocol) {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keywordflow">return</span> _protocol-&gt;receive(_channel, timeout);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>}</div>
 </div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
-<div class="foldopen" id="foldopen00101" data-start="{" data-end="}">
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a457497e9604311e9c65da5be0cd3a62b">  101</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classGPSProtocolRuntime.html#a457497e9604311e9c65da5be0cd3a62b">GPSProtocolRuntime::armDecodeOnly</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structGPSConfig.html">GPSConfig</a>&amp; config)</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>{</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keywordflow">if</span> (!_protocol) {</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    }</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="keywordflow">return</span> _protocol-&gt;armDecodeOnly(config, _context);</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>}</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="foldopen" id="foldopen00099" data-start="{" data-end="}">
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a457497e9604311e9c65da5be0cd3a62b">   99</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classGPSProtocolRuntime.html#a457497e9604311e9c65da5be0cd3a62b">GPSProtocolRuntime::armDecodeOnly</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structGPSConfig.html">GPSConfig</a>&amp; config)</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>{</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordflow">if</span> (!_protocol) {</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    }</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keywordflow">return</span> _protocol-&gt;armDecodeOnly(config, _context);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>}</div>
 </div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
-<div class="foldopen" id="foldopen00109" data-start="{" data-end="}">
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a6ba1600276207a0ad4773fa235ed478d">  109</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classGPSProtocolRuntime.html#a6ba1600276207a0ad4773fa235ed478d">GPSProtocolRuntime::armNavigationDecode</a>(<a class="code hl_struct" href="structGPSNavigationDecode.html">GPSNavigationDecode</a> <a class="code hl_function" href="classGPSProtocolRuntime.html#a157703874a9ddebacb6ea8d72dfc53bd">decode</a>)</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>{</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keywordflow">return</span> _protocol &amp;&amp; _protocol-&gt;armNavigationDecode(<a class="code hl_function" href="classGPSProtocolRuntime.html#a157703874a9ddebacb6ea8d72dfc53bd">decode</a>, _context);</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>}</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+<div class="foldopen" id="foldopen00107" data-start="{" data-end="}">
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a6ba1600276207a0ad4773fa235ed478d">  107</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classGPSProtocolRuntime.html#a6ba1600276207a0ad4773fa235ed478d">GPSProtocolRuntime::armNavigationDecode</a>(<a class="code hl_struct" href="structGPSNavigationDecode.html">GPSNavigationDecode</a> <a class="code hl_function" href="classGPSProtocolRuntime.html#a157703874a9ddebacb6ea8d72dfc53bd">decode</a>)</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>{</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keywordflow">return</span> _protocol &amp;&amp; _protocol-&gt;armNavigationDecode(<a class="code hl_function" href="classGPSProtocolRuntime.html#a157703874a9ddebacb6ea8d72dfc53bd">decode</a>, _context);</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>}</div>
 </div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
-<div class="foldopen" id="foldopen00114" data-start="{" data-end="}">
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a157703874a9ddebacb6ea8d72dfc53bd">  114</a></span><a class="code hl_struct" href="structGPSEventBatch.html">GPSEventBatch</a> <a class="code hl_function" href="classGPSProtocolRuntime.html#a157703874a9ddebacb6ea8d72dfc53bd">GPSProtocolRuntime::decode</a>(std::span&lt;const uint8_t&gt; bytes)</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>{</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keywordflow">if</span> (!_protocol) {</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        <span class="keywordflow">return</span> {};</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    }</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    _protocol-&gt;flush(_context);</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> uint8_t <span class="keywordtype">byte</span> : bytes) {</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        _demux.push(<span class="keywordtype">byte</span>, *<span class="keyword">this</span>);</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    }</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    _channel._offerRaw(bytes);</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="keywordflow">return</span> _context._takeBatch();</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>}</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span> </div>
+<div class="foldopen" id="foldopen00112" data-start="{" data-end="}">
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a157703874a9ddebacb6ea8d72dfc53bd">  112</a></span><a class="code hl_struct" href="structGPSEventBatch.html">GPSEventBatch</a> <a class="code hl_function" href="classGPSProtocolRuntime.html#a157703874a9ddebacb6ea8d72dfc53bd">GPSProtocolRuntime::decode</a>(std::span&lt;const uint8_t&gt; bytes)</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>{</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="keywordflow">if</span> (!_protocol) {</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    }</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    _protocol-&gt;flush(_context);</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> uint8_t <span class="keywordtype">byte</span> : bytes) {</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        _demux.push(<span class="keywordtype">byte</span>, *<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    }</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    _channel._offerRaw(bytes);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keywordflow">return</span> _context._takeBatch();</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>}</div>
 </div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
-<div class="foldopen" id="foldopen00127" data-start="{" data-end="}">
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a5dce0ac8efce6384d7335f3a67e14ad8">  127</a></span>GPSReceiveUpdates <a class="code hl_function" href="classGPSProtocolRuntime.html#a5dce0ac8efce6384d7335f3a67e14ad8">GPSProtocolRuntime::consume</a>(std::span&lt;const uint8_t&gt; bytes)</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>{</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordflow">return</span> _deliver(<a class="code hl_function" href="classGPSProtocolRuntime.html#a157703874a9ddebacb6ea8d72dfc53bd">decode</a>(bytes));</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>}</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
+<div class="foldopen" id="foldopen00125" data-start="{" data-end="}">
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a5dce0ac8efce6384d7335f3a67e14ad8">  125</a></span>GPSReceiveUpdates <a class="code hl_function" href="classGPSProtocolRuntime.html#a5dce0ac8efce6384d7335f3a67e14ad8">GPSProtocolRuntime::consume</a>(std::span&lt;const uint8_t&gt; bytes)</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>{</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keywordflow">return</span> _deliver(<a class="code hl_function" href="classGPSProtocolRuntime.html#a157703874a9ddebacb6ea8d72dfc53bd">decode</a>(bytes));</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>}</div>
 </div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
-<div class="foldopen" id="foldopen00132" data-start="{" data-end="}">
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a76052efbb5bb7e6dd3355846a1d2e6b0">  132</a></span>GPSReceiveUpdates <a class="code hl_function" href="classGPSProtocolRuntime.html#a76052efbb5bb7e6dd3355846a1d2e6b0">GPSProtocolRuntime::consumeFrame</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structGPSFrame.html">GPSFrame</a>&amp; frame)</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>{</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="keywordflow">if</span> (!_protocol) {</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        <span class="keywordflow">return</span> {};</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    }</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    GPSProtocolRuntime::frame(frame);</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <span class="keywordflow">return</span> _deliver(_context._takeBatch());</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>}</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
+<div class="foldopen" id="foldopen00130" data-start="{" data-end="}">
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a76052efbb5bb7e6dd3355846a1d2e6b0">  130</a></span>GPSReceiveUpdates <a class="code hl_function" href="classGPSProtocolRuntime.html#a76052efbb5bb7e6dd3355846a1d2e6b0">GPSProtocolRuntime::consumeFrame</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structGPSFrame.html">GPSFrame</a>&amp; frame)</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>{</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keywordflow">if</span> (!_protocol) {</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    }</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    GPSProtocolRuntime::frame(frame);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="keywordflow">return</span> _deliver(_context._takeBatch());</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>}</div>
 </div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>GPSReceiveUpdates GPSProtocolRuntime::_deliver(<a class="code hl_struct" href="structGPSEventBatch.html">GPSEventBatch</a> batch)</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>{</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <span class="keywordflow">if</span> (_observer.<a class="code hl_variable" href="structGPSRuntimeObserver.html#a4dd7107504c98f4b3611ee0f504828a1">decoded</a>) {</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        _observer.<a class="code hl_variable" href="structGPSRuntimeObserver.html#a4dd7107504c98f4b3611ee0f504828a1">decoded</a>(batch);</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    }</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="comment">// A nested consume from the observer may already have refilled the context&#39;s storage.</span></div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    _context._recycle(std::move(batch.<a class="code hl_variable" href="structGPSEventBatch.html#a37f5354635c4d08180a5a82461d10094">events</a>));</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <span class="keywordflow">return</span> batch.<a class="code hl_variable" href="structGPSEventBatch.html#adeb3e91ce4e881a60821461e046139b0">updates</a>;</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>}</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span> </div>
-<div class="foldopen" id="foldopen00151" data-start="{" data-end="}">
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a648f15144cf6e65311f281ce59f20a44">  151</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classGPSProtocolRuntime.html#a648f15144cf6e65311f281ce59f20a44">GPSProtocolRuntime::receiverReady</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <span class="keywordflow">return</span> _protocol &amp;&amp; !_context.failed() &amp;&amp; _protocol-&gt;receiverReady();</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>}</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>GPSReceiveUpdates GPSProtocolRuntime::_deliver(<a class="code hl_struct" href="structGPSEventBatch.html">GPSEventBatch</a> batch)</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>{</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keywordflow">if</span> (_observer.<a class="code hl_variable" href="structGPSRuntimeObserver.html#a4dd7107504c98f4b3611ee0f504828a1">decoded</a>) {</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        _observer.<a class="code hl_variable" href="structGPSRuntimeObserver.html#a4dd7107504c98f4b3611ee0f504828a1">decoded</a>(batch);</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    }</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <span class="comment">// A nested consume from the observer may already have refilled the context&#39;s storage.</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    _context._recycle(std::move(batch.<a class="code hl_variable" href="structGPSEventBatch.html#a37f5354635c4d08180a5a82461d10094">events</a>));</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keywordflow">return</span> batch.<a class="code hl_variable" href="structGPSEventBatch.html#adeb3e91ce4e881a60821461e046139b0">updates</a>;</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>}</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
+<div class="foldopen" id="foldopen00149" data-start="{" data-end="}">
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a648f15144cf6e65311f281ce59f20a44">  149</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classGPSProtocolRuntime.html#a648f15144cf6e65311f281ce59f20a44">GPSProtocolRuntime::receiverReady</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <span class="keywordflow">return</span> _protocol &amp;&amp; !_context.failed() &amp;&amp; _protocol-&gt;receiverReady();</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>}</div>
 </div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
-<div class="foldopen" id="foldopen00156" data-start="{" data-end="}">
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a87ddfb93fef7f4aa6924417b53bd020b">  156</a></span>QString <a class="code hl_function" href="classGPSProtocolRuntime.html#a87ddfb93fef7f4aa6924417b53bd020b">GPSProtocolRuntime::identity</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <span class="keywordflow">return</span> _protocol ? _protocol-&gt;identity().trimmed() : QString();</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>}</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
+<div class="foldopen" id="foldopen00154" data-start="{" data-end="}">
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno"><a class="line" href="classGPSProtocolRuntime.html#a87ddfb93fef7f4aa6924417b53bd020b">  154</a></span>QString <a class="code hl_function" href="classGPSProtocolRuntime.html#a87ddfb93fef7f4aa6924417b53bd020b">GPSProtocolRuntime::identity</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="keywordflow">return</span> _protocol ? _protocol-&gt;identity().trimmed() : QString();</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>}</div>
 </div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span><span class="keywordtype">void</span> GPSProtocolRuntime::frame(<span class="keyword">const</span> <a class="code hl_struct" href="structGPSFrame.html">GPSFrame</a>&amp; frame)</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>{</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    _context.<a class="code hl_function" href="classGPSDecodeContext.html#a00b768501ff0ce836613fcf91984e34a">markUpdates</a>(_protocol-&gt;onFrame(frame, _context));</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    _channel._offerFrame(frame);</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>}</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span> </div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span><span class="keywordtype">void</span> GPSProtocolRuntime::_commandFinished(<span class="keyword">const</span> <a class="code hl_struct" href="structGPSConfigurationEvidence.html">GPSConfigurationEvidence</a>&amp; result)</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>{</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="keywordflow">if</span> (_observer.commandFinished) {</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        _observer.commandFinished(result);</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    }</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>}</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
-<div class="foldopen" id="foldopen00174" data-start="{" data-end="}">
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno"><a class="line" href="classGPSDecodeContext.html#aacf609a5d13acd8f64b2e8fa3cdff465">  174</a></span>uint64_t <a class="code hl_function" href="classGPSDecodeContext.html#aacf609a5d13acd8f64b2e8fa3cdff465">GPSDecodeContext::nowUs</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="keywordflow">return</span> _channel.nowUs();</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>}</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span><span class="keywordtype">void</span> GPSProtocolRuntime::frame(<span class="keyword">const</span> <a class="code hl_struct" href="structGPSFrame.html">GPSFrame</a>&amp; frame)</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>{</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    _context.<a class="code hl_function" href="classGPSDecodeContext.html#a00b768501ff0ce836613fcf91984e34a">markUpdates</a>(_protocol-&gt;onFrame(frame, _context));</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    _channel._offerFrame(frame);</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>}</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span><span class="keywordtype">void</span> GPSProtocolRuntime::_commandFinished(<span class="keyword">const</span> <a class="code hl_struct" href="structGPSConfigurationEvidence.html">GPSConfigurationEvidence</a>&amp; result)</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>{</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <span class="keywordflow">if</span> (_observer.commandFinished) {</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        _observer.commandFinished(result);</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    }</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>}</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span> </div>
+<div class="foldopen" id="foldopen00172" data-start="{" data-end="}">
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno"><a class="line" href="classGPSDecodeContext.html#aacf609a5d13acd8f64b2e8fa3cdff465">  172</a></span>uint64_t <a class="code hl_function" href="classGPSDecodeContext.html#aacf609a5d13acd8f64b2e8fa3cdff465">GPSDecodeContext::nowUs</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <span class="keywordflow">return</span> _channel.nowUs();</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>}</div>
 </div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span> </div>
-<div class="foldopen" id="foldopen00179" data-start="{" data-end="}">
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno"><a class="line" href="classGPSDecodeContext.html#abd197cb5d906cdcab6a34a87602b8efb">  179</a></span><a class="code hl_class" href="classGPSStreamDemux.html">GPSStreamDemux</a>&amp; <a class="code hl_function" href="classGPSDecodeContext.html#abd197cb5d906cdcab6a34a87602b8efb">GPSDecodeContext::stream</a>()</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>{</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    <span class="keywordflow">return</span> _channel.stream();</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>}</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span> </div>
+<div class="foldopen" id="foldopen00177" data-start="{" data-end="}">
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno"><a class="line" href="classGPSDecodeContext.html#abd197cb5d906cdcab6a34a87602b8efb">  177</a></span><a class="code hl_class" href="classGPSStreamDemux.html">GPSStreamDemux</a>&amp; <a class="code hl_function" href="classGPSDecodeContext.html#abd197cb5d906cdcab6a34a87602b8efb">GPSDecodeContext::stream</a>()</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>{</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keywordflow">return</span> _channel.stream();</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>}</div>
 </div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
-<div class="foldopen" id="foldopen00184" data-start="{" data-end="}">
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno"><a class="line" href="classGPSDecodeContext.html#afa9673f35b9f3d128c69f5d767c35fe5">  184</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classGPSDecodeContext.html#afa9673f35b9f3d128c69f5d767c35fe5">GPSDecodeContext::replyPending</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <span class="keywordflow">return</span> _channel._replyPending();</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>}</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span> </div>
+<div class="foldopen" id="foldopen00182" data-start="{" data-end="}">
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno"><a class="line" href="classGPSDecodeContext.html#afa9673f35b9f3d128c69f5d767c35fe5">  182</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classGPSDecodeContext.html#afa9673f35b9f3d128c69f5d767c35fe5">GPSDecodeContext::replyPending</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="keywordflow">return</span> _channel._replyPending();</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>}</div>
 </div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span> </div>
-<div class="foldopen" id="foldopen00189" data-start="{" data-end="}">
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno"><a class="line" href="classGPSDecodeContext.html#a2eaa70213cad7dc451131f89dd3f575d">  189</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classGPSDecodeContext.html#a2eaa70213cad7dc451131f89dd3f575d">GPSDecodeContext::resolveReply</a>(<a class="code hl_enumeration" href="GPSCommand_8h.html#a2a7dc0431ba489af2f1ea100397a3fe2">GPSCommandOutcome</a> outcome)</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>{</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    _channel._resolveReply(outcome);</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>}</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span> </div>
+<div class="foldopen" id="foldopen00187" data-start="{" data-end="}">
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno"><a class="line" href="classGPSDecodeContext.html#a2eaa70213cad7dc451131f89dd3f575d">  187</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classGPSDecodeContext.html#a2eaa70213cad7dc451131f89dd3f575d">GPSDecodeContext::resolveReply</a>(<a class="code hl_enumeration" href="GPSCommand_8h.html#a2a7dc0431ba489af2f1ea100397a3fe2">GPSCommandOutcome</a> outcome)</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>{</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    _channel._resolveReply(outcome);</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>}</div>
 </div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span> </div>
-<div class="foldopen" id="foldopen00194" data-start="{" data-end="}">
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno"><a class="line" href="classGPSDecodeContext.html#a3559b6a9f11f24c8ca68bac098c7df88">  194</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classGPSDecodeContext.html#a3559b6a9f11f24c8ca68bac098c7df88">GPSDecodeContext::offerReply</a>(std::string_view reply)</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>{</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    _channel._offerText(reply);</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>}</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span> </div>
+<div class="foldopen" id="foldopen00192" data-start="{" data-end="}">
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno"><a class="line" href="classGPSDecodeContext.html#a3559b6a9f11f24c8ca68bac098c7df88">  192</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classGPSDecodeContext.html#a3559b6a9f11f24c8ca68bac098c7df88">GPSDecodeContext::offerReply</a>(std::string_view reply)</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>{</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    _channel._offerText(reply);</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>}</div>
 </div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span> </div>
-<div class="foldopen" id="foldopen00199" data-start="{" data-end="}">
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno"><a class="line" href="classGPSDecodeContext.html#a479a527ed3f16f77de8bd01e3a5a4df5">  199</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classGPSDecodeContext.html#a479a527ed3f16f77de8bd01e3a5a4df5">GPSDecodeContext::failed</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="keywordflow">return</span> _channel.failed();</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>}</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span> </div>
+<div class="foldopen" id="foldopen00197" data-start="{" data-end="}">
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="classGPSDecodeContext.html#a479a527ed3f16f77de8bd01e3a5a4df5">  197</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classGPSDecodeContext.html#a479a527ed3f16f77de8bd01e3a5a4df5">GPSDecodeContext::failed</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    <span class="keywordflow">return</span> _channel.failed();</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>}</div>
 </div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
-<div class="foldopen" id="foldopen00204" data-start="{" data-end="}">
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno"><a class="line" href="classGPSDecodeContext.html#a8cb375c85b55ea98dea2b2bacdb80318">  204</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classGPSDecodeContext.html#a8cb375c85b55ea98dea2b2bacdb80318">GPSDecodeContext::failControl</a>(<span class="keyword">const</span> QString&amp; detail)</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>{</div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    _channel.failControl(detail);</div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>}</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span> </div>
+<div class="foldopen" id="foldopen00202" data-start="{" data-end="}">
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="classGPSDecodeContext.html#a8cb375c85b55ea98dea2b2bacdb80318">  202</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classGPSDecodeContext.html#a8cb375c85b55ea98dea2b2bacdb80318">GPSDecodeContext::failControl</a>(<span class="keyword">const</span> QString&amp; detail)</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>{</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    _channel.failControl(detail);</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>}</div>
 </div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
-<div class="foldopen" id="foldopen00209" data-start="{" data-end="}">
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno"><a class="line" href="classGPSFamilyProtocol.html#a3aa75e1babe2e8e44963f9e1dc6a0225">  209</a></span>GPSReceiveUpdates <a class="code hl_function" href="classGPSFamilyProtocol.html#a3aa75e1babe2e8e44963f9e1dc6a0225">GPSFamilyProtocol::receive</a>(<a class="code hl_class" href="classGPSCommandChannel.html">GPSCommandChannel</a>&amp; channel, std::chrono::milliseconds timeout)</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>{</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    <span class="keyword">const</span> GPSReceiveUpdates updates = channel.<a class="code hl_function" href="classGPSCommandChannel.html#a2a9c62e1679bd5c5d3f17c022a5459f3">receiveCycle</a>(timeout);</div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    channel.<a class="code hl_function" href="classGPSCommandChannel.html#a21d323cac8899d8cf751c11b69ab4e3c">serviceControls</a>();</div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    <span class="keywordflow">return</span> updates;</div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>}</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
+<div class="foldopen" id="foldopen00207" data-start="{" data-end="}">
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno"><a class="line" href="classGPSFamilyProtocol.html#a3aa75e1babe2e8e44963f9e1dc6a0225">  207</a></span>GPSReceiveUpdates <a class="code hl_function" href="classGPSFamilyProtocol.html#a3aa75e1babe2e8e44963f9e1dc6a0225">GPSFamilyProtocol::receive</a>(<a class="code hl_class" href="classGPSCommandChannel.html">GPSCommandChannel</a>&amp; channel, std::chrono::milliseconds timeout)</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>{</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <span class="keyword">const</span> GPSReceiveUpdates updates = channel.<a class="code hl_function" href="classGPSCommandChannel.html#a2a9c62e1679bd5c5d3f17c022a5459f3">receiveCycle</a>(timeout);</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    channel.<a class="code hl_function" href="classGPSCommandChannel.html#a21d323cac8899d8cf751c11b69ab4e3c">serviceControls</a>();</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    <span class="keywordflow">return</span> updates;</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>}</div>
 </div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span> </div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno"><a class="line" href="classGPSFamilyProtocol.html#a09e8f52c3d387ee9157751e1881fb85f">  216</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classGPSFamilyProtocol.html#a09e8f52c3d387ee9157751e1881fb85f">GPSFamilyProtocol::serviceStreaming</a>(<a class="code hl_class" href="classGPSCommandChannel.html">GPSCommandChannel</a>&amp;) {}</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span> </div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno"><a class="line" href="classGPSFamilyProtocol.html#a09e8f52c3d387ee9157751e1881fb85f">  214</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classGPSFamilyProtocol.html#a09e8f52c3d387ee9157751e1881fb85f">GPSFamilyProtocol::serviceStreaming</a>(<a class="code hl_class" href="classGPSCommandChannel.html">GPSCommandChannel</a>&amp;) {}</div>
 <div class="ttc" id="aGPSCommand_8h_html_a2a7dc0431ba489af2f1ea100397a3fe2"><div class="ttname"><a href="GPSCommand_8h.html#a2a7dc0431ba489af2f1ea100397a3fe2">GPSCommandOutcome</a></div><div class="ttdeci">GPSCommandOutcome</div><div class="ttdef"><b>Definition</b> <a href="GPSCommand_8h_source.html#l00032">GPSCommand.h:33</a></div></div>
 <div class="ttc" id="aGPSCommand_8h_html_a2a7dc0431ba489af2f1ea100397a3fe2a685710b38fa0c2510fc1079843dec6b9"><div class="ttname"><a href="GPSCommand_8h.html#a2a7dc0431ba489af2f1ea100397a3fe2a685710b38fa0c2510fc1079843dec6b9">GPSCommandOutcome::Written</a></div><div class="ttdeci">@ Written</div><div class="ttdef"><b>Definition</b> <a href="GPSCommand_8h_source.html#l00035">GPSCommand.h:35</a></div></div>
 <div class="ttc" id="aGPSFamilyProtocol_8h_html_a5cc975bbcbe460da978bf0f4a06fc4fe"><div class="ttname"><a href="GPSFamilyProtocol_8h.html#a5cc975bbcbe460da978bf0f4a06fc4fe">GPSLogCategory</a></div><div class="ttdeci">const QLoggingCategory &amp;(*)() GPSLogCategory</div><div class="ttdoc">A family&#39;s logging category function, as declared by Q_DECLARE_LOGGING_CATEGORY; usable as qCWarning(...</div><div class="ttdef"><b>Definition</b> <a href="GPSFamilyProtocol_8h_source.html#l00029">GPSFamilyProtocol.h:29</a></div></div>
@@ -371,44 +369,44 @@ $(function() {
 <div class="ttc" id="aQGCLoggingCategory_8h_html"><div class="ttname"><a href="QGCLoggingCategory_8h.html">QGCLoggingCategory.h</a></div></div>
 <div class="ttc" id="aQGCLoggingCategory_8h_html_abdf3c7daa4a36f86394810fac97c4a81"><div class="ttname"><a href="QGCLoggingCategory_8h.html#abdf3c7daa4a36f86394810fac97c4a81">QGC_LOGGING_CATEGORY</a></div><div class="ttdeci">#define QGC_LOGGING_CATEGORY(name, categoryStr)</div><div class="ttdef"><b>Definition</b> <a href="QGCLoggingCategory_8h_source.html#l00011">QGCLoggingCategory.h:11</a></div></div>
 <div class="ttc" id="aclassGPSCommandChannel_html"><div class="ttname"><a href="classGPSCommandChannel.html">GPSCommandChannel</a></div><div class="ttdef"><b>Definition</b> <a href="GPSCommandChannel_8h_source.html#l00082">GPSCommandChannel.h:83</a></div></div>
-<div class="ttc" id="aclassGPSCommandChannel_html_a21d323cac8899d8cf751c11b69ab4e3c"><div class="ttname"><a href="classGPSCommandChannel.html#a21d323cac8899d8cf751c11b69ab4e3c">GPSCommandChannel::serviceControls</a></div><div class="ttdeci">void serviceControls()</div><div class="ttdoc">Runs the family&#39;s streaming services once under SERVICE_TIMEOUT, then flushes. Nested calls do nothin...</div><div class="ttdef"><b>Definition</b> <a href="GPSCommandChannel_8cc_source.html#l00497">GPSCommandChannel.cc:497</a></div></div>
-<div class="ttc" id="aclassGPSCommandChannel_html_a2a9c62e1679bd5c5d3f17c022a5459f3"><div class="ttname"><a href="classGPSCommandChannel.html#a2a9c62e1679bd5c5d3f17c022a5459f3">GPSCommandChannel::receiveCycle</a></div><div class="ttdeci">GPSReceiveUpdates receiveCycle(std::chrono::milliseconds timeout)</div><div class="ttdef"><b>Definition</b> <a href="GPSCommandChannel_8cc_source.html#l00450">GPSCommandChannel.cc:450</a></div></div>
-<div class="ttc" id="aclassGPSDecodeContext_html_a00b768501ff0ce836613fcf91984e34a"><div class="ttname"><a href="classGPSDecodeContext.html#a00b768501ff0ce836613fcf91984e34a">GPSDecodeContext::markUpdates</a></div><div class="ttdeci">void markUpdates(GPSReceiveUpdates updates)</div><div class="ttdoc">Adds updates a decoder reports for a frame without publishing an event, such as protocol activity.</div><div class="ttdef"><b>Definition</b> <a href="GPSFamilyProtocol_8h_source.html#l00142">GPSFamilyProtocol.h:142</a></div></div>
-<div class="ttc" id="aclassGPSDecodeContext_html_a2eaa70213cad7dc451131f89dd3f575d"><div class="ttname"><a href="classGPSDecodeContext.html#a2eaa70213cad7dc451131f89dd3f575d">GPSDecodeContext::resolveReply</a></div><div class="ttdeci">void resolveReply(GPSCommandOutcome outcome)</div><div class="ttdoc">Resolves the outstanding reply; Pending and later resolutions are ignored.</div><div class="ttdef"><b>Definition</b> <a href="#l00189">GPSProtocolRuntime.cc:189</a></div></div>
-<div class="ttc" id="aclassGPSDecodeContext_html_a3559b6a9f11f24c8ca68bac098c7df88"><div class="ttname"><a href="classGPSDecodeContext.html#a3559b6a9f11f24c8ca68bac098c7df88">GPSDecodeContext::offerReply</a></div><div class="ttdeci">void offerReply(std::string_view reply)</div><div class="ttdoc">Passes one decoded text reply to the outstanding text matcher, if any.</div><div class="ttdef"><b>Definition</b> <a href="#l00194">GPSProtocolRuntime.cc:194</a></div></div>
-<div class="ttc" id="aclassGPSDecodeContext_html_a479a527ed3f16f77de8bd01e3a5a4df5"><div class="ttname"><a href="classGPSDecodeContext.html#a479a527ed3f16f77de8bd01e3a5a4df5">GPSDecodeContext::failed</a></div><div class="ttdeci">bool failed() const</div><div class="ttdef"><b>Definition</b> <a href="#l00199">GPSProtocolRuntime.cc:199</a></div></div>
-<div class="ttc" id="aclassGPSDecodeContext_html_a8cb375c85b55ea98dea2b2bacdb80318"><div class="ttname"><a href="classGPSDecodeContext.html#a8cb375c85b55ea98dea2b2bacdb80318">GPSDecodeContext::failControl</a></div><div class="ttdeci">void failControl(const QString &amp;detail)</div><div class="ttdoc">Records a protocol failure described by detail unless a failure is already recorded,...</div><div class="ttdef"><b>Definition</b> <a href="#l00204">GPSProtocolRuntime.cc:204</a></div></div>
-<div class="ttc" id="aclassGPSDecodeContext_html_aacf609a5d13acd8f64b2e8fa3cdff465"><div class="ttname"><a href="classGPSDecodeContext.html#aacf609a5d13acd8f64b2e8fa3cdff465">GPSDecodeContext::nowUs</a></div><div class="ttdeci">uint64_t nowUs() const</div><div class="ttdef"><b>Definition</b> <a href="#l00174">GPSProtocolRuntime.cc:174</a></div></div>
-<div class="ttc" id="aclassGPSDecodeContext_html_abd197cb5d906cdcab6a34a87602b8efb"><div class="ttname"><a href="classGPSDecodeContext.html#abd197cb5d906cdcab6a34a87602b8efb">GPSDecodeContext::stream</a></div><div class="ttdeci">GPSStreamDemux &amp; stream()</div><div class="ttdef"><b>Definition</b> <a href="#l00179">GPSProtocolRuntime.cc:179</a></div></div>
-<div class="ttc" id="aclassGPSDecodeContext_html_afa9673f35b9f3d128c69f5d767c35fe5"><div class="ttname"><a href="classGPSDecodeContext.html#afa9673f35b9f3d128c69f5d767c35fe5">GPSDecodeContext::replyPending</a></div><div class="ttdeci">bool replyPending() const</div><div class="ttdoc">True while a transact() reply is outstanding and unresolved.</div><div class="ttdef"><b>Definition</b> <a href="#l00184">GPSProtocolRuntime.cc:184</a></div></div>
-<div class="ttc" id="aclassGPSFamilyProtocol_html_a09e8f52c3d387ee9157751e1881fb85f"><div class="ttname"><a href="classGPSFamilyProtocol.html#a09e8f52c3d387ee9157751e1881fb85f">GPSFamilyProtocol::serviceStreaming</a></div><div class="ttdeci">virtual void serviceStreaming(GPSCommandChannel &amp;channel)</div><div class="ttdef"><b>Definition</b> <a href="#l00216">GPSProtocolRuntime.cc:216</a></div></div>
-<div class="ttc" id="aclassGPSFamilyProtocol_html_a3aa75e1babe2e8e44963f9e1dc6a0225"><div class="ttname"><a href="classGPSFamilyProtocol.html#a3aa75e1babe2e8e44963f9e1dc6a0225">GPSFamilyProtocol::receive</a></div><div class="ttdeci">virtual GPSReceiveUpdates receive(GPSCommandChannel &amp;channel, std::chrono::milliseconds timeout)</div><div class="ttdoc">One streaming receive. The default runs GPSCommandChannel::receiveCycle() and then the streaming serv...</div><div class="ttdef"><b>Definition</b> <a href="#l00209">GPSProtocolRuntime.cc:209</a></div></div>
-<div class="ttc" id="aclassGPSProtocolRuntime_html_a157703874a9ddebacb6ea8d72dfc53bd"><div class="ttname"><a href="classGPSProtocolRuntime.html#a157703874a9ddebacb6ea8d72dfc53bd">GPSProtocolRuntime::decode</a></div><div class="ttdeci">GPSEventBatch decode(std::span&lt; const uint8_t &gt; bytes)</div><div class="ttdoc">Decodes bytes without I/O or observer callbacks.</div><div class="ttdef"><b>Definition</b> <a href="#l00114">GPSProtocolRuntime.cc:114</a></div></div>
-<div class="ttc" id="aclassGPSProtocolRuntime_html_a3ccd5b1f007c29ec83774407396f95d7"><div class="ttname"><a href="classGPSProtocolRuntime.html#a3ccd5b1f007c29ec83774407396f95d7">GPSProtocolRuntime::protocol</a></div><div class="ttdeci">GPSFamilyProtocol &amp; protocol()</div><div class="ttdef"><b>Definition</b> <a href="GPSProtocolRuntime_8h_source.html#l00104">GPSProtocolRuntime.h:104</a></div></div>
-<div class="ttc" id="aclassGPSProtocolRuntime_html_a44a4bfa6e7f4cb2676ef7a4eecdd9444"><div class="ttname"><a href="classGPSProtocolRuntime.html#a44a4bfa6e7f4cb2676ef7a4eecdd9444">GPSProtocolRuntime::family</a></div><div class="ttdeci">const GPSReceiverFamily &amp; family() const</div><div class="ttdef"><b>Definition</b> <a href="GPSProtocolRuntime_8h_source.html#l00102">GPSProtocolRuntime.h:102</a></div></div>
-<div class="ttc" id="aclassGPSProtocolRuntime_html_a457497e9604311e9c65da5be0cd3a62b"><div class="ttname"><a href="classGPSProtocolRuntime.html#a457497e9604311e9c65da5be0cd3a62b">GPSProtocolRuntime::armDecodeOnly</a></div><div class="ttdeci">bool armDecodeOnly(const GPSConfig &amp;config)</div><div class="ttdef"><b>Definition</b> <a href="#l00101">GPSProtocolRuntime.cc:101</a></div></div>
-<div class="ttc" id="aclassGPSProtocolRuntime_html_a5dce0ac8efce6384d7335f3a67e14ad8"><div class="ttname"><a href="classGPSProtocolRuntime.html#a5dce0ac8efce6384d7335f3a67e14ad8">GPSProtocolRuntime::consume</a></div><div class="ttdeci">GPSReceiveUpdates consume(std::span&lt; const uint8_t &gt; bytes)</div><div class="ttdoc">Decodes bytes and delivers their batch to the observer. An empty span flushes.</div><div class="ttdef"><b>Definition</b> <a href="#l00127">GPSProtocolRuntime.cc:127</a></div></div>
-<div class="ttc" id="aclassGPSProtocolRuntime_html_a648f15144cf6e65311f281ce59f20a44"><div class="ttname"><a href="classGPSProtocolRuntime.html#a648f15144cf6e65311f281ce59f20a44">GPSProtocolRuntime::receiverReady</a></div><div class="ttdeci">bool receiverReady() const</div><div class="ttdef"><b>Definition</b> <a href="#l00151">GPSProtocolRuntime.cc:151</a></div></div>
-<div class="ttc" id="aclassGPSProtocolRuntime_html_a6b1a99ed03ac6ce13700d0e3e4952a64"><div class="ttname"><a href="classGPSProtocolRuntime.html#a6b1a99ed03ac6ce13700d0e3e4952a64">GPSProtocolRuntime::receive</a></div><div class="ttdeci">GPSReceiveUpdates receive(std::chrono::milliseconds timeout)</div><div class="ttdef"><b>Definition</b> <a href="#l00093">GPSProtocolRuntime.cc:93</a></div></div>
-<div class="ttc" id="aclassGPSProtocolRuntime_html_a6ba1600276207a0ad4773fa235ed478d"><div class="ttname"><a href="classGPSProtocolRuntime.html#a6ba1600276207a0ad4773fa235ed478d">GPSProtocolRuntime::armNavigationDecode</a></div><div class="ttdeci">bool armNavigationDecode(GPSNavigationDecode decode={})</div><div class="ttdef"><b>Definition</b> <a href="#l00109">GPSProtocolRuntime.cc:109</a></div></div>
-<div class="ttc" id="aclassGPSProtocolRuntime_html_a76052efbb5bb7e6dd3355846a1d2e6b0"><div class="ttname"><a href="classGPSProtocolRuntime.html#a76052efbb5bb7e6dd3355846a1d2e6b0">GPSProtocolRuntime::consumeFrame</a></div><div class="ttdeci">GPSReceiveUpdates consumeFrame(const GPSFrame &amp;frame)</div><div class="ttdoc">Decodes one frame another stream framed and delivers its batch to the observer, without flushing.</div><div class="ttdef"><b>Definition</b> <a href="#l00132">GPSProtocolRuntime.cc:132</a></div></div>
-<div class="ttc" id="aclassGPSProtocolRuntime_html_a87ddfb93fef7f4aa6924417b53bd020b"><div class="ttname"><a href="classGPSProtocolRuntime.html#a87ddfb93fef7f4aa6924417b53bd020b">GPSProtocolRuntime::identity</a></div><div class="ttdeci">QString identity() const</div><div class="ttdoc">Model and firmware reported during configuration, trimmed; empty when unknown.</div><div class="ttdef"><b>Definition</b> <a href="#l00156">GPSProtocolRuntime.cc:156</a></div></div>
+<div class="ttc" id="aclassGPSCommandChannel_html_a21d323cac8899d8cf751c11b69ab4e3c"><div class="ttname"><a href="classGPSCommandChannel.html#a21d323cac8899d8cf751c11b69ab4e3c">GPSCommandChannel::serviceControls</a></div><div class="ttdeci">void serviceControls()</div><div class="ttdoc">Runs the family&#39;s streaming services once under SERVICE_TIMEOUT, then flushes. Nested calls do nothin...</div><div class="ttdef"><b>Definition</b> <a href="GPSCommandChannel_8cc_source.html#l00478">GPSCommandChannel.cc:478</a></div></div>
+<div class="ttc" id="aclassGPSCommandChannel_html_a2a9c62e1679bd5c5d3f17c022a5459f3"><div class="ttname"><a href="classGPSCommandChannel.html#a2a9c62e1679bd5c5d3f17c022a5459f3">GPSCommandChannel::receiveCycle</a></div><div class="ttdeci">GPSReceiveUpdates receiveCycle(std::chrono::milliseconds timeout)</div><div class="ttdef"><b>Definition</b> <a href="GPSCommandChannel_8cc_source.html#l00431">GPSCommandChannel.cc:431</a></div></div>
+<div class="ttc" id="aclassGPSDecodeContext_html_a00b768501ff0ce836613fcf91984e34a"><div class="ttname"><a href="classGPSDecodeContext.html#a00b768501ff0ce836613fcf91984e34a">GPSDecodeContext::markUpdates</a></div><div class="ttdeci">void markUpdates(GPSReceiveUpdates updates)</div><div class="ttdoc">Adds updates a decoder reports for a frame without publishing an event, such as protocol activity.</div><div class="ttdef"><b>Definition</b> <a href="GPSFamilyProtocol_8h_source.html#l00138">GPSFamilyProtocol.h:138</a></div></div>
+<div class="ttc" id="aclassGPSDecodeContext_html_a2eaa70213cad7dc451131f89dd3f575d"><div class="ttname"><a href="classGPSDecodeContext.html#a2eaa70213cad7dc451131f89dd3f575d">GPSDecodeContext::resolveReply</a></div><div class="ttdeci">void resolveReply(GPSCommandOutcome outcome)</div><div class="ttdoc">Resolves the outstanding reply; Pending and later resolutions are ignored.</div><div class="ttdef"><b>Definition</b> <a href="#l00187">GPSProtocolRuntime.cc:187</a></div></div>
+<div class="ttc" id="aclassGPSDecodeContext_html_a3559b6a9f11f24c8ca68bac098c7df88"><div class="ttname"><a href="classGPSDecodeContext.html#a3559b6a9f11f24c8ca68bac098c7df88">GPSDecodeContext::offerReply</a></div><div class="ttdeci">void offerReply(std::string_view reply)</div><div class="ttdoc">Passes one decoded text reply to the outstanding text matcher, if any.</div><div class="ttdef"><b>Definition</b> <a href="#l00192">GPSProtocolRuntime.cc:192</a></div></div>
+<div class="ttc" id="aclassGPSDecodeContext_html_a479a527ed3f16f77de8bd01e3a5a4df5"><div class="ttname"><a href="classGPSDecodeContext.html#a479a527ed3f16f77de8bd01e3a5a4df5">GPSDecodeContext::failed</a></div><div class="ttdeci">bool failed() const</div><div class="ttdef"><b>Definition</b> <a href="#l00197">GPSProtocolRuntime.cc:197</a></div></div>
+<div class="ttc" id="aclassGPSDecodeContext_html_a8cb375c85b55ea98dea2b2bacdb80318"><div class="ttname"><a href="classGPSDecodeContext.html#a8cb375c85b55ea98dea2b2bacdb80318">GPSDecodeContext::failControl</a></div><div class="ttdeci">void failControl(const QString &amp;detail)</div><div class="ttdoc">Records a protocol failure described by detail unless a failure is already recorded,...</div><div class="ttdef"><b>Definition</b> <a href="#l00202">GPSProtocolRuntime.cc:202</a></div></div>
+<div class="ttc" id="aclassGPSDecodeContext_html_aacf609a5d13acd8f64b2e8fa3cdff465"><div class="ttname"><a href="classGPSDecodeContext.html#aacf609a5d13acd8f64b2e8fa3cdff465">GPSDecodeContext::nowUs</a></div><div class="ttdeci">uint64_t nowUs() const</div><div class="ttdef"><b>Definition</b> <a href="#l00172">GPSProtocolRuntime.cc:172</a></div></div>
+<div class="ttc" id="aclassGPSDecodeContext_html_abd197cb5d906cdcab6a34a87602b8efb"><div class="ttname"><a href="classGPSDecodeContext.html#abd197cb5d906cdcab6a34a87602b8efb">GPSDecodeContext::stream</a></div><div class="ttdeci">GPSStreamDemux &amp; stream()</div><div class="ttdef"><b>Definition</b> <a href="#l00177">GPSProtocolRuntime.cc:177</a></div></div>
+<div class="ttc" id="aclassGPSDecodeContext_html_afa9673f35b9f3d128c69f5d767c35fe5"><div class="ttname"><a href="classGPSDecodeContext.html#afa9673f35b9f3d128c69f5d767c35fe5">GPSDecodeContext::replyPending</a></div><div class="ttdeci">bool replyPending() const</div><div class="ttdoc">True while a transact() reply is outstanding and unresolved.</div><div class="ttdef"><b>Definition</b> <a href="#l00182">GPSProtocolRuntime.cc:182</a></div></div>
+<div class="ttc" id="aclassGPSFamilyProtocol_html_a09e8f52c3d387ee9157751e1881fb85f"><div class="ttname"><a href="classGPSFamilyProtocol.html#a09e8f52c3d387ee9157751e1881fb85f">GPSFamilyProtocol::serviceStreaming</a></div><div class="ttdeci">virtual void serviceStreaming(GPSCommandChannel &amp;channel)</div><div class="ttdef"><b>Definition</b> <a href="#l00214">GPSProtocolRuntime.cc:214</a></div></div>
+<div class="ttc" id="aclassGPSFamilyProtocol_html_a3aa75e1babe2e8e44963f9e1dc6a0225"><div class="ttname"><a href="classGPSFamilyProtocol.html#a3aa75e1babe2e8e44963f9e1dc6a0225">GPSFamilyProtocol::receive</a></div><div class="ttdeci">virtual GPSReceiveUpdates receive(GPSCommandChannel &amp;channel, std::chrono::milliseconds timeout)</div><div class="ttdoc">One streaming receive. The default runs GPSCommandChannel::receiveCycle() and then the streaming serv...</div><div class="ttdef"><b>Definition</b> <a href="#l00207">GPSProtocolRuntime.cc:207</a></div></div>
+<div class="ttc" id="aclassGPSProtocolRuntime_html_a157703874a9ddebacb6ea8d72dfc53bd"><div class="ttname"><a href="classGPSProtocolRuntime.html#a157703874a9ddebacb6ea8d72dfc53bd">GPSProtocolRuntime::decode</a></div><div class="ttdeci">GPSEventBatch decode(std::span&lt; const uint8_t &gt; bytes)</div><div class="ttdoc">Decodes bytes without I/O or observer callbacks.</div><div class="ttdef"><b>Definition</b> <a href="#l00112">GPSProtocolRuntime.cc:112</a></div></div>
+<div class="ttc" id="aclassGPSProtocolRuntime_html_a3ccd5b1f007c29ec83774407396f95d7"><div class="ttname"><a href="classGPSProtocolRuntime.html#a3ccd5b1f007c29ec83774407396f95d7">GPSProtocolRuntime::protocol</a></div><div class="ttdeci">GPSFamilyProtocol &amp; protocol()</div><div class="ttdef"><b>Definition</b> <a href="GPSProtocolRuntime_8h_source.html#l00103">GPSProtocolRuntime.h:103</a></div></div>
+<div class="ttc" id="aclassGPSProtocolRuntime_html_a44a4bfa6e7f4cb2676ef7a4eecdd9444"><div class="ttname"><a href="classGPSProtocolRuntime.html#a44a4bfa6e7f4cb2676ef7a4eecdd9444">GPSProtocolRuntime::family</a></div><div class="ttdeci">const GPSReceiverFamily &amp; family() const</div><div class="ttdef"><b>Definition</b> <a href="GPSProtocolRuntime_8h_source.html#l00101">GPSProtocolRuntime.h:101</a></div></div>
+<div class="ttc" id="aclassGPSProtocolRuntime_html_a457497e9604311e9c65da5be0cd3a62b"><div class="ttname"><a href="classGPSProtocolRuntime.html#a457497e9604311e9c65da5be0cd3a62b">GPSProtocolRuntime::armDecodeOnly</a></div><div class="ttdeci">bool armDecodeOnly(const GPSConfig &amp;config)</div><div class="ttdef"><b>Definition</b> <a href="#l00099">GPSProtocolRuntime.cc:99</a></div></div>
+<div class="ttc" id="aclassGPSProtocolRuntime_html_a5dce0ac8efce6384d7335f3a67e14ad8"><div class="ttname"><a href="classGPSProtocolRuntime.html#a5dce0ac8efce6384d7335f3a67e14ad8">GPSProtocolRuntime::consume</a></div><div class="ttdeci">GPSReceiveUpdates consume(std::span&lt; const uint8_t &gt; bytes)</div><div class="ttdoc">Decodes bytes and delivers their batch to the observer. An empty span flushes.</div><div class="ttdef"><b>Definition</b> <a href="#l00125">GPSProtocolRuntime.cc:125</a></div></div>
+<div class="ttc" id="aclassGPSProtocolRuntime_html_a648f15144cf6e65311f281ce59f20a44"><div class="ttname"><a href="classGPSProtocolRuntime.html#a648f15144cf6e65311f281ce59f20a44">GPSProtocolRuntime::receiverReady</a></div><div class="ttdeci">bool receiverReady() const</div><div class="ttdef"><b>Definition</b> <a href="#l00149">GPSProtocolRuntime.cc:149</a></div></div>
+<div class="ttc" id="aclassGPSProtocolRuntime_html_a6b1a99ed03ac6ce13700d0e3e4952a64"><div class="ttname"><a href="classGPSProtocolRuntime.html#a6b1a99ed03ac6ce13700d0e3e4952a64">GPSProtocolRuntime::receive</a></div><div class="ttdeci">GPSReceiveUpdates receive(std::chrono::milliseconds timeout)</div><div class="ttdef"><b>Definition</b> <a href="#l00091">GPSProtocolRuntime.cc:91</a></div></div>
+<div class="ttc" id="aclassGPSProtocolRuntime_html_a6ba1600276207a0ad4773fa235ed478d"><div class="ttname"><a href="classGPSProtocolRuntime.html#a6ba1600276207a0ad4773fa235ed478d">GPSProtocolRuntime::armNavigationDecode</a></div><div class="ttdeci">bool armNavigationDecode(GPSNavigationDecode decode={})</div><div class="ttdef"><b>Definition</b> <a href="#l00107">GPSProtocolRuntime.cc:107</a></div></div>
+<div class="ttc" id="aclassGPSProtocolRuntime_html_a76052efbb5bb7e6dd3355846a1d2e6b0"><div class="ttname"><a href="classGPSProtocolRuntime.html#a76052efbb5bb7e6dd3355846a1d2e6b0">GPSProtocolRuntime::consumeFrame</a></div><div class="ttdeci">GPSReceiveUpdates consumeFrame(const GPSFrame &amp;frame)</div><div class="ttdoc">Decodes one frame another stream framed and delivers its batch to the observer, without flushing.</div><div class="ttdef"><b>Definition</b> <a href="#l00130">GPSProtocolRuntime.cc:130</a></div></div>
+<div class="ttc" id="aclassGPSProtocolRuntime_html_a87ddfb93fef7f4aa6924417b53bd020b"><div class="ttname"><a href="classGPSProtocolRuntime.html#a87ddfb93fef7f4aa6924417b53bd020b">GPSProtocolRuntime::identity</a></div><div class="ttdeci">QString identity() const</div><div class="ttdoc">Model and firmware reported during configuration, trimmed; empty when unknown.</div><div class="ttdef"><b>Definition</b> <a href="#l00154">GPSProtocolRuntime.cc:154</a></div></div>
 <div class="ttc" id="aclassGPSProtocolRuntime_html_a97795cccc9e33147fa867b86f1ead19f"><div class="ttname"><a href="classGPSProtocolRuntime.html#a97795cccc9e33147fa867b86f1ead19f">GPSProtocolRuntime::~GPSProtocolRuntime</a></div><div class="ttdeci">~GPSProtocolRuntime()</div></div>
-<div class="ttc" id="aclassGPSProtocolRuntime_html_aa01d413b665b7c8b07a9a54c9ecb41eb"><div class="ttname"><a href="classGPSProtocolRuntime.html#aa01d413b665b7c8b07a9a54c9ecb41eb">GPSProtocolRuntime::probe</a></div><div class="ttdeci">bool probe(std::chrono::milliseconds budget)</div><div class="ttdef"><b>Definition</b> <a href="#l00078">GPSProtocolRuntime.cc:78</a></div></div>
-<div class="ttc" id="aclassGPSProtocolRuntime_html_aa2679e0d12fb5522aa1b63aae21d76cc"><div class="ttname"><a href="classGPSProtocolRuntime.html#aa2679e0d12fb5522aa1b63aae21d76cc">GPSProtocolRuntime::stream</a></div><div class="ttdeci">GPSStreamDemux &amp; stream()</div><div class="ttdef"><b>Definition</b> <a href="GPSProtocolRuntime_8h_source.html#l00106">GPSProtocolRuntime.h:106</a></div></div>
-<div class="ttc" id="aclassGPSProtocolRuntime_html_aa714c05b4d0727e169bcb071f97f7bdc"><div class="ttname"><a href="classGPSProtocolRuntime.html#aa714c05b4d0727e169bcb071f97f7bdc">GPSProtocolRuntime::logCategory</a></div><div class="ttdeci">GPSLogCategory logCategory() const</div><div class="ttdoc">The family&#39;s logging category, or the runtime&#39;s when the family has none.</div><div class="ttdef"><b>Definition</b> <a href="#l00054">GPSProtocolRuntime.cc:54</a></div></div>
+<div class="ttc" id="aclassGPSProtocolRuntime_html_aa01d413b665b7c8b07a9a54c9ecb41eb"><div class="ttname"><a href="classGPSProtocolRuntime.html#aa01d413b665b7c8b07a9a54c9ecb41eb">GPSProtocolRuntime::probe</a></div><div class="ttdeci">bool probe(std::chrono::milliseconds budget)</div><div class="ttdef"><b>Definition</b> <a href="#l00076">GPSProtocolRuntime.cc:76</a></div></div>
+<div class="ttc" id="aclassGPSProtocolRuntime_html_aa2679e0d12fb5522aa1b63aae21d76cc"><div class="ttname"><a href="classGPSProtocolRuntime.html#aa2679e0d12fb5522aa1b63aae21d76cc">GPSProtocolRuntime::stream</a></div><div class="ttdeci">GPSStreamDemux &amp; stream()</div><div class="ttdef"><b>Definition</b> <a href="GPSProtocolRuntime_8h_source.html#l00105">GPSProtocolRuntime.h:105</a></div></div>
+<div class="ttc" id="aclassGPSProtocolRuntime_html_aa714c05b4d0727e169bcb071f97f7bdc"><div class="ttname"><a href="classGPSProtocolRuntime.html#aa714c05b4d0727e169bcb071f97f7bdc">GPSProtocolRuntime::logCategory</a></div><div class="ttdeci">GPSLogCategory logCategory() const</div><div class="ttdoc">The family&#39;s logging category, or the runtime&#39;s when the family has none.</div><div class="ttdef"><b>Definition</b> <a href="#l00052">GPSProtocolRuntime.cc:52</a></div></div>
 <div class="ttc" id="aclassGPSProtocolRuntime_html_ac28ec87394436665c7ba5688f24a1913"><div class="ttname"><a href="classGPSProtocolRuntime.html#ac28ec87394436665c7ba5688f24a1913">GPSProtocolRuntime::GPSProtocolRuntime</a></div><div class="ttdeci">GPSProtocolRuntime(const GPSReceiverFamily &amp;family, GPSRuntimeIO io, GPSRuntimeObserver observer={})</div><div class="ttdoc">Creates the family&#39;s protocol with its factory.</div><div class="ttdef"><b>Definition</b> <a href="#l00013">GPSProtocolRuntime.cc:13</a></div></div>
-<div class="ttc" id="aclassGPSProtocolRuntime_html_af41e8def25680ccd049c5cb5096688fc"><div class="ttname"><a href="classGPSProtocolRuntime.html#af41e8def25680ccd049c5cb5096688fc">GPSProtocolRuntime::configure</a></div><div class="ttdeci">bool configure(const GPSConfig &amp;config, unsigned &amp;baud)</div><div class="ttdef"><b>Definition</b> <a href="#l00059">GPSProtocolRuntime.cc:59</a></div></div>
+<div class="ttc" id="aclassGPSProtocolRuntime_html_af41e8def25680ccd049c5cb5096688fc"><div class="ttname"><a href="classGPSProtocolRuntime.html#af41e8def25680ccd049c5cb5096688fc">GPSProtocolRuntime::configure</a></div><div class="ttdeci">bool configure(const GPSConfig &amp;config, unsigned &amp;baud)</div><div class="ttdef"><b>Definition</b> <a href="#l00057">GPSProtocolRuntime.cc:57</a></div></div>
 <div class="ttc" id="aclassGPSStreamDemux_html"><div class="ttname"><a href="classGPSStreamDemux.html">GPSStreamDemux</a></div><div class="ttdef"><b>Definition</b> <a href="GPSStreamDemux_8h_source.html#l00061">GPSStreamDemux.h:62</a></div></div>
 <div class="ttc" id="astructGPSConfig_html"><div class="ttname"><a href="structGPSConfig.html">GPSConfig</a></div><div class="ttdoc">The receiver configuration requested for one configure() attempt.</div><div class="ttdef"><b>Definition</b> <a href="GPSFamilyProtocol_8h_source.html#l00036">GPSFamilyProtocol.h:37</a></div></div>
 <div class="ttc" id="astructGPSConfig_html_ab0b42ca3be263957c2608dc10e45e1b6"><div class="ttname"><a href="structGPSConfig.html#ab0b42ca3be263957c2608dc10e45e1b6">GPSConfig::detectedBaud</a></div><div class="ttdeci">unsigned detectedBaud</div><div class="ttdef"><b>Definition</b> <a href="GPSFamilyProtocol_8h_source.html#l00043">GPSFamilyProtocol.h:43</a></div></div>
 <div class="ttc" id="astructGPSConfigurationEvidence_html"><div class="ttname"><a href="structGPSConfigurationEvidence.html">GPSConfigurationEvidence</a></div><div class="ttdoc">Evidence from one configuration command, not a claim of physical receiver operation.</div><div class="ttdef"><b>Definition</b> <a href="GPSCommand_8h_source.html#l00045">GPSCommand.h:46</a></div></div>
-<div class="ttc" id="astructGPSEventBatch_html"><div class="ttname"><a href="structGPSEventBatch.html">GPSEventBatch</a></div><div class="ttdoc">Events decoded from one span of received bytes, in publication order.</div><div class="ttdef"><b>Definition</b> <a href="GPSProtocolEvent_8h_source.html#l00107">GPSProtocolEvent.h:108</a></div></div>
-<div class="ttc" id="astructGPSEventBatch_html_a37f5354635c4d08180a5a82461d10094"><div class="ttname"><a href="structGPSEventBatch.html#a37f5354635c4d08180a5a82461d10094">GPSEventBatch::events</a></div><div class="ttdeci">std::vector&lt; GPSProtocolEvent &gt; events</div><div class="ttdef"><b>Definition</b> <a href="GPSProtocolEvent_8h_source.html#l00109">GPSProtocolEvent.h:109</a></div></div>
-<div class="ttc" id="astructGPSEventBatch_html_adeb3e91ce4e881a60821461e046139b0"><div class="ttname"><a href="structGPSEventBatch.html#adeb3e91ce4e881a60821461e046139b0">GPSEventBatch::updates</a></div><div class="ttdeci">GPSReceiveUpdates updates</div><div class="ttdef"><b>Definition</b> <a href="GPSProtocolEvent_8h_source.html#l00110">GPSProtocolEvent.h:110</a></div></div>
+<div class="ttc" id="astructGPSEventBatch_html"><div class="ttname"><a href="structGPSEventBatch.html">GPSEventBatch</a></div><div class="ttdoc">Events decoded from one span of received bytes, in publication order.</div><div class="ttdef"><b>Definition</b> <a href="GPSProtocolEvent_8h_source.html#l00106">GPSProtocolEvent.h:107</a></div></div>
+<div class="ttc" id="astructGPSEventBatch_html_a37f5354635c4d08180a5a82461d10094"><div class="ttname"><a href="structGPSEventBatch.html#a37f5354635c4d08180a5a82461d10094">GPSEventBatch::events</a></div><div class="ttdeci">std::vector&lt; GPSProtocolEvent &gt; events</div><div class="ttdef"><b>Definition</b> <a href="GPSProtocolEvent_8h_source.html#l00108">GPSProtocolEvent.h:108</a></div></div>
+<div class="ttc" id="astructGPSEventBatch_html_adeb3e91ce4e881a60821461e046139b0"><div class="ttname"><a href="structGPSEventBatch.html#adeb3e91ce4e881a60821461e046139b0">GPSEventBatch::updates</a></div><div class="ttdeci">GPSReceiveUpdates updates</div><div class="ttdef"><b>Definition</b> <a href="GPSProtocolEvent_8h_source.html#l00109">GPSProtocolEvent.h:109</a></div></div>
 <div class="ttc" id="astructGPSFrame_html"><div class="ttname"><a href="structGPSFrame.html">GPSFrame</a></div><div class="ttdef"><b>Definition</b> <a href="GPSStreamDemux_8h_source.html#l00026">GPSStreamDemux.h:27</a></div></div>
-<div class="ttc" id="astructGPSNavigationDecode_html"><div class="ttname"><a href="structGPSNavigationDecode.html">GPSNavigationDecode</a></div><div class="ttdoc">What a decode-only runtime decodes from a receiver configured elsewhere (GPSFamilyProtocol::armNaviga...</div><div class="ttdef"><b>Definition</b> <a href="GPSFamilyProtocol_8h_source.html#l00181">GPSFamilyProtocol.h:182</a></div></div>
-<div class="ttc" id="astructGPSReceiverFamily_html"><div class="ttname"><a href="structGPSReceiverFamily.html">GPSReceiverFamily</a></div><div class="ttdef"><b>Definition</b> <a href="GPSFamilyProtocol_8h_source.html#l00055">GPSFamilyProtocol.h:56</a></div></div>
+<div class="ttc" id="astructGPSNavigationDecode_html"><div class="ttname"><a href="structGPSNavigationDecode.html">GPSNavigationDecode</a></div><div class="ttdoc">What a decode-only runtime decodes from a receiver configured elsewhere (GPSFamilyProtocol::armNaviga...</div><div class="ttdef"><b>Definition</b> <a href="GPSFamilyProtocol_8h_source.html#l00177">GPSFamilyProtocol.h:178</a></div></div>
+<div class="ttc" id="astructGPSReceiverFamily_html"><div class="ttname"><a href="structGPSReceiverFamily.html">GPSReceiverFamily</a></div><div class="ttdef"><b>Definition</b> <a href="GPSFamilyProtocol_8h_source.html#l00052">GPSFamilyProtocol.h:53</a></div></div>
 <div class="ttc" id="astructGPSRuntimeIO_html"><div class="ttname"><a href="structGPSRuntimeIO.html">GPSRuntimeIO</a></div><div class="ttdef"><b>Definition</b> <a href="GPSProtocolRuntime_8h_source.html#l00023">GPSProtocolRuntime.h:24</a></div></div>
 <div class="ttc" id="astructGPSRuntimeObserver_html"><div class="ttname"><a href="structGPSRuntimeObserver.html">GPSRuntimeObserver</a></div><div class="ttdoc">Observers of runtime output, invoked synchronously on the runtime thread.</div><div class="ttdef"><b>Definition</b> <a href="GPSProtocolRuntime_8h_source.html#l00035">GPSProtocolRuntime.h:36</a></div></div>
 <div class="ttc" id="astructGPSRuntimeObserver_html_a4dd7107504c98f4b3611ee0f504828a1"><div class="ttname"><a href="structGPSRuntimeObserver.html#a4dd7107504c98f4b3611ee0f504828a1">GPSRuntimeObserver::decoded</a></div><div class="ttdeci">std::function&lt; void(const GPSEventBatch &amp;)&gt; decoded</div><div class="ttdoc">Borrowed for the callback; it may decode nested input through GPSProtocolRuntime::consume().</div><div class="ttdef"><b>Definition</b> <a href="GPSProtocolRuntime_8h_source.html#l00038">GPSProtocolRuntime.h:38</a></div></div>

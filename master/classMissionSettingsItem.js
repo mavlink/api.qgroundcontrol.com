@@ -24,7 +24,6 @@ var classMissionSettingsItem =
     [ "isStandaloneCoordinate", "classMissionSettingsItem.html#acda63adde453947015dd36458f9d7e0c", null ],
     [ "lastSequenceNumber", "classMissionSettingsItem.html#ad4d8066691aa1be7281bf65b8c4612c0", null ],
     [ "load", "classMissionSettingsItem.html#a27065e8951be67133140a4accc6f4704", null ],
-    [ "mapVisualQML", "classMissionSettingsItem.html#a2aa68c22d668c1eb20b383f52babc10d", null ],
     [ "maxAMSLAltitude", "classMissionSettingsItem.html#a76160fb6194f01e75cd58b9e34e25d35", null ],
     [ "minAMSLAltitude", "classMissionSettingsItem.html#a1d96a17a93e154d2b9555199fd3f9d88", null ],
     [ "patternName", "classMissionSettingsItem.html#a702a2ace68ae3aff6185dfe4a92dc88c", null ],

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>QGroundControl: src/QtLocationPlugin/QGCTileCacheWorker.h Source File</title>
+<title>QGroundControl: src/MapTiles/QGCTileCacheWorker.h Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">var page_layout=1;</script>
 <script type="text/javascript" src="jquery.js"></script>
@@ -108,15 +108,15 @@ $(function() {
 <div class="contents">
 <a href="QGCTileCacheWorker_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;QtCore/QElapsedTimer&gt;</span></div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;QtCore/QMutex&gt;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;QtCore/QQueue&gt;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;QtCore/QString&gt;</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;QtCore/QStringList&gt;</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;QtCore/QThread&gt;</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;QtCore/QWaitCondition&gt;</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;QtCore/QElapsedTimer&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;QtCore/QMutex&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;QtCore/QQueue&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;QtCore/QString&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;QtCore/QStringList&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;QtCore/QThread&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;QtCore/QWaitCondition&gt;</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#ifdef QGC_UNITTEST_BUILD</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;functional&gt;</span></div>
@@ -135,62 +135,70 @@ $(function() {
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    Q_OBJECT</div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classQGCCacheWorker.html#aedfe1602726a0bc0687c1a095f9d34c5">QGCCacheWorker</a>(QObject *parent = <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classQGCCacheWorker.html#aedfe1602726a0bc0687c1a095f9d34c5">QGCCacheWorker</a>(QObject* parent = <span class="keyword">nullptr</span>);</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <a class="code hl_function" href="classQGCCacheWorker.html#ab4d760f42c7fbc1c66da063ad23a27df">~QGCCacheWorker</a>();</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classQGCCacheWorker.html#af3cd9c0d56d766f4966a386e01b78e97">   32</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classQGCCacheWorker.html#af3cd9c0d56d766f4966a386e01b78e97">setDatabaseFile</a>(<span class="keyword">const</span> QString &amp;path) { <span class="keywordflow">if</span> (isRunning()) { <span class="keywordflow">return</span>; } _databasePath = path; }</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#ifdef QGC_UNITTEST_BUILD</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> setUnitTestTileGenerator(std::function&lt;<a class="code hl_struct" href="structQGCCacheTile.html">QGCCacheTile</a>*(<span class="keyword">const</span> QString &amp;hash)&gt; generator);</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keyword">public</span> slots:</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="keywordtype">bool</span> <a class="code hl_slot" href="classQGCCacheWorker.html#a7c1c833d7cd002631f38fcfb974272e2">enqueueTask</a>(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a> *task);</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordtype">void</span> <a class="code hl_slot" href="classQGCCacheWorker.html#a0059e9f0eec14b702ac5209719b30df6">stop</a>();</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>signals:</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classQGCCacheWorker.html#ab803ddf6fe83fa94824c22b084acc419">   51</a></span>    <span class="keywordtype">void</span> <a class="code hl_signal" href="classQGCCacheWorker.html#ab803ddf6fe83fa94824c22b084acc419">updateTotals</a>(quint32 totaltiles, quint64 totalsize, quint32 defaulttiles, quint64 defaultsize);</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classQGCCacheWorker.html#abb4a6bb7f21639a1f3bb2203160d6436">   53</a></span>    <span class="keywordtype">void</span> <a class="code hl_signal" href="classQGCCacheWorker.html#abb4a6bb7f21639a1f3bb2203160d6436">retiredTileSetsDeleted</a>(<span class="keyword">const</span> QStringList&amp; names);</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="keyword">protected</span>:</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classQGCCacheWorker.html#aac50c1eee7f39435d598441d51365471">run</a>() final;</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>private:</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordtype">void</span> _runTask(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a> *task);</div>
+<div class="foldopen" id="foldopen00032" data-start="{" data-end="}">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classQGCCacheWorker.html#af3cd9c0d56d766f4966a386e01b78e97">   32</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classQGCCacheWorker.html#af3cd9c0d56d766f4966a386e01b78e97">setDatabaseFile</a>(<span class="keyword">const</span> QString&amp; path)</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        <span class="keywordflow">if</span> (isRunning()) {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        }</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        _databasePath = path;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    }</div>
+</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="preprocessor">#ifdef QGC_UNITTEST_BUILD</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> setUnitTestTileGenerator(std::function&lt;<a class="code hl_struct" href="structQGCCacheTile.html">QGCCacheTile</a>*(<span class="keyword">const</span> QString&amp; hash)&gt; generator);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="keyword">public</span> slots:</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordtype">bool</span> <a class="code hl_slot" href="classQGCCacheWorker.html#a7c1c833d7cd002631f38fcfb974272e2">enqueueTask</a>(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>* task);</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordtype">void</span> <a class="code hl_slot" href="classQGCCacheWorker.html#a0059e9f0eec14b702ac5209719b30df6">stop</a>();</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>signals:</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classQGCCacheWorker.html#ab803ddf6fe83fa94824c22b084acc419">   57</a></span>    <span class="keywordtype">void</span> <a class="code hl_signal" href="classQGCCacheWorker.html#ab803ddf6fe83fa94824c22b084acc419">updateTotals</a>(quint32 totaltiles, quint64 totalsize, quint32 defaulttiles, quint64 defaultsize);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="classQGCCacheWorker.html#abb4a6bb7f21639a1f3bb2203160d6436">   59</a></span>    <span class="keywordtype">void</span> <a class="code hl_signal" href="classQGCCacheWorker.html#abb4a6bb7f21639a1f3bb2203160d6436">retiredTileSetsDeleted</a>(<span class="keyword">const</span> QStringList&amp; names);</div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordtype">void</span> _saveTile(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a> *task);</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordtype">void</span> _getTile(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a> *task);</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordtype">void</span> _getTileSets(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a> *task);</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordtype">void</span> _createTileSet(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a> *task);</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordtype">void</span> _getTileDownloadList(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a> *task);</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordtype">void</span> _updateTileDownloadState(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a> *task);</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordtype">void</span> _pruneCache(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a> *task);</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordtype">void</span> _deleteTileSet(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a> *task);</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordtype">void</span> _renameTileSet(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a> *task);</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordtype">void</span> _resetCacheDatabase(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a> *task);</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordtype">void</span> _updateDataVersion(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>* task);</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keywordtype">void</span> _importSets(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a> *task);</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordtype">void</span> _exportSets(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a> *task);</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordtype">bool</span> _testTask(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a> *task);</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordtype">void</span> _emitTotals();</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    std::unique_ptr&lt;<a class="code hl_class" href="classQGCTileCacheDatabase.html">QGCTileCacheDatabase</a>&gt; _database;</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    QMutex _taskQueueMutex;</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    QQueue&lt;<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>*&gt; _taskQueue;</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    QWaitCondition _waitc;</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    QString _databasePath;</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    QElapsedTimer _updateTimer;</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordtype">int</span> _updateTimeout = kShortTimeoutMs;</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    std::atomic_bool _dbValid = false;</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    std::atomic_bool _stopRequested = false;</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    static constexpr <span class="keywordtype">int</span> kShortTimeoutMs = 2000;</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    static constexpr <span class="keywordtype">int</span> kLongTimeoutMs = 5000;</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="preprocessor">#ifdef QGC_UNITTEST_BUILD</span></div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keyword">static</span> std::function&lt;<a class="code hl_struct" href="structQGCCacheTile.html">QGCCacheTile</a>*(<span class="keyword">const</span> QString&amp;)&gt; _unitTestTileGenerator;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>};</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classQGCCacheWorker.html#aac50c1eee7f39435d598441d51365471">run</a>() final;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>private:</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordtype">void</span> _runTask(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>* task);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordtype">void</span> _saveTile(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>* task);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keywordtype">void</span> _getTile(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>* task);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordtype">void</span> _getTileSets(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>* task);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keywordtype">void</span> _createTileSet(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>* task);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordtype">void</span> _getTileDownloadList(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>* task);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keywordtype">void</span> _updateTileDownloadState(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>* task);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordtype">void</span> _pruneCache(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>* task);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordtype">void</span> _deleteTileSet(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>* task);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordtype">void</span> _renameTileSet(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>* task);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keywordtype">void</span> _resetCacheDatabase(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>* task);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keywordtype">void</span> _updateDataVersion(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>* task);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordtype">void</span> _importSets(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>* task);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordtype">void</span> _exportSets(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>* task);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordtype">bool</span> _testTask(<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>* task);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordtype">void</span> _emitTotals();</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    std::unique_ptr&lt;<a class="code hl_class" href="classQGCTileCacheDatabase.html">QGCTileCacheDatabase</a>&gt; _database;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    QMutex _taskQueueMutex;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    QQueue&lt;<a class="code hl_class" href="classQGCMapTask.html">QGCMapTask</a>*&gt; _taskQueue;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    QWaitCondition _waitc;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    QString _databasePath;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    QElapsedTimer _updateTimer;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keywordtype">int</span> _updateTimeout = kShortTimeoutMs;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    std::atomic_bool _dbValid = false;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    std::atomic_bool _stopRequested = false;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    static constexpr <span class="keywordtype">int</span> kShortTimeoutMs = 2000;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    static constexpr <span class="keywordtype">int</span> kLongTimeoutMs = 5000;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="preprocessor">#ifdef QGC_UNITTEST_BUILD</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keyword">static</span> std::function&lt;<a class="code hl_struct" href="structQGCCacheTile.html">QGCCacheTile</a>*(<span class="keyword">const</span> QString&amp;)&gt; _unitTestTileGenerator;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>};</div>
 </div>
 <div class="ttc" id="aclassQGCCacheWorker_html_a0059e9f0eec14b702ac5209719b30df6"><div class="ttname"><a href="classQGCCacheWorker.html#a0059e9f0eec14b702ac5209719b30df6">QGCCacheWorker::stop</a></div><div class="ttdeci">void stop()</div><div class="ttdef"><b>Definition</b> <a href="QGCTileCacheWorker_8cpp_source.html#l00041">QGCTileCacheWorker.cpp:41</a></div></div>
 <div class="ttc" id="aclassQGCCacheWorker_html_a7c1c833d7cd002631f38fcfb974272e2"><div class="ttname"><a href="classQGCCacheWorker.html#a7c1c833d7cd002631f38fcfb974272e2">QGCCacheWorker::enqueueTask</a></div><div class="ttdeci">bool enqueueTask(QGCMapTask *task)</div><div class="ttdef"><b>Definition</b> <a href="QGCTileCacheWorker_8cpp_source.html#l00054">QGCTileCacheWorker.cpp:54</a></div></div>
@@ -209,7 +217,7 @@ $(function() {
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_b65c89e2d6b2a8a756744f99b41d1c7e.html">QtLocationPlugin</a></li><li class="navelem"><a href="QGCTileCacheWorker_8h.html">QGCTileCacheWorker.h</a></li>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_556ede2e01b5e5548f8329f81c4d0f9f.html">MapTiles</a></li><li class="navelem"><a href="QGCTileCacheWorker_8h.html">QGCTileCacheWorker.h</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
   </ul>
 </div>

@@ -6,6 +6,7 @@ var classGeoScene =
     [ "centerForCoordinateAtScreenPoint", "classGeoScene.html#a281e92d7749fd053602b14d321f6bcee", null ],
     [ "content3D", "classGeoScene.html#ac429ed9428a8d7138d1f992ce64eeb9d", null ],
     [ "content3DChanged", "classGeoScene.html#acaedc48602b5a35aa3127f59e5a7471c", null ],
+    [ "nearestWorld", "classGeoScene.html#aedb52970420d430dd5ad3dfe4f9616f1", null ],
     [ "sceneOrigin", "classGeoScene.html#ae7f7db43d7daf040e783d4e3f8d34bd4", null ],
     [ "sceneOriginChanged", "classGeoScene.html#a4351823f0f3b6274d81eb4fc457661c3", null ],
     [ "scenePositionFor", "classGeoScene.html#a795354d58f70c4221ed742e0219f4957", null ],
@@ -16,5 +17,6 @@ var classGeoScene =
     [ "terrainScale", "classGeoScene.html#a4965bc279e50aae776a1c79f533421ba", null ],
     [ "terrainScaleChanged", "classGeoScene.html#a50900cc8a13f4fd3b6054b82647055d2", null ],
     [ "verticalScale", "classGeoScene.html#a32cd4dfac4975224de7dd563da94507f", null ],
+    [ "worldFor", "classGeoScene.html#ad858c647b506f5979e452b546b5d7301", null ],
     [ "kReanchorDistance", "classGeoScene.html#a71d4d7c12732a26b72fa4485fa3f1dd4", null ]
 ];

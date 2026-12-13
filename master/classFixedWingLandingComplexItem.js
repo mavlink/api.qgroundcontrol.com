@@ -4,7 +4,6 @@ var classFixedWingLandingComplexItem =
     [ "geoMapVisualQML", "classFixedWingLandingComplexItem.html#affd945cdc90b35d6558bb9b39fe55515", null ],
     [ "glideSlope", "classFixedWingLandingComplexItem.html#a84d1b24972c0bea8e31b8ef7dfcf6ff1", null ],
     [ "load", "classFixedWingLandingComplexItem.html#af2c075cb262a5000f5cb961cdd8523d5", null ],
-    [ "mapVisualQML", "classFixedWingLandingComplexItem.html#ad460bdbdc415a23b0140535151109312", null ],
     [ "patternName", "classFixedWingLandingComplexItem.html#a35ec2ad9dc432ee422cfd91bcb4d023b", null ],
     [ "save", "classFixedWingLandingComplexItem.html#a92812af4dc3aca03acd1b684d0262f4f", null ],
     [ "scanForItems", "classFixedWingLandingComplexItem.html#a67ea2093c594b1df8bb1d18f6c936bbb", null ],

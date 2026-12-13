@@ -140,62 +140,61 @@ $(function() {
 </div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
 <div class="foldopen" id="foldopen00031" data-start="{" data-end="}">
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="namespaceFFmpegQtInternals.html#aaf4d03fb89934e031d94a2e27b8b1d2c">   31</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceFFmpegQtInternals.html#aaf4d03fb89934e031d94a2e27b8b1d2c">completeHardwareFrame</a>([[maybe_unused]] <span class="keyword">const</span> AVCodecContext&amp; decoder, [[maybe_unused]] AVFrame&amp; frame,</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>                           [[maybe_unused]] <a class="code hl_typedef" href="namespaceFFmpegPointers.html#af7823a9b683e575ababb2e546d7b46af">FFmpegPointers::Buffer</a>&amp; framesContext)</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>{</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#ifdef Q_OS_ANDROID</span></div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="comment">// As QFFmpeg::VideoRenderer::renderInternal() does on Android (QTBUG-108446).</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordflow">if</span> (frame.hw_frames_ctx || !decoder.hw_device_ctx || (frame.format != AV_PIX_FMT_MEDIACODEC)) {</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    }</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordflow">if</span> (!framesContext) {</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <a class="code hl_typedef" href="namespaceFFmpegPointers.html#af7823a9b683e575ababb2e546d7b46af">FFmpegPointers::Buffer</a> created(av_hwframe_ctx_alloc(decoder.hw_device_ctx));</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        <span class="keywordflow">if</span> (!created) {</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        }</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keyword">auto</span>* <span class="keyword">const</span> frames = <span class="keyword">reinterpret_cast&lt;</span>AVHWFramesContext*<span class="keyword">&gt;</span>(created-&gt;data);</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        frames-&gt;format = AV_PIX_FMT_MEDIACODEC;</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        frames-&gt;sw_format = <span class="keyword">static_cast&lt;</span>AVPixelFormat<span class="keyword">&gt;</span>(frame.format);</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        frames-&gt;width = frame.width;</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        frames-&gt;height = frame.height;</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="keywordflow">if</span> (av_hwframe_ctx_init(created.get()) &lt; 0) {</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        }</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        framesContext = std::move(created);</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    }</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    frame.hw_frames_ctx = av_buffer_ref(framesContext.get());</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>}</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="namespaceFFmpegQtInternals.html#aaf4d03fb89934e031d94a2e27b8b1d2c">   31</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="namespaceFFmpegQtInternals.html#aaf4d03fb89934e031d94a2e27b8b1d2c">completeHardwareFrame</a>([[maybe_unused]] <span class="keyword">const</span> AVCodecContext&amp; decoder, [[maybe_unused]] AVFrame&amp; frame, [[maybe_unused]] <a class="code hl_typedef" href="namespaceFFmpegPointers.html#af7823a9b683e575ababb2e546d7b46af">FFmpegPointers::Buffer</a>&amp; framesContext)</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>{</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="preprocessor">#ifdef Q_OS_ANDROID</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="comment">// As QFFmpeg::VideoRenderer::renderInternal() does on Android (QTBUG-108446).</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordflow">if</span> (frame.hw_frames_ctx || !decoder.hw_device_ctx || (frame.format != AV_PIX_FMT_MEDIACODEC)) {</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    }</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordflow">if</span> (!framesContext) {</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        <a class="code hl_typedef" href="namespaceFFmpegPointers.html#af7823a9b683e575ababb2e546d7b46af">FFmpegPointers::Buffer</a> created(av_hwframe_ctx_alloc(decoder.hw_device_ctx));</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <span class="keywordflow">if</span> (!created) {</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        }</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <span class="keyword">auto</span>* <span class="keyword">const</span> frames = <span class="keyword">reinterpret_cast&lt;</span>AVHWFramesContext*<span class="keyword">&gt;</span>(created-&gt;data);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        frames-&gt;format = AV_PIX_FMT_MEDIACODEC;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        frames-&gt;sw_format = <span class="keyword">static_cast&lt;</span>AVPixelFormat<span class="keyword">&gt;</span>(frame.format);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        frames-&gt;width = frame.width;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        frames-&gt;height = frame.height;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <span class="keywordflow">if</span> (av_hwframe_ctx_init(created.get()) &lt; 0) {</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        }</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        framesContext = std::move(created);</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    frame.hw_frames_ctx = av_buffer_ref(framesContext.get());</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>}</div>
 </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
-<div class="foldopen" id="foldopen00058" data-start="{" data-end="}">
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="namespaceFFmpegQtInternals.html#aa0f7bef5cb9f7424db7e4f6d04b0899e">   58</a></span>QVideoFrame <a class="code hl_function" href="namespaceFFmpegQtInternals.html#aa0f7bef5cb9f7424db7e4f6d04b0899e">videoFrame</a>(<a class="code hl_typedef" href="namespaceFFmpegPointers.html#afe5faa3d31b18759372f56fda17f07ec">FFmpegPointers::Frame</a> frame, <span class="keywordtype">bool</span> squarePixels)</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>{</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">if</span> (!frame) {</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <span class="keywordflow">return</span> {};</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    }</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keyword">const</span> AVRational sampleAspectRatio = frame-&gt;sample_aspect_ratio;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> known = (sampleAspectRatio.num &gt; 0) &amp;&amp; (sampleAspectRatio.den &gt; 0);</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keyword">const</span> AVRational pixelAspectRatio = (squarePixels &amp;&amp; known) ? sampleAspectRatio : AVRational{1, 1};</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="comment">// As QFFmpeg::VideoRenderer::renderInternal() makes the frames of Qt&#39;s player.</span></div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keyword">auto</span> buffer = std::make_unique&lt;QFFmpegVideoBuffer&gt;(QFFmpeg::AVFrameUPtr(frame.release()), pixelAspectRatio);</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    QVideoFrameFormat format(buffer-&gt;size(), buffer-&gt;pixelFormat());</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    format.setColorSpace(buffer-&gt;colorSpace());</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    format.setColorTransfer(buffer-&gt;colorTransfer());</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    format.setColorRange(buffer-&gt;colorRange());</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    format.setMaxLuminance(buffer-&gt;maxNits());</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordflow">return</span> QVideoFramePrivate::createFrame(std::move(buffer), format);</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>}</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="foldopen" id="foldopen00057" data-start="{" data-end="}">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="namespaceFFmpegQtInternals.html#aa0f7bef5cb9f7424db7e4f6d04b0899e">   57</a></span>QVideoFrame <a class="code hl_function" href="namespaceFFmpegQtInternals.html#aa0f7bef5cb9f7424db7e4f6d04b0899e">videoFrame</a>(<a class="code hl_typedef" href="namespaceFFmpegPointers.html#afe5faa3d31b18759372f56fda17f07ec">FFmpegPointers::Frame</a> frame, <span class="keywordtype">bool</span> squarePixels)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>{</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordflow">if</span> (!frame) {</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    }</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keyword">const</span> AVRational sampleAspectRatio = frame-&gt;sample_aspect_ratio;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> known = (sampleAspectRatio.num &gt; 0) &amp;&amp; (sampleAspectRatio.den &gt; 0);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keyword">const</span> AVRational pixelAspectRatio = (squarePixels &amp;&amp; known) ? sampleAspectRatio : AVRational{1, 1};</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="comment">// As QFFmpeg::VideoRenderer::renderInternal() makes the frames of Qt&#39;s player.</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keyword">auto</span> buffer = std::make_unique&lt;QFFmpegVideoBuffer&gt;(QFFmpeg::AVFrameUPtr(frame.release()), pixelAspectRatio);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    QVideoFrameFormat format(buffer-&gt;size(), buffer-&gt;pixelFormat());</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    format.setColorSpace(buffer-&gt;colorSpace());</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    format.setColorTransfer(buffer-&gt;colorTransfer());</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    format.setColorRange(buffer-&gt;colorRange());</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    format.setMaxLuminance(buffer-&gt;maxNits());</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordflow">return</span> QVideoFramePrivate::createFrame(std::move(buffer), format);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>}</div>
 </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>}  <span class="comment">// namespace FFmpegQtInternals</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>}  <span class="comment">// namespace FFmpegQtInternals</span></div>
 </div>
 <div class="ttc" id="aFFmpegQtInternals_8h_html"><div class="ttname"><a href="FFmpegQtInternals_8h.html">FFmpegQtInternals.h</a></div></div>
 <div class="ttc" id="anamespaceFFmpegPointers_html_af7823a9b683e575ababb2e546d7b46af"><div class="ttname"><a href="namespaceFFmpegPointers.html#af7823a9b683e575ababb2e546d7b46af">FFmpegPointers::Buffer</a></div><div class="ttdeci">std::unique_ptr&lt; AVBufferRef, BufferDeleter &gt; Buffer</div><div class="ttdef"><b>Definition</b> <a href="FFmpegPointers_8h_source.html#l00076">FFmpegPointers.h:76</a></div></div>
 <div class="ttc" id="anamespaceFFmpegPointers_html_afe5faa3d31b18759372f56fda17f07ec"><div class="ttname"><a href="namespaceFFmpegPointers.html#afe5faa3d31b18759372f56fda17f07ec">FFmpegPointers::Frame</a></div><div class="ttdeci">std::unique_ptr&lt; AVFrame, FrameDeleter &gt; Frame</div><div class="ttdef"><b>Definition</b> <a href="FFmpegPointers_8h_source.html#l00071">FFmpegPointers.h:71</a></div></div>
 <div class="ttc" id="anamespaceFFmpegQtInternals_html"><div class="ttname"><a href="namespaceFFmpegQtInternals.html">FFmpegQtInternals</a></div><div class="ttdef"><b>Definition</b> <a href="#l00024">FFmpegQtInternals.cc:24</a></div></div>
-<div class="ttc" id="anamespaceFFmpegQtInternals_html_aa0f7bef5cb9f7424db7e4f6d04b0899e"><div class="ttname"><a href="namespaceFFmpegQtInternals.html#aa0f7bef5cb9f7424db7e4f6d04b0899e">FFmpegQtInternals::videoFrame</a></div><div class="ttdeci">QVideoFrame videoFrame(FFmpegPointers::Frame frame, bool squarePixels)</div><div class="ttdef"><b>Definition</b> <a href="#l00058">FFmpegQtInternals.cc:58</a></div></div>
+<div class="ttc" id="anamespaceFFmpegQtInternals_html_aa0f7bef5cb9f7424db7e4f6d04b0899e"><div class="ttname"><a href="namespaceFFmpegQtInternals.html#aa0f7bef5cb9f7424db7e4f6d04b0899e">FFmpegQtInternals::videoFrame</a></div><div class="ttdeci">QVideoFrame videoFrame(FFmpegPointers::Frame frame, bool squarePixels)</div><div class="ttdef"><b>Definition</b> <a href="#l00057">FFmpegQtInternals.cc:57</a></div></div>
 <div class="ttc" id="anamespaceFFmpegQtInternals_html_aaf4d03fb89934e031d94a2e27b8b1d2c"><div class="ttname"><a href="namespaceFFmpegQtInternals.html#aaf4d03fb89934e031d94a2e27b8b1d2c">FFmpegQtInternals::completeHardwareFrame</a></div><div class="ttdeci">void completeHardwareFrame(const AVCodecContext &amp;decoder, AVFrame &amp;frame, FFmpegPointers::Buffer &amp;framesContext)</div><div class="ttdef"><b>Definition</b> <a href="#l00031">FFmpegQtInternals.cc:31</a></div></div>
 <div class="ttc" id="anamespaceFFmpegQtInternals_html_aeea8a17cd1504ff3b2309efcca496461"><div class="ttname"><a href="namespaceFFmpegQtInternals.html#aeea8a17cd1504ff3b2309efcca496461">FFmpegQtInternals::chooseFormatsAsQt</a></div><div class="ttdeci">void chooseFormatsAsQt(AVCodecContext &amp;context)</div><div class="ttdef"><b>Definition</b> <a href="#l00026">FFmpegQtInternals.cc:26</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

@@ -21,7 +21,6 @@ var classSurveyComplexItem =
     [ "isSurveyItem", "classSurveyComplexItem.html#ab92e4b5e097fd581486934c4c45efce3", null ],
     [ "load", "classSurveyComplexItem.html#a9e719c109546dae0a4ac231e6c0a867b", null ],
     [ "loadPreset", "classSurveyComplexItem.html#ae38b91174303c6fa90d52882e83be73b", null ],
-    [ "mapVisualQML", "classSurveyComplexItem.html#aac35ba5b29dc53116da720167a5f3ea9", null ],
     [ "patternName", "classSurveyComplexItem.html#ad6b1238621c004b3e6c99b894be4687e", null ],
     [ "presetsSettingsGroup", "classSurveyComplexItem.html#a749b388abd6e81e4eceeed35d3e51b01", null ],
     [ "readyForSaveState", "classSurveyComplexItem.html#a5f44c1819ff0c163792df9dc1d705d4f", null ],

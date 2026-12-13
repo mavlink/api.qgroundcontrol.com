@@ -147,26 +147,28 @@ $(function() {
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>                <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keywordtype">int</span> representative : cells.value({x, y})) {</div>
 <div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>                    <span class="keyword">const</span> QPointF delta = point - points[representative];</div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>                    <span class="keyword">const</span> <span class="keywordtype">double</span> candidate = QPointF::dotProduct(delta, delta);</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>                    <span class="keywordflow">if</span> ((candidate &lt;= distanceSquared) &amp;&amp;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>                        ((candidate &lt; closestDistanceSquared) ||</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>                         ((candidate == closestDistanceSquared) &amp;&amp; (representative &lt; closest)))) {</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>                        closest = representative;</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>                        closestDistanceSquared = candidate;</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>                    }</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>                }</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>            }</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        }</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="keywordflow">if</span> (closest &gt;= 0) {</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>            result.append(closest);</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            result.append(index);</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>            cells[{cellX, cellY}].append(index);</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        }</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    }</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>}</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>                    <span class="comment">// clang-format off</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>                    <span class="keywordflow">if</span> ((candidate &lt;= distanceSquared) &amp;&amp;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>                        ((candidate &lt; closestDistanceSquared) ||</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>                         ((candidate == closestDistanceSquared) &amp;&amp; (representative &lt; closest)))) {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>                        <span class="comment">// clang-format on</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>                        closest = representative;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>                        closestDistanceSquared = candidate;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>                    }</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>                }</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>            }</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        }</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        <span class="keywordflow">if</span> (closest &gt;= 0) {</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            result.append(closest);</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>            result.append(index);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>            cells[{cellX, cellY}].append(index);</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        }</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    }</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>}</div>
 </div>
 <div class="ttc" id="aMapMarkerGrouping_8h_html"><div class="ttname"><a href="MapMarkerGrouping_8h.html">MapMarkerGrouping.h</a></div></div>
 <div class="ttc" id="aclassMapMarkerGrouping_html_a32d180d05460af2e0e04f01634f4f2eb"><div class="ttname"><a href="classMapMarkerGrouping.html#a32d180d05460af2e0e04f01634f4f2eb">MapMarkerGrouping::representatives</a></div><div class="ttdeci">static Q_INVOKABLE QList&lt; int &gt; representatives(const QList&lt; QPointF &gt; &amp;points, double distance)</div><div class="ttdef"><b>Definition</b> <a href="#l00013">MapMarkerGrouping.cc:13</a></div></div>

@@ -4,6 +4,7 @@ var classQGCGeoBoundingCube =
     [ "QGCGeoBoundingCube", "classQGCGeoBoundingCube.html#aebf15d80aa1835733343a23d340c79e6", null ],
     [ "QGCGeoBoundingCube", "classQGCGeoBoundingCube.html#a49f5570bf42fde733609912bf96b4265", null ],
     [ "area", "classQGCGeoBoundingCube.html#acf1ad39b1b592b9d45b731ce5cc54975", null ],
+    [ "around", "classQGCGeoBoundingCube.html#ae92a3624bc3d18a31d7fc6f33e0fde1d", null ],
     [ "center", "classQGCGeoBoundingCube.html#a14935f7ffdfc4cf89ebcaf5f1ce8224b", null ],
     [ "height", "classQGCGeoBoundingCube.html#ab7dd584e9422d6f04197b6affe52f62c", null ],
     [ "isValid", "classQGCGeoBoundingCube.html#a9f07feede4b6b754b28c94a47dae6f73", null ],

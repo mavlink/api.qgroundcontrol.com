@@ -133,48 +133,45 @@ $(function() {
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    }</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    _state = <a class="code hl_enumvalue" href="classVideoBackendInit.html#a6b245ca2e3bab2fc42adf890fb8a8db8a2d13df6f8b5e4c5af9f87e0dc39df69d">State::Pending</a>;</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structVideoBackend_1_1InitParams.html">VideoBackend::InitParams</a> params{.arguments = QCoreApplication::arguments(),</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>                                          .environment = backend.<a class="code hl_function" href="classVideoBackend.html#ac0a0132b71bc0f99954325e9fb169815">prepareEnvironment</a>(),</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>                                          .debugLevel = <a class="code hl_function" href="classVideoBackend.html#ac458d4799aea4fb3940e773c06c2da68">VideoBackend::persistedDebugLevel</a>()};</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <a class="code hl_function" href="classVideoBackendInit.html#af4d5d895b232ecea7e56a8f7eb322187">start</a>(QtConcurrent::run([&amp;backend, params] { <span class="keywordflow">return</span> backend.<a class="code hl_function" href="classVideoBackend.html#a49dffb39cab8cd475990812314ba5908">initialize</a>(params); }));</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>}</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structVideoBackend_1_1InitParams.html">VideoBackend::InitParams</a> params{</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        .arguments = QCoreApplication::arguments(), .environment = backend.<a class="code hl_function" href="classVideoBackend.html#ac0a0132b71bc0f99954325e9fb169815">prepareEnvironment</a>(), .debugLevel = <a class="code hl_function" href="classVideoBackend.html#ac458d4799aea4fb3940e773c06c2da68">VideoBackend::persistedDebugLevel</a>()};</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <a class="code hl_function" href="classVideoBackendInit.html#af4d5d895b232ecea7e56a8f7eb322187">start</a>(QtConcurrent::run([&amp;backend, params] { <span class="keywordflow">return</span> backend.<a class="code hl_function" href="classVideoBackend.html#a49dffb39cab8cd475990812314ba5908">initialize</a>(params); }));</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>}</div>
 </div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="foldopen" id="foldopen00031" data-start="{" data-end="}">
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classVideoBackendInit.html#af77be4b628781e50957c6d677f9bf6ec">   31</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classVideoBackendInit.html#af4d5d895b232ecea7e56a8f7eb322187">VideoBackendInit::start</a>(<span class="keyword">const</span> QFuture&lt;bool&gt;&amp; initialization)</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>{</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    _state = <a class="code hl_enumvalue" href="classVideoBackendInit.html#a6b245ca2e3bab2fc42adf890fb8a8db8a2d13df6f8b5e4c5af9f87e0dc39df69d">State::Pending</a>;</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    _initialization = initialization;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="comment">// Ignored when waitUntilFinished() already took the result.</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    (void) _initialization.then(<span class="keyword">this</span>, [<span class="keyword">this</span>](<span class="keywordtype">bool</span> ready) { _finish(ready); }).onCanceled(<span class="keyword">this</span>, [<span class="keyword">this</span>] {</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        _finish(<span class="keyword">false</span>);</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    });</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>}</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="foldopen" id="foldopen00030" data-start="{" data-end="}">
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="classVideoBackendInit.html#af77be4b628781e50957c6d677f9bf6ec">   30</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classVideoBackendInit.html#af4d5d895b232ecea7e56a8f7eb322187">VideoBackendInit::start</a>(<span class="keyword">const</span> QFuture&lt;bool&gt;&amp; initialization)</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>{</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    _state = <a class="code hl_enumvalue" href="classVideoBackendInit.html#a6b245ca2e3bab2fc42adf890fb8a8db8a2d13df6f8b5e4c5af9f87e0dc39df69d">State::Pending</a>;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    _initialization = initialization;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="comment">// Ignored when waitUntilFinished() already took the result.</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    (void) _initialization.then(<span class="keyword">this</span>, [<span class="keyword">this</span>](<span class="keywordtype">bool</span> ready) { _finish(ready); }).onCanceled(<span class="keyword">this</span>, [<span class="keyword">this</span>] { _finish(<span class="keyword">false</span>); });</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>}</div>
 </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
-<div class="foldopen" id="foldopen00041" data-start="{" data-end="}">
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classVideoBackendInit.html#a1f4c413deb5ac3ea7113b4898e1fe775">   41</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classVideoBackendInit.html#a1f4c413deb5ac3ea7113b4898e1fe775">VideoBackendInit::waitUntilFinished</a>()</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>{</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <a class="code hl_function" href="classVideoBackendInit.html#af4d5d895b232ecea7e56a8f7eb322187">start</a>();</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordflow">if</span> (_state == <a class="code hl_enumvalue" href="classVideoBackendInit.html#a6b245ca2e3bab2fc42adf890fb8a8db8a2d13df6f8b5e4c5af9f87e0dc39df69d">State::Pending</a>) {</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        _initialization.waitForFinished();</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        _finish(!_initialization.isCanceled() &amp;&amp; (_initialization.resultCount() &gt; 0) &amp;&amp; _initialization.result());</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    }</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordflow">return</span> _state == <a class="code hl_enumvalue" href="classVideoBackendInit.html#a6b245ca2e3bab2fc42adf890fb8a8db8ae7d31fc0602fb2ede144d18cdffd816b">State::Ready</a>;</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>}</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="}">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classVideoBackendInit.html#a1f4c413deb5ac3ea7113b4898e1fe775">   38</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classVideoBackendInit.html#a1f4c413deb5ac3ea7113b4898e1fe775">VideoBackendInit::waitUntilFinished</a>()</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>{</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <a class="code hl_function" href="classVideoBackendInit.html#af4d5d895b232ecea7e56a8f7eb322187">start</a>();</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordflow">if</span> (_state == <a class="code hl_enumvalue" href="classVideoBackendInit.html#a6b245ca2e3bab2fc42adf890fb8a8db8a2d13df6f8b5e4c5af9f87e0dc39df69d">State::Pending</a>) {</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        _initialization.waitForFinished();</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        _finish(!_initialization.isCanceled() &amp;&amp; (_initialization.resultCount() &gt; 0) &amp;&amp; _initialization.result());</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    }</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordflow">return</span> _state == <a class="code hl_enumvalue" href="classVideoBackendInit.html#a6b245ca2e3bab2fc42adf890fb8a8db8ae7d31fc0602fb2ede144d18cdffd816b">State::Ready</a>;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>}</div>
 </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="keywordtype">void</span> VideoBackendInit::_finish(<span class="keywordtype">bool</span> ready)</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>{</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordflow">if</span> (_state != <a class="code hl_enumvalue" href="classVideoBackendInit.html#a6b245ca2e3bab2fc42adf890fb8a8db8a2d13df6f8b5e4c5af9f87e0dc39df69d">State::Pending</a>) {</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    }</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    _state = ready ? <a class="code hl_enumvalue" href="classVideoBackendInit.html#a6b245ca2e3bab2fc42adf890fb8a8db8ae7d31fc0602fb2ede144d18cdffd816b">State::Ready</a> : <a class="code hl_enumvalue" href="classVideoBackendInit.html#a6b245ca2e3bab2fc42adf890fb8a8db8ad7c8c85bf79bbe1b7188497c32c3b0ca">State::Failed</a>;</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    emit <a class="code hl_signal" href="classVideoBackendInit.html#a5978e9ee76a83b6a60a06f7a42bbe3c5">finished</a>(ready);</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>}</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keywordtype">void</span> VideoBackendInit::_finish(<span class="keywordtype">bool</span> ready)</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>{</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordflow">if</span> (_state != <a class="code hl_enumvalue" href="classVideoBackendInit.html#a6b245ca2e3bab2fc42adf890fb8a8db8a2d13df6f8b5e4c5af9f87e0dc39df69d">State::Pending</a>) {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    _state = ready ? <a class="code hl_enumvalue" href="classVideoBackendInit.html#a6b245ca2e3bab2fc42adf890fb8a8db8ae7d31fc0602fb2ede144d18cdffd816b">State::Ready</a> : <a class="code hl_enumvalue" href="classVideoBackendInit.html#a6b245ca2e3bab2fc42adf890fb8a8db8ad7c8c85bf79bbe1b7188497c32c3b0ca">State::Failed</a>;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    emit <a class="code hl_signal" href="classVideoBackendInit.html#a5978e9ee76a83b6a60a06f7a42bbe3c5">finished</a>(ready);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>}</div>
 <div class="ttc" id="aVideoBackendInit_8h_html"><div class="ttname"><a href="VideoBackendInit_8h.html">VideoBackendInit.h</a></div></div>
 <div class="ttc" id="aVideoBackend_8h_html"><div class="ttname"><a href="VideoBackend_8h.html">VideoBackend.h</a></div></div>
-<div class="ttc" id="aclassVideoBackendInit_html_a1f4c413deb5ac3ea7113b4898e1fe775"><div class="ttname"><a href="classVideoBackendInit.html#a1f4c413deb5ac3ea7113b4898e1fe775">VideoBackendInit::waitUntilFinished</a></div><div class="ttdeci">bool waitUntilFinished()</div><div class="ttdef"><b>Definition</b> <a href="#l00041">VideoBackendInit.cc:41</a></div></div>
+<div class="ttc" id="aclassVideoBackendInit_html_a1f4c413deb5ac3ea7113b4898e1fe775"><div class="ttname"><a href="classVideoBackendInit.html#a1f4c413deb5ac3ea7113b4898e1fe775">VideoBackendInit::waitUntilFinished</a></div><div class="ttdeci">bool waitUntilFinished()</div><div class="ttdef"><b>Definition</b> <a href="#l00038">VideoBackendInit.cc:38</a></div></div>
 <div class="ttc" id="aclassVideoBackendInit_html_a5978e9ee76a83b6a60a06f7a42bbe3c5"><div class="ttname"><a href="classVideoBackendInit.html#a5978e9ee76a83b6a60a06f7a42bbe3c5">VideoBackendInit::finished</a></div><div class="ttdeci">void finished(bool ready)</div><div class="ttdoc">A pending initialization is over: state() is Ready when ready, else Failed. Emitted once.</div></div>
 <div class="ttc" id="aclassVideoBackendInit_html_a5f5d86b7fb10e9c7268fa33594fde664"><div class="ttname"><a href="classVideoBackendInit.html#a5f5d86b7fb10e9c7268fa33594fde664">VideoBackendInit::VideoBackendInit</a></div><div class="ttdeci">VideoBackendInit(QObject *parent=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="#l00008">VideoBackendInit.cc:8</a></div></div>
 <div class="ttc" id="aclassVideoBackendInit_html_a6b245ca2e3bab2fc42adf890fb8a8db8a2d13df6f8b5e4c5af9f87e0dc39df69d"><div class="ttname"><a href="classVideoBackendInit.html#a6b245ca2e3bab2fc42adf890fb8a8db8a2d13df6f8b5e4c5af9f87e0dc39df69d">VideoBackendInit::State::Pending</a></div><div class="ttdeci">@ Pending</div><div class="ttdef"><b>Definition</b> <a href="VideoBackendInit_8h_source.html#l00020">VideoBackendInit.h:20</a></div></div>

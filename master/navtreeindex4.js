@@ -1,9 +1,5 @@
 var NAVTREEINDEX4 =
 {
-"FollowMe_8cc.html":[3,0,0,13,0],
-"FollowMe_8cc.html#a7f38554b517f61c9a4aa329aa48d63b6":[3,0,0,13,0,0],
-"FollowMe_8cc_source.html":[3,0,0,13,0],
-"FollowMe_8h.html":[3,0,0,13,1],
 "FollowMe_8h_source.html":[3,0,0,13,1],
 "FunctionState_8cc.html":[3,0,0,28,17,1,6],
 "FunctionState_8cc_source.html":[3,0,0,28,17,1,6],
@@ -130,7 +126,7 @@ var NAVTREEINDEX4 =
 "GPSObservation_8h.html#a72601fb4dec022168ddbdf3c59e305e6aeee5397cecd880d16ef7244819aa383d":[3,0,0,16,3,1,1,2],
 "GPSObservation_8h_source.html":[3,0,0,16,3,1],
 "GPSProtocolEvent_8h.html":[3,0,0,16,0,2,19],
-"GPSProtocolEvent_8h.html#a3e3ceeb0424cfc0e48455801c015e5c6":[3,0,0,16,0,2,19,7],
+"GPSProtocolEvent_8h.html#a691333aaf12d42edab91dd6885b4d156":[3,0,0,16,0,2,19,7],
 "GPSProtocolEvent_8h.html#ae77cde189a7f7e91719fddc95db0badf":[3,0,0,16,0,2,19,9],
 "GPSProtocolEvent_8h.html#aed79e9b8cbec231849c89efbb7a40c3d":[3,0,0,16,0,2,19,8],
 "GPSProtocolEvent_8h.html#aed79e9b8cbec231849c89efbb7a40c3da52f5e0bc3859bc5f5e25130b6c7e8881":[3,0,0,16,0,2,19,8,0],
@@ -187,7 +183,7 @@ var NAVTREEINDEX4 =
 "GPSReceiverConnectionPolicy_8h.html#a3b0f378392025fb531598d03ed922a3eaeb5e89bb0576ec498b968bebb4c21436":[3,0,0,16,5,3,1,4],
 "GPSReceiverConnectionPolicy_8h_source.html":[3,0,0,16,5,3],
 "GPSReceiverConnector_8h.html":[3,0,0,16,5,4],
-"GPSReceiverConnector_8h.html#a49c0b9896c3f6341b0aad7395afbccd9":[3,0,0,16,5,4,2],
+"GPSReceiverConnector_8h.html#a346e83c773c55ae2fd7d6d37d9406172":[3,0,0,16,5,4,2],
 "GPSReceiverConnector_8h.html#a635e7f492a09fb870a32882cd9b22daa":[3,0,0,16,5,4,3],
 "GPSReceiverConnector_8h_source.html":[3,0,0,16,5,4],
 "GPSReceiverDescriptor_8cc.html":[3,0,0,16,0,0,6],
@@ -249,5 +245,9 @@ var NAVTREEINDEX4 =
 "GPSReceiverSerialPort_8qml.html":[3,0,0,16,4,5],
 "GPSReceiverSerialPort_8qml_source.html":[3,0,0,16,4,5],
 "GPSReceiverSession_8cc.html":[3,0,0,16,5,9],
-"GPSReceiverSession_8cc.html#a3aee17b489394226e221824c41249fd4":[3,0,0,16,5,9,0]
+"GPSReceiverSession_8cc.html#a3aee17b489394226e221824c41249fd4":[3,0,0,16,5,9,0],
+"GPSReceiverSession_8cc.html#ad024ed1fdbd0eaed14e7dc3c366a338c":[3,0,0,16,5,9,1],
+"GPSReceiverSession_8cc_source.html":[3,0,0,16,5,9],
+"GPSReceiverSession_8h.html":[3,0,0,16,5,10],
+"GPSReceiverSession_8h.html#a3aee17b489394226e221824c41249fd4":[3,0,0,16,5,10,3]
 };

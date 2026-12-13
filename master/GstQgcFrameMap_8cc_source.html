@@ -111,215 +111,209 @@ $(function() {
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;atomic&gt;</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;gst/gst.h&gt;</span></div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;gst/video/gstvideoaffinetransformationmeta.h&gt;</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;gst/video/gstvideometa.h&gt;</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;QtCore/QtNumeric&gt;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;QtMultimedia/QAbstractVideoBuffer&gt;</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;QtMultimedia/QVideoFrame&gt;</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="QGCLoggingCategory_8h.html">QGCLoggingCategory.h</a>&quot;</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#if defined(QGC_HAS_ANY_GPU_PATH)</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;private/qhwvideobuffer_p.h&gt;</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><a class="code hl_define" href="QGCLoggingCategory_8h.html#abdf3c7daa4a36f86394810fac97c4a81">QGC_LOGGING_CATEGORY</a>(GstQgcFrameMapLog, <span class="stringliteral">&quot;Video.GStreamer.FrameMap&quot;</span>)</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>namespace {</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">class </span>MapThroughGstVideoBuffer final : <span class="keyword">public</span> QAbstractVideoBuffer</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>{</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="keyword">public</span>:</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    MapThroughGstVideoBuffer(GstBuffer* buffer, <span class="keyword">const</span> GstVideoInfo&amp; info, QVideoFrameFormat format)</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        : _buffer(gst_buffer_ref(buffer))</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        , _info(info)</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        , _format(std::move(<a class="code hl_function" href="namespaceLogFormatter.html#a8ee6aabd40509c19c84a3cad40dca45e">format</a>))</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    {}</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    ~MapThroughGstVideoBuffer()<span class="keyword"> override</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        _cpuView.unmap();</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        gst_buffer_unref(_buffer);</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    }</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    MapData map(QVideoFrame::MapMode mode)<span class="keyword"> override</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">    </span>{</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <span class="keywordflow">return</span> (mode == QVideoFrame::ReadOnly) ? _cpuView.map(_buffer, _info) : MapData{};</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    }</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;memory&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;gst/gst.h&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;gst/video/gstvideoaffinetransformationmeta.h&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;gst/video/gstvideometa.h&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;QtCore/QtNumeric&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;QtMultimedia/QAbstractVideoBuffer&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;QtMultimedia/QVideoFrame&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="QGCLoggingCategory_8h.html">QGCLoggingCategory.h</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#if defined(QGC_HAS_ANY_GPU_PATH)</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &lt;private/qhwvideobuffer_p.h&gt;</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><a class="code hl_define" href="QGCLoggingCategory_8h.html#abdf3c7daa4a36f86394810fac97c4a81">QGC_LOGGING_CATEGORY</a>(GstQgcFrameMapLog, <span class="stringliteral">&quot;Video.GStreamer.FrameMap&quot;</span>)</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>namespace {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keyword">class </span>MapThroughGstVideoBuffer final : <span class="keyword">public</span> QAbstractVideoBuffer</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>{</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    MapThroughGstVideoBuffer(GstBuffer* buffer, <span class="keyword">const</span> GstVideoInfo&amp; info, QVideoFrameFormat format)</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        : _buffer(gst_buffer_ref(buffer))</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        , _info(info)</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        , _format(std::move(<a class="code hl_function" href="namespaceLogFormatter.html#a8ee6aabd40509c19c84a3cad40dca45e">format</a>))</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    {}</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    ~MapThroughGstVideoBuffer()<span class="keyword"> override</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        _cpuView.unmap();</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        gst_buffer_unref(_buffer);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    }</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    MapData map(QVideoFrame::MapMode mode)<span class="keyword"> override </span>{ <span class="keywordflow">return</span> (mode == QVideoFrame::ReadOnly) ? _cpuView.map(_buffer, _info) : MapData{}; }</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordtype">void</span> unmap()<span class="keyword"> override </span>{ _cpuView.unmap(); }</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordtype">void</span> unmap()<span class="keyword"> override </span>{ _cpuView.unmap(); }</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    QVideoFrameFormat <a class="code hl_function" href="namespaceLogFormatter.html#a8ee6aabd40509c19c84a3cad40dca45e">format</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> _format; }</div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    QVideoFrameFormat <a class="code hl_function" href="namespaceLogFormatter.html#a8ee6aabd40509c19c84a3cad40dca45e">format</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> _format; }</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="keyword">private</span>:</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    GstBuffer* _buffer;</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    GstVideoInfo _info;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    QVideoFrameFormat _format;</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    GstHw::FrameMapping _cpuView;</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>};</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="keywordtype">bool</span> applyAffineMatrix(<a class="code hl_struct" href="structFrameGeometry.html">FrameGeometry</a>&amp; geometry, <span class="keyword">const</span> gfloat* matrix)</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>{</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordflow">if</span> (!qFuzzyIsNull(matrix[1]) || !qFuzzyIsNull(matrix[4]) || !qFuzzyIsNull(matrix[3]) || !qFuzzyIsNull(matrix[7]) ||</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        !qFuzzyCompare(matrix[15], 1.0F) || qFuzzyIsNull(matrix[0]) || qFuzzyIsNull(matrix[5])) {</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> scaleX = matrix[0];</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> scaleY = matrix[5];</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> ax = 1.0 / scaleX;</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> bx = -matrix[12] / scaleX;</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> ay = 1.0 / scaleY;</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> by = 1.0 - ((1.0 - matrix[13]) / scaleY);</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="comment">// Whole pixels, outwards: SurfaceTexture&#39;s matrix already keeps half a texel or more off the crop&#39;s edges. The</span></div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="comment">// margin absorbs rounding in the matrix.</span></div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keyword">constexpr</span> <span class="keywordtype">double</span> kMargin = 1e-3;</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keyword">const</span> QRect picture = geometry.<a class="code hl_variable" href="structFrameGeometry.html#aa8ed28aa7f478631770f04d7c2de36d3">picture</a>;</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keyword">const</span> <span class="keyword">auto</span> span = [](<span class="keywordtype">double</span> from, <span class="keywordtype">double</span> to, <span class="keywordtype">int</span> origin, <span class="keywordtype">int</span> extent) {</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="keyword">const</span> <span class="keywordtype">int</span> first = origin + <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(std::floor((std::min(from, to) * extent) + kMargin));</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        <span class="keyword">const</span> <span class="keywordtype">int</span> end = origin + <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(std::ceil((std::max(from, to) * extent) - kMargin));</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="keywordflow">return</span> std::pair(std::clamp(first, origin, origin + extent), std::clamp(end, origin, origin + extent));</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    };</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keyword">const</span> <span class="keyword">auto</span> [left, right] = span(bx, bx + ax, picture.x(), picture.width());</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keyword">const</span> <span class="keyword">auto</span> [top, bottom] = span(by, by + ay, picture.y(), picture.height());</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keywordflow">if</span> ((right &lt;= left) || (bottom &lt;= top)) {</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    }</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    geometry.<a class="code hl_variable" href="structFrameGeometry.html#aa8ed28aa7f478631770f04d7c2de36d3">picture</a> = QRect(left, top, right - left, bottom - top);</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    geometry.<a class="code hl_variable" href="structFrameGeometry.html#ae632fc31e72a14ff0f1330e1b458662c">flipHorizontally</a> = ax &lt; 0.0;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    geometry.<a class="code hl_variable" href="structFrameGeometry.html#af9d5b0465aeffbfa885fb0abaf3dfa6f">flipVertically</a> = ay &lt; 0.0;</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>}</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    GstBuffer* _buffer;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    GstVideoInfo _info;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    QVideoFrameFormat _format;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    GstHw::FrameMapping _cpuView;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>};</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="keywordtype">bool</span> applyAffineMatrix(<a class="code hl_struct" href="structFrameGeometry.html">FrameGeometry</a>&amp; geometry, <span class="keyword">const</span> gfloat* matrix)</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>{</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordflow">if</span> (!qFuzzyIsNull(matrix[1]) || !qFuzzyIsNull(matrix[4]) || !qFuzzyIsNull(matrix[3]) || !qFuzzyIsNull(matrix[7]) || !qFuzzyCompare(matrix[15], 1.0F) ||</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        qFuzzyIsNull(matrix[0]) || qFuzzyIsNull(matrix[5])) {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    }</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> scaleX = matrix[0];</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> scaleY = matrix[5];</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> ax = 1.0 / scaleX;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> bx = -matrix[12] / scaleX;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> ay = 1.0 / scaleY;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> by = 1.0 - ((1.0 - matrix[13]) / scaleY);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="comment">// Whole pixels, outwards: SurfaceTexture&#39;s matrix already keeps half a texel or more off the crop&#39;s edges. The</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="comment">// margin absorbs rounding in the matrix.</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keyword">constexpr</span> <span class="keywordtype">double</span> kMargin = 1e-3;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keyword">const</span> QRect picture = geometry.<a class="code hl_variable" href="structFrameGeometry.html#aa8ed28aa7f478631770f04d7c2de36d3">picture</a>;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keyword">const</span> <span class="keyword">auto</span> span = [](<span class="keywordtype">double</span> from, <span class="keywordtype">double</span> to, <span class="keywordtype">int</span> origin, <span class="keywordtype">int</span> extent) {</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        <span class="keyword">const</span> <span class="keywordtype">int</span> first = origin + <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(std::floor((std::min(from, to) * extent) + kMargin));</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        <span class="keyword">const</span> <span class="keywordtype">int</span> end = origin + <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(std::ceil((std::max(from, to) * extent) - kMargin));</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        <span class="keywordflow">return</span> std::pair(std::clamp(first, origin, origin + extent), std::clamp(end, origin, origin + extent));</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    };</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keyword">const</span> <span class="keyword">auto</span> [left, right] = span(bx, bx + ax, picture.x(), picture.width());</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keyword">const</span> <span class="keyword">auto</span> [top, bottom] = span(by, by + ay, picture.y(), picture.height());</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordflow">if</span> ((right &lt;= left) || (bottom &lt;= top)) {</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    }</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    geometry.<a class="code hl_variable" href="structFrameGeometry.html#aa8ed28aa7f478631770f04d7c2de36d3">picture</a> = QRect(left, top, right - left, bottom - top);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    geometry.<a class="code hl_variable" href="structFrameGeometry.html#ae632fc31e72a14ff0f1330e1b458662c">flipHorizontally</a> = ax &lt; 0.0;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    geometry.<a class="code hl_variable" href="structFrameGeometry.html#af9d5b0465aeffbfa885fb0abaf3dfa6f">flipVertically</a> = ay &lt; 0.0;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>}</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>}  <span class="comment">// namespace</span></div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>}  <span class="comment">// namespace</span></div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
-<div class="foldopen" id="foldopen00098" data-start="{" data-end="}">
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="GstQgcFrameMap_8cc.html#a5d574393af709902700a6ad8d435adc5">   98</a></span><a class="code hl_struct" href="structFrameGeometry.html">FrameGeometry</a> <a class="code hl_function" href="GstQgcFrameMap_8cc.html#a5d574393af709902700a6ad8d435adc5">frameGeometry</a>(GstBuffer* buffer, <span class="keyword">const</span> GstVideoInfo&amp; capsInfo)</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>{</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keyword">const</span> QSize capsSize(GST_VIDEO_INFO_WIDTH(&amp;capsInfo), GST_VIDEO_INFO_HEIGHT(&amp;capsInfo));</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <a class="code hl_struct" href="structFrameGeometry.html">FrameGeometry</a> geometry{.frameSize = capsSize, .picture = QRect(QPoint(0, 0), capsSize), .pictureSize = capsSize};</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="comment">// A meta smaller than the caps is no frame gst_video_frame_map() maps: left to fail there.</span></div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keywordflow">if</span> (<span class="keyword">const</span> GstVideoMeta* <span class="keyword">const</span> meta = gst_buffer_get_video_meta(buffer);</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        meta &amp;&amp; (meta-&gt;width &gt;= <span class="keyword">static_cast&lt;</span>guint<span class="keyword">&gt;</span>(capsSize.width())) &amp;&amp;</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        (meta-&gt;height &gt;= <span class="keyword">static_cast&lt;</span>guint<span class="keyword">&gt;</span>(capsSize.height()))) {</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        geometry.<a class="code hl_variable" href="structFrameGeometry.html#a03468dc2703d02db3dded23b5b034edf">frameSize</a> = QSize(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(meta-&gt;width), <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(meta-&gt;height));</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    }</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keywordflow">if</span> (<span class="keyword">const</span> GstVideoCropMeta* <span class="keyword">const</span> crop = gst_buffer_get_video_crop_meta(buffer)) {</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        geometry.<a class="code hl_variable" href="structFrameGeometry.html#aa8ed28aa7f478631770f04d7c2de36d3">picture</a> = QRect(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(crop-&gt;x), <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(crop-&gt;y), <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(crop-&gt;width),</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>                                 <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(crop-&gt;height));</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        geometry.<a class="code hl_variable" href="structFrameGeometry.html#a2e642b28b11926a87b6e85590fc86f7d">pictureSize</a> = geometry.<a class="code hl_variable" href="structFrameGeometry.html#aa8ed28aa7f478631770f04d7c2de36d3">picture</a>.size();</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    }</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keywordflow">if</span> (<span class="keyword">const</span> GstVideoAffineTransformationMeta* <span class="keyword">const</span> affine = gst_buffer_get_video_affine_transformation_meta(buffer);</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        affine &amp;&amp; !applyAffineMatrix(geometry, affine-&gt;matrix)) {</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="keyword">static</span> std::atomic&lt;bool&gt; s_warnedUnapplied{<span class="keyword">false</span>};</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keywordflow">if</span> (!s_warnedUnapplied.exchange(<span class="keyword">true</span>, std::memory_order_relaxed)) {</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>            qCWarning(GstQgcFrameMapLog) &lt;&lt; <span class="stringliteral">&quot;GstVideoAffineTransformationMeta is no viewport with flips (a scale, a &quot;</span></div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>                                            <span class="stringliteral">&quot;translation, mirroring) — not applied&quot;</span>;</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        }</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    }</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordflow">return</span> geometry;</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>}</div>
+<div class="foldopen" id="foldopen00096" data-start="{" data-end="}">
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="GstQgcFrameMap_8cc.html#a5d574393af709902700a6ad8d435adc5">   96</a></span><a class="code hl_struct" href="structFrameGeometry.html">FrameGeometry</a> <a class="code hl_function" href="GstQgcFrameMap_8cc.html#a5d574393af709902700a6ad8d435adc5">frameGeometry</a>(GstBuffer* buffer, <span class="keyword">const</span> GstVideoInfo&amp; capsInfo)</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>{</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keyword">const</span> QSize capsSize(GST_VIDEO_INFO_WIDTH(&amp;capsInfo), GST_VIDEO_INFO_HEIGHT(&amp;capsInfo));</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <a class="code hl_struct" href="structFrameGeometry.html">FrameGeometry</a> geometry{.frameSize = capsSize, .picture = QRect(QPoint(0, 0), capsSize), .pictureSize = capsSize};</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="comment">// A meta smaller than the caps is no frame gst_video_frame_map() maps: left to fail there.</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordflow">if</span> (<span class="keyword">const</span> GstVideoMeta* <span class="keyword">const</span> meta = gst_buffer_get_video_meta(buffer);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        meta &amp;&amp; (meta-&gt;width &gt;= <span class="keyword">static_cast&lt;</span>guint<span class="keyword">&gt;</span>(capsSize.width())) &amp;&amp; (meta-&gt;height &gt;= <span class="keyword">static_cast&lt;</span>guint<span class="keyword">&gt;</span>(capsSize.height()))) {</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        geometry.<a class="code hl_variable" href="structFrameGeometry.html#a03468dc2703d02db3dded23b5b034edf">frameSize</a> = QSize(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(meta-&gt;width), <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(meta-&gt;height));</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    }</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="keywordflow">if</span> (<span class="keyword">const</span> GstVideoCropMeta* <span class="keyword">const</span> crop = gst_buffer_get_video_crop_meta(buffer)) {</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        geometry.<a class="code hl_variable" href="structFrameGeometry.html#aa8ed28aa7f478631770f04d7c2de36d3">picture</a> = QRect(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(crop-&gt;x), <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(crop-&gt;y), <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(crop-&gt;width), <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(crop-&gt;height));</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        geometry.<a class="code hl_variable" href="structFrameGeometry.html#a2e642b28b11926a87b6e85590fc86f7d">pictureSize</a> = geometry.<a class="code hl_variable" href="structFrameGeometry.html#aa8ed28aa7f478631770f04d7c2de36d3">picture</a>.size();</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    }</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keywordflow">if</span> (<span class="keyword">const</span> GstVideoAffineTransformationMeta* <span class="keyword">const</span> affine = gst_buffer_get_video_affine_transformation_meta(buffer); affine &amp;&amp; !applyAffineMatrix(geometry, affine-&gt;matrix)) {</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        <span class="keyword">static</span> std::atomic&lt;bool&gt; s_warnedUnapplied{<span class="keyword">false</span>};</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        <span class="keywordflow">if</span> (!s_warnedUnapplied.exchange(<span class="keyword">true</span>, std::memory_order_relaxed)) {</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>            qCWarning(GstQgcFrameMapLog) &lt;&lt; <span class="stringliteral">&quot;GstVideoAffineTransformationMeta is no viewport with flips (a scale, a &quot;</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>                                            <span class="stringliteral">&quot;translation, mirroring) — not applied&quot;</span>;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        }</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    }</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keywordflow">return</span> geometry;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>}</div>
 </div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
-<div class="foldopen" id="foldopen00124" data-start="{" data-end="}">
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno"><a class="line" href="GstQgcFrameMap_8cc.html#a8cc6f9fc2a5e11c30f4e4a8e1a9112f3">  124</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="GstQgcFrameMap_8cc.html#a8cc6f9fc2a5e11c30f4e4a8e1a9112f3">applyFlips</a>(QVideoFrame&amp; frame, <span class="keyword">const</span> <a class="code hl_struct" href="structFrameGeometry.html">FrameGeometry</a>&amp; geometry)</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>{</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keywordflow">if</span> (!geometry.<a class="code hl_variable" href="structFrameGeometry.html#ae632fc31e72a14ff0f1330e1b458662c">flipHorizontally</a> &amp;&amp; !geometry.<a class="code hl_variable" href="structFrameGeometry.html#af9d5b0465aeffbfa885fb0abaf3dfa6f">flipVertically</a>) {</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    }</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="comment">// Qt turns a frame clockwise, then mirrors it left to right. A left-to-right flip ahead of a turn is the opposite</span></div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="comment">// turn, mirrored; a top-to-bottom flip is a left-to-right one after half a turn.</span></div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="keywordtype">int</span> degrees = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(frame.rotation());</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    <span class="keywordtype">bool</span> mirrored = frame.mirrored();</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordflow">if</span> (geometry.<a class="code hl_variable" href="structFrameGeometry.html#ae632fc31e72a14ff0f1330e1b458662c">flipHorizontally</a> != geometry.<a class="code hl_variable" href="structFrameGeometry.html#af9d5b0465aeffbfa885fb0abaf3dfa6f">flipVertically</a>) {</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        degrees = (geometry.<a class="code hl_variable" href="structFrameGeometry.html#af9d5b0465aeffbfa885fb0abaf3dfa6f">flipVertically</a> ? 540 : 360) - degrees;</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        mirrored = !mirrored;</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        degrees += 180;</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    }</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    frame.setRotation(<span class="keyword">static_cast&lt;</span>QtVideo::Rotation<span class="keyword">&gt;</span>(degrees % 360));</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    frame.setMirrored(mirrored);</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>}</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="foldopen" id="foldopen00119" data-start="{" data-end="}">
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="GstQgcFrameMap_8cc.html#a8cc6f9fc2a5e11c30f4e4a8e1a9112f3">  119</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="GstQgcFrameMap_8cc.html#a8cc6f9fc2a5e11c30f4e4a8e1a9112f3">applyFlips</a>(QVideoFrame&amp; frame, <span class="keyword">const</span> <a class="code hl_struct" href="structFrameGeometry.html">FrameGeometry</a>&amp; geometry)</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>{</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordflow">if</span> (!geometry.<a class="code hl_variable" href="structFrameGeometry.html#ae632fc31e72a14ff0f1330e1b458662c">flipHorizontally</a> &amp;&amp; !geometry.<a class="code hl_variable" href="structFrameGeometry.html#af9d5b0465aeffbfa885fb0abaf3dfa6f">flipVertically</a>) {</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    }</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="comment">// Qt turns a frame clockwise, then mirrors it left to right. A left-to-right flip ahead of a turn is the opposite</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="comment">// turn, mirrored; a top-to-bottom flip is a left-to-right one after half a turn.</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <span class="keywordtype">int</span> degrees = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(frame.rotation());</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keywordtype">bool</span> mirrored = frame.mirrored();</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keywordflow">if</span> (geometry.<a class="code hl_variable" href="structFrameGeometry.html#ae632fc31e72a14ff0f1330e1b458662c">flipHorizontally</a> != geometry.<a class="code hl_variable" href="structFrameGeometry.html#af9d5b0465aeffbfa885fb0abaf3dfa6f">flipVertically</a>) {</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        degrees = (geometry.<a class="code hl_variable" href="structFrameGeometry.html#af9d5b0465aeffbfa885fb0abaf3dfa6f">flipVertically</a> ? 540 : 360) - degrees;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        mirrored = !mirrored;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        degrees += 180;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    }</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    frame.setRotation(<span class="keyword">static_cast&lt;</span>QtVideo::Rotation<span class="keyword">&gt;</span>(degrees % 360));</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    frame.setMirrored(mirrored);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>}</div>
 </div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span><span class="comment">// QQuickVideoOutput computes sample rect as viewport/frameSize (QQuickVideoOutput::updateGeometry());</span></div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span><span class="comment">// externalTextureMatrix is only used for Format_SamplerExternalOES, so can&#39;t crop standard formats.</span></div>
-<div class="foldopen" id="foldopen00145" data-start="{" data-end="}">
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="GstQgcFrameMap_8cc.html#a670db1ee316454328f3e999bfdf47801">  145</a></span>QVideoFrameFormat <a class="code hl_function" href="GstQgcFrameMap_8cc.html#a670db1ee316454328f3e999bfdf47801">withFrameGeometry</a>(QVideoFrameFormat format, <span class="keyword">const</span> <a class="code hl_struct" href="structFrameGeometry.html">FrameGeometry</a>&amp; geometry)</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>{</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="comment">// Resets the viewport to the whole frame.</span></div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    format.setFrameSize(geometry.<a class="code hl_variable" href="structFrameGeometry.html#a03468dc2703d02db3dded23b5b034edf">frameSize</a>);</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    format.setViewport(geometry.<a class="code hl_variable" href="structFrameGeometry.html#aa8ed28aa7f478631770f04d7c2de36d3">picture</a>);</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <span class="keywordflow">return</span> format;</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>}</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span><span class="comment">// QQuickVideoOutput computes sample rect as viewport/frameSize (QQuickVideoOutput::updateGeometry());</span></div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="comment">// externalTextureMatrix is only used for Format_SamplerExternalOES, so can&#39;t crop standard formats.</span></div>
+<div class="foldopen" id="foldopen00140" data-start="{" data-end="}">
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="GstQgcFrameMap_8cc.html#a670db1ee316454328f3e999bfdf47801">  140</a></span>QVideoFrameFormat <a class="code hl_function" href="GstQgcFrameMap_8cc.html#a670db1ee316454328f3e999bfdf47801">withFrameGeometry</a>(QVideoFrameFormat format, <span class="keyword">const</span> <a class="code hl_struct" href="structFrameGeometry.html">FrameGeometry</a>&amp; geometry)</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>{</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <span class="comment">// Resets the viewport to the whole frame.</span></div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    format.setFrameSize(geometry.<a class="code hl_variable" href="structFrameGeometry.html#a03468dc2703d02db3dded23b5b034edf">frameSize</a>);</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    format.setViewport(geometry.<a class="code hl_variable" href="structFrameGeometry.html#aa8ed28aa7f478631770f04d7c2de36d3">picture</a>);</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <span class="keywordflow">return</span> format;</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>}</div>
 </div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
-<div class="foldopen" id="foldopen00153" data-start="{" data-end="}">
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="GstQgcFrameMap_8cc.html#a794a975b9c71c898029ba29c7bf434ab">  153</a></span>QVideoFrame <a class="code hl_function" href="GstQgcFrameMap_8cc.html#a794a975b9c71c898029ba29c7bf434ab">mapCpuFrame</a>(GstBuffer* buffer, <span class="keyword">const</span> GstVideoInfo&amp; info, <span class="keyword">const</span> QVideoFrameFormat&amp; format)</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>{</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keywordflow">if</span> (!buffer || !format.isValid()) {</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
+<div class="foldopen" id="foldopen00148" data-start="{" data-end="}">
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno"><a class="line" href="GstQgcFrameMap_8cc.html#a794a975b9c71c898029ba29c7bf434ab">  148</a></span>QVideoFrame <a class="code hl_function" href="GstQgcFrameMap_8cc.html#a794a975b9c71c898029ba29c7bf434ab">mapCpuFrame</a>(GstBuffer* buffer, <span class="keyword">const</span> GstVideoInfo&amp; info, <span class="keyword">const</span> QVideoFrameFormat&amp; format)</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>{</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <span class="keywordflow">if</span> (!buffer || !format.isValid()) {</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    }</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <span class="keyword">auto</span> cpuBuffer = std::make_unique&lt;MapThroughGstVideoBuffer&gt;(buffer, info, format);</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="comment">// Mapped here, so a buffer no CPU can read is dropped on the streaming thread; Qt&#39;s map() reuses the mapping.</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keywordflow">if</span> (cpuBuffer-&gt;map(QVideoFrame::ReadOnly).planeCount &lt;= 0) {</div>
 <div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <span class="keywordflow">return</span> {};</div>
 <div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    }</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <span class="keyword">auto</span> cpuBuffer = std::make_unique&lt;MapThroughGstVideoBuffer&gt;(buffer, info, format);</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="comment">// Mapped here, so a buffer no CPU can read is dropped on the streaming thread; Qt&#39;s map() reuses the mapping.</span></div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="keywordflow">if</span> (cpuBuffer-&gt;map(QVideoFrame::ReadOnly).planeCount &lt;= 0) {</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        <span class="keywordflow">return</span> {};</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    }</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    <span class="keywordflow">return</span> QVideoFrame(std::move(cpuBuffer));</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>}</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <span class="keywordflow">return</span> QVideoFrame(std::move(cpuBuffer));</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>}</div>
 </div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span> </div>
-<div class="foldopen" id="foldopen00166" data-start="{" data-end="}">
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno"><a class="line" href="GstQgcFrameMap_8cc.html#a1decbb3545e96fb8e3507d4e84d448ed">  166</a></span><a class="code hl_struct" href="structMappedFrame.html">MappedFrame</a> <a class="code hl_function" href="GstQgcFrameMap_8cc.html#a1decbb3545e96fb8e3507d4e84d448ed">mapSampleToFrame</a>(GstBuffer* buffer, GstCaps* caps, <span class="keyword">const</span> GstVideoInfo&amp; info,</div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>                             <span class="keyword">const</span> QVideoFrameFormat&amp; format, [[maybe_unused]] <span class="keyword">const</span> <a class="code hl_struct" href="structHwVideoBufferContext.html">HwVideoBufferContext</a>&amp; hwContext,</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>                             [[maybe_unused]] <a class="code hl_struct" href="structHwResolvedPathCache.html">HwResolvedPathCache</a>* pathCache)</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>{</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <a class="code hl_struct" href="structMappedFrame.html">MappedFrame</a> out;</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span><span class="preprocessor">#if defined(QGC_HAS_ANY_GPU_PATH)</span></div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <a class="code hl_enumeration" href="GstHwTypes_8h.html#a4764d9dd1160ac64fd7f4a240241ffbb">HwVideoBufferPath</a> matchedPath = <a class="code hl_enumvalue" href="GstHwTypes_8h.html#a4764d9dd1160ac64fd7f4a240241ffbba6adf97f83acf6453d4a6a4b1070f3754">HwVideoBufferPath::None</a>;</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    <span class="keywordflow">if</span> (hwContext.gpuEnabled) {</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        <span class="keywordflow">if</span> (<span class="keyword">auto</span> hwBuf = <a class="code hl_function" href="HwBuffers_8h.html#a192b7ed59319f6e9ad64a33511a70a88">makeHwVideoBuffer</a>(buffer, caps, info, format, hwContext, matchedPath, pathCache)) {</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>            out.<a class="code hl_variable" href="structMappedFrame.html#a53085e4c9f5223cec3b7e17fe658f011">frame</a> = QVideoFrame(std::move(hwBuf));</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>            out.<a class="code hl_variable" href="structMappedFrame.html#a3091375e8c30fba00e061152bc694ecf">gpuPath</a> = matchedPath;</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>            <span class="keywordflow">return</span> out;</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>        }</div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>        <span class="comment">// HW selection failed though GPU was requested: signal the demotion, which the sink&#39;s PathSession counts</span></div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        <span class="comment">// (once per epoch as a stream demotion).</span></div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        out.<a class="code hl_variable" href="structMappedFrame.html#a4cd6578d6a329d2f7d4b4e6f399343c5">demoted</a> = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    }</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="namespaceGstHw.html#a6fab67c92084b2bc93e079d459116856">GstHw::hasCpuLayout</a>(caps)) {</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        out.<a class="code hl_variable" href="structMappedFrame.html#a59efabb8f9f4a5d178e443c93f35b5eb">noCpuLayout</a> = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        <span class="keywordflow">return</span> out;</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    }</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    out.<a class="code hl_variable" href="structMappedFrame.html#a53085e4c9f5223cec3b7e17fe658f011">frame</a> = <a class="code hl_function" href="GstQgcFrameMap_8cc.html#a794a975b9c71c898029ba29c7bf434ab">mapCpuFrame</a>(buffer, info, format);</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <span class="keywordflow">return</span> out;</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>}</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
+<div class="foldopen" id="foldopen00161" data-start="{" data-end="}">
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno"><a class="line" href="GstQgcFrameMap_8cc.html#a1decbb3545e96fb8e3507d4e84d448ed">  161</a></span><a class="code hl_struct" href="structMappedFrame.html">MappedFrame</a> <a class="code hl_function" href="GstQgcFrameMap_8cc.html#a1decbb3545e96fb8e3507d4e84d448ed">mapSampleToFrame</a>(GstBuffer* buffer, GstCaps* caps, <span class="keyword">const</span> GstVideoInfo&amp; info, <span class="keyword">const</span> QVideoFrameFormat&amp; format, [[maybe_unused]] <span class="keyword">const</span> <a class="code hl_struct" href="structHwVideoBufferContext.html">HwVideoBufferContext</a>&amp; hwContext,</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>                             [[maybe_unused]] <a class="code hl_struct" href="structHwResolvedPathCache.html">HwResolvedPathCache</a>* pathCache)</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>{</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <a class="code hl_struct" href="structMappedFrame.html">MappedFrame</a> out;</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span><span class="preprocessor">#if defined(QGC_HAS_ANY_GPU_PATH)</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <a class="code hl_enumeration" href="GstHwTypes_8h.html#a4764d9dd1160ac64fd7f4a240241ffbb">HwVideoBufferPath</a> matchedPath = <a class="code hl_enumvalue" href="GstHwTypes_8h.html#a4764d9dd1160ac64fd7f4a240241ffbba6adf97f83acf6453d4a6a4b1070f3754">HwVideoBufferPath::None</a>;</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <span class="keywordflow">if</span> (hwContext.gpuEnabled) {</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        <span class="keywordflow">if</span> (<span class="keyword">auto</span> hwBuf = <a class="code hl_function" href="HwBuffers_8h.html#a192b7ed59319f6e9ad64a33511a70a88">makeHwVideoBuffer</a>(buffer, caps, info, format, hwContext, matchedPath, pathCache)) {</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>            out.<a class="code hl_variable" href="structMappedFrame.html#a53085e4c9f5223cec3b7e17fe658f011">frame</a> = QVideoFrame(std::move(hwBuf));</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>            out.<a class="code hl_variable" href="structMappedFrame.html#a3091375e8c30fba00e061152bc694ecf">gpuPath</a> = matchedPath;</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>            <span class="keywordflow">return</span> out;</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>        }</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        <span class="comment">// HW selection failed though GPU was requested: signal the demotion, which the sink&#39;s PathSession counts</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        <span class="comment">// (once per epoch as a stream demotion).</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        out.<a class="code hl_variable" href="structMappedFrame.html#a4cd6578d6a329d2f7d4b4e6f399343c5">demoted</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    }</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="namespaceGstHw.html#a6fab67c92084b2bc93e079d459116856">GstHw::hasCpuLayout</a>(caps)) {</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>        out.<a class="code hl_variable" href="structMappedFrame.html#a59efabb8f9f4a5d178e443c93f35b5eb">noCpuLayout</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        <span class="keywordflow">return</span> out;</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    }</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    out.<a class="code hl_variable" href="structMappedFrame.html#a53085e4c9f5223cec3b7e17fe658f011">frame</a> = <a class="code hl_function" href="GstQgcFrameMap_8cc.html#a794a975b9c71c898029ba29c7bf434ab">mapCpuFrame</a>(buffer, info, format);</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    <span class="keywordflow">return</span> out;</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>}</div>
 </div>
 <div class="ttc" id="aGstHwTypes_8h_html_a4764d9dd1160ac64fd7f4a240241ffbb"><div class="ttname"><a href="GstHwTypes_8h.html#a4764d9dd1160ac64fd7f4a240241ffbb">HwVideoBufferPath</a></div><div class="ttdeci">HwVideoBufferPath</div><div class="ttdoc">GPU zero-copy path a frame is imported through; None means the frame takes the CPU path.</div><div class="ttdef"><b>Definition</b> <a href="GstHwTypes_8h_source.html#l00006">GstHwTypes.h:7</a></div></div>
 <div class="ttc" id="aGstHwTypes_8h_html_a4764d9dd1160ac64fd7f4a240241ffbba6adf97f83acf6453d4a6a4b1070f3754"><div class="ttname"><a href="GstHwTypes_8h.html#a4764d9dd1160ac64fd7f4a240241ffbba6adf97f83acf6453d4a6a4b1070f3754">HwVideoBufferPath::None</a></div><div class="ttdeci">@ None</div><div class="ttdef"><b>Definition</b> <a href="GstHwTypes_8h_source.html#l00008">GstHwTypes.h:8</a></div></div>
-<div class="ttc" id="aGstQgcFrameMap_8cc_html_a1decbb3545e96fb8e3507d4e84d448ed"><div class="ttname"><a href="GstQgcFrameMap_8cc.html#a1decbb3545e96fb8e3507d4e84d448ed">mapSampleToFrame</a></div><div class="ttdeci">MappedFrame mapSampleToFrame(GstBuffer *buffer, GstCaps *caps, const GstVideoInfo &amp;info, const QVideoFrameFormat &amp;format, const HwVideoBufferContext &amp;hwContext, HwResolvedPathCache *pathCache)</div><div class="ttdef"><b>Definition</b> <a href="#l00166">GstQgcFrameMap.cc:166</a></div></div>
-<div class="ttc" id="aGstQgcFrameMap_8cc_html_a5d574393af709902700a6ad8d435adc5"><div class="ttname"><a href="GstQgcFrameMap_8cc.html#a5d574393af709902700a6ad8d435adc5">frameGeometry</a></div><div class="ttdeci">FrameGeometry frameGeometry(GstBuffer *buffer, const GstVideoInfo &amp;capsInfo)</div><div class="ttdef"><b>Definition</b> <a href="#l00098">GstQgcFrameMap.cc:98</a></div></div>
-<div class="ttc" id="aGstQgcFrameMap_8cc_html_a670db1ee316454328f3e999bfdf47801"><div class="ttname"><a href="GstQgcFrameMap_8cc.html#a670db1ee316454328f3e999bfdf47801">withFrameGeometry</a></div><div class="ttdeci">QVideoFrameFormat withFrameGeometry(QVideoFrameFormat format, const FrameGeometry &amp;geometry)</div><div class="ttdoc">format for frames of geometry: its frame size, with the picture as the viewport.</div><div class="ttdef"><b>Definition</b> <a href="#l00145">GstQgcFrameMap.cc:145</a></div></div>
-<div class="ttc" id="aGstQgcFrameMap_8cc_html_a794a975b9c71c898029ba29c7bf434ab"><div class="ttname"><a href="GstQgcFrameMap_8cc.html#a794a975b9c71c898029ba29c7bf434ab">mapCpuFrame</a></div><div class="ttdeci">QVideoFrame mapCpuFrame(GstBuffer *buffer, const GstVideoInfo &amp;info, const QVideoFrameFormat &amp;format)</div><div class="ttdef"><b>Definition</b> <a href="#l00153">GstQgcFrameMap.cc:153</a></div></div>
-<div class="ttc" id="aGstQgcFrameMap_8cc_html_a8cc6f9fc2a5e11c30f4e4a8e1a9112f3"><div class="ttname"><a href="GstQgcFrameMap_8cc.html#a8cc6f9fc2a5e11c30f4e4a8e1a9112f3">applyFlips</a></div><div class="ttdeci">void applyFlips(QVideoFrame &amp;frame, const FrameGeometry &amp;geometry)</div><div class="ttdoc">Flips frame&#39;s picture as geometry tells, ahead of the rotation and mirroring the frame already has.</div><div class="ttdef"><b>Definition</b> <a href="#l00124">GstQgcFrameMap.cc:124</a></div></div>
+<div class="ttc" id="aGstQgcFrameMap_8cc_html_a1decbb3545e96fb8e3507d4e84d448ed"><div class="ttname"><a href="GstQgcFrameMap_8cc.html#a1decbb3545e96fb8e3507d4e84d448ed">mapSampleToFrame</a></div><div class="ttdeci">MappedFrame mapSampleToFrame(GstBuffer *buffer, GstCaps *caps, const GstVideoInfo &amp;info, const QVideoFrameFormat &amp;format, const HwVideoBufferContext &amp;hwContext, HwResolvedPathCache *pathCache)</div><div class="ttdef"><b>Definition</b> <a href="#l00161">GstQgcFrameMap.cc:161</a></div></div>
+<div class="ttc" id="aGstQgcFrameMap_8cc_html_a5d574393af709902700a6ad8d435adc5"><div class="ttname"><a href="GstQgcFrameMap_8cc.html#a5d574393af709902700a6ad8d435adc5">frameGeometry</a></div><div class="ttdeci">FrameGeometry frameGeometry(GstBuffer *buffer, const GstVideoInfo &amp;capsInfo)</div><div class="ttdef"><b>Definition</b> <a href="#l00096">GstQgcFrameMap.cc:96</a></div></div>
+<div class="ttc" id="aGstQgcFrameMap_8cc_html_a670db1ee316454328f3e999bfdf47801"><div class="ttname"><a href="GstQgcFrameMap_8cc.html#a670db1ee316454328f3e999bfdf47801">withFrameGeometry</a></div><div class="ttdeci">QVideoFrameFormat withFrameGeometry(QVideoFrameFormat format, const FrameGeometry &amp;geometry)</div><div class="ttdoc">format for frames of geometry: its frame size, with the picture as the viewport.</div><div class="ttdef"><b>Definition</b> <a href="#l00140">GstQgcFrameMap.cc:140</a></div></div>
+<div class="ttc" id="aGstQgcFrameMap_8cc_html_a794a975b9c71c898029ba29c7bf434ab"><div class="ttname"><a href="GstQgcFrameMap_8cc.html#a794a975b9c71c898029ba29c7bf434ab">mapCpuFrame</a></div><div class="ttdeci">QVideoFrame mapCpuFrame(GstBuffer *buffer, const GstVideoInfo &amp;info, const QVideoFrameFormat &amp;format)</div><div class="ttdef"><b>Definition</b> <a href="#l00148">GstQgcFrameMap.cc:148</a></div></div>
+<div class="ttc" id="aGstQgcFrameMap_8cc_html_a8cc6f9fc2a5e11c30f4e4a8e1a9112f3"><div class="ttname"><a href="GstQgcFrameMap_8cc.html#a8cc6f9fc2a5e11c30f4e4a8e1a9112f3">applyFlips</a></div><div class="ttdeci">void applyFlips(QVideoFrame &amp;frame, const FrameGeometry &amp;geometry)</div><div class="ttdoc">Flips frame&#39;s picture as geometry tells, ahead of the rotation and mirroring the frame already has.</div><div class="ttdef"><b>Definition</b> <a href="#l00119">GstQgcFrameMap.cc:119</a></div></div>
 <div class="ttc" id="aGstQgcFrameMap_8h_html"><div class="ttname"><a href="GstQgcFrameMap_8h.html">GstQgcFrameMap.h</a></div></div>
 <div class="ttc" id="aHwBuffers_8h_html_a192b7ed59319f6e9ad64a33511a70a88"><div class="ttname"><a href="HwBuffers_8h.html#a192b7ed59319f6e9ad64a33511a70a88">makeHwVideoBuffer</a></div><div class="ttdeci">std::unique_ptr&lt; QHwVideoBuffer &gt; makeHwVideoBuffer(GstBuffer *buffer, GstCaps *caps, const GstVideoInfo &amp;info, QVideoFrameFormat format, const HwVideoBufferContext &amp;context, HwVideoBufferPath &amp;matchedPath, HwResolvedPathCache *cache=nullptr)</div></div>
 <div class="ttc" id="aQGCLoggingCategory_8h_html"><div class="ttname"><a href="QGCLoggingCategory_8h.html">QGCLoggingCategory.h</a></div></div>
 <div class="ttc" id="aQGCLoggingCategory_8h_html_abdf3c7daa4a36f86394810fac97c4a81"><div class="ttname"><a href="QGCLoggingCategory_8h.html#abdf3c7daa4a36f86394810fac97c4a81">QGC_LOGGING_CATEGORY</a></div><div class="ttdeci">#define QGC_LOGGING_CATEGORY(name, categoryStr)</div><div class="ttdef"><b>Definition</b> <a href="QGCLoggingCategory_8h_source.html#l00011">QGCLoggingCategory.h:11</a></div></div>
 <div class="ttc" id="anamespaceGstHw_html_a6fab67c92084b2bc93e079d459116856"><div class="ttname"><a href="namespaceGstHw.html#a6fab67c92084b2bc93e079d459116856">GstHw::hasCpuLayout</a></div><div class="ttdeci">bool hasCpuLayout(GstCaps *caps)</div><div class="ttdef"><b>Definition</b> <a href="GstHwVideoInfo_8cc_source.html#l00035">GstHwVideoInfo.cc:35</a></div></div>
-<div class="ttc" id="anamespaceLogFormatter_html_a8ee6aabd40509c19c84a3cad40dca45e"><div class="ttname"><a href="namespaceLogFormatter.html#a8ee6aabd40509c19c84a3cad40dca45e">LogFormatter::format</a></div><div class="ttdeci">QByteArray format(const QList&lt; LogEntry &gt; &amp;entries, int fmt)</div><div class="ttdef"><b>Definition</b> <a href="LogFormatter_8cc_source.html#l00041">LogFormatter.cc:41</a></div></div>
+<div class="ttc" id="anamespaceLogFormatter_html_a8ee6aabd40509c19c84a3cad40dca45e"><div class="ttname"><a href="namespaceLogFormatter.html#a8ee6aabd40509c19c84a3cad40dca45e">LogFormatter::format</a></div><div class="ttdeci">QByteArray format(const QList&lt; LogEntry &gt; &amp;entries, int fmt)</div><div class="ttdef"><b>Definition</b> <a href="LogFormatter_8cc_source.html#l00040">LogFormatter.cc:40</a></div></div>
 <div class="ttc" id="astructFrameGeometry_html"><div class="ttname"><a href="structFrameGeometry.html">FrameGeometry</a></div><div class="ttdoc">Sample-to-frame helpers for qgcqvideosink&#39;s show_frame, on the streaming thread.</div><div class="ttdef"><b>Definition</b> <a href="GstQgcFrameMap_8h_source.html#l00023">GstQgcFrameMap.h:24</a></div></div>
 <div class="ttc" id="astructFrameGeometry_html_a03468dc2703d02db3dded23b5b034edf"><div class="ttname"><a href="structFrameGeometry.html#a03468dc2703d02db3dded23b5b034edf">FrameGeometry::frameSize</a></div><div class="ttdeci">QSize frameSize</div><div class="ttdef"><b>Definition</b> <a href="GstQgcFrameMap_8h_source.html#l00025">GstQgcFrameMap.h:25</a></div></div>
 <div class="ttc" id="astructFrameGeometry_html_a2e642b28b11926a87b6e85590fc86f7d"><div class="ttname"><a href="structFrameGeometry.html#a2e642b28b11926a87b6e85590fc86f7d">FrameGeometry::pictureSize</a></div><div class="ttdeci">QSize pictureSize</div><div class="ttdef"><b>Definition</b> <a href="GstQgcFrameMap_8h_source.html#l00027">GstQgcFrameMap.h:27</a></div></div>
 <div class="ttc" id="astructFrameGeometry_html_aa8ed28aa7f478631770f04d7c2de36d3"><div class="ttname"><a href="structFrameGeometry.html#aa8ed28aa7f478631770f04d7c2de36d3">FrameGeometry::picture</a></div><div class="ttdeci">QRect picture</div><div class="ttdef"><b>Definition</b> <a href="GstQgcFrameMap_8h_source.html#l00026">GstQgcFrameMap.h:26</a></div></div>
 <div class="ttc" id="astructFrameGeometry_html_ae632fc31e72a14ff0f1330e1b458662c"><div class="ttname"><a href="structFrameGeometry.html#ae632fc31e72a14ff0f1330e1b458662c">FrameGeometry::flipHorizontally</a></div><div class="ttdeci">bool flipHorizontally</div><div class="ttdef"><b>Definition</b> <a href="GstQgcFrameMap_8h_source.html#l00028">GstQgcFrameMap.h:28</a></div></div>
 <div class="ttc" id="astructFrameGeometry_html_af9d5b0465aeffbfa885fb0abaf3dfa6f"><div class="ttname"><a href="structFrameGeometry.html#af9d5b0465aeffbfa885fb0abaf3dfa6f">FrameGeometry::flipVertically</a></div><div class="ttdeci">bool flipVertically</div><div class="ttdef"><b>Definition</b> <a href="GstQgcFrameMap_8h_source.html#l00029">GstQgcFrameMap.h:29</a></div></div>
-<div class="ttc" id="astructHwResolvedPathCache_html"><div class="ttname"><a href="structHwResolvedPathCache.html">HwResolvedPathCache</a></div><div class="ttdef"><b>Definition</b> <a href="HwBuffers_8h_source.html#l00026">HwBuffers.h:27</a></div></div>
+<div class="ttc" id="astructHwResolvedPathCache_html"><div class="ttname"><a href="structHwResolvedPathCache.html">HwResolvedPathCache</a></div><div class="ttdef"><b>Definition</b> <a href="HwBuffers_8h_source.html#l00027">HwBuffers.h:28</a></div></div>
 <div class="ttc" id="astructHwVideoBufferContext_html"><div class="ttname"><a href="structHwVideoBufferContext.html">HwVideoBufferContext</a></div><div class="ttdef"><b>Definition</b> <a href="GstHwTypes_8h_source.html#l00021">GstHwTypes.h:22</a></div></div>
 <div class="ttc" id="astructMappedFrame_html"><div class="ttname"><a href="structMappedFrame.html">MappedFrame</a></div><div class="ttdoc">mapSampleToFrame()&#39;s result.</div><div class="ttdef"><b>Definition</b> <a href="GstQgcFrameMap_8h_source.html#l00050">GstQgcFrameMap.h:51</a></div></div>
 <div class="ttc" id="astructMappedFrame_html_a3091375e8c30fba00e061152bc694ecf"><div class="ttname"><a href="structMappedFrame.html#a3091375e8c30fba00e061152bc694ecf">MappedFrame::gpuPath</a></div><div class="ttdeci">HwVideoBufferPath gpuPath</div><div class="ttdoc">None for a CPU frame, and for one that failed to map.</div><div class="ttdef"><b>Definition</b> <a href="GstQgcFrameMap_8h_source.html#l00053">GstQgcFrameMap.h:53</a></div></div>

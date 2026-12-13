@@ -13,7 +13,7 @@ var classSurfaceModel =
     [ "patchMeshChanged", "classSurfaceModel.html#af233b2f91b7ab948a6cae5a3a9a5aef5", null ],
     [ "patchRemoved", "classSurfaceModel.html#aabc252bca7f765b29a170188666e5506", null ],
     [ "pendingCount", "classSurfaceModel.html#aba9b50c1f08aa7d74776f34870d1877a", null ],
-    [ "renderedHeightAt", "classSurfaceModel.html#a92296ef844e195610d48f701a3c85d72", null ],
+    [ "renderedHeightAt", "classSurfaceModel.html#a782d573a226b27d54b4aa4f609f78fe0", null ],
     [ "renderedPatches", "classSurfaceModel.html#aaf404f9650fb7d1d10e836cf667cc8cc", null ],
     [ "renderedTriangles", "classSurfaceModel.html#a15c042cac03576ea2cb52d015326cb3e", null ],
     [ "surfaceHeightsChanged", "classSurfaceModel.html#a4011b8d6c7f614ca668d6ead322bb1d1", null ],

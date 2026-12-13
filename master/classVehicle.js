@@ -233,6 +233,7 @@ var classVehicle =
     [ "rebootRequired", "classVehicle.html#ab7abc3a72426a548ebf4ff731ae773c4", null ],
     [ "rebootRequiredChanged", "classVehicle.html#a99131b23ac5641c65662560c1887d5e4", null ],
     [ "rebootVehicle", "classVehicle.html#a14e1bde44f289629ad07b0309319f166", null ],
+    [ "rebootVehicleToRomBootloader", "classVehicle.html#a4e84dc6d775848a26f3f0862cdd6326d", null ],
     [ "remoteIDManager", "classVehicle.html#a94c9cf665567332865b6b64d56243c98", null ],
     [ "requestDataStream", "classVehicle.html#a3279c534dc87457d359487104d593bf8", null ],
     [ "requestMessage", "classVehicle.html#ad1d02381dacbb2f77c0aa937cca284a8", null ],

@@ -155,24 +155,23 @@ $(function() {
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="namespaceGstHwPathRegistry.html#a00d98a9cbcf6665f4521fa36849d1495">   43</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="namespaceGstHwPathRegistry.html#a00d98a9cbcf6665f4521fa36849d1495">has</a>(<a class="code hl_enumeration" href="GstHwTypes_8h.html#a4764d9dd1160ac64fd7f4a240241ffbb">HwVideoBufferPath</a> path) <span class="keyword">noexcept</span></div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>{</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keyword">const</span> <span class="keyword">auto</span> compiled = <a class="code hl_function" href="namespaceGstHwPathRegistry.html#a806201d031f29cc12be45f33573d6389">paths</a>();</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordflow">return</span> std::any_of(compiled.begin(), compiled.end(),</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>                       [path](<span class="keyword">const</span> HwPathDescriptor* descriptor) { return descriptor-&gt;path == path; });</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>}</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordflow">return</span> std::any_of(compiled.begin(), compiled.end(), [path](<span class="keyword">const</span> HwPathDescriptor* descriptor) { return descriptor-&gt;path == path; });</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>}</div>
 </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="preprocessor">#ifdef QGC_UNITTEST_BUILD</span></div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>ScopedPathsForTest::ScopedPathsForTest(std::initializer_list&lt;const HwPathDescriptor*&gt; <a class="code hl_function" href="namespaceGstHwPathRegistry.html#a806201d031f29cc12be45f33573d6389">paths</a>)</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    : _paths(<a class="code hl_function" href="namespaceGstHwPathRegistry.html#a806201d031f29cc12be45f33573d6389">paths</a>)</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    , _previous(s_testPaths.exchange(&amp;_paths, std::memory_order_acq_rel))</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>{}</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>ScopedPathsForTest::~ScopedPathsForTest()</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>{</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    s_testPaths.store(_previous, std::memory_order_release);</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>}</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>}  <span class="comment">// namespace GstHwPathRegistry</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="preprocessor">#ifdef QGC_UNITTEST_BUILD</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>ScopedPathsForTest::ScopedPathsForTest(std::initializer_list&lt;const HwPathDescriptor*&gt; <a class="code hl_function" href="namespaceGstHwPathRegistry.html#a806201d031f29cc12be45f33573d6389">paths</a>)</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    : _paths(<a class="code hl_function" href="namespaceGstHwPathRegistry.html#a806201d031f29cc12be45f33573d6389">paths</a>)</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    , _previous(s_testPaths.exchange(&amp;_paths, std::memory_order_acq_rel))</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>{}</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>ScopedPathsForTest::~ScopedPathsForTest()</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>{</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    s_testPaths.store(_previous, std::memory_order_release);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>}</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>}  <span class="comment">// namespace GstHwPathRegistry</span></div>
 </div>
 <div class="ttc" id="aGstHwPathRegistry_8h_html"><div class="ttname"><a href="GstHwPathRegistry_8h.html">GstHwPathRegistry.h</a></div></div>
 <div class="ttc" id="aGstHwTypes_8h_html_a4764d9dd1160ac64fd7f4a240241ffbb"><div class="ttname"><a href="GstHwTypes_8h.html#a4764d9dd1160ac64fd7f4a240241ffbb">HwVideoBufferPath</a></div><div class="ttdeci">HwVideoBufferPath</div><div class="ttdoc">GPU zero-copy path a frame is imported through; None means the frame takes the CPU path.</div><div class="ttdef"><b>Definition</b> <a href="GstHwTypes_8h_source.html#l00006">GstHwTypes.h:7</a></div></div>

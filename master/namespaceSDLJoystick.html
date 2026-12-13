@@ -182,8 +182,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a9793c29bcdfe730400fd6a418ef8a013" id="r_a9793c29bcdfe730400fd6a418ef8a013"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9793c29bcdfe730400fd6a418ef8a013">getPlayerIndexForInstanceId</a> (int instanceId)</td></tr>
 <tr class="memdesc:a9793c29bcdfe730400fd6a418ef8a013"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get player index for instance ID.  <br /></td></tr>
 <tr class="memitem:a568992f0a313d5ea189556879ef40b40" id="r_a568992f0a313d5ea189556879ef40b40"><td class="memItemLeft" align="right" valign="top">QString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a568992f0a313d5ea189556879ef40b40">getConnectionStateForInstanceId</a> (int instanceId)</td></tr>
-<tr class="memitem:aa422815d4a7296c8b14a5a15589e54e9" id="r_aa422815d4a7296c8b14a5a15589e54e9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa422815d4a7296c8b14a5a15589e54e9">createVirtualJoystick</a> (const QString &amp;name, int axisCount, int buttonCount, int hatCount)</td></tr>
-<tr class="memdesc:aa422815d4a7296c8b14a5a15589e54e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a virtual joystick.  <br /></td></tr>
+<tr class="memitem:aef99bf7fc21fd771ba0e0f98bd088bca" id="r_aef99bf7fc21fd771ba0e0f98bd088bca"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef99bf7fc21fd771ba0e0f98bd088bca">createVirtualJoystick</a> (const QString &amp;name, int axisCount, int buttonCount, int hatCount, quint16 vendorId, quint16 productId, quint32 gamepadAxisMask)</td></tr>
 <tr class="memitem:a05d2b83ef1b51944e52c4f1a36ae7f82" id="r_a05d2b83ef1b51944e52c4f1a36ae7f82"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a05d2b83ef1b51944e52c4f1a36ae7f82">destroyVirtualJoystick</a> (int instanceId)</td></tr>
 <tr class="memdesc:a05d2b83ef1b51944e52c4f1a36ae7f82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy a virtual joystick.  <br /></td></tr>
 <tr class="memitem:a47788e4f9a58d341204b08363bef5fc9" id="r_a47788e4f9a58d341204b08363bef5fc9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a47788e4f9a58d341204b08363bef5fc9">isVirtualJoystick</a> (int instanceId)</td></tr>
@@ -195,6 +194,7 @@ Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:a803fd6205c503e8170afe39a0bfacdce" id="r_a803fd6205c503e8170afe39a0bfacdce"><td class="memItemLeft" align="right" valign="top">static QHash&lt; int, QString &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a803fd6205c503e8170afe39a0bfacdce">s_virtualJoystickNames</a></td></tr>
+<tr class="memitem:aa36269f840c858ad92b7e21c0de8601c" id="r_aa36269f840c858ad92b7e21c0de8601c"><td class="memItemLeft" align="right" valign="top">constexpr quint32&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa36269f840c858ad92b7e21c0de8601c">kSixAxisGamepadMask</a> = 0x3F</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>SDL joystick/gamepad utilities Joystick-specific SDL functionality </p>
@@ -220,7 +220,7 @@ Variables</h2></td></tr>
 
 <p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00353">addMapping()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00353">addMapping()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00375">addMappingPersistent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00353">addMapping()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00374">addMappingPersistent()</a>.</p>
 
 </div>
 </div>
@@ -241,11 +241,11 @@ Variables</h2></td></tr>
 
 <p>Add a mapping and persist it to user's config file. </p>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00375">375</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00374">374</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00353">addMapping()</a>, <a class="el" href="SDLJoystick_8cc_source.html#l00375">addMappingPersistent()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00369">userMappingsFilePath()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00353">addMapping()</a>, <a class="el" href="SDLJoystick_8cc_source.html#l00374">addMappingPersistent()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00369">userMappingsFilePath()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00375">addMappingPersistent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00374">addMappingPersistent()</a>.</p>
 
 </div>
 </div>
@@ -295,12 +295,12 @@ Variables</h2></td></tr>
 
 <p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00272">connectionStateToString()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00272">connectionStateToString()</a>, <a class="el" href="JoystickSDL_8cc_source.html#l00677">JoystickSDL::connectionType()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00556">getConnectionStateForInstanceId()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00272">connectionStateToString()</a>, <a class="el" href="JoystickSDL_8cc_source.html#l00803">JoystickSDL::connectionType()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00555">getConnectionStateForInstanceId()</a>.</p>
 
 </div>
 </div>
-<a id="aa422815d4a7296c8b14a5a15589e54e9" name="aa422815d4a7296c8b14a5a15589e54e9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa422815d4a7296c8b14a5a15589e54e9">&#9670;&#160;</a></span>createVirtualJoystick()</h2>
+<a id="aef99bf7fc21fd771ba0e0f98bd088bca" name="aef99bf7fc21fd771ba0e0f98bd088bca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef99bf7fc21fd771ba0e0f98bd088bca">&#9670;&#160;</a></span>createVirtualJoystick()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -323,18 +323,38 @@ Variables</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>hatCount</em></span>&#160;)</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>hatCount</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">quint16</td>          <td class="paramname"><span class="paramname"><em>vendorId</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">quint16</td>          <td class="paramname"><span class="paramname"><em>productId</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">quint32</td>          <td class="paramname"><span class="paramname"><em>gamepadAxisMask</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Create a virtual joystick </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">vendorId/productId</td><td>Optional USB ids reported by the device </td></tr>
+    <tr><td class="paramname">gamepadAxisMask</td><td>Optional SDL_GamepadAxis bitmask; when set, SDL synthesizes a gamepad mapping binding the virtual axes to those gamepad axes in order </td></tr>
+  </table>
+  </dd>
+</dl>
 
-<p>Create a virtual joystick. </p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00569">569</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00570">570</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00569">createVirtualJoystick()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00020">s_virtualJoystickNames</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00570">createVirtualJoystick()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00019">s_virtualJoystickNames</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00570">createVirtualJoystick()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00569">createVirtualJoystick()</a>.</p>
 
 </div>
 </div>
@@ -355,11 +375,11 @@ Variables</h2></td></tr>
 
 <p>Destroy a virtual joystick. </p>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00593">593</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00595">595</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00593">destroyVirtualJoystick()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00019">s_virtualJoystickNames</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00595">destroyVirtualJoystick()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00020">s_virtualJoystickNames</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00593">destroyVirtualJoystick()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00595">destroyVirtualJoystick()</a>.</p>
 
 </div>
 </div>
@@ -383,11 +403,11 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Find a gamepad binding matching the given predicate. </p><dl class="section return"><dt>Returns</dt><dd>QVariantMap with binding info if found, or {"valid": false} if not. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00635">635</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00637">637</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00635">findBinding()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00619">populateBindingResult()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00637">findBinding()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00621">populateBindingResult()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00635">findBinding()</a>, <a class="el" href="JoystickSDL_8cc_source.html#l00846">JoystickSDL::getAxisBinding()</a>, and <a class="el" href="JoystickSDL_8cc_source.html#l00879">JoystickSDL::getButtonBinding()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00637">findBinding()</a>, <a class="el" href="JoystickSDL_8cc_source.html#l00991">JoystickSDL::getAxisBinding()</a>, and <a class="el" href="JoystickSDL_8cc_source.html#l01023">JoystickSDL::getButtonBinding()</a>.</p>
 
 </div>
 </div>
@@ -529,7 +549,7 @@ Variables</h2></td></tr>
 
 <p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00216">gamepadTypeDisplayName()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00766">JoystickSDL::gamepadType()</a>, <a class="el" href="SDLJoystick_8cc_source.html#l00216">gamepadTypeDisplayName()</a>, and <a class="el" href="JoystickSDL_8cc_source.html#l01094">JoystickSDL::realGamepadType()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00911">JoystickSDL::gamepadType()</a>, <a class="el" href="SDLJoystick_8cc_source.html#l00216">gamepadTypeDisplayName()</a>, and <a class="el" href="JoystickSDL_8cc_source.html#l01236">JoystickSDL::realGamepadType()</a>.</p>
 
 </div>
 </div>
@@ -577,7 +597,7 @@ Variables</h2></td></tr>
 
 <p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00202">gamepadTypeToString()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00202">gamepadTypeToString()</a>, <a class="el" href="SDLJoystick_8cc_source.html#l00541">getRealTypeForInstanceId()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00535">getTypeForInstanceId()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00202">gamepadTypeToString()</a>, <a class="el" href="SDLJoystick_8cc_source.html#l00540">getRealTypeForInstanceId()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00534">getTypeForInstanceId()</a>.</p>
 
 </div>
 </div>
@@ -597,11 +617,11 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Get connection state for instance ID (Wired/Wireless/Unknown) Note: Requires the device to be opened first, returns "Invalid" otherwise </p>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00556">556</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00555">555</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00272">connectionStateToString()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00556">getConnectionStateForInstanceId()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00272">connectionStateToString()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00555">getConnectionStateForInstanceId()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00556">getConnectionStateForInstanceId()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00555">getConnectionStateForInstanceId()</a>.</p>
 
 </div>
 </div>
@@ -622,11 +642,11 @@ Variables</h2></td></tr>
 
 <p>Get GUID string for instance ID. </p>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00500">500</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00499">499</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00500">getGUIDForInstanceId()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00499">getGUIDForInstanceId()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00500">getGUIDForInstanceId()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00244">JoystickSDL::discover()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00499">getGUIDForInstanceId()</a>.</p>
 
 </div>
 </div>
@@ -672,11 +692,11 @@ Variables</h2></td></tr>
 
 <p>Get instance ID from player index. </p>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00454">454</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00453">453</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00454">getInstanceIdFromPlayerIndex()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00453">getInstanceIdFromPlayerIndex()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00454">getInstanceIdFromPlayerIndex()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00453">getInstanceIdFromPlayerIndex()</a>.</p>
 
 </div>
 </div>
@@ -722,11 +742,11 @@ Variables</h2></td></tr>
 
 <p>Get device name for instance ID. </p>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00475">475</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00474">474</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00475">getNameForInstanceId()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00019">s_virtualJoystickNames</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00474">getNameForInstanceId()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00020">s_virtualJoystickNames</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00187">JoystickSDL::discover()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00475">getNameForInstanceId()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00244">JoystickSDL::discover()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00474">getNameForInstanceId()</a>.</p>
 
 </div>
 </div>
@@ -747,11 +767,11 @@ Variables</h2></td></tr>
 
 <p>Get device path for instance ID. </p>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00490">490</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00489">489</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00490">getPathForInstanceId()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00489">getPathForInstanceId()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00490">getPathForInstanceId()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00489">getPathForInstanceId()</a>.</p>
 
 </div>
 </div>
@@ -772,11 +792,11 @@ Variables</h2></td></tr>
 
 <p>Get player index for instance ID. </p>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00547">547</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00546">546</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00547">getPlayerIndexForInstanceId()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00546">getPlayerIndexForInstanceId()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00547">getPlayerIndexForInstanceId()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00546">getPlayerIndexForInstanceId()</a>.</p>
 
 </div>
 </div>
@@ -797,11 +817,11 @@ Variables</h2></td></tr>
 
 <p>Get product ID for instance ID. </p>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00517">517</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00516">516</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00517">getProductForInstanceId()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00516">getProductForInstanceId()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00517">getProductForInstanceId()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00244">JoystickSDL::discover()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00516">getProductForInstanceId()</a>.</p>
 
 </div>
 </div>
@@ -822,11 +842,11 @@ Variables</h2></td></tr>
 
 <p>Get product version for instance ID. </p>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00526">526</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00525">525</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00526">getProductVersionForInstanceId()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00525">getProductVersionForInstanceId()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00526">getProductVersionForInstanceId()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00525">getProductVersionForInstanceId()</a>.</p>
 
 </div>
 </div>
@@ -847,11 +867,11 @@ Variables</h2></td></tr>
 
 <p>Get real (underlying) gamepad type string for instance ID. </p>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00541">541</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00540">540</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00202">gamepadTypeToString()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00541">getRealTypeForInstanceId()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00202">gamepadTypeToString()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00540">getRealTypeForInstanceId()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00541">getRealTypeForInstanceId()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00540">getRealTypeForInstanceId()</a>.</p>
 
 </div>
 </div>
@@ -872,11 +892,11 @@ Variables</h2></td></tr>
 
 <p>Get gamepad type string for instance ID. </p>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00535">535</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00534">534</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00202">gamepadTypeToString()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00535">getTypeForInstanceId()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00202">gamepadTypeToString()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00534">getTypeForInstanceId()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00535">getTypeForInstanceId()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00244">JoystickSDL::discover()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00534">getTypeForInstanceId()</a>.</p>
 
 </div>
 </div>
@@ -897,11 +917,11 @@ Variables</h2></td></tr>
 
 <p>Get vendor ID for instance ID. </p>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00508">508</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00507">507</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00508">getVendorForInstanceId()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00507">getVendorForInstanceId()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00508">getVendorForInstanceId()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00244">JoystickSDL::discover()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00507">getVendorForInstanceId()</a>.</p>
 
 </div>
 </div>
@@ -924,9 +944,9 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00064">64</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00064">init()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00021">loadGamepadMappings()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00064">init()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00022">loadGamepadMappings()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00162">JoystickSDL::init()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00064">init()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00154">JoystickSDL::init()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00064">init()</a>.</p>
 
 </div>
 </div>
@@ -972,11 +992,11 @@ Variables</h2></td></tr>
 
 <p>Check if a joystick is virtual. </p>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00610">610</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00612">612</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00610">isVirtualJoystick()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00612">isVirtualJoystick()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00610">isVirtualJoystick()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00612">isVirtualJoystick()</a>.</p>
 
 </div>
 </div>
@@ -1026,11 +1046,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00021">21</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00022">22</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00021">loadGamepadMappings()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00022">loadGamepadMappings()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00064">init()</a>, <a class="el" href="SDLJoystick_8cc_source.html#l00021">loadGamepadMappings()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00437">reloadMappings()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00064">init()</a>, <a class="el" href="SDLJoystick_8cc_source.html#l00022">loadGamepadMappings()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00436">reloadMappings()</a>.</p>
 
 </div>
 </div>
@@ -1055,7 +1075,7 @@ Variables</h2></td></tr>
 
 <p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00188">lockJoysticks()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8h_source.html#l00063">SDLJoystick::JoystickLock::JoystickLock()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00188">lockJoysticks()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8h_source.html#l00064">SDLJoystick::JoystickLock::JoystickLock()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00188">lockJoysticks()</a>.</p>
 
 </div>
 </div>
@@ -1080,11 +1100,11 @@ Variables</h2></td></tr>
 
 <p>Populate a QVariantMap with binding information from SDL_GamepadBinding. </p>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00619">619</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00621">621</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00619">populateBindingResult()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00621">populateBindingResult()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00635">findBinding()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00619">populateBindingResult()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00637">findBinding()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00621">populateBindingResult()</a>.</p>
 
 </div>
 </div>
@@ -1109,7 +1129,7 @@ Variables</h2></td></tr>
 
 <p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00148">pumpEvents()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00187">JoystickSDL::discover()</a>, <a class="el" href="JoystickManager_8cc_source.html#l00025">JoystickManager::JoystickManager()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00148">pumpEvents()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00244">JoystickSDL::discover()</a>, <a class="el" href="JoystickManager_8cc_source.html#l00027">JoystickManager::JoystickManager()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00148">pumpEvents()</a>.</p>
 
 </div>
 </div>
@@ -1130,11 +1150,11 @@ Variables</h2></td></tr>
 
 <p>Reload all gamepad mappings. </p>
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00437">437</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00436">436</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00021">loadGamepadMappings()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00437">reloadMappings()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00022">loadGamepadMappings()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00436">reloadMappings()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00437">reloadMappings()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00436">reloadMappings()</a>.</p>
 
 </div>
 </div>
@@ -1207,9 +1227,9 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00132">132</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00019">s_virtualJoystickNames</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00132">shutdown()</a>.</p>
+<p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00020">s_virtualJoystickNames</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00132">shutdown()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00172">JoystickSDL::shutdown()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00132">shutdown()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="JoystickSDL_8cc_source.html#l00164">JoystickSDL::shutdown()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00132">shutdown()</a>.</p>
 
 </div>
 </div>
@@ -1232,7 +1252,7 @@ Variables</h2></td></tr>
 
 <p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00193">unlockJoysticks()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00193">unlockJoysticks()</a>, and <a class="el" href="SDLJoystick_8h_source.html#l00064">SDLJoystick::JoystickLock::~JoystickLock()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00193">unlockJoysticks()</a>, and <a class="el" href="SDLJoystick_8h_source.html#l00065">SDLJoystick::JoystickLock::~JoystickLock()</a>.</p>
 
 </div>
 </div>
@@ -1305,11 +1325,36 @@ Variables</h2></td></tr>
 
 <p class="reference">References <a class="el" href="SDLJoystick_8cc_source.html#l00369">userMappingsFilePath()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00375">addMappingPersistent()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00369">userMappingsFilePath()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00374">addMappingPersistent()</a>, <a class="el" href="JoystickSDL_8cc_source.html#l00244">JoystickSDL::discover()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00369">userMappingsFilePath()</a>.</p>
 
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="aa36269f840c858ad92b7e21c0de8601c" name="aa36269f840c858ad92b7e21c0de8601c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa36269f840c858ad92b7e21c0de8601c">&#9670;&#160;</a></span>kSixAxisGamepadMask</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">quint32 SDLJoystick::kSixAxisGamepadMask = 0x3F</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>SDL_GamepadAxis bitmask covering leftx, lefty, rightx, righty, lefttrigger, righttrigger, for createVirtualJoystick's gamepadAxisMask parameter </p>
+
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8h_source.html#l00167">167</a> of file <a class="el" href="SDLJoystick_8h_source.html">SDLJoystick.h</a>.</p>
+
+</div>
+</div>
 <a id="a803fd6205c503e8170afe39a0bfacdce" name="a803fd6205c503e8170afe39a0bfacdce"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a803fd6205c503e8170afe39a0bfacdce">&#9670;&#160;</a></span>s_virtualJoystickNames</h2>
 
@@ -1330,9 +1375,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00019">19</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SDLJoystick_8cc_source.html#l00020">20</a> of file <a class="el" href="SDLJoystick_8cc_source.html">SDLJoystick.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00570">createVirtualJoystick()</a>, <a class="el" href="SDLJoystick_8cc_source.html#l00593">destroyVirtualJoystick()</a>, <a class="el" href="SDLJoystick_8cc_source.html#l00475">getNameForInstanceId()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00132">shutdown()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SDLJoystick_8cc_source.html#l00569">createVirtualJoystick()</a>, <a class="el" href="SDLJoystick_8cc_source.html#l00595">destroyVirtualJoystick()</a>, <a class="el" href="SDLJoystick_8cc_source.html#l00474">getNameForInstanceId()</a>, and <a class="el" href="SDLJoystick_8cc_source.html#l00132">shutdown()</a>.</p>
 
 </div>
 </div>

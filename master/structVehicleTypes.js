@@ -17,5 +17,9 @@ var structVehicleTypes =
       [ "RequestMessageFailureMessageNotReceived", "structVehicleTypes.html#a9ce049e2f1375e132c762eb6cb63db0fa5b7df976c7be8b0ed21b0735ead8f1f7", null ],
       [ "RequestMessageFailureDuplicate", "structVehicleTypes.html#a9ce049e2f1375e132c762eb6cb63db0fa8583cb1228a72265b36b3969b6ee99b5", null ]
     ] ],
+    [ "kApmLegacyRomBootloaderParam1", "structVehicleTypes.html#a788725e70687b0eab06fac34c1038985", null ],
+    [ "kApmLegacyRomBootloaderParam2", "structVehicleTypes.html#ad97b5f244e929d6e935b84fe06f3b9e5", null ],
+    [ "kApmLegacyRomBootloaderParam3", "structVehicleTypes.html#a7deca1b2271e66d4a15931c2d1b2c1ec", null ],
+    [ "kApmLegacyRomBootloaderParam4", "structVehicleTypes.html#a5f74c182122f27bcb211f915bc4a0b03", null ],
     [ "versionNotSetValue", "structVehicleTypes.html#ac485923b531d684eae5e5482dba7a022", null ]
 ];

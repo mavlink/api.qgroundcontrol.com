@@ -17,6 +17,7 @@ var classGeoMapCamera =
     [ "centerElevation", "classGeoMapCamera.html#a59ffebd97dd226f9145c643a5f753103", null ],
     [ "centerElevationChanged", "classGeoMapCamera.html#a07acb67663154c8d10472afcc85e000b", null ],
     [ "centerForCoordinateAtScreenPoint", "classGeoMapCamera.html#ada0f00e8c3c9781d3eb6fa4d8fa81b5d", null ],
+    [ "centerWorld", "classGeoMapCamera.html#a1edaff7d1d90f246347161b2e3750297", null ],
     [ "clipNear", "classGeoMapCamera.html#a3bf5524a286fbef269eb6a9f1f282390", null ],
     [ "coordinateAtScreenPoint", "classGeoMapCamera.html#a03625d7b29e57461db40ebe70a09971e", null ],
     [ "default3DTilt", "classGeoMapCamera.html#a00215634afe4453bad1b3352e3e7d329", null ],

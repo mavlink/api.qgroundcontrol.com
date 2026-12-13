@@ -25,6 +25,7 @@ var hierarchy =
     [ "QGClibarchive::ArchiveReader", "classQGClibarchive_1_1ArchiveReader.html", null ],
     [ "QGCCompression::ArchiveStats", "structQGCCompression_1_1ArchiveStats.html", null ],
     [ "AssignedButtonAction", "classAssignedButtonAction.html", null ],
+    [ "AudioBranch", "classAudioBranch.html", null ],
     [ "QGC::AutoSuspendGuard", "classQGC_1_1AutoSuspendGuard.html", null ],
     [ "Joystick::AxisCalibration_t", "structJoystick_1_1AxisCalibration__t.html", null ],
     [ "SurfaceAnalysis::BadHeights", "structSurfaceAnalysis_1_1BadHeights.html", null ],
@@ -524,24 +525,6 @@ var hierarchy =
     [ "QGCTile", "structQGCTile.html", null ],
     [ "QGCTileCacheDatabase", "classQGCTileCacheDatabase.html", null ],
     [ "QGCTileSet", "structQGCTileSet.html", null ],
-    [ "QGeoFileTileCache", null, [
-      [ "QGeoFileTileCacheQGC", "classQGeoFileTileCacheQGC.html", null ]
-    ] ],
-    [ "QGeoServiceProviderFactory", null, [
-      [ "QGeoServiceProviderFactoryQGC", "classQGeoServiceProviderFactoryQGC.html", null ]
-    ] ],
-    [ "QGeoTiledMap", null, [
-      [ "QGeoTiledMapQGC", "classQGeoTiledMapQGC.html", null ]
-    ] ],
-    [ "QGeoTiledMappingManagerEngine", null, [
-      [ "QGeoTiledMappingManagerEngineQGC", "classQGeoTiledMappingManagerEngineQGC.html", null ]
-    ] ],
-    [ "QGeoTiledMapReply", null, [
-      [ "QGeoTiledMapReplyQGC", "classQGeoTiledMapReplyQGC.html", null ]
-    ] ],
-    [ "QGeoTileFetcher", null, [
-      [ "QGeoTileFetcherQGC", "classQGeoTileFetcherQGC.html", null ]
-    ] ],
     [ "QGuiApplication", null, [
       [ "QGCApplication", "classQGCApplication.html", null ]
     ] ],
@@ -874,7 +857,6 @@ var hierarchy =
       [ "QGCSensors::QGCPressure", "classQGCSensors_1_1QGCPressure.html", null ],
       [ "QGCVersionCheck", "classQGCVersionCheck.html", null ],
       [ "QGCVideoStreamInfo", "classQGCVideoStreamInfo.html", null ],
-      [ "QGeoServiceProviderFactoryQGC", "classQGeoServiceProviderFactoryQGC.html", null ],
       [ "QGroundControlQmlGlobal", "classQGroundControlQmlGlobal.html", null ],
       [ "QmlComponentInfo", "classQmlComponentInfo.html", null ],
       [ "QmlUnitsConversion", "classQmlUnitsConversion.html", null ],

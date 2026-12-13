@@ -3,7 +3,6 @@ var classFailureInjection =
     [ "FailureInjection", "classFailureInjection.html#a90aeac16df176663f0f3ee516080219a", null ],
     [ "activity", "classFailureInjection.html#a9dcfe2b04fcd83af8102e7eddebec308", null ],
     [ "activityChanged", "classFailureInjection.html#a69caa591bdc38a88b987d13c7f77ecaa", null ],
-    [ "detailParams", "classFailureInjection.html#a90fb32346772c1837a52461a061b53a1", null ],
     [ "injectedUnits", "classFailureInjection.html#af6edb0f916b15f4113a1ffdf5df92781", null ],
     [ "logInjection", "classFailureInjection.html#ac786fd9261e4f010f79b7938772d43e1", null ],
     [ "logRow", "classFailureInjection.html#ab34eeab8277dc8bb2343bf86f2f7808e", null ],

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.15.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>QGroundControl: src/QtLocationPlugin/Providers/GoogleMapProvider.cpp Source File</title>
+<title>QGroundControl: src/MapTiles/Providers/GoogleMapProvider.cpp Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript">var page_layout=1;</script>
 <script type="text/javascript" src="jquery.js"></script>
@@ -110,8 +110,8 @@ $(function() {
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keywordtype">void</span> GoogleMapProvider::_getSecGoogleWords(<span class="keywordtype">int</span> x, <span class="keywordtype">int</span> y, QString&amp; sec1, QString&amp; sec2)<span class="keyword"> const</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>    sec1 = QStringLiteral(<span class="stringliteral">&quot;&quot;</span>); <span class="comment">// after &amp;x=...</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>    sec2 = QStringLiteral(<span class="stringliteral">&quot;&quot;</span>); <span class="comment">// after &amp;zoom=...</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>    sec1 = QStringLiteral(<span class="stringliteral">&quot;&quot;</span>);  <span class="comment">// after &amp;x=...</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>    sec2 = QStringLiteral(<span class="stringliteral">&quot;&quot;</span>);  <span class="comment">// after &amp;zoom=...</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> seclen = ((x * 3) + y) % 8;</div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>    sec2 = _secGoogleWord.left(seclen);</div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>    <span class="keywordflow">if</span> ((y &gt;= 10000) &amp;&amp; (y &lt; 100000)) {</div>
@@ -124,25 +124,18 @@ $(function() {
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    QString sec1;</div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    QString sec2;</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    _getSecGoogleWords(x, y, sec1, sec2);</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordflow">return</span> _mapUrl</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        .arg(<a class="code hl_function" href="classMapProvider.html#a2250266005b32cbdcc8f33c1d3c38982">_getServerNum</a>(x, y, 4))</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        .arg(_versionRequest, _version, <a class="code hl_variable" href="classMapProvider.html#ad21c4a7fd6a2fbc8e6d850943fc5c818">_language</a>)</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        .arg(x)</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        .arg(sec1)</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        .arg(y)</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        .arg(zoom)</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        .arg(sec2, _scale);</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>}</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordflow">return</span> _mapUrl.arg(<a class="code hl_function" href="classMapProvider.html#a2250266005b32cbdcc8f33c1d3c38982">_getServerNum</a>(x, y, 4)).arg(_versionRequest, _version, <a class="code hl_variable" href="classMapProvider.html#ad21c4a7fd6a2fbc8e6d850943fc5c818">_language</a>).arg(x).arg(sec1).arg(y).arg(zoom).arg(sec2, _scale);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>}</div>
 <div class="ttc" id="aGoogleMapProvider_8h_html"><div class="ttname"><a href="GoogleMapProvider_8h.html">GoogleMapProvider.h</a></div></div>
-<div class="ttc" id="aclassMapProvider_html_a2250266005b32cbdcc8f33c1d3c38982"><div class="ttname"><a href="classMapProvider.html#a2250266005b32cbdcc8f33c1d3c38982">MapProvider::_getServerNum</a></div><div class="ttdeci">int _getServerNum(int x, int y, int max) const</div><div class="ttdef"><b>Definition</b> <a href="MapProvider_8cpp_source.html#l00107">MapProvider.cpp:107</a></div></div>
-<div class="ttc" id="aclassMapProvider_html_ad21c4a7fd6a2fbc8e6d850943fc5c818"><div class="ttname"><a href="classMapProvider.html#ad21c4a7fd6a2fbc8e6d850943fc5c818">MapProvider::_language</a></div><div class="ttdeci">const QString _language</div><div class="ttdef"><b>Definition</b> <a href="MapProvider_8h_source.html#l00085">MapProvider.h:85</a></div></div>
+<div class="ttc" id="aclassMapProvider_html_a2250266005b32cbdcc8f33c1d3c38982"><div class="ttname"><a href="classMapProvider.html#a2250266005b32cbdcc8f33c1d3c38982">MapProvider::_getServerNum</a></div><div class="ttdeci">int _getServerNum(int x, int y, int max) const</div><div class="ttdef"><b>Definition</b> <a href="MapProvider_8cpp_source.html#l00088">MapProvider.cpp:88</a></div></div>
+<div class="ttc" id="aclassMapProvider_html_ad21c4a7fd6a2fbc8e6d850943fc5c818"><div class="ttname"><a href="classMapProvider.html#ad21c4a7fd6a2fbc8e6d850943fc5c818">MapProvider::_language</a></div><div class="ttdeci">const QString _language</div><div class="ttdef"><b>Definition</b> <a href="MapProvider_8h_source.html#l00079">MapProvider.h:79</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_b65c89e2d6b2a8a756744f99b41d1c7e.html">QtLocationPlugin</a></li><li class="navelem"><a href="dir_4d725574c5c6cd2cd2498d6d82174d90.html">Providers</a></li><li class="navelem"><a href="GoogleMapProvider_8cpp.html">GoogleMapProvider.cpp</a></li>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_556ede2e01b5e5548f8329f81c4d0f9f.html">MapTiles</a></li><li class="navelem"><a href="dir_0dd37031337216247f3e269512d92f8a.html">Providers</a></li><li class="navelem"><a href="GoogleMapProvider_8cpp.html">GoogleMapProvider.cpp</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.15.0 </li>
   </ul>
 </div>

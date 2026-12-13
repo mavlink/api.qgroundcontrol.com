@@ -247,43 +247,41 @@ $(function() {
 <div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>            Row {</div>
 <div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>                spacing: ScreenTools.defaultFontPixelWidth</div>
 <div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span> </div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>                Switch {</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>                QGCCheckBoxSlider {</div>
 <div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>                    id:         safetySwitch</div>
 <div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>                    objectName: &quot;motorSetup_safetySwitch&quot;</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>                    onClicked: {</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>                        if (!checked) {</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>                            motorPage.motorsStopped()</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>                            sliderThrottle.setValue(0);</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>                        }</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>                    }</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>                }</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>                QGCLabel {</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>                    anchors.verticalCenter:     parent.verticalCenter</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>                    color:  qgcPal.warningText</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>                    text:   safetySwitch.checked ? qsTr(&quot;Careful : Motors are enabled&quot;) : qsTr(&quot;Propellers are removed - Enable slider and motors&quot;)</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>                }</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>            } // Row</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span> </div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>            Loader {</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>                sourceComponent:    motorPage.extraContent</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>                visible:            item !== null</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>            }</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>            Binding {</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>                target:     motorPage</div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>                property:   &quot;motorsEnabled&quot;</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>                value:      safetySwitch.checked</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>            }</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> </div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>            Binding {</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>                target:     motorPage</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>                property:   &quot;throttlePercent&quot;</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>                value:      Math.round(sliderThrottle.value)</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>            }</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        } // Column</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    } // Component</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>} // SetupPage</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>                    textColor:  qgcPal.warningText</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>                    text:       checked</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>                                    ? qsTr(&quot;Careful: Motors are enabled&quot;)</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>                                    : qsTr(&quot;Propellers are removed - Enable slider and motors&quot;)</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>                    onClicked: {</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>                        if (!checked) {</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>                            motorPage.motorsStopped()</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>                            sliderThrottle.setValue(0);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>                        }</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>                    }</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>                }</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>            } // Row</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>            Loader {</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>                sourceComponent:    motorPage.extraContent</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>                visible:            item !== null</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>            }</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>            Binding {</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>                target:     motorPage</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>                property:   &quot;motorsEnabled&quot;</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>                value:      safetySwitch.checked</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>            }</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span> </div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>            Binding {</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>                target:     motorPage</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>                property:   &quot;throttlePercent&quot;</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>                value:      Math.round(sliderThrottle.value)</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>            }</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>        } // Column</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    } // Component</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>} // SetupPage</div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

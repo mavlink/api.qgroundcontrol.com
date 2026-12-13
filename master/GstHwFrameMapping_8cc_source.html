@@ -122,51 +122,50 @@ $(function() {
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; data.planeCount; ++i) {</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>        data.data[i] = <span class="keyword">static_cast&lt;</span>uchar*<span class="keyword">&gt;</span>(GST_VIDEO_FRAME_PLANE_DATA(&amp;frame, i));</div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>        data.bytesPerLine[i] = GST_VIDEO_FRAME_PLANE_STRIDE(&amp;frame, i);</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>        data.dataSize[i] = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>qsizetype<span class="keyword">&gt;</span>(GST_VIDEO_FRAME_PLANE_STRIDE(&amp;frame, i)) *</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>                                            <a class="code hl_function" href="namespaceGstHw.html#a204f7713d05c920475050df3e1919618">planeHeight</a>(frame.info, i));</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    }</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keywordflow">return</span> data;</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>}</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>}  <span class="comment">// namespace</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="foldopen" id="foldopen00025" data-start="{" data-end="}">
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="classGstHw_1_1FrameMapping.html#a7bcd551124f51df1430a8daf0498bc33">   25</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classGstHw_1_1FrameMapping.html#a7bcd551124f51df1430a8daf0498bc33">FrameMapping::mapFrame</a>(GstBuffer* buffer, <span class="keyword">const</span> GstVideoInfo&amp; info, GstMapFlags flags)</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>{</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordflow">if</span> (!_mapped) {</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        _mapped = buffer &amp;&amp; gst_video_frame_map(&amp;_frame, &amp;info, buffer, flags);</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    }</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordflow">return</span> _mapped;</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>}</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>        data.dataSize[i] = <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>qsizetype<span class="keyword">&gt;</span>(GST_VIDEO_FRAME_PLANE_STRIDE(&amp;frame, i)) * <a class="code hl_function" href="namespaceGstHw.html#a204f7713d05c920475050df3e1919618">planeHeight</a>(frame.info, i));</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    }</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordflow">return</span> data;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>}</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>}  <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="}">
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="classGstHw_1_1FrameMapping.html#a7bcd551124f51df1430a8daf0498bc33">   24</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classGstHw_1_1FrameMapping.html#a7bcd551124f51df1430a8daf0498bc33">FrameMapping::mapFrame</a>(GstBuffer* buffer, <span class="keyword">const</span> GstVideoInfo&amp; info, GstMapFlags flags)</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>{</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordflow">if</span> (!_mapped) {</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        _mapped = buffer &amp;&amp; gst_video_frame_map(&amp;_frame, &amp;info, buffer, flags);</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    }</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordflow">return</span> _mapped;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>}</div>
 </div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="foldopen" id="foldopen00033" data-start="{" data-end="}">
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="classGstHw_1_1FrameMapping.html#aba1c41819b0fde29c93f5193d23d84d8">   33</a></span>QAbstractVideoBuffer::MapData <a class="code hl_function" href="classGstHw_1_1FrameMapping.html#aba1c41819b0fde29c93f5193d23d84d8">FrameMapping::map</a>(GstBuffer* buffer, <span class="keyword">const</span> GstVideoInfo&amp; info)</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>{</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="classGstHw_1_1FrameMapping.html#a7bcd551124f51df1430a8daf0498bc33">mapFrame</a>(buffer, info)) {</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordflow">return</span> {};</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    }</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordflow">return</span> mapDataFor(_frame);</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>}</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="foldopen" id="foldopen00032" data-start="{" data-end="}">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classGstHw_1_1FrameMapping.html#aba1c41819b0fde29c93f5193d23d84d8">   32</a></span>QAbstractVideoBuffer::MapData <a class="code hl_function" href="classGstHw_1_1FrameMapping.html#aba1c41819b0fde29c93f5193d23d84d8">FrameMapping::map</a>(GstBuffer* buffer, <span class="keyword">const</span> GstVideoInfo&amp; info)</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>{</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="classGstHw_1_1FrameMapping.html#a7bcd551124f51df1430a8daf0498bc33">mapFrame</a>(buffer, info)) {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="keywordflow">return</span> {};</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    }</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordflow">return</span> mapDataFor(_frame);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>}</div>
 </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
-<div class="foldopen" id="foldopen00041" data-start="{" data-end="}">
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classGstHw_1_1FrameMapping.html#a60830567188318a2b1c41d4f2b4d595d">   41</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classGstHw_1_1FrameMapping.html#a60830567188318a2b1c41d4f2b4d595d">FrameMapping::unmap</a>() noexcept</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>{</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="keywordflow">if</span> (_mapped) {</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        gst_video_frame_unmap(&amp;_frame);</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        _mapped = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    }</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>}</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="foldopen" id="foldopen00040" data-start="{" data-end="}">
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classGstHw_1_1FrameMapping.html#a60830567188318a2b1c41d4f2b4d595d">   40</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classGstHw_1_1FrameMapping.html#a60830567188318a2b1c41d4f2b4d595d">FrameMapping::unmap</a>() noexcept</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>{</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordflow">if</span> (_mapped) {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        gst_video_frame_unmap(&amp;_frame);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        _mapped = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    }</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>}</div>
 </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>}  <span class="comment">// namespace GstHw</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>}  <span class="comment">// namespace GstHw</span></div>
 </div>
 <div class="ttc" id="aGstHwFrameMapping_8h_html"><div class="ttname"><a href="GstHwFrameMapping_8h.html">GstHwFrameMapping.h</a></div></div>
 <div class="ttc" id="aGstHwVideoInfo_8h_html"><div class="ttname"><a href="GstHwVideoInfo_8h.html">GstHwVideoInfo.h</a></div></div>
-<div class="ttc" id="aclassGstHw_1_1FrameMapping_html_a60830567188318a2b1c41d4f2b4d595d"><div class="ttname"><a href="classGstHw_1_1FrameMapping.html#a60830567188318a2b1c41d4f2b4d595d">GstHw::FrameMapping::unmap</a></div><div class="ttdeci">void unmap() noexcept</div><div class="ttdef"><b>Definition</b> <a href="#l00041">GstHwFrameMapping.cc:41</a></div></div>
-<div class="ttc" id="aclassGstHw_1_1FrameMapping_html_a7bcd551124f51df1430a8daf0498bc33"><div class="ttname"><a href="classGstHw_1_1FrameMapping.html#a7bcd551124f51df1430a8daf0498bc33">GstHw::FrameMapping::mapFrame</a></div><div class="ttdeci">bool mapFrame(GstBuffer *buffer, const GstVideoInfo &amp;info, GstMapFlags flags=GST_MAP_READ)</div><div class="ttdoc">Maps buffer with flags unless a map is already held; false when that fails.</div><div class="ttdef"><b>Definition</b> <a href="#l00025">GstHwFrameMapping.cc:25</a></div></div>
-<div class="ttc" id="aclassGstHw_1_1FrameMapping_html_aba1c41819b0fde29c93f5193d23d84d8"><div class="ttname"><a href="classGstHw_1_1FrameMapping.html#aba1c41819b0fde29c93f5193d23d84d8">GstHw::FrameMapping::map</a></div><div class="ttdeci">QAbstractVideoBuffer::MapData map(GstBuffer *buffer, const GstVideoInfo &amp;info)</div><div class="ttdoc">mapFrame() for reading, as Qt map data; empty when the map fails.</div><div class="ttdef"><b>Definition</b> <a href="#l00033">GstHwFrameMapping.cc:33</a></div></div>
+<div class="ttc" id="aclassGstHw_1_1FrameMapping_html_a60830567188318a2b1c41d4f2b4d595d"><div class="ttname"><a href="classGstHw_1_1FrameMapping.html#a60830567188318a2b1c41d4f2b4d595d">GstHw::FrameMapping::unmap</a></div><div class="ttdeci">void unmap() noexcept</div><div class="ttdef"><b>Definition</b> <a href="#l00040">GstHwFrameMapping.cc:40</a></div></div>
+<div class="ttc" id="aclassGstHw_1_1FrameMapping_html_a7bcd551124f51df1430a8daf0498bc33"><div class="ttname"><a href="classGstHw_1_1FrameMapping.html#a7bcd551124f51df1430a8daf0498bc33">GstHw::FrameMapping::mapFrame</a></div><div class="ttdeci">bool mapFrame(GstBuffer *buffer, const GstVideoInfo &amp;info, GstMapFlags flags=GST_MAP_READ)</div><div class="ttdoc">Maps buffer with flags unless a map is already held; false when that fails.</div><div class="ttdef"><b>Definition</b> <a href="#l00024">GstHwFrameMapping.cc:24</a></div></div>
+<div class="ttc" id="aclassGstHw_1_1FrameMapping_html_aba1c41819b0fde29c93f5193d23d84d8"><div class="ttname"><a href="classGstHw_1_1FrameMapping.html#aba1c41819b0fde29c93f5193d23d84d8">GstHw::FrameMapping::map</a></div><div class="ttdeci">QAbstractVideoBuffer::MapData map(GstBuffer *buffer, const GstVideoInfo &amp;info)</div><div class="ttdoc">mapFrame() for reading, as Qt map data; empty when the map fails.</div><div class="ttdef"><b>Definition</b> <a href="#l00032">GstHwFrameMapping.cc:32</a></div></div>
 <div class="ttc" id="anamespaceGstHw_html"><div class="ttname"><a href="namespaceGstHw.html">GstHw</a></div><div class="ttdoc">Defined only in builds with the DMABuf path (QGC_HAS_GST_DMABUF_GPU_PATH) on GStreamer 1....</div><div class="ttdef"><b>Definition</b> <a href="#l00005">GstHwFrameMapping.cc:5</a></div></div>
 <div class="ttc" id="anamespaceGstHw_html_a204f7713d05c920475050df3e1919618"><div class="ttname"><a href="namespaceGstHw.html#a204f7713d05c920475050df3e1919618">GstHw::planeHeight</a></div><div class="ttdeci">int planeHeight(const GstVideoInfo &amp;info, int plane)</div><div class="ttdef"><b>Definition</b> <a href="GstHwVideoInfo_8cc_source.html#l00049">GstHwVideoInfo.cc:49</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

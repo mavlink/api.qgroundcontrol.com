@@ -135,13 +135,24 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a150ecb8bfed97cfa4442cb612bd5edbd" id="r_a150ecb8bfed97cfa4442cb612bd5edbd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a150ecb8bfed97cfa4442cb612bd5edbd">cancelRequest</a> (int requestId)</td></tr>
 <tr class="memdesc:a150ecb8bfed97cfa4442cb612bd5edbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancel a pending request, aborting any in-flight network fetch.  <br /></td></tr>
 <tr class="memitem:a5f9802dc21c6052bdbea68d95ddbcbcb" id="r_a5f9802dc21c6052bdbea68d95ddbcbcb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f9802dc21c6052bdbea68d95ddbcbcb">pendingCount</a> () const</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a351a9808508e56e05c33d4274ac84095" id="r_a351a9808508e56e05c33d4274ac84095"><td class="memItemLeft" align="right" valign="top">static QImage&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a351a9808508e56e05c33d4274ac84095">imageWithin</a> (const QImage &amp;image, const <a class="el" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a> &amp;imageKey, const <a class="el" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a> &amp;key)</td></tr>
+<tr class="memdesc:a351a9808508e56e05c33d4274ac84095"><td class="mdescLeft">&#160;</td><td class="mdescRight">The part of a tile's image that key, a tile within it, covers.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:a2faea4548a4f8213f8a3d1cb73927fa8" id="r_a2faea4548a4f8213f8a3d1cb73927fa8"><td class="memItemLeft" align="right" valign="top">static constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2faea4548a4f8213f8a3d1cb73927fa8">kMaxCoarserTileLevels</a> = 5</td></tr>
+<tr class="memdesc:a2faea4548a4f8213f8a3d1cb73927fa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many levels coarser than the tile asked for the imagery shown in its place may be.  <br /></td></tr>
+<tr class="memitem:acb5bbac5d72ae1804bc0cbef63a862b4" id="r_acb5bbac5d72ae1804bc0cbef63a862b4"><td class="memItemLeft" align="right" valign="top">static constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb5bbac5d72ae1804bc0cbef63a862b4">kMaxTilesWithoutImagery</a> = 10000</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Async cache-first source of map tile images for draping onto surface patches.</p>
-<p>Thin adapter over <a class="el" href="namespaceQGC.html">QGC</a>'s existing map tile infrastructure: tile requests hit the shared tile cache database first, fall back to a provider network fetch on miss (URL/headers from the provider registry), and store fetched tiles back into the cache. Patches are slippy-tile addressed, so one request maps to exactly one provider tile.</p>
+<p>Thin adapter over <a class="el" href="namespaceQGC.html">QGC</a>'s existing map tile infrastructure: tile requests hit the shared tile cache database first, fall back to a provider network fetch on miss (URL/headers from the provider registry), and store fetched tiles back into the cache. Patches are slippy-tile addressed, so one request maps to exactly one provider tile. Where the provider has no imagery as fine as the tile, the tile's image is its part of the nearest coarser tile that has.</p>
 <p>Results are always delivered asynchronously. No signal is emitted for a cancelled request. No internal retries: a failed request stays failed, and consumers re-request on their own cadence (patch eviction and re-add). </p>
 
-<p class="definition">Definition at line <a class="el" href="TileImageSource_8h_source.html#l00035">35</a> of file <a class="el" href="TileImageSource_8h_source.html">TileImageSource.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TileImageSource_8h_source.html#l00037">37</a> of file <a class="el" href="TileImageSource_8h_source.html">TileImageSource.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a739f8bc6db44fbaf4196f1f35f1ae394" name="a739f8bc6db44fbaf4196f1f35f1ae394"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a739f8bc6db44fbaf4196f1f35f1ae394">&#9670;&#160;</a></span>TileImageSource()</h2>
@@ -176,9 +187,9 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>mapType is a provider type string from <a class="el" href="classUrlFactory.html#a3979277a52f608a674246c0d1e234115">UrlFactory::getProviderTypes()</a> (e.g. "Google Satellite"). With an unknown type every request fails (asynchronously) without touching the cache or network. <em class="arg">networkManager</em> overrides the internally created one (test injection seam); an injected manager is not owned and must outlive this object </p>
 
-<p class="definition">Definition at line <a class="el" href="TileImageSource_8cc_source.html#l00050">50</a> of file <a class="el" href="TileImageSource_8cc_source.html">TileImageSource.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TileImageSource_8cc_source.html#l00048">48</a> of file <a class="el" href="TileImageSource_8cc_source.html">TileImageSource.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="QGCMapEngine_8cpp_source.html#l00100">QGCMapEngine::ensureInitialized()</a>, <a class="el" href="QGCMapEngine_8cpp_source.html#l00019">getQGCMapEngine()</a>, and <a class="el" href="TileImageSource_8h_source.html#l00048">mapType()</a>.</p>
+<p class="reference">References <a class="el" href="QGCMapEngine_8cpp_source.html#l00113">QGCMapEngine::ensureInitialized()</a>, <a class="el" href="QGCMapEngine_8cpp_source.html#l00032">getQGCMapEngine()</a>, and <a class="el" href="TileImageSource_8h_source.html#l00059">mapType()</a>.</p>
 
 </div>
 </div>
@@ -200,7 +211,47 @@ Public Member Functions</h2></td></tr>
 
 <p>Cancel a pending request, aborting any in-flight network fetch. </p>
 
-<p class="definition">Definition at line <a class="el" href="TileImageSource_8cc_source.html#l00117">117</a> of file <a class="el" href="TileImageSource_8cc_source.html">TileImageSource.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TileImageSource_8cc_source.html#l00179">179</a> of file <a class="el" href="TileImageSource_8cc_source.html">TileImageSource.cc</a>.</p>
+
+</div>
+</div>
+<a id="a351a9808508e56e05c33d4274ac84095" name="a351a9808508e56e05c33d4274ac84095"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a351a9808508e56e05c33d4274ac84095">&#9670;&#160;</a></span>imageWithin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QImage TileImageSource::imageWithin </td>
+          <td>(</td>
+          <td class="paramtype">const QImage &amp;</td>          <td class="paramname"><span class="paramname"><em>image</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>imageKey</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>key</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The part of a tile's image that key, a tile within it, covers. </p>
+
+<p class="definition">Definition at line <a class="el" href="TileImageSource_8cc_source.html#l00061">61</a> of file <a class="el" href="TileImageSource_8cc_source.html">TileImageSource.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="TileMath_8h_source.html#l00040">TileMath::TileKey::x</a>, <a class="el" href="TileMath_8h_source.html#l00041">TileMath::TileKey::y</a>, and <a class="el" href="TileMath_8h_source.html#l00042">TileMath::TileKey::zoom</a>.</p>
 
 </div>
 </div>
@@ -227,9 +278,9 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="TileImageSource_8h_source.html#l00048">48</a> of file <a class="el" href="TileImageSource_8h_source.html">TileImageSource.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TileImageSource_8h_source.html#l00059">59</a> of file <a class="el" href="TileImageSource_8h_source.html">TileImageSource.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="TileImageSource_8cc_source.html#l00050">TileImageSource()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="TileImageSource_8cc_source.html#l00048">TileImageSource()</a>.</p>
 
 </div>
 </div>
@@ -256,7 +307,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="TileImageSource_8h_source.html#l00056">56</a> of file <a class="el" href="TileImageSource_8h_source.html">TileImageSource.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TileImageSource_8h_source.html#l00067">67</a> of file <a class="el" href="TileImageSource_8h_source.html">TileImageSource.h</a>.</p>
 
 </div>
 </div>
@@ -277,9 +328,7 @@ Public Member Functions</h2></td></tr>
 
 <p>Request the image for a tile. Returns a request id (&gt; 0). </p>
 
-<p class="definition">Definition at line <a class="el" href="TileImageSource_8cc_source.html#l00064">64</a> of file <a class="el" href="TileImageSource_8cc_source.html">TileImageSource.cc</a>.</p>
-
-<p class="reference">References <a class="el" href="QGeoFileTileCacheQGC_8cpp_source.html#l00112">QGeoFileTileCacheQGC::createFetchTileTask()</a>, <a class="el" href="classQGCMapTask.html#af536a55c8b6ba5b1f15ca7e326030846">QGCMapTask::error()</a>, <a class="el" href="QGCMapEngine_8cpp_source.html#l00019">getQGCMapEngine()</a>, <a class="el" href="QGCCacheTile_8h_source.html#l00023">QGCCacheTile::img</a>, <a class="el" href="classQGCFetchTileTask.html#ac77e1719838b4acb29907a8e6558e33c">QGCFetchTileTask::tileFetched()</a>, <a class="el" href="TileMath_8h_source.html#l00036">TileMath::TileKey::x</a>, <a class="el" href="TileMath_8h_source.html#l00037">TileMath::TileKey::y</a>, and <a class="el" href="TileMath_8h_source.html#l00038">TileMath::TileKey::zoom</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TileImageSource_8cc_source.html#l00075">75</a> of file <a class="el" href="TileImageSource_8cc_source.html">TileImageSource.cc</a>.</p>
 
 </div>
 </div>
@@ -306,7 +355,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">Referenced by <a class="el" href="SurfacePatchModel_8cc_source.html#l00113">SurfacePatchModel::setMapType()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SurfacePatchModel_8cc_source.html#l00115">SurfacePatchModel::setMapType()</a>.</p>
 
 </div>
 </div>
@@ -337,7 +386,59 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">Referenced by <a class="el" href="SurfacePatchModel_8cc_source.html#l00113">SurfacePatchModel::setMapType()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SurfacePatchModel_8cc_source.html#l00115">SurfacePatchModel::setMapType()</a>.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a2faea4548a4f8213f8a3d1cb73927fa8" name="a2faea4548a4f8213f8a3d1cb73927fa8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2faea4548a4f8213f8a3d1cb73927fa8">&#9670;&#160;</a></span>kMaxCoarserTileLevels</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int TileImageSource::kMaxCoarserTileLevels = 5</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How many levels coarser than the tile asked for the imagery shown in its place may be. </p>
+
+<p class="definition">Definition at line <a class="el" href="TileImageSource_8h_source.html#l00050">50</a> of file <a class="el" href="TileImageSource_8h_source.html">TileImageSource.h</a>.</p>
+
+</div>
+</div>
+<a id="acb5bbac5d72ae1804bc0cbef63a862b4" name="acb5bbac5d72ae1804bc0cbef63a862b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb5bbac5d72ae1804bc0cbef63a862b4">&#9670;&#160;</a></span>kMaxTilesWithoutImagery</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int TileImageSource::kMaxTilesWithoutImagery = 10000</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>How many tiles are remembered as having no imagery, so that they are not asked for again. Beyond it they are all forgotten, which only costs asking for them once more. </p>
+
+<p class="definition">Definition at line <a class="el" href="TileImageSource_8h_source.html#l00054">54</a> of file <a class="el" href="TileImageSource_8h_source.html">TileImageSource.h</a>.</p>
 
 </div>
 </div>

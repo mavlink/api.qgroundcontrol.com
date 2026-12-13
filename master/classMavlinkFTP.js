@@ -35,7 +35,7 @@ var classMavlinkFTP =
       [ "kRspNak", "classMavlinkFTP.html#ad5ac1c62facd88dcc768aca23a4bdcf6ae43f0c43517b9d27766398115ba9d499", null ]
     ] ],
     [ "errorCodeToString", "classMavlinkFTP.html#a9896d204deec9810bee69792d86f123c", null ],
+    [ "MAVPACKED", "classMavlinkFTP.html#a6d07c694f2e141db2b05b8e3a9cb2c38", null ],
     [ "MAVPACKED", "classMavlinkFTP.html#a12fabd8671610490d2b8c6015f2ed52f", null ],
-    [ "MAVPACKED", "classMavlinkFTP.html#a45b9662716ca74e1fc7e90283f82d57d", null ],
     [ "opCodeToString", "classMavlinkFTP.html#ae7c83504710fe0da9b7aeb69f68cf55c", null ]
 ];

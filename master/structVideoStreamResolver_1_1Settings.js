@@ -1,5 +1,6 @@
 var structVideoStreamResolver_1_1Settings =
 [
+    [ "audio", "structVideoStreamResolver_1_1Settings.html#aaf78a183dbd543150deb73f585650d78", null ],
     [ "autoReconnect", "structVideoStreamResolver_1_1Settings.html#a59c103597015f51f509dc7ac96a23613", null ],
     [ "conversionElement", "structVideoStreamResolver_1_1Settings.html#a6b7935f25dcbb4836c58df53c9289ea3", null ],
     [ "forceCpuVideoPath", "structVideoStreamResolver_1_1Settings.html#a68bae45e093c1fea3589d64ebce1d137", null ],

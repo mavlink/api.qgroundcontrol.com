@@ -44,10 +44,11 @@ var searchData=
   ['joystickmanagersettings_41',['joystickManagerSettings',['../classSettingsManager.html#a11d664f820b2523de374626409a6cf7b',1,'SettingsManager']]],
   ['joystickmode_42',['joystickMode',['../classRemoteControlCalibrationController.html#a5dfed274e71b6900529a17de838eb394',1,'RemoteControlCalibrationController']]],
   ['joystickmodechanged_43',['joystickModeChanged',['../classRemoteControlCalibrationController.html#a0b7840e02dfcf55c200bbda36663a6d0',1,'RemoteControlCalibrationController']]],
-  ['joysticksdl_44',['JoystickSDL',['../classJoystickSDL.html#a48484d7746455865418f8aac73c5c3b9',1,'JoystickSDL']]],
+  ['joysticksdl_44',['JoystickSDL',['../classJoystickSDL.html#af20618c818ae7195cb4d74189321e1b1',1,'JoystickSDL']]],
   ['joysticksettings_45',['JoystickSettings',['../classJoystickSettings.html#a7aee274cb8bb2aef07f5773f5b46792f',1,'JoystickSettings']]],
   ['joystickstatuschanged_46',['joystickStatusChanged',['../classJoystickComponent.html#a060154a256dab2fb0eeb42a40aeee52b',1,'JoystickComponent']]],
   ['joystickstatustext_47',['joystickStatusText',['../classJoystickComponent.html#aadb03314da1bf8d06fd29bcf3ecdcb3b',1,'JoystickComponent']]],
   ['jsbutton_48',['jsButton',['../classVehicleSupports.html#ac399028124f173cd6d2ce3d69d9e7aad',1,'VehicleSupports']]],
-  ['jsontobool_49',['jsonToBool',['../classParameterMetaData.html#aae0588da15f4285fceba6434c08251b9',1,'ParameterMetaData']]]
+  ['jsontobool_49',['jsonToBool',['../classParameterMetaData.html#aae0588da15f4285fceba6434c08251b9',1,'ParameterMetaData']]],
+  ['jsonvaluetypetostring_50',['jsonValueTypeToString',['../namespaceJsonParsing.html#a59de5665dcc8d9595e23810e69b90dc2',1,'JsonParsing']]]
 ];

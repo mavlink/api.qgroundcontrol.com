@@ -2,7 +2,7 @@ var namespaceQGCCompression =
 [
     [ "ArchiveEntry", "structQGCCompression_1_1ArchiveEntry.html", "structQGCCompression_1_1ArchiveEntry" ],
     [ "ArchiveStats", "structQGCCompression_1_1ArchiveStats.html", "structQGCCompression_1_1ArchiveStats" ],
-    [ "EntryFilter", "namespaceQGCCompression.html#ac79e5a331f371232c9ad01d27249eaa4", null ],
+    [ "EntryFilter", "namespaceQGCCompression.html#aebdc38ddde23976d3fb0ca90047d1e40", null ],
     [ "ProgressCallback", "namespaceQGCCompression.html#ae3f3da0dca71827f7c37f498a1d6197c", null ],
     [ "CompressionLevel", "namespaceQGCCompression.html#a5293269680acb2a4429884885795b1c3", [
       [ "None", "namespaceQGCCompression.html#a5293269680acb2a4429884885795b1c3a6adf97f83acf6453d4a6a4b1070f3754", null ],

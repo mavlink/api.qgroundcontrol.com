@@ -75,7 +75,8 @@ var searchData=
   ['rtscts_72',['RtsCts',['../namespaceAndroidSerial.html#abb19e7c08d557535ff09bbfec57131f6a5372ac72a5df82326671315b1486333b',1,'AndroidSerial']]],
   ['rtsp_73',['Rtsp',['../namespaceVideoStreamUri.html#a25b6a5021f80d27ef237ff3ab763ada3af092816dae914c3ad3b355294aa741c1',1,'VideoStreamUri']]],
   ['rtsph264_74',['RtspH264',['../classMockVideoStreamServer.html#a3d99afbdad1dff72e25d9e9b09ca00f7a4c00fe09e98004f740876b125b6f2942',1,'MockVideoStreamServer']]],
-  ['rtsph265_75',['RtspH265',['../classMockVideoStreamServer.html#a3d99afbdad1dff72e25d9e9b09ca00f7a4652082d3b22e3f53c60093422cb6a7a',1,'MockVideoStreamServer']]],
-  ['runcam_5fcontrol_76',['RUNCAM_CONTROL',['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03a7de216cdc51c0ef26fdfa3085ad98903',1,'APM']]],
-  ['runcam_5fosd_5fcontrol_77',['RUNCAM_OSD_CONTROL',['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03ac04356fd7e6e10e0fd3dd46cd4fca33d',1,'APM']]]
+  ['rtsph264audio_75',['RtspH264Audio',['../classMockVideoStreamServer.html#a3d99afbdad1dff72e25d9e9b09ca00f7a18d5362a004d8f0d6ee8604df9ff63a3',1,'MockVideoStreamServer']]],
+  ['rtsph265_76',['RtspH265',['../classMockVideoStreamServer.html#a3d99afbdad1dff72e25d9e9b09ca00f7a4652082d3b22e3f53c60093422cb6a7a',1,'MockVideoStreamServer']]],
+  ['runcam_5fcontrol_77',['RUNCAM_CONTROL',['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03a7de216cdc51c0ef26fdfa3085ad98903',1,'APM']]],
+  ['runcam_5fosd_5fcontrol_78',['RUNCAM_OSD_CONTROL',['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03ac04356fd7e6e10e0fd3dd46cd4fca33d',1,'APM']]]
 ];

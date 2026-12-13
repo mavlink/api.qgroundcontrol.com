@@ -21,10 +21,7 @@ var searchData=
   ['zoomlevelchanged_18',['zoomLevelChanged',['../classMavlinkCameraControlInterface.html#a3e03ce5c41fe58834ff52965dfa79672',1,'MavlinkCameraControlInterface']]],
   ['zoomlevelfordistance_19',['zoomLevelForDistance',['../classGeoMapCamera.html#a1611edbaaf78451879d1640b5474cc9c',1,'GeoMapCamera']]],
   ['zoomrole_20',['ZoomRole',['../classSurfacePatchModel.html#a9ec2a11be55d2683f02678c16e365f16a6a2713f90ea59cf3fc80b0e0bf1e2b2a',1,'SurfacePatchModel']]],
-  ['zordermapitems_21',['zOrderMapItems',['../classQGroundControlQmlGlobal.html#a6c2807a24059b26c2ca82a81cafe6683',1,'QGroundControlQmlGlobal']]],
-  ['zordertopmost_22',['zOrderTopMost',['../classQGroundControlQmlGlobal.html#ad1d2d0b74479688820028c2902968623',1,'QGroundControlQmlGlobal']]],
-  ['zorderwaypointindicators_23',['zOrderWaypointIndicators',['../classQGroundControlQmlGlobal.html#ae3856db002d5e34fd1dc2fa3f6ec7ed3',1,'QGroundControlQmlGlobal']]],
-  ['zorderwaypointlines_24',['zOrderWaypointLines',['../classQGroundControlQmlGlobal.html#a6cf0f278f90c249f6aa02da59c763b15',1,'QGroundControlQmlGlobal']]],
-  ['zorderwidgets_25',['zOrderWidgets',['../classQGroundControlQmlGlobal.html#ad871f11af9d5c0e411df478fac6cd81d',1,'QGroundControlQmlGlobal']]],
-  ['zstd_26',['ZSTD',['../namespaceQGCCompression.html#a9ed6795a888693588da89174b9f072f5a8406cc2302e19183037b61249546b234',1,'QGCCompression']]]
+  ['zordertopmost_21',['zOrderTopMost',['../classQGroundControlQmlGlobal.html#ad1d2d0b74479688820028c2902968623',1,'QGroundControlQmlGlobal']]],
+  ['zorderwidgets_22',['zOrderWidgets',['../classQGroundControlQmlGlobal.html#ad871f11af9d5c0e411df478fac6cd81d',1,'QGroundControlQmlGlobal']]],
+  ['zstd_23',['ZSTD',['../namespaceQGCCompression.html#a9ed6795a888693588da89174b9f072f5a8406cc2302e19183037b61249546b234',1,'QGCCompression']]]
 ];

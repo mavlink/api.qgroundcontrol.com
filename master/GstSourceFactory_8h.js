@@ -7,7 +7,9 @@ var GstSourceFactory_8h =
     ] ],
     [ "GStreamer::SourceFactory::connectGracePeriod", "namespaceGStreamer_1_1SourceFactory.html#af981377c6c9e549e5161ff914b92d55a", null ],
     [ "GStreamer::SourceFactory::create", "namespaceGStreamer_1_1SourceFactory.html#a2df831b5f903a7a96dd233cb09798853", null ],
+    [ "GStreamer::SourceFactory::isAudioPad", "namespaceGStreamer_1_1SourceFactory.html#a8afeee7253e1c2aa0a8fad8435ac8c3d", null ],
     [ "GStreamer::SourceFactory::reportDroppedPackets", "namespaceGStreamer_1_1SourceFactory.html#a116a13133fe683c68025c5f052b6f05b", null ],
     [ "GStreamer::SourceFactory::udpReceiveBufferSize", "namespaceGStreamer_1_1SourceFactory.html#a426c930dbbe4ee5c64e29f071210539d", null ],
+    [ "GStreamer::SourceFactory::kAudioPadName", "namespaceGStreamer_1_1SourceFactory.html#ad569f0e884a0e5c6a254554cb326fd4d", null ],
     [ "GStreamer::SourceFactory::kRtspUdpTimeout", "namespaceGStreamer_1_1SourceFactory.html#a8316d71dbf987a88850ab46cb01dee05", null ]
 ];

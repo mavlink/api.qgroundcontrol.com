@@ -82,11 +82,12 @@ var searchData=
   ['ardusubfirmwareplugin_79',['ArduSubFirmwarePlugin',['../classArduSubFirmwarePlugin.html',1,'']]],
   ['assignedbuttonaction_80',['AssignedButtonAction',['../classAssignedButtonAction.html',1,'']]],
   ['asyncfunctionstate_81',['AsyncFunctionState',['../classAsyncFunctionState.html',1,'']]],
-  ['audiooutput_82',['AudioOutput',['../classAudioOutput.html',1,'']]],
-  ['autoconnectsettings_83',['AutoConnectSettings',['../classAutoConnectSettings.html',1,'']]],
-  ['autopilotplugin_84',['AutoPilotPlugin',['../classAutoPilotPlugin.html',1,'']]],
-  ['autosuspendguard_85',['AutoSuspendGuard',['../classQGC_1_1AutoSuspendGuard.html',1,'QGC']]],
-  ['autotune_86',['Autotune',['../classAutotune.html',1,'']]],
-  ['availablebuttonaction_87',['AvailableButtonAction',['../classAvailableButtonAction.html',1,'']]],
-  ['axiscalibration_5ft_88',['AxisCalibration_t',['../structJoystick_1_1AxisCalibration__t.html',1,'Joystick']]]
+  ['audiobranch_82',['AudioBranch',['../classAudioBranch.html',1,'']]],
+  ['audiooutput_83',['AudioOutput',['../classAudioOutput.html',1,'']]],
+  ['autoconnectsettings_84',['AutoConnectSettings',['../classAutoConnectSettings.html',1,'']]],
+  ['autopilotplugin_85',['AutoPilotPlugin',['../classAutoPilotPlugin.html',1,'']]],
+  ['autosuspendguard_86',['AutoSuspendGuard',['../classQGC_1_1AutoSuspendGuard.html',1,'QGC']]],
+  ['autotune_87',['Autotune',['../classAutotune.html',1,'']]],
+  ['availablebuttonaction_88',['AvailableButtonAction',['../classAvailableButtonAction.html',1,'']]],
+  ['axiscalibration_5ft_89',['AxisCalibration_t',['../structJoystick_1_1AxisCalibration__t.html',1,'Joystick']]]
 ];

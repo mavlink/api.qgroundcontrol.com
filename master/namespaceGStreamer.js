@@ -45,7 +45,8 @@ var namespaceGStreamer =
     [ "PipelineBranch", "namespaceGStreamer.html#a5db5123bfa6c1b8fd58d0ce5cc1d37bd", [
       [ "None", "namespaceGStreamer.html#a5db5123bfa6c1b8fd58d0ce5cc1d37bda6adf97f83acf6453d4a6a4b1070f3754", null ],
       [ "Decoding", "namespaceGStreamer.html#a5db5123bfa6c1b8fd58d0ce5cc1d37bdae4b3b5856c7f171b6891bb0dd3cadf0c", null ],
-      [ "Recording", "namespaceGStreamer.html#a5db5123bfa6c1b8fd58d0ce5cc1d37bdac5564d2e8b8e0ae08bf4363f2b947166", null ]
+      [ "Recording", "namespaceGStreamer.html#a5db5123bfa6c1b8fd58d0ce5cc1d37bdac5564d2e8b8e0ae08bf4363f2b947166", null ],
+      [ "Audio", "namespaceGStreamer.html#a5db5123bfa6c1b8fd58d0ce5cc1d37bdab22f0418e8ac915eb66f829d262d14a2", null ]
     ] ],
     [ "addToBin", "namespaceGStreamer.html#a61024c3d15d02f6b1ad8a664add1d973", null ],
     [ "adoptBus", "namespaceGStreamer.html#a353a5b1d7c6b53f4502bfcfcc4aa403c", null ],
@@ -94,6 +95,7 @@ var namespaceGStreamer =
     [ "nativeDebugLogRequested", "namespaceGStreamer.html#a95870ac9edf722e28c79adb02585a2c1", null ],
     [ "onMainWindowReady", "namespaceGStreamer.html#a32f608f2a486cbe499c5512223ad91e1", null ],
     [ "parseMessageError", "namespaceGStreamer.html#a8aad1f7abfc7afc59825bf8711a02f0d", null ],
+    [ "pinBranch", "namespaceGStreamer.html#a82504c1cacb7acbaa05b0dec6bc2f5dd", null ],
     [ "pipelineBranchQuark", "namespaceGStreamer.html#af958d3e30bb52fe111bbb8bc489af16d", null ],
     [ "planRanks", "namespaceGStreamer.html#aad57df36aee42d0125e4ae9184e120c0", null ],
     [ "qtGstLog", "namespaceGStreamer.html#a3624a1b2d758c7d37e36343300e0727d", null ],

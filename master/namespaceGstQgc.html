@@ -298,9 +298,9 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>"{ NV12, NV21, ... }" — the advertised formats carrying every flag in <code class="param">requiredOffers</code>, in table order, for a caps string. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcVideoFormats_8h_source.html#l00075">75</a> of file <a class="el" href="GstQgcVideoFormats_8h_source.html">GstQgcVideoFormats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcVideoFormats_8h_source.html#l00076">76</a> of file <a class="el" href="GstQgcVideoFormats_8h_source.html">GstQgcVideoFormats.h</a>.</p>
 
-<p class="reference">References <a class="el" href="GstQgcVideoFormats_8h_source.html#l00033">kVideoFormatTable</a>.</p>
+<p class="reference">References <a class="el" href="GstQgcVideoFormats_8h_source.html#l00034">kVideoFormatTable</a>.</p>
 
 </div>
 </div>
@@ -329,9 +329,9 @@ Variables</h2></td></tr>
 
 <p>The advertised formats carrying every flag in <code class="param">requiredOffers</code>, in table order. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcVideoFormats_8h_source.html#l00062">62</a> of file <a class="el" href="GstQgcVideoFormats_8h_source.html">GstQgcVideoFormats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcVideoFormats_8h_source.html#l00063">63</a> of file <a class="el" href="GstQgcVideoFormats_8h_source.html">GstQgcVideoFormats.h</a>.</p>
 
-<p class="reference">References <a class="el" href="GstQgcVideoFormats_8h_source.html#l00033">kVideoFormatTable</a>.</p>
+<p class="reference">References <a class="el" href="GstQgcVideoFormats_8h_source.html#l00034">kVideoFormatTable</a>.</p>
 
 </div>
 </div>
@@ -351,11 +351,11 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>The caps qgcqvideosink accepts under <code class="param">policy</code>, most preferred first, all in the Qt-renderable formats of kVideoFormatTable. The glupload variant takes GLMemory only, as glcolorconvert outputs it; the DMABuf-or-glupload variant takes that and, ahead of it, the EGL-importable DMA_DRM and DMABuf of the direct DMABuf variant; the d3d12convert variant takes RGBA and BGRA D3D12Memory only. Otherwise, with gpuZeroCopy, the GPU memory <code class="param">policy's</code> render target imports comes first: EGL-importable DMA_DRM and DMABuf on OpenGL over EGL while the DMABuf import works; GLMemory, unless the direct DMABuf variant, wherever gst-gl shares Qt's OpenGL context (EGL or GLX); AHardwareBuffer on OpenGL over EGL (Android); on Direct3D11 NV12 and P010 D3D12Memory, where Qt's device opens it, then D3D11Memory; the DMA_DRM layouts Qt's device imports on Vulkan; none elsewhere. GLMemory always carries texture-target=2D, the only target the GL path samples. System memory closes the list, except in the variants whose bin uploads it. Every entry asks for square pixels when <code class="param">policy</code> does. DMABuf builds query EGL for importable DMA_DRM modifiers. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00352">352</a> of file <a class="el" href="GstQgcSinkPolicy_8cc_source.html">GstQgcSinkPolicy.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00346">346</a> of file <a class="el" href="GstQgcSinkPolicy_8cc_source.html">GstQgcSinkPolicy.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00352">buildSinkCaps()</a>, and <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00120">GstQgc::SinkCapsPolicy::squarePixels</a>.</p>
+<p class="reference">References <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00346">buildSinkCaps()</a>, and <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00120">GstQgc::SinkCapsPolicy::squarePixels</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00352">buildSinkCaps()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00346">buildSinkCaps()</a>.</p>
 
 </div>
 </div>
@@ -384,7 +384,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>For the sink bin, before it links <code class="param">sink:</code> the GPU variant in front of the sink, and whether the sink asks for square pixels in system memory. Both shape the caps the sink offers. </p>
 
-<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00613">613</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00599">599</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
 
 </div>
 </div>
@@ -421,11 +421,11 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Whether the element <code class="param">factoryName</code> of <a class="el" href="namespaceGStreamer.html">GStreamer</a>'s plugin <code class="param">pluginName</code> may be the bin's converter under <code class="param">target</code>. Under Direct3D 11 a pipeline's d3d11 elements share the device Qt renders with (GstD3D11ContextBridge), and with it the immediate context, whose state Qt caches. Decoders, the uploader and the downloader only copy there. The plugin's other filters (d3d11convert, d3d11scale, d3d11deinterlace, d3d11overlay) draw, which sets that state behind Qt's back. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00207">207</a> of file <a class="el" href="GstQgcSinkPolicy_8cc_source.html">GstQgcSinkPolicy.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00202">202</a> of file <a class="el" href="GstQgcSinkPolicy_8cc_source.html">GstQgcSinkPolicy.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00207">converterSuitsRenderTarget()</a>, and <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00017">Direct3D11</a>.</p>
+<p class="reference">References <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00202">converterSuitsRenderTarget()</a>, and <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00017">Direct3D11</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00207">converterSuitsRenderTarget()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00202">converterSuitsRenderTarget()</a>.</p>
 
 </div>
 </div>
@@ -445,11 +445,11 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>What qgcqvideosink renders into now; callable from any thread. The backend of <a class="el" href="namespaceQGC.html">QGC</a>'s scene graph once it runs (<a class="el" href="namespaceHwBuffers.html#a1baeb84d5b9afb53369a2d6b45a6a9bd">HwBuffers::renderBackend()</a>); before that, the API Qt Quick was asked to use, as last read on the GUI thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00073">73</a> of file <a class="el" href="GstQgcSinkPolicy_8cc_source.html">GstQgcSinkPolicy.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00074">74</a> of file <a class="el" href="GstQgcSinkPolicy_8cc_source.html">GstQgcSinkPolicy.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00025">GstQgc::RenderTarget::backend</a>, <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00073">currentRenderTarget()</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00029">GstQgc::RenderTarget::egl</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00016">OpenGL</a>, <a class="el" href="HwBuffers_8cc_source.html#l00268">HwBuffers::qtEglDisplay()</a>, and <a class="el" href="HwBuffers_8cc_source.html#l00259">HwBuffers::renderBackend()</a>.</p>
+<p class="reference">References <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00025">GstQgc::RenderTarget::backend</a>, <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00074">currentRenderTarget()</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00029">GstQgc::RenderTarget::egl</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00016">OpenGL</a>, <a class="el" href="HwBuffers_8cc_source.html#l00257">HwBuffers::qtEglDisplay()</a>, and <a class="el" href="HwBuffers_8cc_source.html#l00248">HwBuffers::renderBackend()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00073">currentRenderTarget()</a>, <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00157">currentSinkEnvironment()</a>, <a class="el" href="GStreamer_8cc_source.html#l00238">GStreamer::onMainWindowReady()</a>, and <a class="el" href="structGstQgc_1_1RenderTarget.html#a660ce03ed7f07a93a6f3b08951e81276">GstQgc::RenderTarget::operator==</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00074">currentRenderTarget()</a>, <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00155">currentSinkEnvironment()</a>, <a class="el" href="GStreamer_8cc_source.html#l00233">GStreamer::onMainWindowReady()</a>, and <a class="el" href="structGstQgc_1_1RenderTarget.html#a660ce03ed7f07a93a6f3b08951e81276">GstQgc::RenderTarget::operator==</a>.</p>
 
 </div>
 </div>
@@ -469,11 +469,11 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>The process's environment now: <a class="el" href="#a022c1c7e3bc8b8d61019f4edcc3305e4">currentRenderTarget()</a>, <a class="el" href="#a916c719d815e0769151dcc506c75530e" title="parseGpuBinPreference() of QGC_GST_GPU_BIN, read and logged on the first call.">gpuBinPreference()</a> and what <a class="el" href="namespaceHwBuffers.html">HwBuffers</a> knows of Qt's device. Callable from any thread. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00157">157</a> of file <a class="el" href="GstQgcSinkPolicy_8cc_source.html">GstQgcSinkPolicy.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00155">155</a> of file <a class="el" href="GstQgcSinkPolicy_8cc_source.html">GstQgcSinkPolicy.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00073">currentRenderTarget()</a>, <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00157">currentSinkEnvironment()</a>, <a class="el" href="HwBuffers_8cc_source.html#l00328">HwBuffers::d3d11OpensD3D12()</a>, <a class="el" href="HwBuffers_8cc_source.html#l00277">HwBuffers::dmaBufImportDisplay()</a>, and <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00146">gpuBinPreference()</a>.</p>
+<p class="reference">References <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00074">currentRenderTarget()</a>, <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00155">currentSinkEnvironment()</a>, <a class="el" href="HwBuffers_8cc_source.html#l00317">HwBuffers::d3d11OpensD3D12()</a>, <a class="el" href="HwBuffers_8cc_source.html#l00266">HwBuffers::dmaBufImportDisplay()</a>, and <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00145">gpuBinPreference()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00157">currentSinkEnvironment()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00155">currentSinkEnvironment()</a>.</p>
 
 </div>
 </div>
@@ -493,11 +493,11 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p><code class="param">stats</code> formatted: the per-path counts, then the GPU fallbacks, stream demotions and tiled drops, each where it isn't 0. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkStats_8cc_source.html#l00037">37</a> of file <a class="el" href="GstQgcSinkStats_8cc_source.html">GstQgcSinkStats.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkStats_8cc_source.html#l00038">38</a> of file <a class="el" href="GstQgcSinkStats_8cc_source.html">GstQgcSinkStats.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="GstQgcSinkStats_8h_source.html#l00036">GstQgc::SinkStats::frames()</a>, <a class="el" href="GstQgcSinkStats_8h_source.html#l00028">GstQgc::SinkStats::gpuFallbacks</a>, <a class="el" href="GstHwTypes_8h_source.html#l00031">GstHw::kPathCount</a>, <a class="el" href="GstQgcSinkStats_8h_source.html#l00048">GstQgc::PathStats::line</a>, <a class="el" href="GstHwTypes_8h_source.html#l00008">None</a>, <a class="el" href="GstQgcSinkStats_8h_source.html#l00030">GstQgc::SinkStats::streamDemotions</a>, <a class="el" href="GstQgcSinkStats_8h_source.html#l00032">GstQgc::SinkStats::tiledDrops</a>, <a class="el" href="GstHwTypes_8h_source.html#l00035">GstHw::toString()</a>, and <a class="el" href="GstQgcSinkStats_8h_source.html#l00049">GstQgc::PathStats::totalDelivered</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="DecodingBranch_8cc_source.html#l00259">DecodingBranch::sinkPathStats()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="DecodingBranch_8cc_source.html#l00255">DecodingBranch::sinkPathStats()</a>.</p>
 
 </div>
 </div>
@@ -524,11 +524,11 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00190">190</a> of file <a class="el" href="GstQgcSinkPolicy_8cc_source.html">GstQgcSinkPolicy.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00185">185</a> of file <a class="el" href="GstQgcSinkPolicy_8cc_source.html">GstQgcSinkPolicy.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00059">D3D12Convert</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00052">DirectDmaBuf</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00056">DmaBufOrGlUpload</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00051">GlUpload</a>, <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00190">gpuBinName()</a>, and <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00050">Passthrough</a>.</p>
+<p class="reference">References <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00059">D3D12Convert</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00052">DirectDmaBuf</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00056">DmaBufOrGlUpload</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00051">GlUpload</a>, <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00185">gpuBinName()</a>, and <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00050">Passthrough</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00190">gpuBinName()</a>, and <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00146">gpuBinPreference()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00185">gpuBinName()</a>, and <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00145">gpuBinPreference()</a>.</p>
 
 </div>
 </div>
@@ -549,11 +549,11 @@ Variables</h2></td></tr>
 
 <p><a class="el" href="#a390ffa62e36abc2062c296c24c8f83b0">parseGpuBinPreference()</a> of QGC_GST_GPU_BIN, read and logged on the first call. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00146">146</a> of file <a class="el" href="GstQgcSinkPolicy_8cc_source.html">GstQgcSinkPolicy.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00145">145</a> of file <a class="el" href="GstQgcSinkPolicy_8cc_source.html">GstQgcSinkPolicy.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00067">GstQgc::GpuBinPreference::explicitChoice</a>, <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00190">gpuBinName()</a>, <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00146">gpuBinPreference()</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00065">GstQgc::GpuBinPreference::mode</a>, and <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00121">parseGpuBinPreference()</a>.</p>
+<p class="reference">References <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00067">GstQgc::GpuBinPreference::explicitChoice</a>, <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00185">gpuBinName()</a>, <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00145">gpuBinPreference()</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00065">GstQgc::GpuBinPreference::mode</a>, and <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00121">parseGpuBinPreference()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00157">currentSinkEnvironment()</a>, and <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00146">gpuBinPreference()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00155">currentSinkEnvironment()</a>, and <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00145">gpuBinPreference()</a>.</p>
 
 </div>
 </div>
@@ -573,11 +573,11 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>A new bin of [converter ! (GPU upload !) qgcqvideosink] behind a "sink" ghost pad, with its qgcqvideosink. qgcqvideosink's get_caps decides what negotiates: the formats Qt renders, the GPU memory the render target imports, and square pixels unless disablePar. Empty, with the reason logged, when an element is missing or the chain doesn't link. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkBin_8cc_source.html#l00206">206</a> of file <a class="el" href="GstQgcSinkBin_8cc_source.html">GstQgcSinkBin.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkBin_8cc_source.html#l00193">193</a> of file <a class="el" href="GstQgcSinkBin_8cc_source.html">GstQgcSinkBin.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GstScoped_8h_source.html#l00079">GStreamer::adoptElement()</a>, <a class="el" href="GstScoped_8h_source.html#l00171">GStreamer::adoptFloating()</a>, and <a class="el" href="GstScoped_8h_source.html#l00134">GStreamer::adoptGChar()</a>.</p>
+<p class="reference">References <a class="el" href="GstScoped_8h_source.html#l00080">GStreamer::adoptElement()</a>, <a class="el" href="GstScoped_8h_source.html#l00171">GStreamer::adoptFloating()</a>, and <a class="el" href="GstScoped_8h_source.html#l00135">GStreamer::adoptGChar()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="QGCQVideoSinkController_8cc_source.html#l00141">GStreamer::createVideoSink()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="QGCQVideoSinkController_8cc_source.html#l00142">GStreamer::createVideoSink()</a>.</p>
 
 </div>
 </div>
@@ -597,7 +597,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>A new qgcqvideosink, floating. With <code class="param">gpuZeroCopy</code> it imports frames in GPU memory without a copy where a zero-copy path takes them, else it maps every frame through the CPU; fixed for the sink's life. </p>
 
-<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00599">599</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00585">585</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="gstqgcqvideosink_8h_source.html#l00009">GST_TYPE_QGC_Q_VIDEO_SINK</a>.</p>
 
@@ -623,7 +623,7 @@ Variables</h2></td></tr>
 
 <p class="reference">References <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00052">DirectDmaBuf</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00056">DmaBufOrGlUpload</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00051">GlUpload</a>, and <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00121">parseGpuBinPreference()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00146">gpuBinPreference()</a>, and <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00121">parseGpuBinPreference()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00145">gpuBinPreference()</a>, and <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00121">parseGpuBinPreference()</a>.</p>
 
 </div>
 </div>
@@ -651,11 +651,11 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Populate an ALLOCATION query with qgcqvideosink's consumed metas and its pool entry: the buffers the sink holds at once, with a pool when the query needs one. False, with the query untouched, when it has no caps that describe video. Called from the sink's propose_allocation vmethod. </p>
 
-<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00498">498</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00487">487</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GstHwVideoInfo_8cc_source.html#l00020">GstHw::dmaDrmAwareVideoInfo()</a>, and <a class="el" href="HwBuffers_8cc_source.html#l00337">HwBuffers::proposeDeviceBoundPool()</a>.</p>
+<p class="reference">References <a class="el" href="GstHwVideoInfo_8cc_source.html#l00020">GstHw::dmaDrmAwareVideoInfo()</a>, and <a class="el" href="HwBuffers_8cc_source.html#l00326">HwBuffers::proposeDeviceBoundPool()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00544">gst_qgc_q_video_sink_propose_allocation()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00531">gst_qgc_q_video_sink_propose_allocation()</a>.</p>
 
 </div>
 </div>
@@ -687,11 +687,11 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>The bin for <code class="param">preference</code> under <code class="param">target</code>. glupload hands GLMemory to Qt through the GL share group, so it needs Qt on OpenGL that gst-gl shares (EGL or GLX), as does DMABuf-or-glupload, whose sink offers DMABuf only on EGL; direct DMABuf hands EGLImages to Qt, so it needs OpenGL on EGL. A preference the target doesn't suit falls back to passthrough unless it is explicit. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00165">165</a> of file <a class="el" href="GstQgcSinkPolicy_8cc_source.html">GstQgcSinkPolicy.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00160">160</a> of file <a class="el" href="GstQgcSinkPolicy_8cc_source.html">GstQgcSinkPolicy.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00059">D3D12Convert</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00018">Direct3D12</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00052">DirectDmaBuf</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00056">DmaBufOrGlUpload</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00051">GlUpload</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00050">Passthrough</a>, and <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00165">selectGpuBin()</a>.</p>
+<p class="reference">References <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00059">D3D12Convert</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00018">Direct3D12</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00052">DirectDmaBuf</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00056">DmaBufOrGlUpload</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00051">GlUpload</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00050">Passthrough</a>, and <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00160">selectGpuBin()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00165">selectGpuBin()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00160">selectGpuBin()</a>.</p>
 
 </div>
 </div>
@@ -716,9 +716,9 @@ Variables</h2></td></tr>
 
 <p>An inactive <code class="param">sink</code> drops its frames instead of delivering them. Active to begin with. </p>
 
-<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00651">651</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00637">637</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="QGCQVideoSinkController_8cc_source.html#l00050">QGCQVideoSinkController::setActive()</a>, and <a class="el" href="QGCQVideoSinkController_8cc_source.html#l00062">QGCQVideoSinkController::setVideoSink()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="QGCQVideoSinkController_8cc_source.html#l00049">QGCQVideoSinkController::setActive()</a>, and <a class="el" href="QGCQVideoSinkController_8cc_source.html#l00062">QGCQVideoSinkController::setVideoSink()</a>.</p>
 
 </div>
 </div>
@@ -742,7 +742,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Has <code class="param">sink</code> read <code class="param">environment</code> from now on, in place of the process's (<a class="el" href="#af95fc86f6d479daaa6443bbe5c6b251c">currentSinkEnvironment()</a>), which it follows otherwise. For a sink bin built with one (<a class="el" href="structGstQgc_1_1SinkBinConfig.html#a32d02e78107cb9530b7eefe3a64d9f12">SinkBinConfig::environment</a>). </p>
 
-<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00626">626</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00612">612</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
 
 </div>
 </div>
@@ -766,7 +766,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Has <code class="param">sink</code> deliver its frames to <code class="param">target</code> from now on; nullptr stops delivering. <code class="param">target</code> is the caller's, and is never dereferenced but to queue a frame to it. </p>
 
-<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00638">638</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00624">624</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="GstQgcFrameDelivery_8cc_source.html#l00038">GstQgc::FrameDelivery::setSink()</a>.</p>
 
@@ -789,7 +789,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00658">658</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00644">644</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
 
 </div>
 </div>
@@ -810,7 +810,7 @@ Variables</h2></td></tr>
 
 <p>Whether <code class="param">sink</code> was made with gpuZeroCopy. </p>
 
-<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00607">607</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00593">593</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
 
 </div>
 </div>
@@ -830,7 +830,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>The size of the picture in <code class="param">sink's</code> last buffer, before its orientation: the crop meta's, else the caps'. Invalid before caps. A frame's viewport is smaller where a transformation meta leaves out the padding of a squeezed texture. </p>
 
-<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00664">664</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00650">650</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="QGCQVideoSinkController_8cc_source.html#l00113">QGCQVideoSinkController::pictureSize()</a>.</p>
 
@@ -853,11 +853,11 @@ Variables</h2></td></tr>
 
 <p><code class="param">sink's</code> frame accounting now; all zero for another element. </p>
 
-<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00675">675</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00660">660</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GstQgcSinkStats_8cc_source.html#l00080">GstQgc::SinkCounters::snapshot()</a>.</p>
+<p class="reference">References <a class="el" href="GstQgcSinkStats_8cc_source.html#l00079">GstQgc::SinkCounters::snapshot()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="DecodingBranch_8cc_source.html#l00269">DecodingBranch::sampleStats()</a>, <a class="el" href="DecodingBranch_8cc_source.html#l00170">DecodingBranch::setVideoSink()</a>, and <a class="el" href="DecodingBranch_8cc_source.html#l00259">DecodingBranch::sinkPathStats()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="DecodingBranch_8cc_source.html#l00265">DecodingBranch::sampleStats()</a>, <a class="el" href="DecodingBranch_8cc_source.html#l00166">DecodingBranch::setVideoSink()</a>, and <a class="el" href="DecodingBranch_8cc_source.html#l00255">DecodingBranch::sinkPathStats()</a>.</p>
 
 </div>
 </div>
@@ -878,7 +878,7 @@ Variables</h2></td></tr>
 
 <p>The QVideoSink <code class="param">sink</code> delivers to; null when none. </p>
 
-<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00645">645</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="gstqgcqvideosink_8cc_source.html#l00631">631</a> of file <a class="el" href="gstqgcqvideosink_8cc_source.html">gstqgcqvideosink.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="GstQgcFrameDelivery_8cc_source.html#l00032">GstQgc::FrameDelivery::sink()</a>.</p>
 
@@ -911,7 +911,7 @@ Variables</h2></td></tr>
 
 <p class="reference">References <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00017">Direct3D11</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00018">Direct3D12</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00019">Metal</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00015">Null</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00016">OpenGL</a>, <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00100">toString()</a>, <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00014">Unknown</a>, and <a class="el" href="GstQgcSinkPolicy_8h_source.html#l00020">Vulkan</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GStreamer_8cc_source.html#l00238">GStreamer::onMainWindowReady()</a>, <a class="el" href="structGstQgc_1_1RenderTarget.html#a660ce03ed7f07a93a6f3b08951e81276">GstQgc::RenderTarget::operator==</a>, and <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00100">toString()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GStreamer_8cc_source.html#l00233">GStreamer::onMainWindowReady()</a>, <a class="el" href="structGstQgc_1_1RenderTarget.html#a660ce03ed7f07a93a6f3b08951e81276">GstQgc::RenderTarget::operator==</a>, and <a class="el" href="GstQgcSinkPolicy_8cc_source.html#l00100">toString()</a>.</p>
 
 </div>
 </div>
@@ -938,7 +938,7 @@ Variables</h2></td></tr>
 
 <p>The EGL-derived DMA_DRM caps: formats the DMABuf importer takes with an explicit modifier. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcVideoFormats_8h_source.html#l00020">20</a> of file <a class="el" href="GstQgcVideoFormats_8h_source.html">GstQgcVideoFormats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcVideoFormats_8h_source.html#l00021">21</a> of file <a class="el" href="GstQgcVideoFormats_8h_source.html">GstQgcVideoFormats.h</a>.</p>
 
 </div>
 </div>
@@ -963,7 +963,7 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p><a class="el" href="structGstQgc_1_1VideoFormatEntry.html#a15f1da5ae8026298980d6bc38a3ecfc7" title="kOffer* flags; meaningful for advertised entries only.">VideoFormatEntry::offers</a> flags: extra caps an advertised format appears in besides system and native GPU memory. glupload's GLMemory caps: single-plane RGB only, because Qt's GL import samples multi-plane GLMemory (e.g. the NV12 that VA H.265 negotiates there) as intermittent green frames. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcVideoFormats_8h_source.html#l00018">18</a> of file <a class="el" href="GstQgcVideoFormats_8h_source.html">GstQgcVideoFormats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcVideoFormats_8h_source.html#l00019">19</a> of file <a class="el" href="GstQgcVideoFormats_8h_source.html">GstQgcVideoFormats.h</a>.</p>
 
 </div>
 </div>
@@ -1013,12 +1013,12 @@ Variables</h2></td></tr>
 <div class="line">    </div>
 <div class="line">    </div>
 <div class="line">}</div>
-<div class="ttc" id="anamespaceGstQgc_html_a5cac256aae1af3a7326cf3ce88b2f1a9"><div class="ttname"><a href="#a5cac256aae1af3a7326cf3ce88b2f1a9">GstQgc::kOfferDmaDrm</a></div><div class="ttdeci">constexpr unsigned kOfferDmaDrm</div><div class="ttdoc">The EGL-derived DMA_DRM caps: formats the DMABuf importer takes with an explicit modifier.</div><div class="ttdef"><b>Definition</b> <a href="GstQgcVideoFormats_8h_source.html#l00020">GstQgcVideoFormats.h:20</a></div></div>
-<div class="ttc" id="anamespaceGstQgc_html_a61a9a1edb57806efa894115d1615de32"><div class="ttname"><a href="#a61a9a1edb57806efa894115d1615de32">GstQgc::kOfferGlUpload</a></div><div class="ttdeci">constexpr unsigned kOfferGlUpload</div><div class="ttdef"><b>Definition</b> <a href="GstQgcVideoFormats_8h_source.html#l00018">GstQgcVideoFormats.h:18</a></div></div>
+<div class="ttc" id="anamespaceGstQgc_html_a5cac256aae1af3a7326cf3ce88b2f1a9"><div class="ttname"><a href="#a5cac256aae1af3a7326cf3ce88b2f1a9">GstQgc::kOfferDmaDrm</a></div><div class="ttdeci">constexpr unsigned kOfferDmaDrm</div><div class="ttdoc">The EGL-derived DMA_DRM caps: formats the DMABuf importer takes with an explicit modifier.</div><div class="ttdef"><b>Definition</b> <a href="GstQgcVideoFormats_8h_source.html#l00021">GstQgcVideoFormats.h:21</a></div></div>
+<div class="ttc" id="anamespaceGstQgc_html_a61a9a1edb57806efa894115d1615de32"><div class="ttname"><a href="#a61a9a1edb57806efa894115d1615de32">GstQgc::kOfferGlUpload</a></div><div class="ttdeci">constexpr unsigned kOfferGlUpload</div><div class="ttdef"><b>Definition</b> <a href="GstQgcVideoFormats_8h_source.html#l00019">GstQgcVideoFormats.h:19</a></div></div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="GstQgcVideoFormats_8h_source.html#l00033">33</a> of file <a class="el" href="GstQgcVideoFormats_8h_source.html">GstQgcVideoFormats.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcVideoFormats_8h_source.html#l00034">34</a> of file <a class="el" href="GstQgcVideoFormats_8h_source.html">GstQgcVideoFormats.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstQgcVideoFormats_8h_source.html#l00075">advertisedFormatList()</a>, <a class="el" href="GstQgcVideoFormats_8h_source.html#l00062">advertisedFormats()</a>, and <a class="el" href="GstQgcVideoFormats_8cc_source.html#l00063">toQtPixelFormat()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstQgcVideoFormats_8h_source.html#l00076">advertisedFormatList()</a>, <a class="el" href="GstQgcVideoFormats_8h_source.html#l00063">advertisedFormats()</a>, and <a class="el" href="GstQgcVideoFormats_8cc_source.html#l00064">toQtPixelFormat()</a>.</p>
 
 </div>
 </div>

@@ -110,11 +110,11 @@ $(function() {
 <code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;atomic&gt;</code><br />
 <code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
 <code>#include &lt;gst/gst.h&gt;</code><br />
 <code>#include &lt;gst/video/gstvideoaffinetransformationmeta.h&gt;</code><br />
 <code>#include &lt;gst/video/gstvideometa.h&gt;</code><br />
-<code>#include &lt;memory&gt;</code><br />
-<code>#include &lt;utility&gt;</code><br />
 <code>#include &lt;QtCore/QtNumeric&gt;</code><br />
 <code>#include &lt;QtMultimedia/QAbstractVideoBuffer&gt;</code><br />
 <code>#include &lt;QtMultimedia/QVideoFrame&gt;</code><br />
@@ -160,11 +160,11 @@ Functions</h2></td></tr>
 
 <p>Flips <code class="param">frame's</code> picture as <code class="param">geometry</code> tells, ahead of the rotation and mirroring the frame already has. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcFrameMap_8cc_source.html#l00124">124</a> of file <a class="el" href="GstQgcFrameMap_8cc_source.html">GstQgcFrameMap.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcFrameMap_8cc_source.html#l00119">119</a> of file <a class="el" href="GstQgcFrameMap_8cc_source.html">GstQgcFrameMap.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="GstQgcFrameMap_8h_source.html#l00028">FrameGeometry::flipHorizontally</a>, and <a class="el" href="GstQgcFrameMap_8h_source.html#l00029">FrameGeometry::flipVertically</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00323">gst_qgc_q_video_sink_show_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00317">gst_qgc_q_video_sink_show_frame()</a>.</p>
 
 </div>
 </div>
@@ -188,11 +188,11 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p><code class="param">buffer's</code> geometry under caps of <code class="param">capsInfo</code>; the caps' own without any of those metas. An affine meta that also turns, shears or projects is left out. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcFrameMap_8cc_source.html#l00098">98</a> of file <a class="el" href="GstQgcFrameMap_8cc_source.html">GstQgcFrameMap.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcFrameMap_8cc_source.html#l00096">96</a> of file <a class="el" href="GstQgcFrameMap_8cc_source.html">GstQgcFrameMap.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="GstQgcFrameMap_8h_source.html#l00025">FrameGeometry::frameSize</a>, <a class="el" href="GstQgcFrameMap_8h_source.html#l00026">FrameGeometry::picture</a>, and <a class="el" href="GstQgcFrameMap_8h_source.html#l00027">FrameGeometry::pictureSize</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00323">gst_qgc_q_video_sink_show_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00317">gst_qgc_q_video_sink_show_frame()</a>.</p>
 
 </div>
 </div>
@@ -221,9 +221,9 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p><code class="param">buffer's</code> system memory as a frame of <code class="param">format</code>, mapped through gst_video_frame_map() with <code class="param">info</code> and not copied, as Qt's own <a class="el" href="namespaceGStreamer.html">GStreamer</a> sink maps it: the frame holds a ref on <code class="param">buffer</code>, so its decoder doesn't reuse it while Qt holds the frame. Read-only; invalid when the buffer doesn't map. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcFrameMap_8cc_source.html#l00153">153</a> of file <a class="el" href="GstQgcFrameMap_8cc_source.html">GstQgcFrameMap.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcFrameMap_8cc_source.html#l00148">148</a> of file <a class="el" href="GstQgcFrameMap_8cc_source.html">GstQgcFrameMap.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GstQgcFrameMap_8cc_source.html#l00166">mapSampleToFrame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GstQgcFrameMap_8cc_source.html#l00161">mapSampleToFrame()</a>.</p>
 
 </div>
 </div>
@@ -267,11 +267,11 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p><code class="param">buffer</code> as a frame, through a GPU path when one takes it, else mapped on the CPU. Does NOT take the caller's refs on <code class="param">buffer/<code class="param">caps:</code> a</code> GPU frame holds its own GstSample, a zero-copy CPU frame its own buffer ref. A frame no GPU path takes whose layout the CPU can't read (a tiled DMA_DRM modifier) comes back invalid, with noCpuLayout set. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcFrameMap_8cc_source.html#l00166">166</a> of file <a class="el" href="GstQgcFrameMap_8cc_source.html">GstQgcFrameMap.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcFrameMap_8cc_source.html#l00161">161</a> of file <a class="el" href="GstQgcFrameMap_8cc_source.html">GstQgcFrameMap.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GstQgcFrameMap_8h_source.html#l00054">MappedFrame::demoted</a>, <a class="el" href="GstQgcFrameMap_8h_source.html#l00052">MappedFrame::frame</a>, <a class="el" href="GstQgcFrameMap_8h_source.html#l00053">MappedFrame::gpuPath</a>, <a class="el" href="GstHwVideoInfo_8cc_source.html#l00035">GstHw::hasCpuLayout()</a>, <a class="el" href="HwBuffers_8h.html#a192b7ed59319f6e9ad64a33511a70a88">makeHwVideoBuffer()</a>, <a class="el" href="GstQgcFrameMap_8cc_source.html#l00153">mapCpuFrame()</a>, <a class="el" href="GstQgcFrameMap_8h_source.html#l00055">MappedFrame::noCpuLayout</a>, and <a class="el" href="GstHwTypes_8h_source.html#l00008">None</a>.</p>
+<p class="reference">References <a class="el" href="GstQgcFrameMap_8h_source.html#l00054">MappedFrame::demoted</a>, <a class="el" href="GstQgcFrameMap_8h_source.html#l00052">MappedFrame::frame</a>, <a class="el" href="GstQgcFrameMap_8h_source.html#l00053">MappedFrame::gpuPath</a>, <a class="el" href="GstHwVideoInfo_8cc_source.html#l00035">GstHw::hasCpuLayout()</a>, <a class="el" href="HwBuffers_8h.html#a192b7ed59319f6e9ad64a33511a70a88">makeHwVideoBuffer()</a>, <a class="el" href="GstQgcFrameMap_8cc_source.html#l00148">mapCpuFrame()</a>, <a class="el" href="GstQgcFrameMap_8h_source.html#l00055">MappedFrame::noCpuLayout</a>, and <a class="el" href="GstHwTypes_8h_source.html#l00008">None</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00323">gst_qgc_q_video_sink_show_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00317">gst_qgc_q_video_sink_show_frame()</a>.</p>
 
 </div>
 </div>
@@ -296,11 +296,11 @@ Functions</h2></td></tr>
 
 <p><code class="param">format</code> for frames of <code class="param">geometry:</code> its frame size, with the picture as the viewport. </p>
 
-<p class="definition">Definition at line <a class="el" href="GstQgcFrameMap_8cc_source.html#l00145">145</a> of file <a class="el" href="GstQgcFrameMap_8cc_source.html">GstQgcFrameMap.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GstQgcFrameMap_8cc_source.html#l00140">140</a> of file <a class="el" href="GstQgcFrameMap_8cc_source.html">GstQgcFrameMap.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="GstQgcFrameMap_8h_source.html#l00025">FrameGeometry::frameSize</a>, and <a class="el" href="GstQgcFrameMap_8h_source.html#l00026">FrameGeometry::picture</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00323">gst_qgc_q_video_sink_show_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="gstqgcqvideosink_8cc_source.html#l00317">gst_qgc_q_video_sink_show_frame()</a>.</p>
 
 </div>
 </div>

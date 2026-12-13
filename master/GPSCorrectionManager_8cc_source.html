@@ -121,312 +121,301 @@ $(function() {
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><a class="code hl_define" href="QGCLoggingCategory_8h.html#abdf3c7daa4a36f86394810fac97c4a81">QGC_LOGGING_CATEGORY</a>(GPSCorrectionManagerLog, <span class="stringliteral">&quot;GPS.Corrections.GPSCorrectionManager&quot;</span>)</div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>namespace {</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keywordtype">bool</span> reachesThisHost(<span class="keyword">const</span> QHostAddress&amp; target)</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>{</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keyword">const</span> <span class="keyword">auto</span> matches = [&amp;target](<span class="keyword">const</span> QHostAddress&amp; address) {</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        <span class="keywordflow">return</span> !address.isNull() &amp;&amp; address.isEqual(target, QHostAddress::TolerantConversion);</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    };</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordflow">if</span> (target.isLoopback() || target.isBroadcast() || target.isMulticast() || matches(QHostAddress::Any)) {</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    }</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordflow">return</span> std::ranges::any_of(QNetworkInterface::allInterfaces(), [&amp;matches](<span class="keyword">const</span> QNetworkInterface&amp; interface) {</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        <span class="keywordflow">return</span> std::ranges::any_of(interface.addressEntries(), [&amp;matches](<span class="keyword">const</span> QNetworkAddressEntry&amp; entry) {</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>            return matches(entry.ip()) || matches(entry.broadcast());</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        });</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    });</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>}</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>}  <span class="comment">// namespace</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>GPSCorrectionSourceHandle::GPSCorrectionSourceHandle(<a class="code hl_class" href="classGPSCorrectionManager.html">GPSCorrectionManager</a>* manager,</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>                                                     <a class="code hl_enumeration" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403">GPSCorrectionSettings::CorrectionSource</a> source,</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>                                                     <span class="keyword">const</span> QString&amp; instance)</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    : _manager(manager)</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    , _source(source)</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    , _instance(instance)</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>{</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    manager-&gt;_beginSource(source);</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>}</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
-<div class="foldopen" id="foldopen00044" data-start="{" data-end="}">
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classGPSCorrectionSourceHandle.html#aa70eda67e26af4cfe730054da35a937c">   44</a></span><a class="code hl_function" href="classGPSCorrectionSourceHandle.html#aa70eda67e26af4cfe730054da35a937c">GPSCorrectionSourceHandle::~GPSCorrectionSourceHandle</a>()</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>{</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordflow">if</span> (_manager) {</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        _manager-&gt;_endSource(_source);</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    }</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>}</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keywordtype">bool</span> reachesThisHost(<span class="keyword">const</span> QHostAddress&amp; target)</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>{</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keyword">const</span> <span class="keyword">auto</span> matches = [&amp;target](<span class="keyword">const</span> QHostAddress&amp; address) { <span class="keywordflow">return</span> !address.isNull() &amp;&amp; address.isEqual(target, QHostAddress::TolerantConversion); };</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordflow">if</span> (target.isLoopback() || target.isBroadcast() || target.isMulticast() || matches(QHostAddress::Any)) {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    }</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keywordflow">return</span> std::ranges::any_of(QNetworkInterface::allInterfaces(), [&amp;matches](<span class="keyword">const</span> QNetworkInterface&amp; interface) {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        <span class="keywordflow">return</span> std::ranges::any_of(interface.addressEntries(), [&amp;matches](<span class="keyword">const</span> QNetworkAddressEntry&amp; entry) { return matches(entry.ip()) || matches(entry.broadcast()); });</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    });</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>}</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>}  <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>GPSCorrectionSourceHandle::GPSCorrectionSourceHandle(<a class="code hl_class" href="classGPSCorrectionManager.html">GPSCorrectionManager</a>* manager, <a class="code hl_enumeration" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403">GPSCorrectionSettings::CorrectionSource</a> source, <span class="keyword">const</span> QString&amp; instance)</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    : _manager(manager)</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    , _source(source)</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    , _instance(instance)</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>{</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    manager-&gt;_beginSource(source);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>}</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="foldopen" id="foldopen00040" data-start="{" data-end="}">
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classGPSCorrectionSourceHandle.html#aa70eda67e26af4cfe730054da35a937c">   40</a></span><a class="code hl_function" href="classGPSCorrectionSourceHandle.html#aa70eda67e26af4cfe730054da35a937c">GPSCorrectionSourceHandle::~GPSCorrectionSourceHandle</a>()</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>{</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordflow">if</span> (_manager) {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        _manager-&gt;_endSource(_source);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    }</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>}</div>
 </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
-<div class="foldopen" id="foldopen00051" data-start="{" data-end="}">
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classGPSCorrectionSourceHandle.html#a880a4e4e5620737b2cb416fb755c4bdb">   51</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classGPSCorrectionSourceHandle.html#a880a4e4e5620737b2cb416fb755c4bdb">GPSCorrectionSourceHandle::submit</a>(<span class="keyword">const</span> QByteArray&amp; data, qint64 receivedAtMs, <span class="keyword">const</span> QString&amp; instance)<span class="keyword"> const</span></div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordflow">if</span> (_manager) {</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        _manager-&gt;_submit(_source, instance.isEmpty() ? _instance : instance, data, receivedAtMs);</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    }</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>}</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="foldopen" id="foldopen00047" data-start="{" data-end="}">
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classGPSCorrectionSourceHandle.html#a880a4e4e5620737b2cb416fb755c4bdb">   47</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classGPSCorrectionSourceHandle.html#a880a4e4e5620737b2cb416fb755c4bdb">GPSCorrectionSourceHandle::submit</a>(<span class="keyword">const</span> QByteArray&amp; data, qint64 receivedAtMs, <span class="keyword">const</span> QString&amp; instance)<span class="keyword"> const</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="keywordflow">if</span> (_manager) {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        _manager-&gt;_submit(_source, instance.isEmpty() ? _instance : instance, data, receivedAtMs);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    }</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>}</div>
 </div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
-<div class="foldopen" id="foldopen00058" data-start="{" data-end="}">
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classGPSCorrectionManager.html#a292875c0d7d9a8b52b6c4f876e70cdc0">   58</a></span><a class="code hl_function" href="classGPSCorrectionManager.html#a292875c0d7d9a8b52b6c4f876e70cdc0">GPSCorrectionManager::GPSCorrectionManager</a>(QObject* parent, <a class="code hl_class" href="classRuntimeScheduler.html">RuntimeScheduler</a>* scheduler)</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    : QObject(parent)</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    , _scheduler(<a class="code hl_class" href="classRuntimeScheduler.html">RuntimeScheduler</a>::orDefault(scheduler, this))</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    , _refreshTask(_scheduler, this)</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    , _tickTask(_scheduler, this)</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    , _selectedRate([scheduler = _scheduler]() { <span class="keywordflow">return</span> scheduler-&gt;<a class="code hl_function" href="classRuntimeScheduler.html#a5c84ed039eaf565f88846fa8e508a39a">nowUs</a>(); })</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    , _udpInput(<span class="keyword">this</span>, _scheduler)</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>{</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    qCDebug(GPSCorrectionManagerLog) &lt;&lt; <span class="keyword">this</span>;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    connect(&amp;_udpInput, &amp;<a class="code hl_signal" href="classRTCMUdpInput.html#a0fb03b1f8652af01b87b928365480cab">RTCMUdpInput::frameReceived</a>, <span class="keyword">this</span>,</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>            [<span class="keyword">this</span>](<span class="keyword">const</span> QString&amp; sender, <span class="keyword">const</span> QByteArray&amp; data, qint64 receivedAtMs) {</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>                <span class="keywordflow">if</span> (_udpSource) {</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>                    _udpSource-&gt;submit(data, receivedAtMs, sender);</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>                }</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>            });</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    _tickTask.scheduleRepeating(std::chrono::seconds(1), [<span class="keyword">this</span>]() {</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        _retryUdpInput();</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        _selectedRate.refresh();</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        _refresh();</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    });</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    _refresh();</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="foldopen" id="foldopen00054" data-start="{" data-end="}">
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classGPSCorrectionManager.html#a292875c0d7d9a8b52b6c4f876e70cdc0">   54</a></span><a class="code hl_function" href="classGPSCorrectionManager.html#a292875c0d7d9a8b52b6c4f876e70cdc0">GPSCorrectionManager::GPSCorrectionManager</a>(QObject* parent, <a class="code hl_class" href="classRuntimeScheduler.html">RuntimeScheduler</a>* scheduler)</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    : QObject(parent)</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    , _scheduler(<a class="code hl_class" href="classRuntimeScheduler.html">RuntimeScheduler</a>::orDefault(scheduler, this))</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    , _refreshTask(_scheduler, this)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    , _tickTask(_scheduler, this)</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    , _selectedRate([scheduler = _scheduler]() { <span class="keywordflow">return</span> scheduler-&gt;<a class="code hl_function" href="classRuntimeScheduler.html#a5c84ed039eaf565f88846fa8e508a39a">nowUs</a>(); })</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    , _udpInput(<span class="keyword">this</span>, _scheduler)</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>{</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    qCDebug(GPSCorrectionManagerLog) &lt;&lt; <span class="keyword">this</span>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    connect(&amp;_udpInput, &amp;<a class="code hl_signal" href="classRTCMUdpInput.html#a0fb03b1f8652af01b87b928365480cab">RTCMUdpInput::frameReceived</a>, <span class="keyword">this</span>, [<span class="keyword">this</span>](<span class="keyword">const</span> QString&amp; sender, <span class="keyword">const</span> QByteArray&amp; data, qint64 receivedAtMs) {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="keywordflow">if</span> (_udpSource) {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            _udpSource-&gt;submit(data, receivedAtMs, sender);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        }</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    });</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    _tickTask.scheduleRepeating(std::chrono::seconds(1), [<span class="keyword">this</span>]() {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        _retryUdpInput();</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        _selectedRate.refresh();</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        _refresh();</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    });</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    _refresh();</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>}</div>
+</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="foldopen" id="foldopen00076" data-start="{" data-end="}">
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classGPSCorrectionManager.html#ac727443cb016702087e8641c8ad4c48c">   76</a></span>std::unique_ptr&lt;GPSCorrectionSourceHandle&gt; <a class="code hl_function" href="classGPSCorrectionManager.html#ac727443cb016702087e8641c8ad4c48c">GPSCorrectionManager::openSource</a>(<a class="code hl_enumeration" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403">GPSCorrectionSettings::CorrectionSource</a> source, <span class="keyword">const</span> QString&amp; instance)</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>{</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    <span class="keywordflow">return</span> std::unique_ptr&lt;GPSCorrectionSourceHandle&gt;(<span class="keyword">new</span> <a class="code hl_friend" href="classGPSCorrectionManager.html#aaf52e86202ab5f02c9cdad9a3beb776f">GPSCorrectionSourceHandle</a>(<span class="keyword">this</span>, source, instance));</div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>}</div>
 </div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
 <div class="foldopen" id="foldopen00081" data-start="{" data-end="}">
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="classGPSCorrectionManager.html#ac727443cb016702087e8641c8ad4c48c">   81</a></span>std::unique_ptr&lt;GPSCorrectionSourceHandle&gt; <a class="code hl_function" href="classGPSCorrectionManager.html#ac727443cb016702087e8641c8ad4c48c">GPSCorrectionManager::openSource</a>(</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <a class="code hl_enumeration" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403">GPSCorrectionSettings::CorrectionSource</a> source, <span class="keyword">const</span> QString&amp; instance)</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>{</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <span class="keywordflow">return</span> std::unique_ptr&lt;GPSCorrectionSourceHandle&gt;(<span class="keyword">new</span> <a class="code hl_friend" href="classGPSCorrectionManager.html#aaf52e86202ab5f02c9cdad9a3beb776f">GPSCorrectionSourceHandle</a>(<span class="keyword">this</span>, source, instance));</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="classGPSCorrectionManager.html#a8bfd4ee0c0b43d5e6b4830e9061ed7ac">   81</a></span><a class="code hl_function" href="classGPSCorrectionManager.html#a8bfd4ee0c0b43d5e6b4830e9061ed7ac">GPSCorrectionManager::~GPSCorrectionManager</a>()</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>{</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    qCDebug(GPSCorrectionManagerLog) &lt;&lt; <span class="keyword">this</span>;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    <a class="code hl_function" href="classGPSCorrectionManager.html#a4e0eda79baafe8ef4dd26cc66423a8c5">shutdown</a>();</div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>}</div>
 </div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
 <div class="foldopen" id="foldopen00087" data-start="{" data-end="}">
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="classGPSCorrectionManager.html#a8bfd4ee0c0b43d5e6b4830e9061ed7ac">   87</a></span><a class="code hl_function" href="classGPSCorrectionManager.html#a8bfd4ee0c0b43d5e6b4830e9061ed7ac">GPSCorrectionManager::~GPSCorrectionManager</a>()</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="classGPSCorrectionManager.html#ae5c03798b006bbd147e9e6f8536dd6dc">   87</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classGPSCorrectionManager.html#ae5c03798b006bbd147e9e6f8536dd6dc">GPSCorrectionManager::setConfiguration</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structGPSCorrectionManager_1_1Configuration.html">Configuration</a>&amp; configuration)</div>
 <div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>{</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    qCDebug(GPSCorrectionManagerLog) &lt;&lt; <span class="keyword">this</span>;</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <a class="code hl_function" href="classGPSCorrectionManager.html#a4e0eda79baafe8ef4dd26cc66423a8c5">shutdown</a>();</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>}</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keywordflow">if</span> (_shutdown || configuration == _configuration) {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    }</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keyword">const</span> std::optional&lt;Configuration&gt; previous = std::exchange(_configuration, configuration);</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    _selector.configure(configuration.<a class="code hl_variable" href="structGPSCorrectionManager_1_1Configuration.html#a905f29d8ae400b9a2b1f23f80b622390">source</a>, _scheduler-&gt;nowMs());</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> inputChanged = !previous || previous-&gt;udpInput != configuration.<a class="code hl_variable" href="structGPSCorrectionManager_1_1Configuration.html#a9230fa9e0cc5931cc937d6bc75cbe01e">udpInput</a>;</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> enabledChanged = (previous &amp;&amp; previous-&gt;udpInput.enabled) != configuration.<a class="code hl_variable" href="structGPSCorrectionManager_1_1Configuration.html#a9230fa9e0cc5931cc937d6bc75cbe01e">udpInput</a>.<a class="code hl_variable" href="structGPSCorrectionManager_1_1UdpInputConfiguration.html#a28f49d8730065ab5f39d52e2741ab82c">enabled</a>;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> inputNotified = inputChanged &amp;&amp; (_applyUdpInput() || enabledChanged);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="comment">// The output also depends on the input port, which it must not feed back into.</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> outputNotified = (inputChanged || previous-&gt;udpOutput != configuration.<a class="code hl_variable" href="structGPSCorrectionManager_1_1Configuration.html#aed8c414183bc70813a2a371261ff46ce">udpOutput</a>) &amp;&amp; _applyUdpOutput();</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    _refresh();</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordflow">if</span> (inputNotified) {</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        emit <a class="code hl_signal" href="classGPSCorrectionManager.html#ad31428486a24e14caa9ebc20e8858b05">udpInputChanged</a>();</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    }</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keywordflow">if</span> (outputNotified) {</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        emit <a class="code hl_signal" href="classGPSCorrectionManager.html#a400e296f23088201e21500f7aede0a75">udpOutputChanged</a>();</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    }</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>}</div>
 </div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
-<div class="foldopen" id="foldopen00093" data-start="{" data-end="}">
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classGPSCorrectionManager.html#ae5c03798b006bbd147e9e6f8536dd6dc">   93</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classGPSCorrectionManager.html#ae5c03798b006bbd147e9e6f8536dd6dc">GPSCorrectionManager::setConfiguration</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structGPSCorrectionManager_1_1Configuration.html">Configuration</a>&amp; configuration)</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>{</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keywordflow">if</span> (_shutdown || configuration == _configuration) {</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    }</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keyword">const</span> std::optional&lt;Configuration&gt; previous = std::exchange(_configuration, configuration);</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    _selector.configure(configuration.<a class="code hl_variable" href="structGPSCorrectionManager_1_1Configuration.html#a905f29d8ae400b9a2b1f23f80b622390">source</a>, _scheduler-&gt;nowMs());</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> inputChanged = !previous || previous-&gt;udpInput != configuration.<a class="code hl_variable" href="structGPSCorrectionManager_1_1Configuration.html#a9230fa9e0cc5931cc937d6bc75cbe01e">udpInput</a>;</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> enabledChanged = (previous &amp;&amp; previous-&gt;udpInput.enabled) != configuration.<a class="code hl_variable" href="structGPSCorrectionManager_1_1Configuration.html#a9230fa9e0cc5931cc937d6bc75cbe01e">udpInput</a>.<a class="code hl_variable" href="structGPSCorrectionManager_1_1UdpInputConfiguration.html#a28f49d8730065ab5f39d52e2741ab82c">enabled</a>;</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> inputNotified = inputChanged &amp;&amp; (_applyUdpInput() || enabledChanged);</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="comment">// The output also depends on the input port, which it must not feed back into.</span></div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> outputNotified = (inputChanged || previous-&gt;udpOutput != configuration.<a class="code hl_variable" href="structGPSCorrectionManager_1_1Configuration.html#aed8c414183bc70813a2a371261ff46ce">udpOutput</a>) &amp;&amp; _applyUdpOutput();</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    _refresh();</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="keywordflow">if</span> (inputNotified) {</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        emit <a class="code hl_signal" href="classGPSCorrectionManager.html#ad31428486a24e14caa9ebc20e8858b05">udpInputChanged</a>();</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    }</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keywordflow">if</span> (outputNotified) {</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        emit <a class="code hl_signal" href="classGPSCorrectionManager.html#a400e296f23088201e21500f7aede0a75">udpOutputChanged</a>();</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    }</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>}</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="keywordtype">bool</span> GPSCorrectionManager::_applyUdpOutput()</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>{</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keyword">const</span> UdpOutputConfiguration&amp; output = _configuration-&gt;udpOutput;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keyword">const</span> QString address = output.address.trimmed();</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    _udpOutput.<a class="code hl_function" href="classUdpForwarder.html#abea8d21cb8b975f7c80a14a1d68304f4">stop</a>();</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    QString error;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="keywordflow">if</span> (output.enabled) {</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="comment">// Forwarding to this host&#39;s own UDP input would feed the selected stream back into itself.</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keywordflow">if</span> (_udpInputEnabled() &amp;&amp; output.port == _configuration-&gt;udpInput.port &amp;&amp; reachesThisHost(QHostAddress(address))) {</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>            qCWarning(GPSCorrectionManagerLog) &lt;&lt; <span class="stringliteral">&quot;Not forwarding corrections to this host&#39;s own UDP input port&quot;</span> &lt;&lt; output.port;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>            <span class="comment">//: %1 is an IP address, %2 a UDP port</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>            error = tr(<span class="stringliteral">&quot;Not forwarding to %1 port %2: this computer&#39;s UDP input receives on that port.&quot;</span>).arg(address).arg(output.port);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (!_udpOutput.configure(address, output.port)) {</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>            error = tr(<span class="stringliteral">&quot;Enter an IP address and a port for UDP output.&quot;</span>);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        }</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    }</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <span class="keywordflow">return</span> std::exchange(_udpOutputError, error) != error;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>}</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span><span class="keywordtype">bool</span> GPSCorrectionManager::_applyUdpInput()</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>{</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keyword">const</span> QString previousError = _udpInputError;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    _udpSource.reset();</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    _udpInput.stop();</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    _udpInputError.clear();</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordflow">if</span> (_udpInputEnabled()) {</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        _startUdpInput();</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    }</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="keywordflow">return</span> _udpInputError != previousError;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>}</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="keywordtype">void</span> GPSCorrectionManager::_startUdpInput()</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>{</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keyword">const</span> quint16 <a class="code hl_function" href="namespaceSBF_1_1Plan.html#ac3b90a12d6babe61a1370e90b2a9df55">port</a> = _configuration-&gt;udpInput.port;</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    QString error;</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <span class="keywordflow">if</span> (!_udpInput.start(port, &amp;error)) {</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        <span class="keyword">const</span> QString reason = tr(<span class="stringliteral">&quot;Cannot listen on UDP port %1: %2&quot;</span>).arg(port).arg(error);</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        <span class="comment">// The tick retries every second, so only a new reason is worth a warning.</span></div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        <span class="keywordflow">if</span> (std::exchange(_udpInputError, reason) != reason) {</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>            qCWarning(GPSCorrectionManagerLog) &lt;&lt; <span class="stringliteral">&quot;UDP correction input unavailable:&quot;</span> &lt;&lt; reason;</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        }</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    }</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    _udpInputError.clear();</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    _udpSource = <a class="code hl_function" href="classGPSCorrectionManager.html#ac727443cb016702087e8641c8ad4c48c">openSource</a>(<a class="code hl_enumvalue" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403afabd88fabba586e01eed9b1e5cc3e280">GPSCorrectionSettings::Udp</a>, QString());</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>}</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="keywordtype">void</span> GPSCorrectionManager::_retryUdpInput()</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>{</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keywordflow">if</span> (!_udpInputEnabled() || _udpInputError.isEmpty()) {</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    }</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="keyword">const</span> QString previousError = _udpInputError;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    _startUdpInput();</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keywordflow">if</span> (_udpInputError != previousError) {</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>        emit <a class="code hl_signal" href="classGPSCorrectionManager.html#ad31428486a24e14caa9ebc20e8858b05">udpInputChanged</a>();</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    }</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>}</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span> </div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span><span class="keywordtype">bool</span> GPSCorrectionManager::_udpInputEnabled()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="keywordflow">return</span> _configuration &amp;&amp; _configuration-&gt;udpInput.enabled;</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>}</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span> </div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span><span class="keywordtype">void</span> GPSCorrectionManager::_beginSource(<a class="code hl_enumeration" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403">GPSCorrectionSettings::CorrectionSource</a> source)</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>{</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    _selector.beginSource(source, _scheduler-&gt;nowMs());</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    _scheduleRefresh();</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>}</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span> </div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span><span class="keywordtype">void</span> GPSCorrectionManager::_endSource(<a class="code hl_enumeration" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403">GPSCorrectionSettings::CorrectionSource</a> source)</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>{</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    _selector.endSource(source, _scheduler-&gt;nowMs());</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    _scheduleRefresh();</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>}</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span><span class="keywordtype">void</span> GPSCorrectionManager::_submit(<a class="code hl_enumeration" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403">GPSCorrectionSettings::CorrectionSource</a> source, <span class="keyword">const</span> QString&amp; instance, <span class="keyword">const</span> QByteArray&amp; data, qint64 receivedAtMs)</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>{</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <span class="keywordflow">if</span> (_selector.submit(source, instance, receivedAtMs, _scheduler-&gt;nowMs())) {</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>        _selectedRate.recordBytes(data.size());</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>        <span class="keywordflow">if</span> (_rtcmMavlink.submitToOutputs(data) &gt; 0) {</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>            emit <a class="code hl_signal" href="classGPSCorrectionManager.html#a22e4df95791c7dadf02afe5e2182f9a1">vehicleBytesSubmittedChanged</a>();</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>        }</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>        (void) _udpOutput.forward(data);</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    }</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    _scheduleRefresh();</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>}</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
+<div class="foldopen" id="foldopen00196" data-start="{" data-end="}">
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno"><a class="line" href="classGPSCorrectionManager.html#a1dc28869911085a85067a5df970b53b8">  196</a></span>QString <a class="code hl_function" href="classGPSCorrectionManager.html#a1dc28869911085a85067a5df970b53b8">GPSCorrectionManager::sourceName</a>(<span class="keywordtype">int</span> source)</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>{</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    <span class="keywordflow">switch</span> (<span class="keyword">static_cast&lt;</span><a class="code hl_enumeration" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403">GPSCorrectionSettings::CorrectionSource</a><span class="keyword">&gt;</span>(source)) {</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403a55344619069efe57839fe867e5353fdd">GPSCorrectionSettings::LocalReceiver</a>:</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>        <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;Local base station&quot;</span>);</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403a5c10c24c615bd17f004af64cfa980454">GPSCorrectionSettings::Ntrip</a>:</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;NTRIP&quot;</span>);</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403afabd88fabba586e01eed9b1e5cc3e280">GPSCorrectionSettings::Udp</a>:</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;UDP&quot;</span>);</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403ad34a1cb1bb0cd69f1b3ee57441c6638d">GPSCorrectionSettings::HighestPriority</a>:</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    }</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;Unclassified&quot;</span>);</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>}</div>
 </div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="keywordtype">bool</span> GPSCorrectionManager::_applyUdpOutput()</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>{</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keyword">const</span> UdpOutputConfiguration&amp; output = _configuration-&gt;udpOutput;</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keyword">const</span> QString address = output.address.trimmed();</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    _udpOutput.<a class="code hl_function" href="classUdpForwarder.html#abea8d21cb8b975f7c80a14a1d68304f4">stop</a>();</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    QString error;</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="keywordflow">if</span> (output.enabled) {</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        <span class="comment">// Forwarding to this host&#39;s own UDP input would feed the selected stream back into itself.</span></div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keywordflow">if</span> (_udpInputEnabled() &amp;&amp; output.port == _configuration-&gt;udpInput.port &amp;&amp;</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>            reachesThisHost(QHostAddress(address))) {</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>            qCWarning(GPSCorrectionManagerLog)</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>                &lt;&lt; <span class="stringliteral">&quot;Not forwarding corrections to this host&#39;s own UDP input port&quot;</span> &lt;&lt; output.port;</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>            <span class="comment">//: %1 is an IP address, %2 a UDP port</span></div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>            error = tr(<span class="stringliteral">&quot;Not forwarding to %1 port %2: this computer&#39;s UDP input receives on that port.&quot;</span>)</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>                        .arg(address)</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>                        .arg(output.port);</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (!_udpOutput.configure(address, output.port)) {</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>            error = tr(<span class="stringliteral">&quot;Enter an IP address and a port for UDP output.&quot;</span>);</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        }</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    }</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="keywordflow">return</span> std::exchange(_udpOutputError, error) != error;</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>}</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span><span class="keywordtype">bool</span> GPSCorrectionManager::_applyUdpInput()</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>{</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keyword">const</span> QString previousError = _udpInputError;</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    _udpSource.reset();</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    _udpInput.stop();</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    _udpInputError.clear();</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <span class="keywordflow">if</span> (_udpInputEnabled()) {</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        _startUdpInput();</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    }</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keywordflow">return</span> _udpInputError != previousError;</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>}</div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span><span class="keywordtype">void</span> GPSCorrectionManager::_startUdpInput()</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>{</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <span class="keyword">const</span> quint16 <a class="code hl_function" href="namespaceSBF_1_1Plan.html#ac3b90a12d6babe61a1370e90b2a9df55">port</a> = _configuration-&gt;udpInput.port;</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    QString error;</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <span class="keywordflow">if</span> (!_udpInput.start(port, &amp;error)) {</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        <span class="keyword">const</span> QString reason = tr(<span class="stringliteral">&quot;Cannot listen on UDP port %1: %2&quot;</span>).arg(port).arg(error);</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        <span class="comment">// The tick retries every second, so only a new reason is worth a warning.</span></div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <span class="keywordflow">if</span> (std::exchange(_udpInputError, reason) != reason) {</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>            qCWarning(GPSCorrectionManagerLog) &lt;&lt; <span class="stringliteral">&quot;UDP correction input unavailable:&quot;</span> &lt;&lt; reason;</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        }</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    }</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    _udpInputError.clear();</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    _udpSource = <a class="code hl_function" href="classGPSCorrectionManager.html#ac727443cb016702087e8641c8ad4c48c">openSource</a>(<a class="code hl_enumvalue" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403afabd88fabba586e01eed9b1e5cc3e280">GPSCorrectionSettings::Udp</a>, QString());</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>}</div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span><span class="keywordtype">void</span> GPSCorrectionManager::_retryUdpInput()</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>{</div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    <span class="keywordflow">if</span> (!_udpInputEnabled() || _udpInputError.isEmpty()) {</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    }</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="keyword">const</span> QString previousError = _udpInputError;</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    _startUdpInput();</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <span class="keywordflow">if</span> (_udpInputError != previousError) {</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>        emit <a class="code hl_signal" href="classGPSCorrectionManager.html#ad31428486a24e14caa9ebc20e8858b05">udpInputChanged</a>();</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    }</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>}</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span> </div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span><span class="keywordtype">bool</span> GPSCorrectionManager::_udpInputEnabled()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keywordflow">return</span> _configuration &amp;&amp; _configuration-&gt;udpInput.enabled;</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>}</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span> </div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span><span class="keywordtype">void</span> GPSCorrectionManager::_beginSource(<a class="code hl_enumeration" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403">GPSCorrectionSettings::CorrectionSource</a> source)</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>{</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    _selector.beginSource(source, _scheduler-&gt;nowMs());</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    _scheduleRefresh();</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>}</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span><span class="keywordtype">void</span> GPSCorrectionManager::_endSource(<a class="code hl_enumeration" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403">GPSCorrectionSettings::CorrectionSource</a> source)</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>{</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    _selector.endSource(source, _scheduler-&gt;nowMs());</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    _scheduleRefresh();</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>}</div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span> </div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span><span class="keywordtype">void</span> GPSCorrectionManager::_submit(<a class="code hl_enumeration" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403">GPSCorrectionSettings::CorrectionSource</a> source, <span class="keyword">const</span> QString&amp; instance,</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>                                   <span class="keyword">const</span> QByteArray&amp; data, qint64 receivedAtMs)</div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>{</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="keywordflow">if</span> (_selector.submit(source, instance, receivedAtMs, _scheduler-&gt;nowMs())) {</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        _selectedRate.recordBytes(data.size());</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        <span class="keywordflow">if</span> (_rtcmMavlink.submitToOutputs(data) &gt; 0) {</div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>            emit <a class="code hl_signal" href="classGPSCorrectionManager.html#a22e4df95791c7dadf02afe5e2182f9a1">vehicleBytesSubmittedChanged</a>();</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        }</div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        (void) _udpOutput.forward(data);</div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    }</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    _scheduleRefresh();</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>}</div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
-<div class="foldopen" id="foldopen00207" data-start="{" data-end="}">
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno"><a class="line" href="classGPSCorrectionManager.html#a1dc28869911085a85067a5df970b53b8">  207</a></span>QString <a class="code hl_function" href="classGPSCorrectionManager.html#a1dc28869911085a85067a5df970b53b8">GPSCorrectionManager::sourceName</a>(<span class="keywordtype">int</span> source)</div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>{</div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <span class="keywordflow">switch</span> (<span class="keyword">static_cast&lt;</span><a class="code hl_enumeration" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403">GPSCorrectionSettings::CorrectionSource</a><span class="keyword">&gt;</span>(source)) {</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403a55344619069efe57839fe867e5353fdd">GPSCorrectionSettings::LocalReceiver</a>:</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>            <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;Local base station&quot;</span>);</div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403a5c10c24c615bd17f004af64cfa980454">GPSCorrectionSettings::Ntrip</a>:</div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>            <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;NTRIP&quot;</span>);</div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403afabd88fabba586e01eed9b1e5cc3e280">GPSCorrectionSettings::Udp</a>:</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>            <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;UDP&quot;</span>);</div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403ad34a1cb1bb0cd69f1b3ee57441c6638d">GPSCorrectionSettings::HighestPriority</a>:</div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    }</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <span class="keywordflow">return</span> tr(<span class="stringliteral">&quot;Unclassified&quot;</span>);</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>}</div>
-</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span> </div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span><span class="keywordtype">void</span> GPSCorrectionManager::_refresh()</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>{</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keyword">const</span> std::optional&lt;GPSCorrectionStream&gt; selected = _selector.<a class="code hl_function" href="classGPSCorrectionSelector.html#a5dd2823faa60d2122e58facaa2548a53">selectedStream</a>(_scheduler-&gt;<a class="code hl_function" href="classRuntimeScheduler.html#a70391186eea668b40770da2b2d17550d">nowMs</a>());</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    <a class="code hl_enumeration" href="classGPSCorrectionManager.html#ab5e27d2bc18965976fa758820fb4b03d">State</a> <a class="code hl_function" href="classGPSCorrectionManager.html#ae3210036fc990913091860d23bf53d5e">state</a> = <a class="code hl_enumvalue" href="classGPSCorrectionManager.html#ab5e27d2bc18965976fa758820fb4b03da3cab03c00dbd11bc3569afa0748013f0">State::Inactive</a>;</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>    <span class="keywordflow">if</span> (selected) {</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        <a class="code hl_function" href="classGPSCorrectionManager.html#ae3210036fc990913091860d23bf53d5e">state</a> = <a class="code hl_enumvalue" href="classGPSCorrectionManager.html#ab5e27d2bc18965976fa758820fb4b03dafe8965a9748c1bc48af1711be837124e">State::Fresh</a>;</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        _selectedRate.resetRate();</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        <span class="keywordflow">if</span> (_selector.hasSources() || _udpInputEnabled()) {</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>            <a class="code hl_function" href="classGPSCorrectionManager.html#ae3210036fc990913091860d23bf53d5e">state</a> = <a class="code hl_enumvalue" href="classGPSCorrectionManager.html#ab5e27d2bc18965976fa758820fb4b03da5706de961fb376d701be6e7762d8b09c">State::Waiting</a>;</div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        }</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    }</div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    <span class="keyword">const</span> quint64 rate = <span class="keyword">static_cast&lt;</span>quint64<span class="keyword">&gt;</span>(qRound64(_selectedRate.bytesPerSec()));</div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> rateChanged = std::exchange(_selectedBytesPerSecond, rate) != rate;</div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>    <span class="keyword">const</span> GPSCorrectionStream stream = selected.value_or(GPSCorrectionStream{});</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> streamChanged = std::exchange(_selected, stream) != stream;</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>    <span class="keywordflow">if</span> (std::exchange(_state, <a class="code hl_function" href="classGPSCorrectionManager.html#ae3210036fc990913091860d23bf53d5e">state</a>) != <a class="code hl_function" href="classGPSCorrectionManager.html#ae3210036fc990913091860d23bf53d5e">state</a> || streamChanged) {</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>        emit <a class="code hl_signal" href="classGPSCorrectionManager.html#a2201c06a812d6428c1737b61b655c958">stateChanged</a>();</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    }</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    <span class="keywordflow">if</span> (rateChanged) {</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>        emit <a class="code hl_signal" href="classGPSCorrectionManager.html#a7724527b89543d1d125054ee39f21a2b">selectedBytesPerSecondChanged</a>();</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>    }</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>}</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span> </div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span><span class="keywordtype">void</span> GPSCorrectionManager::_scheduleRefresh()</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>{</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    <span class="keywordflow">if</span> (!_shutdown &amp;&amp; !_refreshTask.active()) {</div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>        _refreshTask.schedule(std::chrono::milliseconds(100), [<span class="keyword">this</span>]() { _refresh(); });</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    }</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>}</div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span> </div>
-<div class="foldopen" id="foldopen00253" data-start="{" data-end="}">
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno"><a class="line" href="classGPSCorrectionManager.html#a4e0eda79baafe8ef4dd26cc66423a8c5">  253</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classGPSCorrectionManager.html#a4e0eda79baafe8ef4dd26cc66423a8c5">GPSCorrectionManager::shutdown</a>()</div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>{</div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>    <span class="keywordflow">if</span> (_shutdown) {</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    }</div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    _shutdown = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    _tickTask.cancel();</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    _refreshTask.cancel();</div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    _rtcmMavlink.setOutputProvider({});</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    _udpOutput.stop();</div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    _udpSource.reset();</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    _selector.shutdown();</div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    _udpInput.stop();</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>}</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span><span class="keywordtype">void</span> GPSCorrectionManager::_refresh()</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>{</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    <span class="keyword">const</span> std::optional&lt;GPSCorrectionStream&gt; selected = _selector.<a class="code hl_function" href="classGPSCorrectionSelector.html#a5dd2823faa60d2122e58facaa2548a53">selectedStream</a>(_scheduler-&gt;<a class="code hl_function" href="classRuntimeScheduler.html#a70391186eea668b40770da2b2d17550d">nowMs</a>());</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <a class="code hl_enumeration" href="classGPSCorrectionManager.html#ab5e27d2bc18965976fa758820fb4b03d">State</a> <a class="code hl_function" href="classGPSCorrectionManager.html#ae3210036fc990913091860d23bf53d5e">state</a> = <a class="code hl_enumvalue" href="classGPSCorrectionManager.html#ab5e27d2bc18965976fa758820fb4b03da3cab03c00dbd11bc3569afa0748013f0">State::Inactive</a>;</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <span class="keywordflow">if</span> (selected) {</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        <a class="code hl_function" href="classGPSCorrectionManager.html#ae3210036fc990913091860d23bf53d5e">state</a> = <a class="code hl_enumvalue" href="classGPSCorrectionManager.html#ab5e27d2bc18965976fa758820fb4b03dafe8965a9748c1bc48af1711be837124e">State::Fresh</a>;</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>        _selectedRate.resetRate();</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        <span class="keywordflow">if</span> (_selector.hasSources() || _udpInputEnabled()) {</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>            <a class="code hl_function" href="classGPSCorrectionManager.html#ae3210036fc990913091860d23bf53d5e">state</a> = <a class="code hl_enumvalue" href="classGPSCorrectionManager.html#ab5e27d2bc18965976fa758820fb4b03da5706de961fb376d701be6e7762d8b09c">State::Waiting</a>;</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        }</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    }</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <span class="keyword">const</span> quint64 rate = <span class="keyword">static_cast&lt;</span>quint64<span class="keyword">&gt;</span>(qRound64(_selectedRate.bytesPerSec()));</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> rateChanged = std::exchange(_selectedBytesPerSecond, rate) != rate;</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    <span class="keyword">const</span> GPSCorrectionStream stream = selected.value_or(GPSCorrectionStream{});</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> streamChanged = std::exchange(_selected, stream) != stream;</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    <span class="keywordflow">if</span> (std::exchange(_state, <a class="code hl_function" href="classGPSCorrectionManager.html#ae3210036fc990913091860d23bf53d5e">state</a>) != <a class="code hl_function" href="classGPSCorrectionManager.html#ae3210036fc990913091860d23bf53d5e">state</a> || streamChanged) {</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        emit <a class="code hl_signal" href="classGPSCorrectionManager.html#a2201c06a812d6428c1737b61b655c958">stateChanged</a>();</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    }</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    <span class="keywordflow">if</span> (rateChanged) {</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        emit <a class="code hl_signal" href="classGPSCorrectionManager.html#a7724527b89543d1d125054ee39f21a2b">selectedBytesPerSecondChanged</a>();</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    }</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>}</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span> </div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span><span class="keywordtype">void</span> GPSCorrectionManager::_scheduleRefresh()</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>{</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    <span class="keywordflow">if</span> (!_shutdown &amp;&amp; !_refreshTask.active()) {</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>        _refreshTask.schedule(std::chrono::milliseconds(100), [<span class="keyword">this</span>]() { _refresh(); });</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    }</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>}</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span> </div>
+<div class="foldopen" id="foldopen00242" data-start="{" data-end="}">
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno"><a class="line" href="classGPSCorrectionManager.html#a4e0eda79baafe8ef4dd26cc66423a8c5">  242</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classGPSCorrectionManager.html#a4e0eda79baafe8ef4dd26cc66423a8c5">GPSCorrectionManager::shutdown</a>()</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>{</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    <span class="keywordflow">if</span> (_shutdown) {</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>    }</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>    _shutdown = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    _tickTask.cancel();</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    _refreshTask.cancel();</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    _rtcmMavlink.setOutputProvider({});</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    _udpOutput.stop();</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>    _udpSource.reset();</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    _selector.shutdown();</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    _udpInput.stop();</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>}</div>
 </div>
 <div class="ttc" id="aGPSCorrectionManager_8h_html"><div class="ttname"><a href="GPSCorrectionManager_8h.html">GPSCorrectionManager.h</a></div></div>
 <div class="ttc" id="aQGCLoggingCategory_8h_html"><div class="ttname"><a href="QGCLoggingCategory_8h.html">QGCLoggingCategory.h</a></div></div>
 <div class="ttc" id="aQGCLoggingCategory_8h_html_abdf3c7daa4a36f86394810fac97c4a81"><div class="ttname"><a href="QGCLoggingCategory_8h.html#abdf3c7daa4a36f86394810fac97c4a81">QGC_LOGGING_CATEGORY</a></div><div class="ttdeci">#define QGC_LOGGING_CATEGORY(name, categoryStr)</div><div class="ttdef"><b>Definition</b> <a href="QGCLoggingCategory_8h_source.html#l00011">QGCLoggingCategory.h:11</a></div></div>
 <div class="ttc" id="aRuntimeScheduler_8h_html"><div class="ttname"><a href="RuntimeScheduler_8h.html">RuntimeScheduler.h</a></div></div>
-<div class="ttc" id="aclassGPSCorrectionManager_html"><div class="ttname"><a href="classGPSCorrectionManager.html">GPSCorrectionManager</a></div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00045">GPSCorrectionManager.h:46</a></div></div>
-<div class="ttc" id="aclassGPSCorrectionManager_html_a1dc28869911085a85067a5df970b53b8"><div class="ttname"><a href="classGPSCorrectionManager.html#a1dc28869911085a85067a5df970b53b8">GPSCorrectionManager::sourceName</a></div><div class="ttdeci">static Q_INVOKABLE QString sourceName(int source)</div><div class="ttdef"><b>Definition</b> <a href="#l00207">GPSCorrectionManager.cc:207</a></div></div>
+<div class="ttc" id="aclassGPSCorrectionManager_html"><div class="ttname"><a href="classGPSCorrectionManager.html">GPSCorrectionManager</a></div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00044">GPSCorrectionManager.h:45</a></div></div>
+<div class="ttc" id="aclassGPSCorrectionManager_html_a1dc28869911085a85067a5df970b53b8"><div class="ttname"><a href="classGPSCorrectionManager.html#a1dc28869911085a85067a5df970b53b8">GPSCorrectionManager::sourceName</a></div><div class="ttdeci">static Q_INVOKABLE QString sourceName(int source)</div><div class="ttdef"><b>Definition</b> <a href="#l00196">GPSCorrectionManager.cc:196</a></div></div>
 <div class="ttc" id="aclassGPSCorrectionManager_html_a2201c06a812d6428c1737b61b655c958"><div class="ttname"><a href="classGPSCorrectionManager.html#a2201c06a812d6428c1737b61b655c958">GPSCorrectionManager::stateChanged</a></div><div class="ttdeci">void stateChanged()</div></div>
 <div class="ttc" id="aclassGPSCorrectionManager_html_a22e4df95791c7dadf02afe5e2182f9a1"><div class="ttname"><a href="classGPSCorrectionManager.html#a22e4df95791c7dadf02afe5e2182f9a1">GPSCorrectionManager::vehicleBytesSubmittedChanged</a></div><div class="ttdeci">void vehicleBytesSubmittedChanged()</div></div>
-<div class="ttc" id="aclassGPSCorrectionManager_html_a292875c0d7d9a8b52b6c4f876e70cdc0"><div class="ttname"><a href="classGPSCorrectionManager.html#a292875c0d7d9a8b52b6c4f876e70cdc0">GPSCorrectionManager::GPSCorrectionManager</a></div><div class="ttdeci">GPSCorrectionManager(QObject *parent=nullptr, RuntimeScheduler *scheduler=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="#l00058">GPSCorrectionManager.cc:58</a></div></div>
+<div class="ttc" id="aclassGPSCorrectionManager_html_a292875c0d7d9a8b52b6c4f876e70cdc0"><div class="ttname"><a href="classGPSCorrectionManager.html#a292875c0d7d9a8b52b6c4f876e70cdc0">GPSCorrectionManager::GPSCorrectionManager</a></div><div class="ttdeci">GPSCorrectionManager(QObject *parent=nullptr, RuntimeScheduler *scheduler=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="#l00054">GPSCorrectionManager.cc:54</a></div></div>
 <div class="ttc" id="aclassGPSCorrectionManager_html_a400e296f23088201e21500f7aede0a75"><div class="ttname"><a href="classGPSCorrectionManager.html#a400e296f23088201e21500f7aede0a75">GPSCorrectionManager::udpOutputChanged</a></div><div class="ttdeci">void udpOutputChanged()</div></div>
-<div class="ttc" id="aclassGPSCorrectionManager_html_a4e0eda79baafe8ef4dd26cc66423a8c5"><div class="ttname"><a href="classGPSCorrectionManager.html#a4e0eda79baafe8ef4dd26cc66423a8c5">GPSCorrectionManager::shutdown</a></div><div class="ttdeci">void shutdown()</div><div class="ttdef"><b>Definition</b> <a href="#l00253">GPSCorrectionManager.cc:253</a></div></div>
+<div class="ttc" id="aclassGPSCorrectionManager_html_a4e0eda79baafe8ef4dd26cc66423a8c5"><div class="ttname"><a href="classGPSCorrectionManager.html#a4e0eda79baafe8ef4dd26cc66423a8c5">GPSCorrectionManager::shutdown</a></div><div class="ttdeci">void shutdown()</div><div class="ttdef"><b>Definition</b> <a href="#l00242">GPSCorrectionManager.cc:242</a></div></div>
 <div class="ttc" id="aclassGPSCorrectionManager_html_a7724527b89543d1d125054ee39f21a2b"><div class="ttname"><a href="classGPSCorrectionManager.html#a7724527b89543d1d125054ee39f21a2b">GPSCorrectionManager::selectedBytesPerSecondChanged</a></div><div class="ttdeci">void selectedBytesPerSecondChanged()</div></div>
-<div class="ttc" id="aclassGPSCorrectionManager_html_a8bfd4ee0c0b43d5e6b4830e9061ed7ac"><div class="ttname"><a href="classGPSCorrectionManager.html#a8bfd4ee0c0b43d5e6b4830e9061ed7ac">GPSCorrectionManager::~GPSCorrectionManager</a></div><div class="ttdeci">~GPSCorrectionManager() override</div><div class="ttdef"><b>Definition</b> <a href="#l00087">GPSCorrectionManager.cc:87</a></div></div>
-<div class="ttc" id="aclassGPSCorrectionManager_html_aaf52e86202ab5f02c9cdad9a3beb776f"><div class="ttname"><a href="classGPSCorrectionManager.html#aaf52e86202ab5f02c9cdad9a3beb776f">GPSCorrectionManager::GPSCorrectionSourceHandle</a></div><div class="ttdeci">friend class GPSCorrectionSourceHandle</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00057">GPSCorrectionManager.h:57</a></div></div>
-<div class="ttc" id="aclassGPSCorrectionManager_html_ab5e27d2bc18965976fa758820fb4b03d"><div class="ttname"><a href="classGPSCorrectionManager.html#ab5e27d2bc18965976fa758820fb4b03d">GPSCorrectionManager::State</a></div><div class="ttdeci">State</div><div class="ttdoc">Whether vehicles receive RTK corrections, across NTRIP, UDP input, and the local receiver.</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00061">GPSCorrectionManager.h:62</a></div></div>
-<div class="ttc" id="aclassGPSCorrectionManager_html_ab5e27d2bc18965976fa758820fb4b03da3cab03c00dbd11bc3569afa0748013f0"><div class="ttname"><a href="classGPSCorrectionManager.html#ab5e27d2bc18965976fa758820fb4b03da3cab03c00dbd11bc3569afa0748013f0">GPSCorrectionManager::State::Inactive</a></div><div class="ttdeci">@ Inactive</div><div class="ttdoc">No correction source is enabled.</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00064">GPSCorrectionManager.h:64</a></div></div>
-<div class="ttc" id="aclassGPSCorrectionManager_html_ab5e27d2bc18965976fa758820fb4b03da5706de961fb376d701be6e7762d8b09c"><div class="ttname"><a href="classGPSCorrectionManager.html#ab5e27d2bc18965976fa758820fb4b03da5706de961fb376d701be6e7762d8b09c">GPSCorrectionManager::State::Waiting</a></div><div class="ttdeci">@ Waiting</div><div class="ttdoc">A source is enabled, but no fresh stream is selected for vehicles.</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00066">GPSCorrectionManager.h:66</a></div></div>
-<div class="ttc" id="aclassGPSCorrectionManager_html_ab5e27d2bc18965976fa758820fb4b03dafe8965a9748c1bc48af1711be837124e"><div class="ttname"><a href="classGPSCorrectionManager.html#ab5e27d2bc18965976fa758820fb4b03dafe8965a9748c1bc48af1711be837124e">GPSCorrectionManager::State::Fresh</a></div><div class="ttdeci">@ Fresh</div><div class="ttdoc">A fresh stream is selected for vehicles.</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00068">GPSCorrectionManager.h:68</a></div></div>
-<div class="ttc" id="aclassGPSCorrectionManager_html_ac727443cb016702087e8641c8ad4c48c"><div class="ttname"><a href="classGPSCorrectionManager.html#ac727443cb016702087e8641c8ad4c48c">GPSCorrectionManager::openSource</a></div><div class="ttdeci">std::unique_ptr&lt; GPSCorrectionSourceHandle &gt; openSource(GPSCorrectionSettings::CorrectionSource source, const QString &amp;instance)</div><div class="ttdef"><b>Definition</b> <a href="#l00081">GPSCorrectionManager.cc:81</a></div></div>
+<div class="ttc" id="aclassGPSCorrectionManager_html_a8bfd4ee0c0b43d5e6b4830e9061ed7ac"><div class="ttname"><a href="classGPSCorrectionManager.html#a8bfd4ee0c0b43d5e6b4830e9061ed7ac">GPSCorrectionManager::~GPSCorrectionManager</a></div><div class="ttdeci">~GPSCorrectionManager() override</div><div class="ttdef"><b>Definition</b> <a href="#l00081">GPSCorrectionManager.cc:81</a></div></div>
+<div class="ttc" id="aclassGPSCorrectionManager_html_aaf52e86202ab5f02c9cdad9a3beb776f"><div class="ttname"><a href="classGPSCorrectionManager.html#aaf52e86202ab5f02c9cdad9a3beb776f">GPSCorrectionManager::GPSCorrectionSourceHandle</a></div><div class="ttdeci">friend class GPSCorrectionSourceHandle</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00059">GPSCorrectionManager.h:59</a></div></div>
+<div class="ttc" id="aclassGPSCorrectionManager_html_ab5e27d2bc18965976fa758820fb4b03d"><div class="ttname"><a href="classGPSCorrectionManager.html#ab5e27d2bc18965976fa758820fb4b03d">GPSCorrectionManager::State</a></div><div class="ttdeci">State</div><div class="ttdoc">Whether vehicles receive RTK corrections, across NTRIP, UDP input, and the local receiver.</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00063">GPSCorrectionManager.h:64</a></div></div>
+<div class="ttc" id="aclassGPSCorrectionManager_html_ab5e27d2bc18965976fa758820fb4b03da3cab03c00dbd11bc3569afa0748013f0"><div class="ttname"><a href="classGPSCorrectionManager.html#ab5e27d2bc18965976fa758820fb4b03da3cab03c00dbd11bc3569afa0748013f0">GPSCorrectionManager::State::Inactive</a></div><div class="ttdeci">@ Inactive</div><div class="ttdoc">No correction source is enabled.</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00066">GPSCorrectionManager.h:66</a></div></div>
+<div class="ttc" id="aclassGPSCorrectionManager_html_ab5e27d2bc18965976fa758820fb4b03da5706de961fb376d701be6e7762d8b09c"><div class="ttname"><a href="classGPSCorrectionManager.html#ab5e27d2bc18965976fa758820fb4b03da5706de961fb376d701be6e7762d8b09c">GPSCorrectionManager::State::Waiting</a></div><div class="ttdeci">@ Waiting</div><div class="ttdoc">A source is enabled, but no fresh stream is selected for vehicles.</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00068">GPSCorrectionManager.h:68</a></div></div>
+<div class="ttc" id="aclassGPSCorrectionManager_html_ab5e27d2bc18965976fa758820fb4b03dafe8965a9748c1bc48af1711be837124e"><div class="ttname"><a href="classGPSCorrectionManager.html#ab5e27d2bc18965976fa758820fb4b03dafe8965a9748c1bc48af1711be837124e">GPSCorrectionManager::State::Fresh</a></div><div class="ttdeci">@ Fresh</div><div class="ttdoc">A fresh stream is selected for vehicles.</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00070">GPSCorrectionManager.h:70</a></div></div>
+<div class="ttc" id="aclassGPSCorrectionManager_html_ac727443cb016702087e8641c8ad4c48c"><div class="ttname"><a href="classGPSCorrectionManager.html#ac727443cb016702087e8641c8ad4c48c">GPSCorrectionManager::openSource</a></div><div class="ttdeci">std::unique_ptr&lt; GPSCorrectionSourceHandle &gt; openSource(GPSCorrectionSettings::CorrectionSource source, const QString &amp;instance)</div><div class="ttdef"><b>Definition</b> <a href="#l00076">GPSCorrectionManager.cc:76</a></div></div>
 <div class="ttc" id="aclassGPSCorrectionManager_html_ad31428486a24e14caa9ebc20e8858b05"><div class="ttname"><a href="classGPSCorrectionManager.html#ad31428486a24e14caa9ebc20e8858b05">GPSCorrectionManager::udpInputChanged</a></div><div class="ttdeci">void udpInputChanged()</div></div>
-<div class="ttc" id="aclassGPSCorrectionManager_html_ae3210036fc990913091860d23bf53d5e"><div class="ttname"><a href="classGPSCorrectionManager.html#ae3210036fc990913091860d23bf53d5e">GPSCorrectionManager::state</a></div><div class="ttdeci">State state() const</div><div class="ttdoc">As last published with stateChanged().</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00115">GPSCorrectionManager.h:115</a></div></div>
-<div class="ttc" id="aclassGPSCorrectionManager_html_ae5c03798b006bbd147e9e6f8536dd6dc"><div class="ttname"><a href="classGPSCorrectionManager.html#ae5c03798b006bbd147e9e6f8536dd6dc">GPSCorrectionManager::setConfiguration</a></div><div class="ttdeci">void setConfiguration(const Configuration &amp;configuration)</div><div class="ttdoc">Applies the parts that changed; ignored after shutdown().</div><div class="ttdef"><b>Definition</b> <a href="#l00093">GPSCorrectionManager.cc:93</a></div></div>
-<div class="ttc" id="aclassGPSCorrectionSelector_html_a5dd2823faa60d2122e58facaa2548a53"><div class="ttname"><a href="classGPSCorrectionSelector.html#a5dd2823faa60d2122e58facaa2548a53">GPSCorrectionSelector::selectedStream</a></div><div class="ttdeci">std::optional&lt; GPSCorrectionStream &gt; selectedStream(qint64 now) const</div><div class="ttdoc">The selected fresh stream, if any.</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionSelector_8cc_source.html#l00116">GPSCorrectionSelector.cc:116</a></div></div>
+<div class="ttc" id="aclassGPSCorrectionManager_html_ae3210036fc990913091860d23bf53d5e"><div class="ttname"><a href="classGPSCorrectionManager.html#ae3210036fc990913091860d23bf53d5e">GPSCorrectionManager::state</a></div><div class="ttdeci">State state() const</div><div class="ttdoc">As last published with stateChanged().</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00116">GPSCorrectionManager.h:116</a></div></div>
+<div class="ttc" id="aclassGPSCorrectionManager_html_ae5c03798b006bbd147e9e6f8536dd6dc"><div class="ttname"><a href="classGPSCorrectionManager.html#ae5c03798b006bbd147e9e6f8536dd6dc">GPSCorrectionManager::setConfiguration</a></div><div class="ttdeci">void setConfiguration(const Configuration &amp;configuration)</div><div class="ttdoc">Applies the parts that changed; ignored after shutdown().</div><div class="ttdef"><b>Definition</b> <a href="#l00087">GPSCorrectionManager.cc:87</a></div></div>
+<div class="ttc" id="aclassGPSCorrectionSelector_html_a5dd2823faa60d2122e58facaa2548a53"><div class="ttname"><a href="classGPSCorrectionSelector.html#a5dd2823faa60d2122e58facaa2548a53">GPSCorrectionSelector::selectedStream</a></div><div class="ttdeci">std::optional&lt; GPSCorrectionStream &gt; selectedStream(qint64 now) const</div><div class="ttdoc">The selected fresh stream, if any.</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionSelector_8cc_source.html#l00112">GPSCorrectionSelector.cc:112</a></div></div>
 <div class="ttc" id="aclassGPSCorrectionSettings_html_ae260d66a573e00741f9b72ec40a6a403"><div class="ttname"><a href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403">GPSCorrectionSettings::CorrectionSource</a></div><div class="ttdeci">CorrectionSource</div><div class="ttdoc">Persisted values of correctionSource. The storage type keeps any saved value a valid enum value.</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionSettings_8h_source.html#l00015">GPSCorrectionSettings.h:16</a></div></div>
 <div class="ttc" id="aclassGPSCorrectionSettings_html_ae260d66a573e00741f9b72ec40a6a403a55344619069efe57839fe867e5353fdd"><div class="ttname"><a href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403a55344619069efe57839fe867e5353fdd">GPSCorrectionSettings::LocalReceiver</a></div><div class="ttdeci">@ LocalReceiver</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionSettings_8h_source.html#l00018">GPSCorrectionSettings.h:18</a></div></div>
 <div class="ttc" id="aclassGPSCorrectionSettings_html_ae260d66a573e00741f9b72ec40a6a403a5c10c24c615bd17f004af64cfa980454"><div class="ttname"><a href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403a5c10c24c615bd17f004af64cfa980454">GPSCorrectionSettings::Ntrip</a></div><div class="ttdeci">@ Ntrip</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionSettings_8h_source.html#l00019">GPSCorrectionSettings.h:19</a></div></div>
 <div class="ttc" id="aclassGPSCorrectionSettings_html_ae260d66a573e00741f9b72ec40a6a403ad34a1cb1bb0cd69f1b3ee57441c6638d"><div class="ttname"><a href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403ad34a1cb1bb0cd69f1b3ee57441c6638d">GPSCorrectionSettings::HighestPriority</a></div><div class="ttdeci">@ HighestPriority</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionSettings_8h_source.html#l00017">GPSCorrectionSettings.h:17</a></div></div>
 <div class="ttc" id="aclassGPSCorrectionSettings_html_ae260d66a573e00741f9b72ec40a6a403afabd88fabba586e01eed9b1e5cc3e280"><div class="ttname"><a href="classGPSCorrectionSettings.html#ae260d66a573e00741f9b72ec40a6a403afabd88fabba586e01eed9b1e5cc3e280">GPSCorrectionSettings::Udp</a></div><div class="ttdeci">@ Udp</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionSettings_8h_source.html#l00020">GPSCorrectionSettings.h:20</a></div></div>
-<div class="ttc" id="aclassGPSCorrectionSourceHandle_html_a880a4e4e5620737b2cb416fb755c4bdb"><div class="ttname"><a href="classGPSCorrectionSourceHandle.html#a880a4e4e5620737b2cb416fb755c4bdb">GPSCorrectionSourceHandle::submit</a></div><div class="ttdeci">void submit(const QByteArray &amp;data, qint64 receivedAtMs, const QString &amp;instance={}) const</div><div class="ttdef"><b>Definition</b> <a href="#l00051">GPSCorrectionManager.cc:51</a></div></div>
-<div class="ttc" id="aclassGPSCorrectionSourceHandle_html_aa70eda67e26af4cfe730054da35a937c"><div class="ttname"><a href="classGPSCorrectionSourceHandle.html#aa70eda67e26af4cfe730054da35a937c">GPSCorrectionSourceHandle::~GPSCorrectionSourceHandle</a></div><div class="ttdeci">~GPSCorrectionSourceHandle()</div><div class="ttdef"><b>Definition</b> <a href="#l00044">GPSCorrectionManager.cc:44</a></div></div>
+<div class="ttc" id="aclassGPSCorrectionSourceHandle_html_a880a4e4e5620737b2cb416fb755c4bdb"><div class="ttname"><a href="classGPSCorrectionSourceHandle.html#a880a4e4e5620737b2cb416fb755c4bdb">GPSCorrectionSourceHandle::submit</a></div><div class="ttdeci">void submit(const QByteArray &amp;data, qint64 receivedAtMs, const QString &amp;instance={}) const</div><div class="ttdef"><b>Definition</b> <a href="#l00047">GPSCorrectionManager.cc:47</a></div></div>
+<div class="ttc" id="aclassGPSCorrectionSourceHandle_html_aa70eda67e26af4cfe730054da35a937c"><div class="ttname"><a href="classGPSCorrectionSourceHandle.html#aa70eda67e26af4cfe730054da35a937c">GPSCorrectionSourceHandle::~GPSCorrectionSourceHandle</a></div><div class="ttdeci">~GPSCorrectionSourceHandle()</div><div class="ttdef"><b>Definition</b> <a href="#l00040">GPSCorrectionManager.cc:40</a></div></div>
 <div class="ttc" id="aclassRTCMUdpInput_html_a0fb03b1f8652af01b87b928365480cab"><div class="ttname"><a href="classRTCMUdpInput.html#a0fb03b1f8652af01b87b928365480cab">RTCMUdpInput::frameReceived</a></div><div class="ttdeci">void frameReceived(const QString &amp;sender, const QByteArray &amp;data, qint64 receivedAtMs)</div><div class="ttdoc">A valid frame from sender, the sender&#39;s address, stamped receivedAtMs with the scheduler&#39;s time.</div></div>
 <div class="ttc" id="aclassRuntimeScheduler_html"><div class="ttname"><a href="classRuntimeScheduler.html">RuntimeScheduler</a></div><div class="ttdef"><b>Definition</b> <a href="RuntimeScheduler_8h_source.html#l00011">RuntimeScheduler.h:12</a></div></div>
 <div class="ttc" id="aclassRuntimeScheduler_html_a5c84ed039eaf565f88846fa8e508a39a"><div class="ttname"><a href="classRuntimeScheduler.html#a5c84ed039eaf565f88846fa8e508a39a">RuntimeScheduler::nowUs</a></div><div class="ttdeci">virtual quint64 nowUs() const =0</div></div>
-<div class="ttc" id="aclassRuntimeScheduler_html_a70391186eea668b40770da2b2d17550d"><div class="ttname"><a href="classRuntimeScheduler.html#a70391186eea668b40770da2b2d17550d">RuntimeScheduler::nowMs</a></div><div class="ttdeci">qint64 nowMs() const</div><div class="ttdef"><b>Definition</b> <a href="RuntimeScheduler_8h_source.html#l00028">RuntimeScheduler.h:28</a></div></div>
-<div class="ttc" id="aclassUdpForwarder_html_abea8d21cb8b975f7c80a14a1d68304f4"><div class="ttname"><a href="classUdpForwarder.html#abea8d21cb8b975f7c80a14a1d68304f4">UdpForwarder::stop</a></div><div class="ttdeci">void stop()</div><div class="ttdef"><b>Definition</b> <a href="UdpForwarder_8cc_source.html#l00043">UdpForwarder.cc:43</a></div></div>
-<div class="ttc" id="anamespaceSBF_1_1Plan_html_ac3b90a12d6babe61a1370e90b2a9df55"><div class="ttname"><a href="namespaceSBF_1_1Plan.html#ac3b90a12d6babe61a1370e90b2a9df55">SBF::Plan::port</a></div><div class="ttdeci">GPSCommandSequence port(QByteArrayView port, unsigned baud)</div><div class="ttdoc">Clears the SBF output of port, keeps a serial port at the link&#39;s baud, and selects SBF and the WGS84 ...</div><div class="ttdef"><b>Definition</b> <a href="SBFPlan_8cc_source.html#l00034">SBFPlan.cc:34</a></div></div>
-<div class="ttc" id="astructGPSCorrectionManager_1_1Configuration_html"><div class="ttname"><a href="structGPSCorrectionManager_1_1Configuration.html">GPSCorrectionManager::Configuration</a></div><div class="ttdoc">The correction settings as values; the application&#39;s settings binding supplies them.</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00088">GPSCorrectionManager.h:89</a></div></div>
-<div class="ttc" id="astructGPSCorrectionManager_1_1Configuration_html_a905f29d8ae400b9a2b1f23f80b622390"><div class="ttname"><a href="structGPSCorrectionManager_1_1Configuration.html#a905f29d8ae400b9a2b1f23f80b622390">GPSCorrectionManager::Configuration::source</a></div><div class="ttdeci">GPSCorrectionSettings::CorrectionSource source</div><div class="ttdoc">The only source routed to vehicles, or HighestPriority to select automatically.</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00091">GPSCorrectionManager.h:91</a></div></div>
-<div class="ttc" id="astructGPSCorrectionManager_1_1Configuration_html_a9230fa9e0cc5931cc937d6bc75cbe01e"><div class="ttname"><a href="structGPSCorrectionManager_1_1Configuration.html#a9230fa9e0cc5931cc937d6bc75cbe01e">GPSCorrectionManager::Configuration::udpInput</a></div><div class="ttdeci">UdpInputConfiguration udpInput</div><div class="ttdoc">Listens for RTCM on a UDP port as the Udp source. A port that cannot be bound is retried every second...</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00093">GPSCorrectionManager.h:93</a></div></div>
-<div class="ttc" id="astructGPSCorrectionManager_1_1Configuration_html_aed8c414183bc70813a2a371261ff46ce"><div class="ttname"><a href="structGPSCorrectionManager_1_1Configuration.html#aed8c414183bc70813a2a371261ff46ce">GPSCorrectionManager::Configuration::udpOutput</a></div><div class="ttdeci">UdpOutputConfiguration udpOutput</div><div class="ttdoc">Forwards the selected stream to a UDP peer.</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00095">GPSCorrectionManager.h:95</a></div></div>
-<div class="ttc" id="astructGPSCorrectionManager_1_1UdpInputConfiguration_html_a28f49d8730065ab5f39d52e2741ab82c"><div class="ttname"><a href="structGPSCorrectionManager_1_1UdpInputConfiguration.html#a28f49d8730065ab5f39d52e2741ab82c">GPSCorrectionManager::UdpInputConfiguration::enabled</a></div><div class="ttdeci">bool enabled</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00074">GPSCorrectionManager.h:74</a></div></div>
+<div class="ttc" id="aclassRuntimeScheduler_html_a70391186eea668b40770da2b2d17550d"><div class="ttname"><a href="classRuntimeScheduler.html#a70391186eea668b40770da2b2d17550d">RuntimeScheduler::nowMs</a></div><div class="ttdeci">qint64 nowMs() const</div><div class="ttdef"><b>Definition</b> <a href="RuntimeScheduler_8h_source.html#l00027">RuntimeScheduler.h:27</a></div></div>
+<div class="ttc" id="aclassUdpForwarder_html_abea8d21cb8b975f7c80a14a1d68304f4"><div class="ttname"><a href="classUdpForwarder.html#abea8d21cb8b975f7c80a14a1d68304f4">UdpForwarder::stop</a></div><div class="ttdeci">void stop()</div><div class="ttdef"><b>Definition</b> <a href="UdpForwarder_8cc_source.html#l00045">UdpForwarder.cc:45</a></div></div>
+<div class="ttc" id="anamespaceSBF_1_1Plan_html_ac3b90a12d6babe61a1370e90b2a9df55"><div class="ttname"><a href="namespaceSBF_1_1Plan.html#ac3b90a12d6babe61a1370e90b2a9df55">SBF::Plan::port</a></div><div class="ttdeci">GPSCommandSequence port(QByteArrayView port, unsigned baud)</div><div class="ttdoc">Clears the SBF output of port, keeps a serial port at the link&#39;s baud, and selects SBF and the WGS84 ...</div><div class="ttdef"><b>Definition</b> <a href="SBFPlan_8cc_source.html#l00032">SBFPlan.cc:32</a></div></div>
+<div class="ttc" id="astructGPSCorrectionManager_1_1Configuration_html"><div class="ttname"><a href="structGPSCorrectionManager_1_1Configuration.html">GPSCorrectionManager::Configuration</a></div><div class="ttdoc">The correction settings as values; the application&#39;s settings binding supplies them.</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00090">GPSCorrectionManager.h:91</a></div></div>
+<div class="ttc" id="astructGPSCorrectionManager_1_1Configuration_html_a905f29d8ae400b9a2b1f23f80b622390"><div class="ttname"><a href="structGPSCorrectionManager_1_1Configuration.html#a905f29d8ae400b9a2b1f23f80b622390">GPSCorrectionManager::Configuration::source</a></div><div class="ttdeci">GPSCorrectionSettings::CorrectionSource source</div><div class="ttdoc">The only source routed to vehicles, or HighestPriority to select automatically.</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00093">GPSCorrectionManager.h:93</a></div></div>
+<div class="ttc" id="astructGPSCorrectionManager_1_1Configuration_html_a9230fa9e0cc5931cc937d6bc75cbe01e"><div class="ttname"><a href="structGPSCorrectionManager_1_1Configuration.html#a9230fa9e0cc5931cc937d6bc75cbe01e">GPSCorrectionManager::Configuration::udpInput</a></div><div class="ttdeci">UdpInputConfiguration udpInput</div><div class="ttdoc">Listens for RTCM on a UDP port as the Udp source. A port that cannot be bound is retried every second...</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00095">GPSCorrectionManager.h:95</a></div></div>
+<div class="ttc" id="astructGPSCorrectionManager_1_1Configuration_html_aed8c414183bc70813a2a371261ff46ce"><div class="ttname"><a href="structGPSCorrectionManager_1_1Configuration.html#aed8c414183bc70813a2a371261ff46ce">GPSCorrectionManager::Configuration::udpOutput</a></div><div class="ttdeci">UdpOutputConfiguration udpOutput</div><div class="ttdoc">Forwards the selected stream to a UDP peer.</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00097">GPSCorrectionManager.h:97</a></div></div>
+<div class="ttc" id="astructGPSCorrectionManager_1_1UdpInputConfiguration_html_a28f49d8730065ab5f39d52e2741ab82c"><div class="ttname"><a href="structGPSCorrectionManager_1_1UdpInputConfiguration.html#a28f49d8730065ab5f39d52e2741ab82c">GPSCorrectionManager::UdpInputConfiguration::enabled</a></div><div class="ttdeci">bool enabled</div><div class="ttdef"><b>Definition</b> <a href="GPSCorrectionManager_8h_source.html#l00076">GPSCorrectionManager.h:76</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

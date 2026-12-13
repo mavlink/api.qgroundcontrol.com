@@ -1,7 +1,5 @@
 var dir_9b0e6525a2fd8308b64e0bafee9fb44a =
 [
-    [ "GeoJsonHelper.cc", "GeoJsonHelper_8cc.html", "GeoJsonHelper_8cc" ],
-    [ "GeoJsonHelper.h", "GeoJsonHelper_8h.html", "GeoJsonHelper_8h" ],
     [ "KMLDomDocument.cc", "KMLDomDocument_8cc.html", null ],
     [ "KMLDomDocument.h", "KMLDomDocument_8h.html", "KMLDomDocument_8h" ],
     [ "KMLHelper.cc", "KMLHelper_8cc.html", "KMLHelper_8cc" ],

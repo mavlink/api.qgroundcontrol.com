@@ -18,6 +18,8 @@ var classQGroundControlQmlGlobal =
     [ "bigSizeToString", "classQGroundControlQmlGlobal.html#a7e6c5ab63e337cd26b69ae507f802533", null ],
     [ "copyToClipboard", "classQGroundControlQmlGlobal.html#ae3f41b9a5efb3206e62169985a4775c1", null ],
     [ "corePlugin", "classQGroundControlQmlGlobal.html#ab05e0a149219ee6df07c21108424e903", null ],
+    [ "flightMapHeading", "classQGroundControlQmlGlobal.html#aef0c358a46bf12e41aabf5e66e83103b", null ],
+    [ "flightMapHeadingChanged", "classQGroundControlQmlGlobal.html#a26cadb14208e5ecfaf31a5bcca86775d", null ],
     [ "flightMapPosition", "classQGroundControlQmlGlobal.html#a7f334d756576314f857b6f423d2cb6cf", null ],
     [ "flightMapPositionChanged", "classQGroundControlQmlGlobal.html#a33e009fe6814a34b5e9b40a4bb418b51", null ],
     [ "flightMapZoom", "classQGroundControlQmlGlobal.html#a18203c5d38f1df9af2c6711f511b861c", null ],
@@ -44,6 +46,7 @@ var classQGroundControlQmlGlobal =
     [ "saveBoolGlobalSetting", "classQGroundControlQmlGlobal.html#ac212220a715df3478ab14f9867408817", null ],
     [ "saveGlobalSetting", "classQGroundControlQmlGlobal.html#aec92e3da0b498637d409f1924aea27f4", null ],
     [ "serialPortManager", "classQGroundControlQmlGlobal.html#a48bebda513e948a617906c19b77beeba", null ],
+    [ "setFlightMapHeading", "classQGroundControlQmlGlobal.html#a7d2da4ae6626eafda2f85869fb6b1241", null ],
     [ "setFlightMapPosition", "classQGroundControlQmlGlobal.html#a041f5fda49f647eb589a3e6bfd117cfb", null ],
     [ "setFlightMapZoom", "classQGroundControlQmlGlobal.html#a179065cd76f89f3a24febab80cdf36e2", null ],
     [ "settingsManager", "classQGroundControlQmlGlobal.html#a42a6f5023842e0692fe4cc149009ce54", null ],
@@ -57,10 +60,7 @@ var classQGroundControlQmlGlobal =
     [ "testAudioOutput", "classQGroundControlQmlGlobal.html#afe394f4199d0a792dfb33738f7a4b28f", null ],
     [ "unitsConversion", "classQGroundControlQmlGlobal.html#a8386a89906c6d8e4b11870158148dfdf", null ],
     [ "videoManager", "classQGroundControlQmlGlobal.html#a84e3c2771108b1141609085ff743b005", null ],
-    [ "zOrderMapItems", "classQGroundControlQmlGlobal.html#a6c2807a24059b26c2ca82a81cafe6683", null ],
     [ "zOrderTopMost", "classQGroundControlQmlGlobal.html#ad1d2d0b74479688820028c2902968623", null ],
-    [ "zOrderWaypointIndicators", "classQGroundControlQmlGlobal.html#ae3856db002d5e34fd1dc2fa3f6ec7ed3", null ],
-    [ "zOrderWaypointLines", "classQGroundControlQmlGlobal.html#a6cf0f278f90c249f6aa02da59c763b15", null ],
     [ "zOrderWidgets", "classQGroundControlQmlGlobal.html#ad871f11af9d5c0e411df478fac6cd81d", null ],
     [ "kDefaultMessageDialogButtons", "classQGroundControlQmlGlobal.html#a1fd583e2f7a0a75ecdb59fe85dca077e", null ]
 ];

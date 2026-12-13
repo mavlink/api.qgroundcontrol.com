@@ -576,7 +576,7 @@ $(function() {
 <div class="line"><a id="l00468" name="l00468"></a><span class="lineno">  468</span>                property var  dev: modelData</div>
 <div class="line"><a id="l00469" name="l00469"></a><span class="lineno">  469</span>                property bool isConnected: dev.isConnected === true</div>
 <div class="line"><a id="l00470" name="l00470"></a><span class="lineno">  470</span> </div>
-<div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span>                text: (dev.name || dev.address || qsTr(&quot;Unknown&quot;)) + (isConnected ? &quot; [Connected]&quot; : &quot;&quot;)</div>
+<div class="line"><a id="l00471" name="l00471"></a><span class="lineno">  471</span>                text: isConnected ? qsTr(&quot;%1 [Connected]&quot;).arg(dev.name || dev.address || qsTr(&quot;Unknown&quot;)) : (dev.name || dev.address || qsTr(&quot;Unknown&quot;))</div>
 <div class="line"><a id="l00472" name="l00472"></a><span class="lineno">  472</span>                checkable:  true</div>
 <div class="line"><a id="l00473" name="l00473"></a><span class="lineno">  473</span>                checked:    dev.address === root.currentAddress</div>
 <div class="line"><a id="l00474" name="l00474"></a><span class="lineno">  474</span>                onClicked:  { if (root.subEditConfig &amp;&amp; dev.address) root.subEditConfig.setDeviceByAddress(dev.address) }</div>

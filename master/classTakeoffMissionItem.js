@@ -15,7 +15,6 @@ var classTakeoffMissionItem =
     [ "launchTakeoffAtSameLocationChanged", "classTakeoffMissionItem.html#adedfde3766a9f0105826402a34340a88", null ],
     [ "load", "classTakeoffMissionItem.html#ab0b9411c4f57994f73790462cd950f96", null ],
     [ "load", "classTakeoffMissionItem.html#aa855ae8b52ac30ae907d0d4fa278c500", null ],
-    [ "mapVisualQML", "classTakeoffMissionItem.html#ac768f2f1114126a77f0ab60ff9947557", null ],
     [ "placeAtDefaultPosition", "classTakeoffMissionItem.html#a79153a7920ce10fb64414a8e7dd8f4f3", null ],
     [ "setCoordinate", "classTakeoffMissionItem.html#a932733b341dc5f1712c87268011b8d75", null ],
     [ "specifiedFlightSpeed", "classTakeoffMissionItem.html#ab54e5786b06837cbcf87e3aa3a83148a", null ],

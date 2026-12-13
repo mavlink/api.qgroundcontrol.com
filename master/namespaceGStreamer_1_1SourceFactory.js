@@ -12,10 +12,13 @@ var namespaceGStreamer_1_1SourceFactory =
     [ "connectGracePeriod", "namespaceGStreamer_1_1SourceFactory.html#af981377c6c9e549e5161ff914b92d55a", null ],
     [ "create", "namespaceGStreamer_1_1SourceFactory.html#a2df831b5f903a7a96dd233cb09798853", null ],
     [ "gateOnParameterSets", "namespaceGStreamer_1_1SourceFactory.html#a75654df9a64b8bed21ab6495e5f055e7", null ],
+    [ "isAudioMedia", "namespaceGStreamer_1_1SourceFactory.html#af66c0dfc8cd7d70d760638637d86ae58", null ],
+    [ "isAudioPad", "namespaceGStreamer_1_1SourceFactory.html#a8afeee7253e1c2aa0a8fad8435ac8c3d", null ],
     [ "isValidRtspUri", "namespaceGStreamer_1_1SourceFactory.html#abfa49bbbbcbd158f366dfa9c27ce7ab2", null ],
     [ "isVideoMedia", "namespaceGStreamer_1_1SourceFactory.html#a41f161204a37c6cd2e9943da25da5a39", null ],
     [ "reportDroppedPackets", "namespaceGStreamer_1_1SourceFactory.html#a116a13133fe683c68025c5f052b6f05b", null ],
     [ "startsAccessUnit", "namespaceGStreamer_1_1SourceFactory.html#ae8a81625f7038fc3229c98f5a828f4d7", null ],
     [ "udpReceiveBufferSize", "namespaceGStreamer_1_1SourceFactory.html#a426c930dbbe4ee5c64e29f071210539d", null ],
+    [ "kAudioPadName", "namespaceGStreamer_1_1SourceFactory.html#ad569f0e884a0e5c6a254554cb326fd4d", null ],
     [ "kRtspUdpTimeout", "namespaceGStreamer_1_1SourceFactory.html#a8316d71dbf987a88850ab46cb01dee05", null ]
 ];
