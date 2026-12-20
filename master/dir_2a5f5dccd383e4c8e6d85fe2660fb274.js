@@ -1,14 +1,18 @@
 var dir_2a5f5dccd383e4c8e6d85fe2660fb274 =
 [
     [ "BatteryThresholdBar.qml", "BatteryThresholdBar_8qml.html", null ],
+    [ "ConfigCallout.qml", "ConfigCallout_8qml.html", null ],
     [ "ConfigChoiceComboBox.qml", "ConfigChoiceComboBox_8qml.html", null ],
     [ "ConfigGroupHeader.qml", "ConfigGroupHeader_8qml.html", null ],
+    [ "ConfigLog.qml", "ConfigLog_8qml.html", null ],
     [ "ConfigNote.qml", "ConfigNote_8qml.html", null ],
     [ "ConfigParamCell.qml", "ConfigParamCell_8qml.html", null ],
     [ "ConfigRow.qml", "ConfigRow_8qml.html", null ],
     [ "ConfigRowGroups.qml", "ConfigRowGroups_8qml.html", null ],
     [ "ConfigRowsFilterBar.qml", "ConfigRowsFilterBar_8qml.html", null ],
     [ "ConfigRowsPanel.qml", "ConfigRowsPanel_8qml.html", null ],
+    [ "ConfigSegmentBar.qml", "ConfigSegmentBar_8qml.html", null ],
+    [ "ConfigSelectableCard.qml", "ConfigSelectableCard_8qml.html", null ],
     [ "ESP8266Component.cc", "ESP8266Component_8cc.html", null ],
     [ "ESP8266Component.h", "ESP8266Component_8h.html", "ESP8266Component_8h" ],
     [ "ESP8266Component.qml", "ESP8266Component_8qml.html", null ],

@@ -2,6 +2,10 @@ var classPositionManager =
 [
     [ "Configuration", "structPositionManager_1_1Configuration.html", "structPositionManager_1_1Configuration" ],
     [ "SourceFactory", "classPositionManager.html#ac3dcd95600cee3183a9f61e700e6b007", null ],
+    [ "Receiver", "classPositionManager.html#a841aa98dd6ecf3e996dd23b0a9ab8ef5", [
+      [ "Rtk", "classPositionManager.html#a841aa98dd6ecf3e996dd23b0a9ab8ef5a8ad9533f39ec3fe43d6ee0104464a116", null ],
+      [ "Position", "classPositionManager.html#a841aa98dd6ecf3e996dd23b0a9ab8ef5a52f5e0bc3859bc5f5e25130b6c7e8881", null ]
+    ] ],
     [ "SelectedSource", "classPositionManager.html#af5a55ae8157400723e76807767d467e2", [
       [ "None", "classPositionManager.html#af5a55ae8157400723e76807767d467e2a6adf97f83acf6453d4a6a4b1070f3754", null ],
       [ "Receiver", "classPositionManager.html#af5a55ae8157400723e76807767d467e2aa9d093d11bc6e98b0c8e586ffa545c85", null ],
@@ -28,13 +32,15 @@ var classPositionManager =
     [ "configuration", "classPositionManager.html#adf904586af5f44e9e64848f2649f25a9", null ],
     [ "gcsHeading", "classPositionManager.html#a26d31b53fb96e2d939c33b6651c3c3f7", null ],
     [ "gcsHeadingChanged", "classPositionManager.html#abebf8c7eeca6ad22212472842e306e36", null ],
+    [ "gcsMarkerPosition", "classPositionManager.html#a0524e98947ba4eef093ac5c58441ee60", null ],
+    [ "gcsMarkerPositionChanged", "classPositionManager.html#a974d9450956ff286a82b3ff9f57d504d", null ],
     [ "gcsPosition", "classPositionManager.html#accd8101e013d2091c451f7db6b51818f", null ],
     [ "gcsPositionChanged", "classPositionManager.html#a312b320068835149cb4d3b45e8a438cb", null ],
     [ "gcsPositionHorizontalAccuracy", "classPositionManager.html#a2569655efd25a14d96785dde2b201e1f", null ],
     [ "gcsPositionHorizontalAccuracyChanged", "classPositionManager.html#a499b774f1f6d12270fc0fa3a3acef959", null ],
     [ "gcsPositioningError", "classPositionManager.html#acc568302d80fd1a0582e8124f4c52d5f", null ],
     [ "init", "classPositionManager.html#a09fa1bf5050ad1649ea3c25f819ef096", null ],
-    [ "registerReceiver", "classPositionManager.html#ac0807d826e5d26039755f4010f4c9631", null ],
+    [ "registerReceiver", "classPositionManager.html#a4d3fcf1553f8f68a167377d894cfd738", null ],
     [ "selectedSource", "classPositionManager.html#a8b7045e63b95bfe39878c6d90aa4e1b3", null ],
     [ "selectedSourceName", "classPositionManager.html#aff88de1c852d2ce0833574259f48924f", null ],
     [ "selectionChanged", "classPositionManager.html#a653391b4408ff2693cba6c93820854b9", null ],

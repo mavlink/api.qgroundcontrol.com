@@ -10,7 +10,7 @@ var classGPSDecodeContext =
     [ "publishPosition", "classGPSDecodeContext.html#a87acc3dbeaaaa73c281acf01c9232286", null ],
     [ "publishRTCM", "classGPSDecodeContext.html#a9ceee32ee1021b8be9fa30b4f02d0f0b", null ],
     [ "publishSatellites", "classGPSDecodeContext.html#ad1fd1aeca727bd0ce2a79a2162074a36", null ],
-    [ "publishSatelliteUsage", "classGPSDecodeContext.html#a2555a6872f8d3fb8a1fadf7974b703aa", null ],
+    [ "publishSatelliteUsage", "classGPSDecodeContext.html#ab8df5a4d1a8323bcd7042fa475bdaff4", null ],
     [ "publishSurvey", "classGPSDecodeContext.html#a6a1a42b8e5b245ed96389521a5c15354", null ],
     [ "publishSurvey", "classGPSDecodeContext.html#afeb7a8a645d40e87a16a6aa655c9245e", null ],
     [ "replyPending", "classGPSDecodeContext.html#afa9673f35b9f3d128c69f5d767c35fe5", null ],

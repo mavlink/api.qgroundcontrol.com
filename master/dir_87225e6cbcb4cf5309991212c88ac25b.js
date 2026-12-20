@@ -42,6 +42,8 @@ var dir_87225e6cbcb4cf5309991212c88ac25b =
     [ "OfflineMapsSettings.h", "OfflineMapsSettings_8h.html", "OfflineMapsSettings_8h" ],
     [ "PlanViewSettings.cc", "PlanViewSettings_8cc.html", "PlanViewSettings_8cc" ],
     [ "PlanViewSettings.h", "PlanViewSettings_8h.html", "PlanViewSettings_8h" ],
+    [ "PositionReceiverSettings.cc", "PositionReceiverSettings_8cc.html", "PositionReceiverSettings_8cc" ],
+    [ "PositionReceiverSettings.h", "PositionReceiverSettings_8h.html", "PositionReceiverSettings_8h" ],
     [ "RemoteIDSettings.cc", "RemoteIDSettings_8cc.html", "RemoteIDSettings_8cc" ],
     [ "RemoteIDSettings.h", "RemoteIDSettings_8h.html", "RemoteIDSettings_8h" ],
     [ "RTKSettings.cc", "RTKSettings_8cc.html", "RTKSettings_8cc" ],

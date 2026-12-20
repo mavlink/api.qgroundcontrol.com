@@ -13,6 +13,7 @@ var UBXFrame_8h =
     [ "UBX::Msg::CFG_NAV5", "namespaceUBX_1_1Msg.html#ac67d77f6086efd13614d72dd56814588", null ],
     [ "UBX::Msg::CFG_PRT", "namespaceUBX_1_1Msg.html#affde438b0fc529c0107299ec8c6242ce", null ],
     [ "UBX::Msg::CFG_RATE", "namespaceUBX_1_1Msg.html#a9744870365d0e35ca47bff23707548e7", null ],
+    [ "UBX::Msg::CFG_RST", "namespaceUBX_1_1Msg.html#a5f645fa1e5e22faa6058c9be07b28221", null ],
     [ "UBX::Msg::CFG_TMODE3", "namespaceUBX_1_1Msg.html#acec54ffa2d8ce3e79d1558518ebe2963", null ],
     [ "UBX::Msg::CFG_VALGET", "namespaceUBX_1_1Msg.html#a9399319a5eae63573764719666791938", null ],
     [ "UBX::Msg::CFG_VALSET", "namespaceUBX_1_1Msg.html#a11d4d03f9953f255917b6b672886b6a0", null ],

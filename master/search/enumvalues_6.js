@@ -1,13 +1,13 @@
 var searchData=
 [
-  ['galileo_0',['Galileo',['../GPSReceiverReports_8h.html#a43579d1af08197c81deb36670a1c50d0a380ece00e3a5c3b9c876cbeb0c8a38bb',1,'GPSReceiverReports.h']]],
+  ['galileo_0',['Galileo',['../namespaceGPSConstellations.html#a940b7d31b817d198131187d5e113c7dda380ece00e3a5c3b9c876cbeb0c8a38bb',1,'GPSConstellations']]],
   ['gcsposition_1',['GCSPosition',['../classNTRIPGgaReporter.html#a6cc0720bc716badded9bcb071eddb7b8a8d9baf93afe321aa673fa30cd94f4285',1,'NTRIPGgaReporter']]],
   ['generator_2',['GENERATOR',['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03a10f261b0607450f84b7dd56be9f78081',1,'APM']]],
   ['gga_3',['Gga',['../structGPSObservation.html#aeda3b3fb9df64b33b49554326f46079fa9a5850c4e2f5aa52f3682a4415df35de',1,'GPSObservation']]],
   ['glmemory_4',['GlMemory',['../GstHwTypes_8h.html#a4764d9dd1160ac64fd7f4a240241ffbbafe5a5431c838ce97b43a39101e22968d',1,'GstHwTypes.h']]],
-  ['glonass_5',['GLONASS',['../GPSReceiverReports_8h.html#a43579d1af08197c81deb36670a1c50d0a48549df6f41418cb94b963fe84894cd6',1,'GPSReceiverReports.h']]],
+  ['glonass_5',['GLONASS',['../namespaceGPSConstellations.html#a940b7d31b817d198131187d5e113c7dda48549df6f41418cb94b963fe84894cd6',1,'GPSConstellations']]],
   ['glupload_6',['GlUpload',['../namespaceGstQgc.html#a6e3d0b2e760e050e2069da8ed06b7841ad983c55302c92306dcce76f29686febf',1,'GstQgc']]],
-  ['gps_7',['GPS',['../GPSReceiverReports_8h.html#a43579d1af08197c81deb36670a1c50d0a8c578de37278ada488d763ea86c5cf20',1,'GPSReceiverReports.h']]],
+  ['gps_7',['GPS',['../namespaceGPSConstellations.html#a940b7d31b817d198131187d5e113c7dda8c578de37278ada488d763ea86c5cf20',1,'GPSConstellations']]],
   ['gps_5fdisable_8',['GPS_DISABLE',['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03a6ed0dc4ada0eabe3ec16ca2132588b1c',1,'APM']]],
   ['gps_5fdisable_5fyaw_9',['GPS_DISABLE_YAW',['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03a9b74646b202bfcb34c13b7ee5a590d1e',1,'APM']]],
   ['gpuwaits_10',['GpuWaits',['../namespaceGstHwPathTelemetry.html#a16e9937fb520a82225bf0cebd6ca3857a17ab670b43d379be5cae0ce7f1b2526a',1,'GstHwPathTelemetry']]],
@@ -18,8 +18,9 @@ var searchData=
   ['groundstation_15',['GroundStation',['../structGPSObservation.html#aeda3b3fb9df64b33b49554326f46079faf64f82089eddc6133add8c55c65d6687',1,'GPSObservation']]],
   ['gui_16',['Gui',['../namespaceQGCCommandLineParser.html#aa014bff8744784249bd0f779ebb0decca4532438350365f4f46d2c20d43a6246c',1,'QGCCommandLineParser']]],
   ['guided_17',['GUIDED',['../structAPMCustomMode.html#a921de54816f2e0f6da9d5529b2ff8c01ad5e993df5b876ab1292cc45c20a91058',1,'APMCustomMode::GUIDED'],['../structAPMCopterMode.html#a0c1acd0660670de405dbcb9ed0587ea0a738a476c7a7d3012a5f21a1afe828124',1,'APMCopterMode::GUIDED'],['../structAPMPlaneMode.html#a44da37564dd2b5465fa9b53f04b689ffa8bc6b80d50de74328b19a2c327639661',1,'APMPlaneMode::GUIDED'],['../structAPMRoverMode.html#a3c23194f39dd10536fc1689c921607f0a4166038d0eca5656c63e2eff46d98319',1,'APMRoverMode::GUIDED'],['../structAPMSubMode.html#aef04f629fe975744283a567612d1777eae674170646bc4f8a7bf93cfa64175877',1,'APMSubMode::GUIDED'],['../namespaceAPM.html#a38eecba0679940625d1b2985ac1a1c03a5356ef01e7decb14cbfc818ff98cf5f4',1,'APM::GUIDED']]],
-  ['guided_5fnogps_18',['GUIDED_NOGPS',['../structAPMCopterMode.html#a0c1acd0660670de405dbcb9ed0587ea0ab7358a283a880ab7525c870a2e3edb08',1,'APMCopterMode']]],
-  ['guidedmodecapability_19',['GuidedModeCapability',['../classFirmwarePlugin.html#a4014aa19969f59e109bf8fd5ab19ec18ac300f118107fd3bff27ae664593dd796',1,'FirmwarePlugin']]],
-  ['guidedtakeoffcapability_20',['GuidedTakeoffCapability',['../classFirmwarePlugin.html#a4014aa19969f59e109bf8fd5ab19ec18a5a481cb56510ff8c711b445944148c6c',1,'FirmwarePlugin']]],
-  ['gzip_21',['GZIP',['../namespaceQGCCompression.html#a9ed6795a888693588da89174b9f072f5af1cd28417b03cfab3a8e16d66e34e18a',1,'QGCCompression']]]
+  ['guided_18',['Guided',['../BetaflightCustomMode_8h.html#a0e6d857d28a53d600e72b4860bf6a272a5e6a52241e27d2424cb006aea0869702',1,'BetaflightCustomMode.h']]],
+  ['guided_5fnogps_19',['GUIDED_NOGPS',['../structAPMCopterMode.html#a0c1acd0660670de405dbcb9ed0587ea0ab7358a283a880ab7525c870a2e3edb08',1,'APMCopterMode']]],
+  ['guidedmodecapability_20',['GuidedModeCapability',['../classFirmwarePlugin.html#a4014aa19969f59e109bf8fd5ab19ec18ac300f118107fd3bff27ae664593dd796',1,'FirmwarePlugin']]],
+  ['guidedtakeoffcapability_21',['GuidedTakeoffCapability',['../classFirmwarePlugin.html#a4014aa19969f59e109bf8fd5ab19ec18a5a481cb56510ff8c711b445944148c6c',1,'FirmwarePlugin']]],
+  ['gzip_22',['GZIP',['../namespaceQGCCompression.html#a9ed6795a888693588da89174b9f072f5af1cd28417b03cfab3a8e16d66e34e18a',1,'QGCCompression']]]
 ];

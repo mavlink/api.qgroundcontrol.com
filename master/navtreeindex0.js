@@ -123,13 +123,7 @@ var NAVTREEINDEX0 =
 "APMFirmwarePluginFactory_8h.html":[3,0,0,9,0,5],
 "APMFirmwarePluginFactory_8h_source.html":[3,0,0,9,0,5],
 "APMFirmwarePlugin_8cc.html":[3,0,0,9,0,2],
-"APMFirmwarePlugin_8cc.html#a17e3754c8b4398b1ea1ec64f47b84b30":[3,0,0,9,0,2,7],
-"APMFirmwarePlugin_8cc.html#a459bccc8c30c2917b961e5e169f74b36":[3,0,0,9,0,2,5],
-"APMFirmwarePlugin_8cc.html#a657d45b43ed78d0e98804a3747425210":[3,0,0,9,0,2,3],
-"APMFirmwarePlugin_8cc.html#a68170987ce88c1c0dc5f276f57748c60":[3,0,0,9,0,2,6],
-"APMFirmwarePlugin_8cc.html#aa6724a1189c710ff5a9e48ccff79c6cc":[3,0,0,9,0,2,1],
-"APMFirmwarePlugin_8cc.html#aae78d26eb490f513da173b874e28fa9b":[3,0,0,9,0,2,4],
-"APMFirmwarePlugin_8cc.html#acc08647818aa5ecebc72e1810d471064":[3,0,0,9,0,2,2],
+"APMFirmwarePlugin_8cc.html#a17e3754c8b4398b1ea1ec64f47b84b30":[3,0,0,9,0,2,1],
 "APMFirmwarePlugin_8cc_source.html":[3,0,0,9,0,2],
 "APMFirmwarePlugin_8h.html":[3,0,0,9,0,3],
 "APMFirmwarePlugin_8h_source.html":[3,0,0,9,0,3],
@@ -249,5 +243,11 @@ var NAVTREEINDEX0 =
 "APMSensorsComponentController_8cc.html":[3,0,0,5,0,81],
 "APMSensorsComponentController_8cc_source.html":[3,0,0,5,0,81],
 "APMSensorsComponentController_8h.html":[3,0,0,5,0,82],
-"APMSensorsComponentController_8h_source.html":[3,0,0,5,0,82]
+"APMSensorsComponentController_8h_source.html":[3,0,0,5,0,82],
+"APMSensorsComponentSummary_8qml.html":[3,0,0,5,0,83],
+"APMSensorsComponentSummary_8qml_source.html":[3,0,0,5,0,83],
+"APMSensorsComponent_8cc.html":[3,0,0,5,0,78],
+"APMSensorsComponent_8cc_source.html":[3,0,0,5,0,78],
+"APMSensorsComponent_8h.html":[3,0,0,5,0,79],
+"APMSensorsComponent_8h_source.html":[3,0,0,5,0,79]
 };

@@ -6,6 +6,8 @@ var classTakeoffMissionItem =
     [ "~TakeoffMissionItem", "classTakeoffMissionItem.html#a44113593ac6980dcefec92ed923023df", null ],
     [ "commandDescription", "classTakeoffMissionItem.html#a0bd8dd2ed0bb6593f4ebbf2471fe4369", null ],
     [ "commandName", "classTakeoffMissionItem.html#adeb37551247de37c33b87ab5226fd1ba", null ],
+    [ "homePositionFromVehicle", "classTakeoffMissionItem.html#aeb360a6c5a25fb030aea6fb35ab4d2a0", null ],
+    [ "homePositionFromVehicleChanged", "classTakeoffMissionItem.html#ac5826920effc3ff107d7a799663475da", null ],
     [ "isTakeoffCommand", "classTakeoffMissionItem.html#a03abbd863da78f41685737a5709e510b", null ],
     [ "isTakeoffItem", "classTakeoffMissionItem.html#a8a06a0937b66d2f147267b2e06d9efa0", null ],
     [ "isVTOLMulticopterTakeoff", "classTakeoffMissionItem.html#a42ae605b16b54cd243bfbce4133120a1", null ],

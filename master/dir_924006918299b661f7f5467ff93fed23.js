@@ -10,6 +10,8 @@ var dir_924006918299b661f7f5467ff93fed23 =
     [ "FTPController.h", "FTPController_8h.html", "FTPController_8h" ],
     [ "FTPManager.cc", "FTPManager_8cc.html", null ],
     [ "FTPManager.h", "FTPManager_8h.html", "FTPManager_8h" ],
+    [ "HomePositionCoordinator.cc", "HomePositionCoordinator_8cc.html", null ],
+    [ "HomePositionCoordinator.h", "HomePositionCoordinator_8h.html", "HomePositionCoordinator_8h" ],
     [ "InitialConnectStateMachine.cc", "InitialConnectStateMachine_8cc.html", null ],
     [ "InitialConnectStateMachine.h", "InitialConnectStateMachine_8h.html", "InitialConnectStateMachine_8h" ],
     [ "MavCommandQueue.cc", "MavCommandQueue_8cc.html", null ],

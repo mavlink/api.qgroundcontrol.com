@@ -6,7 +6,7 @@ var searchData=
   ['value_3',['Value',['../structTelemetryBarValues_1_1Value.html',1,'TelemetryBarValues']]],
   ['valuedescpair_4',['ValueDescPair',['../structParameterMetaData_1_1ValueDescPair.html',1,'ParameterMetaData']]],
   ['values_5',['Values',['../structMixer_1_1ActuatorType_1_1Values.html',1,'Mixer::ActuatorType']]],
-  ['vehicle_6',['Vehicle',['../classVehicle.html',1,'']]],
+  ['vehicle_6',['Vehicle',['../structGPSCorrectionLossAlert_1_1Vehicle.html',1,'GPSCorrectionLossAlert::Vehicle'],['../classVehicle.html',1,'Vehicle']]],
   ['vehiclecameracontrol_7',['VehicleCameraControl',['../classVehicleCameraControl.html',1,'']]],
   ['vehicleclockfactgroup_8',['VehicleClockFactGroup',['../classVehicleClockFactGroup.html',1,'']]],
   ['vehiclecomponent_9',['VehicleComponent',['../classVehicleComponent.html',1,'']]],

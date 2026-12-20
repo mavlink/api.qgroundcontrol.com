@@ -127,6 +127,8 @@ Signals</h2></td></tr>
 <tr class="memdesc:a088e55b42775cce959fffe68ce604197"><td class="mdescLeft">&#160;</td><td class="mdescRight">A newly trusted self-signed certificate, as <a class="el" href="structNTRIPConnectionConfig.html#ae799e608db5b663a574573be8a7be071" title="&quot;host:port|sha256-hex&quot; of the self-signed certificate trusted on first use; other endpoints ignore it...">NTRIPConnectionConfig::pinnedCertificate</a>; precedes the request.  <br /></td></tr>
 <tr class="memitem:acb97dc35e443d8320f456955579ae328" id="r_acb97dc35e443d8320f456955579ae328"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb97dc35e443d8320f456955579ae328">responseStarted</a> ()</td></tr>
 <tr class="memdesc:acb97dc35e443d8320f456955579ae328"><td class="mdescLeft">&#160;</td><td class="mdescRight">The caster accepted the request; its body follows.  <br /></td></tr>
+<tr class="memitem:a3c99b15b16e1e3276766b201f77d9c46" id="r_a3c99b15b16e1e3276766b201f77d9c46"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c99b15b16e1e3276766b201f77d9c46">dataReceived</a> (qint64 bytes)</td></tr>
+<tr class="memdesc:a3c99b15b16e1e3276766b201f77d9c46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Incoming bytes including HTTP headers and framing, before decoding.  <br /></td></tr>
 <tr class="memitem:aa6465e2e40a86c774ae807246ff34463" id="r_aa6465e2e40a86c774ae807246ff34463"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6465e2e40a86c774ae807246ff34463">bodyReceived</a> (const QByteArray &amp;body, qint64 receivedAtMs)</td></tr>
 <tr class="memdesc:aa6465e2e40a86c774ae807246ff34463"><td class="mdescLeft">&#160;</td><td class="mdescRight">Body bytes, with the scheduler time at which the bytes carrying them arrived.  <br /></td></tr>
 <tr class="memitem:af230c80179603c86ca2ab9151b5fbb66" id="r_af230c80179603c86ca2ab9151b5fbb66"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af230c80179603c86ca2ab9151b5fbb66">failed</a> (const <a class="el" href="structNTRIPFailure.html">NTRIPFailure</a> &amp;failure)</td></tr>
@@ -137,9 +139,9 @@ Signals</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a9dc5a134650a9c380586de2733a71fd7" id="r_a9dc5a134650a9c380586de2733a71fd7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9dc5a134650a9c380586de2733a71fd7">NTRIPHttpSession</a> (QObject *parent=nullptr, <a class="el" href="classRuntimeScheduler.html">RuntimeScheduler</a> *scheduler=nullptr, <a class="el" href="NTRIPHttpCodec_8h.html#a5e2500251a178bbdbd1ae2c85815e058">NTRIPHttpPurpose</a> purpose=<a class="el" href="NTRIPHttpCodec_8h.html#a5e2500251a178bbdbd1ae2c85815e058a5e973dc62fb12981ebba32d5b8316dd2">NTRIPHttpPurpose::Corrections</a>)</td></tr>
-<tr class="memitem:a1801e4a702fd70c11e7b5b5c52cd5014" id="r_a1801e4a702fd70c11e7b5b5c52cd5014"><td class="memItemLeft" align="right" valign="top">QString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1801e4a702fd70c11e7b5b5c52cd5014">open</a> (const <a class="el" href="structNTRIPConnectionConfig.html">NTRIPConnectionConfig</a> &amp;config)</td></tr>
+<tr class="memitem:a8285258ebdfe7ae2f4e8612d72c36405" id="r_a8285258ebdfe7ae2f4e8612d72c36405"><td class="memItemLeft" align="right" valign="top">QString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8285258ebdfe7ae2f4e8612d72c36405">open</a> (const <a class="el" href="structNTRIPConnectionConfig.html">NTRIPConnectionConfig</a> &amp;config, std::shared_ptr&lt; <a class="el" href="classNTRIPCasterVersions.html">NTRIPCasterVersions</a> &gt; casterVersions={})</td></tr>
 <tr class="memitem:a818719cc534ca7a602b8b1cbd154a88d" id="r_a818719cc534ca7a602b8b1cbd154a88d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a818719cc534ca7a602b8b1cbd154a88d">write</a> (const QByteArray &amp;bytes)</td></tr>
-<tr class="memdesc:a818719cc534ca7a602b8b1cbd154a88d"><td class="mdescLeft">&#160;</td><td class="mdescRight">False unless the socket accepted every byte; the owner decides how to report it.  <br /></td></tr>
+<tr class="memdesc:a818719cc534ca7a602b8b1cbd154a88d"><td class="mdescLeft">&#160;</td><td class="mdescRight">False unless the socket accepted every byte.  <br /></td></tr>
 <tr class="memitem:aef0f43c0cb7e0d68ff54d69562259efd" id="r_aef0f43c0cb7e0d68ff54d69562259efd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef0f43c0cb7e0d68ff54d69562259efd">isConnected</a> () const</td></tr>
 <tr class="memitem:a5b2f4c824ccdee0d80dffeb7e7eabd88" id="r_a5b2f4c824ccdee0d80dffeb7e7eabd88"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b2f4c824ccdee0d80dffeb7e7eabd88">awaitingErrorBody</a> () const</td></tr>
 <tr class="memdesc:a5b2f4c824ccdee0d80dffeb7e7eabd88"><td class="mdescLeft">&#160;</td><td class="mdescRight">An error status arrived and its body is still being read.  <br /></td></tr>
@@ -160,9 +162,10 @@ Friends</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>One HTTP exchange with a caster over TCP or TLS, shared by the correction stream and source-table fetches: it sends the request once connected and decodes the response. <a class="el" href="#acb97dc35e443d8320f456955579ae328" title="The caster accepted the request; its body follows.">responseStarted()</a> precedes the body, which arrives through <a class="el" href="#aa6465e2e40a86c774ae807246ff34463" title="Body bytes, with the scheduler time at which the bytes carrying them arrived.">bodyReceived()</a>; the exchange ends with at most one <a class="el" href="#af230c80179603c86ca2ab9151b5fbb66" title="A socket, TLS or HTTP failure, including an error status with the caster&#39;s explanation.">failed()</a> or <a class="el" href="#aa13f9c6a35aad40bc206a39215af2bf8" title="The response ended where its HTTP framing allows.">finished()</a>, and <a class="el" href="#acc82b652f292a25f374a971e66eb8548" title="Ends the connection without further signals.">abort()</a> and <a class="el" href="#a79f82d0accefd26e506acb219a1fcc60">retire()</a> end it silently. An error status waits up to ERROR_BODY_TIMEOUT for the caster's explanation in its body. Observers may abort or retire the session from any of its signals, but must not delete it there: the signal is delivered from inside the session's socket, which deleting the session would destroy mid-emission.</p>
-<p>With the self-signed opt-in, the first self-signed certificate accepted from a host:port is pinned; later connections accept a self-signed certificate only if it matches the configured pin. </p>
+<p>With the self-signed opt-in, the first self-signed certificate accepted from a host:port is pinned; later connections accept a self-signed certificate only if it matches the configured pin.</p>
+<p>A caster that speaks only NTRIP version 1 closes a version 2 request without answering it. The session then sends the request once more, in version 1 form over a new connection, as part of the same exchange: nothing is reported for the unanswered request, and the owner's timeout covers both. A caster that sent anything is not asked again. </p>
 
-<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8h_source.html#l00031">31</a> of file <a class="el" href="NTRIPHttpSession_8h_source.html">NTRIPHttpSession.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8h_source.html#l00073">73</a> of file <a class="el" href="NTRIPHttpSession_8h_source.html">NTRIPHttpSession.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a9dc5a134650a9c380586de2733a71fd7" name="a9dc5a134650a9c380586de2733a71fd7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9dc5a134650a9c380586de2733a71fd7">&#9670;&#160;</a></span>NTRIPHttpSession()</h2>
@@ -196,11 +199,7 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8cc_source.html#l00018">18</a> of file <a class="el" href="NTRIPHttpSession_8cc_source.html">NTRIPHttpSession.cc</a>.</p>
-
-<p class="reference">References <a class="el" href="NTRIPHttpSession_8cc_source.html#l00018">NTRIPHttpSession()</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="NTRIPHttpSession_8cc_source.html#l00018">NTRIPHttpSession()</a>.</p>
+<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8cc_source.html#l00069">69</a> of file <a class="el" href="NTRIPHttpSession_8cc_source.html">NTRIPHttpSession.cc</a>.</p>
 
 </div>
 </div>
@@ -222,9 +221,9 @@ Friends</h2></td></tr>
 
 <p>Ends the connection without further signals. </p>
 
-<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8cc_source.html#l00251">251</a> of file <a class="el" href="NTRIPHttpSession_8cc_source.html">NTRIPHttpSession.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8cc_source.html#l00365">365</a> of file <a class="el" href="NTRIPHttpSession_8cc_source.html">NTRIPHttpSession.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="NTRIPHttpSession_8cc_source.html#l00259">retire()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="NTRIPHttpSession_8cc_source.html#l00373">retire()</a>.</p>
 
 </div>
 </div>
@@ -253,7 +252,7 @@ Friends</h2></td></tr>
 
 <p>An error status arrived and its body is still being read. </p>
 
-<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8h_source.html#l00052">52</a> of file <a class="el" href="NTRIPHttpSession_8h_source.html">NTRIPHttpSession.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8h_source.html#l00096">96</a> of file <a class="el" href="NTRIPHttpSession_8h_source.html">NTRIPHttpSession.h</a>.</p>
 
 </div>
 </div>
@@ -315,6 +314,33 @@ Friends</h2></td></tr>
 
 </div>
 </div>
+<a id="a3c99b15b16e1e3276766b201f77d9c46" name="a3c99b15b16e1e3276766b201f77d9c46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c99b15b16e1e3276766b201f77d9c46">&#9670;&#160;</a></span>dataReceived</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void NTRIPHttpSession::dataReceived </td>
+          <td>(</td>
+          <td class="paramtype">qint64</td>          <td class="paramname"><span class="paramname"><em>bytes</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Incoming bytes including HTTP headers and framing, before decoding. </p>
+
+</div>
+</div>
 <a id="af230c80179603c86ca2ab9151b5fbb66" name="af230c80179603c86ca2ab9151b5fbb66"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af230c80179603c86ca2ab9151b5fbb66">&#9670;&#160;</a></span>failed</h2>
 
@@ -367,6 +393,8 @@ Friends</h2></td></tr>
 
 <p>The response ended where its HTTP framing allows. </p>
 
+<p class="reference">References <a class="el" href="NTRIPHttpCodec_8h_source.html#l00025">Version2</a>.</p>
+
 </div>
 </div>
 <a id="aef0f43c0cb7e0d68ff54d69562259efd" name="aef0f43c0cb7e0d68ff54d69562259efd"></a>
@@ -384,12 +412,12 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8cc_source.html#l00157">157</a> of file <a class="el" href="NTRIPHttpSession_8cc_source.html">NTRIPHttpSession.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8cc_source.html#l00223">223</a> of file <a class="el" href="NTRIPHttpSession_8cc_source.html">NTRIPHttpSession.cc</a>.</p>
 
 </div>
 </div>
-<a id="a1801e4a702fd70c11e7b5b5c52cd5014" name="a1801e4a702fd70c11e7b5b5c52cd5014"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1801e4a702fd70c11e7b5b5c52cd5014">&#9670;&#160;</a></span>open()</h2>
+<a id="a8285258ebdfe7ae2f4e8612d72c36405" name="a8285258ebdfe7ae2f4e8612d72c36405"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8285258ebdfe7ae2f4e8612d72c36405">&#9670;&#160;</a></span>open()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -397,18 +425,22 @@ Friends</h2></td></tr>
         <tr>
           <td class="memname">QString NTRIPHttpSession::open </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structNTRIPConnectionConfig.html">NTRIPConnectionConfig</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>config</em></span></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="structNTRIPConnectionConfig.html">NTRIPConnectionConfig</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>config</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">std::shared_ptr&lt; <a class="el" href="classNTRIPCasterVersions.html">NTRIPCasterVersions</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>casterVersions</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Connects once and sends the request of the session's purpose when connected; later calls are ignored. Returns why <em class="arg">config</em> cannot build a request, without connecting, or empty. </p>
+<p>Connects once and sends the request of the session's purpose when connected; later calls are ignored. Returns why <em class="arg">config</em> cannot build a request, without connecting, or empty. With <em class="arg">casterVersions</em>, a caster that accepted a version 1 request is asked in that form first, until it does not accept such a request. </p>
 
-<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8cc_source.html#l00026">26</a> of file <a class="el" href="NTRIPHttpSession_8cc_source.html">NTRIPHttpSession.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8cc_source.html#l00077">77</a> of file <a class="el" href="NTRIPHttpSession_8cc_source.html">NTRIPHttpSession.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="NTRIPConfiguration_8h_source.html#l00018">NTRIPConnectionConfig::allowSelfSignedCerts</a>, <a class="el" href="NTRIPHttpCodec_8cc_source.html#l00059">NTRIPHttpRequest::build()</a>, <a class="el" href="NTRIPHttpCodec_8h_source.html#l00024">NTRIPHttpRequest::bytes</a>, <a class="el" href="QGCNetworkClient_8cc_source.html#l00043">QGCNetworkHelper::createSslConfig()</a>, <a class="el" href="NTRIPHttpCodec_8h_source.html#l00025">NTRIPHttpRequest::error</a>, <a class="el" href="NTRIPConfiguration_8h_source.html#l00012">NTRIPConnectionConfig::host</a>, <a class="el" href="NTRIPConfiguration_8h_source.html#l00020">NTRIPConnectionConfig::pinnedCertificate</a>, <a class="el" href="NTRIPConfiguration_8h_source.html#l00013">NTRIPConnectionConfig::port</a>, and <a class="el" href="NTRIPConfiguration_8h_source.html#l00017">NTRIPConnectionConfig::useTls</a>.</p>
+<p class="reference">References <a class="el" href="NTRIPHttpCodec_8cc_source.html#l00069">NTRIPHttpRequest::build()</a>, <a class="el" href="NTRIPHttpCodec_8h_source.html#l00030">NTRIPHttpRequest::bytes</a>, <a class="el" href="NTRIPConfiguration_8cc_source.html#l00057">NTRIPConnectionConfig::endpoint()</a>, <a class="el" href="NTRIPHttpCodec_8h_source.html#l00031">NTRIPHttpRequest::error</a>, and <a class="el" href="NTRIPHttpCodec_8h_source.html#l00025">Version2</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="NTRIPHttpTransport_8cc_source.html#l00032">NTRIPHttpTransport::start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="NTRIPHttpTransport_8cc_source.html#l00027">NTRIPHttpTransport::start()</a>.</p>
 
 </div>
 </div>
@@ -455,9 +487,9 @@ Friends</h2></td></tr>
 </div><div class="memdoc">
 <p>Detaches from its owning parent, aborts, and deletes the session later, so abort observers cannot reach the owner. </p>
 
-<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8cc_source.html#l00259">259</a> of file <a class="el" href="NTRIPHttpSession_8cc_source.html">NTRIPHttpSession.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8cc_source.html#l00373">373</a> of file <a class="el" href="NTRIPHttpSession_8cc_source.html">NTRIPHttpSession.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="NTRIPHttpSession_8cc_source.html#l00251">abort()</a>.</p>
+<p class="reference">References <a class="el" href="NTRIPHttpSession_8cc_source.html#l00365">abort()</a>.</p>
 
 </div>
 </div>
@@ -476,9 +508,9 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>False unless the socket accepted every byte; the owner decides how to report it. </p>
+<p>False unless the socket accepted every byte. </p>
 
-<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8cc_source.html#l00148">148</a> of file <a class="el" href="NTRIPHttpSession_8cc_source.html">NTRIPHttpSession.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8cc_source.html#l00214">214</a> of file <a class="el" href="NTRIPHttpSession_8cc_source.html">NTRIPHttpSession.cc</a>.</p>
 
 </div>
 </div>
@@ -503,11 +535,11 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8h_source.html#l00034">34</a> of file <a class="el" href="NTRIPHttpSession_8h_source.html">NTRIPHttpSession.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8h_source.html#l00076">76</a> of file <a class="el" href="NTRIPHttpSession_8h_source.html">NTRIPHttpSession.h</a>.</p>
 
-<p class="reference">References <a class="el" href="NTRIPHttpSession_8h_source.html#l00034">NTRIPHttpSessionTest</a>.</p>
+<p class="reference">References <a class="el" href="NTRIPHttpSession_8h_source.html#l00076">NTRIPHttpSessionTest</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="NTRIPHttpSession_8h_source.html#l00034">NTRIPHttpSessionTest</a>.</p>
+<p class="reference">Referenced by <a class="el" href="NTRIPHttpSession_8h_source.html#l00076">NTRIPHttpSessionTest</a>.</p>
 
 </div>
 </div>
@@ -531,11 +563,11 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8h_source.html#l00035">35</a> of file <a class="el" href="NTRIPHttpSession_8h_source.html">NTRIPHttpSession.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8h_source.html#l00077">77</a> of file <a class="el" href="NTRIPHttpSession_8h_source.html">NTRIPHttpSession.h</a>.</p>
 
-<p class="reference">References <a class="el" href="NTRIPHttpSession_8h_source.html#l00035">NTRIPHttpTransportTest</a>.</p>
+<p class="reference">References <a class="el" href="NTRIPHttpSession_8h_source.html#l00077">NTRIPHttpTransportTest</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="NTRIPHttpSession_8h_source.html#l00035">NTRIPHttpTransportTest</a>.</p>
+<p class="reference">Referenced by <a class="el" href="NTRIPHttpSession_8h_source.html#l00077">NTRIPHttpTransportTest</a>.</p>
 
 </div>
 </div>
@@ -560,7 +592,7 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8h_source.html#l00040">40</a> of file <a class="el" href="NTRIPHttpSession_8h_source.html">NTRIPHttpSession.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8h_source.html#l00082">82</a> of file <a class="el" href="NTRIPHttpSession_8h_source.html">NTRIPHttpSession.h</a>.</p>
 
 </div>
 </div>
@@ -584,7 +616,7 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8h_source.html#l00038">38</a> of file <a class="el" href="NTRIPHttpSession_8h_source.html">NTRIPHttpSession.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8h_source.html#l00080">80</a> of file <a class="el" href="NTRIPHttpSession_8h_source.html">NTRIPHttpSession.h</a>.</p>
 
 </div>
 </div>
@@ -608,7 +640,7 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8h_source.html#l00039">39</a> of file <a class="el" href="NTRIPHttpSession_8h_source.html">NTRIPHttpSession.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="NTRIPHttpSession_8h_source.html#l00081">81</a> of file <a class="el" href="NTRIPHttpSession_8h_source.html">NTRIPHttpSession.h</a>.</p>
 
 </div>
 </div>

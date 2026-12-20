@@ -14,6 +14,7 @@ var NTRIPError_8h =
       [ "NTRIPErrors::NTRIPError::RequestRejected", "namespaceNTRIPErrors.html#ab3a74ce3b95766f53d1e1a5a33a22d17a59f2fed28cb9b7fd88389e11c1c76e11", null ],
       [ "NTRIPErrors::NTRIPError::HeaderTooLarge", "namespaceNTRIPErrors.html#ab3a74ce3b95766f53d1e1a5a33a22d17a4288d611b2248085168553e28116556a", null ],
       [ "NTRIPErrors::NTRIPError::InvalidMountpoint", "namespaceNTRIPErrors.html#ab3a74ce3b95766f53d1e1a5a33a22d17a271318cfb86545f2816bf0dee039990a", null ],
+      [ "NTRIPErrors::NTRIPError::InvalidStream", "namespaceNTRIPErrors.html#ab3a74ce3b95766f53d1e1a5a33a22d17acc63140150e3b524cba78826fb007adf", null ],
       [ "NTRIPErrors::NTRIPError::InvalidConfig", "namespaceNTRIPErrors.html#ab3a74ce3b95766f53d1e1a5a33a22d17a636bc5ca1e0ceb3e4c67067618d7ae09", null ],
       [ "NTRIPErrors::NTRIPError::Unknown", "namespaceNTRIPErrors.html#ab3a74ce3b95766f53d1e1a5a33a22d17a88183b946cc5f0e8c96b2e66e1c74a7e", null ]
     ] ]

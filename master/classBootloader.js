@@ -11,8 +11,8 @@ var classBootloader =
     [ "reboot", "classBootloader.html#a90a332d196fe4331c92da2002f8630b9", null ],
     [ "updateProgress", "classBootloader.html#a3d7fe39a98d8bf2eb4b02bfaa298988d", null ],
     [ "verify", "classBootloader.html#acfad0bbedd8493e57195c3bf99420d71", null ],
-    [ "boardIDPX4FMUV2", "classBootloader.html#a8a509e33761eb176c4afe1d1525e572d", null ],
-    [ "boardIDPX4FMUV3", "classBootloader.html#a984188463873f9c95b2780433509139c", null ],
-    [ "boardIDSiKRadio1000", "classBootloader.html#a4257845d2d3ffee50fe6f421219cf1cb", null ],
-    [ "boardIDSiKRadio1060", "classBootloader.html#a239b19a11b5bb36b4c11f1a308ef44cf", null ]
+    [ "boardIDPX4FMUV2", "classBootloader.html#a46165192fbbbb738bd8845ed54d2a614", null ],
+    [ "boardIDPX4FMUV3", "classBootloader.html#a58c0e83b16dec82ddc5455431925baed", null ],
+    [ "boardIDSiKRadio1000", "classBootloader.html#a5b612f5f96d37a87eb9798ff1d7a8046", null ],
+    [ "boardIDSiKRadio1060", "classBootloader.html#a298855adc4259f16e33ed06902d5afb3", null ]
 ];

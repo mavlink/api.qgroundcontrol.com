@@ -50,6 +50,7 @@ var UBXConfigKeys_8h =
     [ "UBX::Cfg::RATE_NAV", "namespaceUBX_1_1Cfg.html#a742d47c969783e952aca29d24724074a", null ],
     [ "UBX::Cfg::RATE_TIMEREF", "namespaceUBX_1_1Cfg.html#af898df993e15f7910d0f7f5c5728dcc9", null ],
     [ "UBX::Cfg::SEC_JAMDET_SENSITIVITY_HI", "namespaceUBX_1_1Cfg.html#a6b7dc1c3354d87d498fc1819dc4e9b23", null ],
+    [ "UBX::Cfg::SIGNAL_GPS_L5_ENA", "namespaceUBX_1_1Cfg.html#a477fb515333ab92d9517ba3133f3fa64", null ],
     [ "UBX::Cfg::SIGNAL_HEALTH_L5", "namespaceUBX_1_1Cfg.html#a9bed247021abdfb3bb6384bd8baffd3c", null ],
     [ "UBX::Cfg::TMODE_FIXED_POS_ACC", "namespaceUBX_1_1Cfg.html#a13486e5f3d4afa8661d76d063f52ab12", null ],
     [ "UBX::Cfg::TMODE_HEIGHT", "namespaceUBX_1_1Cfg.html#a50013ec1fa3db0bebacaba813442e10e", null ],

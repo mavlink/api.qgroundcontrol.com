@@ -8,6 +8,7 @@ var structGPSObservation =
       [ "Gga", "structGPSObservation.html#aeda3b3fb9df64b33b49554326f46079fa9a5850c4e2f5aa52f3682a4415df35de", null ]
     ] ],
     [ "accuracyFromDop", "structGPSObservation.html#aee8fe892d4ac13972f11f6f0fc90f228", null ],
+    [ "altitudeMslMeters", "structGPSObservation.html#a29d457dedc255e2b4b455d05a777ddba", null ],
     [ "coordinate", "structGPSObservation.html#a71a45921bbc6791e3d705d0ad5e0698b", null ],
     [ "fromNavigation", "structGPSObservation.html#a694a4dff4764ed19731c13359fc011eb", null ],
     [ "fromSurveyedPosition", "structGPSObservation.html#a66265749c3a0cfd5920559ff74c429f5", null ],

@@ -381,84 +381,83 @@ $(function() {
 <div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        _receiver.setConnectionError(tr(<span class="stringliteral">&quot;Select an available serial device that is not a bootloader.&quot;</span>));</div>
 <div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
 <div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    }</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    <span class="comment">// Zero asks configurable receivers to detect the rate.</span></div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    <span class="keyword">const</span> <span class="keyword">auto</span> baud = _configuration.serialBaudRate;</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="GPSReceiverConfig_8h.html#aa292ec1c832b7dd90e00bd772b2164a8">gpsValidBaudRate</a>(baud, *type == GPSType::passive)) {</div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        _receiver.setConnectionError(<a class="code hl_function" href="GPSReceiverConfig_8cc.html#ad90dc38df24c136ad4f0290642ca8bcf">gpsReceiverConfigErrorText</a>(<a class="code hl_enumvalue" href="GPSReceiverConfig_8h.html#a5ca94608ed2f78aed398885e8c4edddfa44211ce9c1600eacf46eaf49dae34fdb">GPSReceiverConfigError::InvalidBaudRate</a>));</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    }</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    <span class="keyword">auto</span> claim = _receiver.claimSerialPort(device);</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    <span class="keywordflow">if</span> (!claim) {</div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>        _receiver.setConnectionError(tr(<span class="stringliteral">&quot;The selected serial device is already in use.&quot;</span>));</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    }</div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>    <span class="keywordflow">return</span> _receiver.connectSerial(device, *type, baud, allowPersistentChanges, std::move(claim));</div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span><span class="preprocessor">#else</span></div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>}</div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span> </div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span><span class="keywordtype">void</span> GPSReceiverConnectionPolicy::_updateDiscovery()</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>{</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span><span class="preprocessor">#ifndef QGC_NO_SERIAL_LINK</span></div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    <span class="keyword">const</span> QStringList receivers = _receiver.rtkReceiverPorts();</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    <span class="comment">// On Android the user allows each USB device by itself, and may never allow the first receiver listed. One</span></div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    <span class="comment">// that QGC may not open is passed over while it may open another.</span></div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    QStringList allowed;</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> QString&amp; device : receivers) {</div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>        <span class="keywordflow">if</span> (_receiver.serialPortAllowed(device)) {</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>            allowed.append(device);</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>        }</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    }</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    <span class="keywordflow">if</span> (_owner == Owner::Discovered) {</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> passedOver = !allowed.isEmpty() &amp;&amp; !_receiver.serialPortAllowed(_autoPort);</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>        <span class="keywordflow">if</span> (_serialDeviceAvailable(_autoPort) &amp;&amp; !passedOver) {</div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>            <span class="keywordflow">if</span> (!_retryDeadlineUs || _scheduler-&gt;nowUs() &gt;= *_retryDeadlineUs) {</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>                _connectDiscovered(_autoPort);</div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>            }</div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>        }</div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>        <span class="comment">// The receiver being retried was unplugged, and discovery finds it again when it returns, or is passed over.</span></div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>        _owner = Owner::None;</div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>        _cancelRetries();</div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    }</div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    _waitingPorts.removeIf([&amp;receivers](<span class="keyword">const</span> QString&amp; device) { <span class="keywordflow">return</span> !receivers.contains(device); });</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    <span class="keyword">const</span> QStringList&amp; candidates = allowed.isEmpty() ? receivers : allowed;</div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    <span class="keyword">const</span> quint64 <a class="code hl_function" href="namespaceMonotonicClock.html#ad062a186e3ee54be0ddf067f1f4fcd78">nowUs</a> = _scheduler-&gt;nowUs();</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> QString&amp; device : candidates) {</div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>        <span class="keywordflow">if</span> (_waitingPorts.settled(device, nowUs)) {</div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>            _connectDiscovered(device);</div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>        }</div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    }</div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>}</div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span> </div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span><span class="preprocessor">#ifndef QGC_NO_SERIAL_LINK</span></div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span><span class="keywordtype">void</span> GPSReceiverConnectionPolicy::_connectDiscovered(<span class="keyword">const</span> QString&amp; device)</div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>{</div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    <span class="keyword">auto</span> claim = _receiver.claimSerialPort(device);</div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>    <span class="keywordflow">if</span> (!claim) {</div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    }</div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    _owner = Owner::Discovered;</div>
-<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    _autoPort = <a class="code hl_function" href="namespaceUVCDevices.html#a785d22717beb22926308c3a207d1cf3a">device</a>;</div>
-<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>    _waitingPorts.clear();</div>
-<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>    _retryDeadlineUs.reset();</div>
-<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>    <span class="comment">// The USB identity only chose the port; the saved manufacturer chooses the family, detecting it when Automatic.</span></div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    <span class="keyword">const</span> <span class="keyword">auto</span> type = <a class="code hl_function" href="GPSReceiverDescriptor_8cc.html#aca92509b3f9da6435a20137b9ebb5583">gpsReceiverTypeForManufacturer</a>(_configuration.baseReceiverManufacturer);</div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>    <span class="keywordflow">if</span> (!type) {</div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>        _receiver.setConnectionError(tr(<span class="stringliteral">&quot;Select a receiver type before connecting.&quot;</span>));</div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    }</div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    <span class="keywordflow">if</span> (!type || !_receiver.connectSerial(device, *type, 0, <span class="keyword">false</span>, std::move(claim))) {</div>
-<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>        _scheduleRetry();</div>
-<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    }</div>
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>}</div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>    <span class="keyword">const</span> <span class="keyword">auto</span> baud = _configuration.serialBaudRate;</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    <span class="keywordflow">if</span> (baud != 0 &amp;&amp; !<a class="code hl_function" href="GPSReceiverConfig_8h.html#a692c02fe4f0b56c6a19f847b4eb65408">gpsValidExplicitBaudRate</a>(baud)) {</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>        _receiver.setConnectionError(<a class="code hl_function" href="GPSReceiverConfig_8cc.html#ad90dc38df24c136ad4f0290642ca8bcf">gpsReceiverConfigErrorText</a>(<a class="code hl_enumvalue" href="GPSReceiverConfig_8h.html#a5ca94608ed2f78aed398885e8c4edddfa44211ce9c1600eacf46eaf49dae34fdb">GPSReceiverConfigError::InvalidBaudRate</a>));</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    }</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>    <span class="keyword">auto</span> claim = _receiver.claimSerialPort(device);</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    <span class="keywordflow">if</span> (!claim) {</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        _receiver.setConnectionError(tr(<span class="stringliteral">&quot;The selected serial device is already in use.&quot;</span>));</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>    }</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>    <span class="keywordflow">return</span> _receiver.connectSerial(device, *type, baud, allowPersistentChanges, std::move(claim));</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span><span class="preprocessor">#else</span></div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>}</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span> </div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span><span class="keywordtype">void</span> GPSReceiverConnectionPolicy::_updateDiscovery()</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>{</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span><span class="preprocessor">#ifndef QGC_NO_SERIAL_LINK</span></div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    <span class="keyword">const</span> QStringList receivers = _receiver.rtkReceiverPorts();</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    <span class="comment">// On Android the user allows each USB device by itself, and may never allow the first receiver listed. One</span></div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    <span class="comment">// that QGC may not open is passed over while it may open another.</span></div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    QStringList allowed;</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> QString&amp; device : receivers) {</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>        <span class="keywordflow">if</span> (_receiver.serialPortAllowed(device)) {</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>            allowed.append(device);</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>        }</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    }</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    <span class="keywordflow">if</span> (_owner == Owner::Discovered) {</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>        <span class="keyword">const</span> <span class="keywordtype">bool</span> passedOver = !allowed.isEmpty() &amp;&amp; !_receiver.serialPortAllowed(_autoPort);</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        <span class="keywordflow">if</span> (_serialDeviceAvailable(_autoPort) &amp;&amp; !passedOver) {</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>            <span class="keywordflow">if</span> (!_retryDeadlineUs || _scheduler-&gt;nowUs() &gt;= *_retryDeadlineUs) {</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>                _connectDiscovered(_autoPort);</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>            }</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>        }</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>        <span class="comment">// The receiver being retried was unplugged, and discovery finds it again when it returns, or is passed over.</span></div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>        _owner = Owner::None;</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>        _cancelRetries();</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    }</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    _waitingPorts.removeIf([&amp;receivers](<span class="keyword">const</span> QString&amp; device) { <span class="keywordflow">return</span> !receivers.contains(device); });</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    <span class="keyword">const</span> QStringList&amp; candidates = allowed.isEmpty() ? receivers : allowed;</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    <span class="keyword">const</span> quint64 <a class="code hl_function" href="namespaceMonotonicClock.html#ad062a186e3ee54be0ddf067f1f4fcd78">nowUs</a> = _scheduler-&gt;nowUs();</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> QString&amp; device : candidates) {</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>        <span class="keywordflow">if</span> (_waitingPorts.settled(device, nowUs)) {</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>            _connectDiscovered(device);</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>        }</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>    }</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>}</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span> </div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span><span class="preprocessor">#ifndef QGC_NO_SERIAL_LINK</span></div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span><span class="keywordtype">void</span> GPSReceiverConnectionPolicy::_connectDiscovered(<span class="keyword">const</span> QString&amp; device)</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>{</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>    <span class="keyword">auto</span> claim = _receiver.claimSerialPort(device);</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    <span class="keywordflow">if</span> (!claim) {</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>    }</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    _owner = Owner::Discovered;</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>    _autoPort = <a class="code hl_function" href="namespaceUVCDevices.html#a785d22717beb22926308c3a207d1cf3a">device</a>;</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    _waitingPorts.clear();</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>    _retryDeadlineUs.reset();</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>    <span class="comment">// The USB identity only chose the port; the saved manufacturer chooses the family, detecting it when Automatic.</span></div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>    <span class="keyword">const</span> <span class="keyword">auto</span> type = <a class="code hl_function" href="GPSReceiverDescriptor_8cc.html#aca92509b3f9da6435a20137b9ebb5583">gpsReceiverTypeForManufacturer</a>(_configuration.baseReceiverManufacturer);</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    <span class="keywordflow">if</span> (!type) {</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>        _receiver.setConnectionError(tr(<span class="stringliteral">&quot;Select a receiver type before connecting.&quot;</span>));</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    }</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    <span class="keywordflow">if</span> (!type || !_receiver.connectSerial(device, *type, 0, <span class="keyword">false</span>, std::move(claim))) {</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>        _scheduleRetry();</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    }</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>}</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aGPSReceiverConfig_8cc_html_ad90dc38df24c136ad4f0290642ca8bcf"><div class="ttname"><a href="GPSReceiverConfig_8cc.html#ad90dc38df24c136ad4f0290642ca8bcf">gpsReceiverConfigErrorText</a></div><div class="ttdeci">QString gpsReceiverConfigErrorText(GPSReceiverConfigError error)</div><div class="ttdoc">Translated diagnostic; empty for GPSReceiverConfigError::None.</div><div class="ttdef"><b>Definition</b> <a href="GPSReceiverConfig_8cc_source.html#l00078">GPSReceiverConfig.cc:78</a></div></div>
 <div class="ttc" id="aGPSReceiverConfig_8h_html"><div class="ttname"><a href="GPSReceiverConfig_8h.html">GPSReceiverConfig.h</a></div></div>
 <div class="ttc" id="aGPSReceiverConfig_8h_html_a5ca94608ed2f78aed398885e8c4edddfa44211ce9c1600eacf46eaf49dae34fdb"><div class="ttname"><a href="GPSReceiverConfig_8h.html#a5ca94608ed2f78aed398885e8c4edddfa44211ce9c1600eacf46eaf49dae34fdb">GPSReceiverConfigError::InvalidBaudRate</a></div><div class="ttdeci">@ InvalidBaudRate</div><div class="ttdef"><b>Definition</b> <a href="GPSReceiverConfig_8h_source.html#l00073">GPSReceiverConfig.h:73</a></div></div>
-<div class="ttc" id="aGPSReceiverConfig_8h_html_aa292ec1c832b7dd90e00bd772b2164a8"><div class="ttname"><a href="GPSReceiverConfig_8h.html#aa292ec1c832b7dd90e00bd772b2164a8">gpsValidBaudRate</a></div><div class="ttdeci">constexpr bool gpsValidBaudRate(uint32_t baudRate, bool passive)</div><div class="ttdef"><b>Definition</b> <a href="GPSReceiverConfig_8h_source.html#l00080">GPSReceiverConfig.h:80</a></div></div>
+<div class="ttc" id="aGPSReceiverConfig_8h_html_a692c02fe4f0b56c6a19f847b4eb65408"><div class="ttname"><a href="GPSReceiverConfig_8h.html#a692c02fe4f0b56c6a19f847b4eb65408">gpsValidExplicitBaudRate</a></div><div class="ttdeci">constexpr bool gpsValidExplicitBaudRate(uint32_t baudRate)</div><div class="ttdoc">Zero requests automatic detection and is not an explicit rate.</div><div class="ttdef"><b>Definition</b> <a href="GPSReceiverConfig_8h_source.html#l00079">GPSReceiverConfig.h:79</a></div></div>
 <div class="ttc" id="aGPSReceiverConnectionPolicy_8h_html"><div class="ttname"><a href="GPSReceiverConnectionPolicy_8h.html">GPSReceiverConnectionPolicy.h</a></div></div>
 <div class="ttc" id="aGPSReceiverConnectionPolicy_8h_html_a3b0f378392025fb531598d03ed922a3e"><div class="ttname"><a href="GPSReceiverConnectionPolicy_8h.html#a3b0f378392025fb531598d03ed922a3e">GPSReceiverSessionOutcome</a></div><div class="ttdeci">GPSReceiverSessionOutcome</div><div class="ttdoc">What the policy does after a receiver session ends; the receiver words the message for it.</div><div class="ttdef"><b>Definition</b> <a href="GPSReceiverConnectionPolicy_8h_source.html#l00018">GPSReceiverConnectionPolicy.h:19</a></div></div>
 <div class="ttc" id="aGPSReceiverConnectionPolicy_8h_html_a3b0f378392025fb531598d03ed922a3ea0253af77ebd8cc95caf699598e47b50e"><div class="ttname"><a href="GPSReceiverConnectionPolicy_8h.html#a3b0f378392025fb531598d03ed922a3ea0253af77ebd8cc95caf699598e47b50e">GPSReceiverSessionOutcome::Unplugged</a></div><div class="ttdeci">@ Unplugged</div><div class="ttdoc">A discovered receiver was unplugged; discovery connects it again when it returns.</div><div class="ttdef"><b>Definition</b> <a href="GPSReceiverConnectionPolicy_8h_source.html#l00023">GPSReceiverConnectionPolicy.h:23</a></div></div>
@@ -482,10 +481,10 @@ $(function() {
 <div class="ttc" id="aclassGPSReceiverConnectionPolicy_html_ac0a02240b73c770dc4b9973961d79b3f"><div class="ttname"><a href="classGPSReceiverConnectionPolicy.html#ac0a02240b73c770dc4b9973961d79b3f">GPSReceiverConnectionPolicy::configurationChanged</a></div><div class="ttdeci">void configurationChanged(const GPSReceiverConfiguration &amp;previous)</div><div class="ttdoc">The receiver&#39;s configuration changed from previous.</div><div class="ttdef"><b>Definition</b> <a href="#l00022">GPSReceiverConnectionPolicy.cc:22</a></div></div>
 <div class="ttc" id="aclassGPSReceiverConnectionPolicy_html_af221af1d85037b8c4216a1edbbd6cdbb"><div class="ttname"><a href="classGPSReceiverConnectionPolicy.html#af221af1d85037b8c4216a1edbbd6cdbb">GPSReceiverConnectionPolicy::connectConfigured</a></div><div class="ttdeci">bool connectConfigured(bool allowPersistentChanges)</div><div class="ttdoc">Connects the saved receiver at the user&#39;s request and resumes automatic connection.</div><div class="ttdef"><b>Definition</b> <a href="#l00064">GPSReceiverConnectionPolicy.cc:64</a></div></div>
 <div class="ttc" id="aclassGPSReceiverConnector_html"><div class="ttname"><a href="classGPSReceiverConnector.html">GPSReceiverConnector</a></div><div class="ttdef"><b>Definition</b> <a href="GPSReceiverConnector_8h_source.html#l00067">GPSReceiverConnector.h:68</a></div></div>
-<div class="ttc" id="aclassRTKSettings_html_a01696e528141f0dd0d997c8dfe759fd6a5dbc75729b4ecb19d1e2af9908cb267d"><div class="ttname"><a href="classRTKSettings.html#a01696e528141f0dd0d997c8dfe759fd6a5dbc75729b4ecb19d1e2af9908cb267d">RTKSettings::Udp</a></div><div class="ttdeci">@ Udp</div><div class="ttdef"><b>Definition</b> <a href="RTKSettings_8h_source.html#l00050">RTKSettings.h:50</a></div></div>
-<div class="ttc" id="aclassRTKSettings_html_a01696e528141f0dd0d997c8dfe759fd6af533be3fb40ee6018750a64296bca4b4"><div class="ttname"><a href="classRTKSettings.html#a01696e528141f0dd0d997c8dfe759fd6af533be3fb40ee6018750a64296bca4b4">RTKSettings::Serial</a></div><div class="ttdeci">@ Serial</div><div class="ttdef"><b>Definition</b> <a href="RTKSettings_8h_source.html#l00048">RTKSettings.h:48</a></div></div>
-<div class="ttc" id="aclassRTKSettings_html_a01696e528141f0dd0d997c8dfe759fd6af537cba036d6ad102ae2d24d0d8fd634"><div class="ttname"><a href="classRTKSettings.html#a01696e528141f0dd0d997c8dfe759fd6af537cba036d6ad102ae2d24d0d8fd634">RTKSettings::Tcp</a></div><div class="ttdeci">@ Tcp</div><div class="ttdef"><b>Definition</b> <a href="RTKSettings_8h_source.html#l00049">RTKSettings.h:49</a></div></div>
-<div class="ttc" id="aclassRTKSettings_html_ad0aeabc41ce0fb7500e76383ada657aba08f19264d9804f49d6cb98130caad805"><div class="ttname"><a href="classRTKSettings.html#ad0aeabc41ce0fb7500e76383ada657aba08f19264d9804f49d6cb98130caad805">RTKSettings::ConfiguredBase</a></div><div class="ttdeci">@ ConfiguredBase</div><div class="ttdef"><b>Definition</b> <a href="RTKSettings_8h_source.html#l00041">RTKSettings.h:41</a></div></div>
+<div class="ttc" id="aclassRTKSettings_html_a01696e528141f0dd0d997c8dfe759fd6a5dbc75729b4ecb19d1e2af9908cb267d"><div class="ttname"><a href="classRTKSettings.html#a01696e528141f0dd0d997c8dfe759fd6a5dbc75729b4ecb19d1e2af9908cb267d">RTKSettings::Udp</a></div><div class="ttdeci">@ Udp</div><div class="ttdef"><b>Definition</b> <a href="RTKSettings_8h_source.html#l00084">RTKSettings.h:84</a></div></div>
+<div class="ttc" id="aclassRTKSettings_html_a01696e528141f0dd0d997c8dfe759fd6af533be3fb40ee6018750a64296bca4b4"><div class="ttname"><a href="classRTKSettings.html#a01696e528141f0dd0d997c8dfe759fd6af533be3fb40ee6018750a64296bca4b4">RTKSettings::Serial</a></div><div class="ttdeci">@ Serial</div><div class="ttdef"><b>Definition</b> <a href="RTKSettings_8h_source.html#l00082">RTKSettings.h:82</a></div></div>
+<div class="ttc" id="aclassRTKSettings_html_a01696e528141f0dd0d997c8dfe759fd6af537cba036d6ad102ae2d24d0d8fd634"><div class="ttname"><a href="classRTKSettings.html#a01696e528141f0dd0d997c8dfe759fd6af537cba036d6ad102ae2d24d0d8fd634">RTKSettings::Tcp</a></div><div class="ttdeci">@ Tcp</div><div class="ttdef"><b>Definition</b> <a href="RTKSettings_8h_source.html#l00083">RTKSettings.h:83</a></div></div>
+<div class="ttc" id="aclassRTKSettings_html_ad0aeabc41ce0fb7500e76383ada657aba08f19264d9804f49d6cb98130caad805"><div class="ttname"><a href="classRTKSettings.html#ad0aeabc41ce0fb7500e76383ada657aba08f19264d9804f49d6cb98130caad805">RTKSettings::ConfiguredBase</a></div><div class="ttdeci">@ ConfiguredBase</div><div class="ttdef"><b>Definition</b> <a href="RTKSettings_8h_source.html#l00075">RTKSettings.h:75</a></div></div>
 <div class="ttc" id="aclassRuntimeScheduler_html"><div class="ttname"><a href="classRuntimeScheduler.html">RuntimeScheduler</a></div><div class="ttdef"><b>Definition</b> <a href="RuntimeScheduler_8h_source.html#l00011">RuntimeScheduler.h:12</a></div></div>
 <div class="ttc" id="aclassRuntimeScheduler_html_a5c84ed039eaf565f88846fa8e508a39a"><div class="ttname"><a href="classRuntimeScheduler.html#a5c84ed039eaf565f88846fa8e508a39a">RuntimeScheduler::nowUs</a></div><div class="ttdeci">virtual quint64 nowUs() const =0</div></div>
 <div class="ttc" id="anamespaceGPSTypes_html_a6efb637c8d7acc0f23da31cf1f2dba80a831996cebc6c9bf7687e922c3437be69"><div class="ttname"><a href="namespaceGPSTypes.html#a6efb637c8d7acc0f23da31cf1f2dba80a831996cebc6c9bf7687e922c3437be69">GPSTypes::GPSType::passive</a></div><div class="ttdeci">@ passive</div><div class="ttdef"><b>Definition</b> <a href="GPSType_8h_source.html#l00017">GPSType.h:17</a></div></div>

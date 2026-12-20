@@ -7,10 +7,12 @@ var searchData=
   ['heightsource_2ecc_4',['HeightSource.cc',['../HeightSource_8cc.html',1,'']]],
   ['heightsource_2eh_5',['HeightSource.h',['../HeightSource_8h.html',1,'']]],
   ['helpsettings_2eqml_6',['HelpSettings.qml',['../HelpSettings_8qml.html',1,'']]],
-  ['horizontalcompassattitude_2eqml_7',['HorizontalCompassAttitude.qml',['../HorizontalCompassAttitude_8qml.html',1,'']]],
-  ['horizontalfactvaluegrid_2ecc_8',['HorizontalFactValueGrid.cc',['../HorizontalFactValueGrid_8cc.html',1,'']]],
-  ['horizontalfactvaluegrid_2eh_9',['HorizontalFactValueGrid.h',['../HorizontalFactValueGrid_8h.html',1,'']]],
-  ['horizontalfactvaluegrid_2eqml_10',['HorizontalFactValueGrid.qml',['../HorizontalFactValueGrid_8qml.html',1,'']]],
-  ['hwbuffers_2ecc_11',['HwBuffers.cc',['../HwBuffers_8cc.html',1,'']]],
-  ['hwbuffers_2eh_12',['HwBuffers.h',['../HwBuffers_8h.html',1,'']]]
+  ['homepositioncoordinator_2ecc_7',['HomePositionCoordinator.cc',['../HomePositionCoordinator_8cc.html',1,'']]],
+  ['homepositioncoordinator_2eh_8',['HomePositionCoordinator.h',['../HomePositionCoordinator_8h.html',1,'']]],
+  ['horizontalcompassattitude_2eqml_9',['HorizontalCompassAttitude.qml',['../HorizontalCompassAttitude_8qml.html',1,'']]],
+  ['horizontalfactvaluegrid_2ecc_10',['HorizontalFactValueGrid.cc',['../HorizontalFactValueGrid_8cc.html',1,'']]],
+  ['horizontalfactvaluegrid_2eh_11',['HorizontalFactValueGrid.h',['../HorizontalFactValueGrid_8h.html',1,'']]],
+  ['horizontalfactvaluegrid_2eqml_12',['HorizontalFactValueGrid.qml',['../HorizontalFactValueGrid_8qml.html',1,'']]],
+  ['hwbuffers_2ecc_13',['HwBuffers.cc',['../HwBuffers_8cc.html',1,'']]],
+  ['hwbuffers_2eh_14',['HwBuffers.h',['../HwBuffers_8h.html',1,'']]]
 ];

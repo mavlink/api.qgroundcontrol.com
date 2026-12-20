@@ -961,238 +961,245 @@ $(function() {
 <div class="line"><a id="l00744" name="l00744"></a><span class="lineno">  744</span>    <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a> = <a class="code hl_function" href="classFact.html#a65974a0f75e68688c33ed9b07a047572">metaData</a>;</div>
 <div class="line"><a id="l00745" name="l00745"></a><span class="lineno">  745</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
 <div class="line"><a id="l00746" name="l00746"></a><span class="lineno">  746</span>        (void) connect(<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>, &amp;<a class="code hl_signal" href="classFactMetaData.html#a3b88f840539d6659b9c377da68b8d3f3">FactMetaData::appSettingsUnitsChanged</a>, <span class="keyword">this</span>, &amp;Fact::_appSettingsUnitsChanged);</div>
-<div class="line"><a id="l00747" name="l00747"></a><span class="lineno">  747</span>    }</div>
-<div class="line"><a id="l00748" name="l00748"></a><span class="lineno">  748</span>    <span class="keywordflow">if</span> (setDefaultFromMetaData &amp;&amp; <a class="code hl_function" href="classFact.html#a65974a0f75e68688c33ed9b07a047572">metaData</a>-&gt;defaultValueAvailable()) {</div>
-<div class="line"><a id="l00749" name="l00749"></a><span class="lineno">  749</span>        <a class="code hl_function" href="classFact.html#a97ae78fa691fffbcdab5e95dec562469">setRawValue</a>(<a class="code hl_function" href="classFact.html#a68c141c888468985fe7b4d01d0599345">rawDefaultValue</a>());</div>
-<div class="line"><a id="l00750" name="l00750"></a><span class="lineno">  750</span>    }</div>
-<div class="line"><a id="l00751" name="l00751"></a><span class="lineno">  751</span>    emit <a class="code hl_signal" href="classFact.html#aa6c1a7fbd9a83e2c6d5026f8a60ecdcd">cookedValuesChanged</a>();</div>
-<div class="line"><a id="l00752" name="l00752"></a><span class="lineno">  752</span>    emit <a class="code hl_signal" href="classFact.html#afa7388d8e1658154fc474e09b3a803d1">valueChanged</a>(<a class="code hl_function" href="classFact.html#a3e9d5ceef2e73c8d71bc24b3fd873e67">cookedValue</a>());</div>
-<div class="line"><a id="l00753" name="l00753"></a><span class="lineno">  753</span>}</div>
+<div class="line"><a id="l00747" name="l00747"></a><span class="lineno">  747</span> </div>
+<div class="line"><a id="l00748" name="l00748"></a><span class="lineno">  748</span>        QVariant typedValue;</div>
+<div class="line"><a id="l00749" name="l00749"></a><span class="lineno">  749</span>        QString errorString;</div>
+<div class="line"><a id="l00750" name="l00750"></a><span class="lineno">  750</span>        QMutexLocker&lt;QRecursiveMutex&gt; locker(&amp;<a class="code hl_variable" href="classFact.html#a8517b4261a33e2acd44d234b45f0195a">_rawValueMutex</a>);</div>
+<div class="line"><a id="l00751" name="l00751"></a><span class="lineno">  751</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;convertAndValidateRaw(<a class="code hl_variable" href="classFact.html#ad1f9557b766028569b00ccec711f4687">_rawValue</a>, <span class="keyword">true</span> <span class="comment">/* convertOnly */</span>, typedValue, errorString)) {</div>
+<div class="line"><a id="l00752" name="l00752"></a><span class="lineno">  752</span>            <a class="code hl_variable" href="classFact.html#ad1f9557b766028569b00ccec711f4687">_rawValue</a> = typedValue;</div>
+<div class="line"><a id="l00753" name="l00753"></a><span class="lineno">  753</span>        }</div>
+<div class="line"><a id="l00754" name="l00754"></a><span class="lineno">  754</span>    }</div>
+<div class="line"><a id="l00755" name="l00755"></a><span class="lineno">  755</span>    <span class="keywordflow">if</span> (setDefaultFromMetaData &amp;&amp; <a class="code hl_function" href="classFact.html#a65974a0f75e68688c33ed9b07a047572">metaData</a>-&gt;defaultValueAvailable()) {</div>
+<div class="line"><a id="l00756" name="l00756"></a><span class="lineno">  756</span>        <a class="code hl_function" href="classFact.html#a97ae78fa691fffbcdab5e95dec562469">setRawValue</a>(<a class="code hl_function" href="classFact.html#a68c141c888468985fe7b4d01d0599345">rawDefaultValue</a>());</div>
+<div class="line"><a id="l00757" name="l00757"></a><span class="lineno">  757</span>    }</div>
+<div class="line"><a id="l00758" name="l00758"></a><span class="lineno">  758</span>    emit <a class="code hl_signal" href="classFact.html#aa6c1a7fbd9a83e2c6d5026f8a60ecdcd">cookedValuesChanged</a>();</div>
+<div class="line"><a id="l00759" name="l00759"></a><span class="lineno">  759</span>    emit <a class="code hl_signal" href="classFact.html#afa7388d8e1658154fc474e09b3a803d1">valueChanged</a>(<a class="code hl_function" href="classFact.html#a3e9d5ceef2e73c8d71bc24b3fd873e67">cookedValue</a>());</div>
+<div class="line"><a id="l00760" name="l00760"></a><span class="lineno">  760</span>}</div>
 </div>
-<div class="line"><a id="l00754" name="l00754"></a><span class="lineno">  754</span> </div>
-<div class="line"><a id="l00755" name="l00755"></a><span class="lineno">  755</span><span class="keywordtype">void</span> Fact::_appSettingsUnitsChanged()</div>
-<div class="line"><a id="l00756" name="l00756"></a><span class="lineno">  756</span>{</div>
-<div class="line"><a id="l00757" name="l00757"></a><span class="lineno">  757</span>    emit <a class="code hl_signal" href="classFact.html#aa6c1a7fbd9a83e2c6d5026f8a60ecdcd">cookedValuesChanged</a>();</div>
-<div class="line"><a id="l00758" name="l00758"></a><span class="lineno">  758</span>    <a class="code hl_function" href="classFact.html#ad8334a2d25291649b106d8a2d2bcd9d3">_sendValueChangedSignal</a>(<a class="code hl_function" href="classFact.html#a3e9d5ceef2e73c8d71bc24b3fd873e67">cookedValue</a>());</div>
-<div class="line"><a id="l00759" name="l00759"></a><span class="lineno">  759</span>}</div>
-<div class="line"><a id="l00760" name="l00760"></a><span class="lineno">  760</span> </div>
-<div class="foldopen" id="foldopen00761" data-start="{" data-end="}">
-<div class="line"><a id="l00761" name="l00761"></a><span class="lineno"><a class="line" href="classFact.html#a693aa1e7dbfd9959b743f34f0b1228a6">  761</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#a693aa1e7dbfd9959b743f34f0b1228a6">Fact::valueEqualsDefault</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00762" name="l00762"></a><span class="lineno">  762</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00763" name="l00763"></a><span class="lineno">  763</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
-<div class="line"><a id="l00764" name="l00764"></a><span class="lineno">  764</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;defaultValueAvailable()) {</div>
-<div class="line"><a id="l00765" name="l00765"></a><span class="lineno">  765</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;rawDefaultValue() == <a class="code hl_function" href="classFact.html#af957b5ff4e64f545b43824e0a984f346">rawValue</a>();</div>
-<div class="line"><a id="l00766" name="l00766"></a><span class="lineno">  766</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00767" name="l00767"></a><span class="lineno">  767</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00768" name="l00768"></a><span class="lineno">  768</span>        }</div>
-<div class="line"><a id="l00769" name="l00769"></a><span class="lineno">  769</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00770" name="l00770"></a><span class="lineno">  770</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
-<div class="line"><a id="l00771" name="l00771"></a><span class="lineno">  771</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00772" name="l00772"></a><span class="lineno">  772</span>    }</div>
-<div class="line"><a id="l00773" name="l00773"></a><span class="lineno">  773</span>}</div>
+<div class="line"><a id="l00761" name="l00761"></a><span class="lineno">  761</span> </div>
+<div class="line"><a id="l00762" name="l00762"></a><span class="lineno">  762</span><span class="keywordtype">void</span> Fact::_appSettingsUnitsChanged()</div>
+<div class="line"><a id="l00763" name="l00763"></a><span class="lineno">  763</span>{</div>
+<div class="line"><a id="l00764" name="l00764"></a><span class="lineno">  764</span>    emit <a class="code hl_signal" href="classFact.html#aa6c1a7fbd9a83e2c6d5026f8a60ecdcd">cookedValuesChanged</a>();</div>
+<div class="line"><a id="l00765" name="l00765"></a><span class="lineno">  765</span>    <a class="code hl_function" href="classFact.html#ad8334a2d25291649b106d8a2d2bcd9d3">_sendValueChangedSignal</a>(<a class="code hl_function" href="classFact.html#a3e9d5ceef2e73c8d71bc24b3fd873e67">cookedValue</a>());</div>
+<div class="line"><a id="l00766" name="l00766"></a><span class="lineno">  766</span>}</div>
+<div class="line"><a id="l00767" name="l00767"></a><span class="lineno">  767</span> </div>
+<div class="foldopen" id="foldopen00768" data-start="{" data-end="}">
+<div class="line"><a id="l00768" name="l00768"></a><span class="lineno"><a class="line" href="classFact.html#a693aa1e7dbfd9959b743f34f0b1228a6">  768</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#a693aa1e7dbfd9959b743f34f0b1228a6">Fact::valueEqualsDefault</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00769" name="l00769"></a><span class="lineno">  769</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00770" name="l00770"></a><span class="lineno">  770</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
+<div class="line"><a id="l00771" name="l00771"></a><span class="lineno">  771</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;defaultValueAvailable()) {</div>
+<div class="line"><a id="l00772" name="l00772"></a><span class="lineno">  772</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;rawDefaultValue() == <a class="code hl_function" href="classFact.html#af957b5ff4e64f545b43824e0a984f346">rawValue</a>();</div>
+<div class="line"><a id="l00773" name="l00773"></a><span class="lineno">  773</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00774" name="l00774"></a><span class="lineno">  774</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00775" name="l00775"></a><span class="lineno">  775</span>        }</div>
+<div class="line"><a id="l00776" name="l00776"></a><span class="lineno">  776</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00777" name="l00777"></a><span class="lineno">  777</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
+<div class="line"><a id="l00778" name="l00778"></a><span class="lineno">  778</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00779" name="l00779"></a><span class="lineno">  779</span>    }</div>
+<div class="line"><a id="l00780" name="l00780"></a><span class="lineno">  780</span>}</div>
 </div>
-<div class="line"><a id="l00774" name="l00774"></a><span class="lineno">  774</span> </div>
-<div class="foldopen" id="foldopen00775" data-start="{" data-end="}">
-<div class="line"><a id="l00775" name="l00775"></a><span class="lineno"><a class="line" href="classFact.html#a9abdd72e46e3cb9760a0dfea45ffedc9">  775</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#a9abdd72e46e3cb9760a0dfea45ffedc9">Fact::defaultValueAvailable</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00776" name="l00776"></a><span class="lineno">  776</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00777" name="l00777"></a><span class="lineno">  777</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
-<div class="line"><a id="l00778" name="l00778"></a><span class="lineno">  778</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;defaultValueAvailable();</div>
-<div class="line"><a id="l00779" name="l00779"></a><span class="lineno">  779</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00780" name="l00780"></a><span class="lineno">  780</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
-<div class="line"><a id="l00781" name="l00781"></a><span class="lineno">  781</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00782" name="l00782"></a><span class="lineno">  782</span>    }</div>
-<div class="line"><a id="l00783" name="l00783"></a><span class="lineno">  783</span>}</div>
+<div class="line"><a id="l00781" name="l00781"></a><span class="lineno">  781</span> </div>
+<div class="foldopen" id="foldopen00782" data-start="{" data-end="}">
+<div class="line"><a id="l00782" name="l00782"></a><span class="lineno"><a class="line" href="classFact.html#a9abdd72e46e3cb9760a0dfea45ffedc9">  782</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#a9abdd72e46e3cb9760a0dfea45ffedc9">Fact::defaultValueAvailable</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00783" name="l00783"></a><span class="lineno">  783</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00784" name="l00784"></a><span class="lineno">  784</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
+<div class="line"><a id="l00785" name="l00785"></a><span class="lineno">  785</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;defaultValueAvailable();</div>
+<div class="line"><a id="l00786" name="l00786"></a><span class="lineno">  786</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00787" name="l00787"></a><span class="lineno">  787</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
+<div class="line"><a id="l00788" name="l00788"></a><span class="lineno">  788</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00789" name="l00789"></a><span class="lineno">  789</span>    }</div>
+<div class="line"><a id="l00790" name="l00790"></a><span class="lineno">  790</span>}</div>
 </div>
-<div class="line"><a id="l00784" name="l00784"></a><span class="lineno">  784</span> </div>
-<div class="foldopen" id="foldopen00785" data-start="{" data-end="}">
-<div class="line"><a id="l00785" name="l00785"></a><span class="lineno"><a class="line" href="classFact.html#ab278807889cd0544bcbfe53d94872b81">  785</a></span>QString <a class="code hl_function" href="classFact.html#ab278807889cd0544bcbfe53d94872b81">Fact::validate</a>(<span class="keyword">const</span> QString&amp; <a class="code hl_function" href="classFact.html#a3e9d5ceef2e73c8d71bc24b3fd873e67">cookedValue</a>, <span class="keywordtype">bool</span> convertOnly)</div>
-<div class="line"><a id="l00786" name="l00786"></a><span class="lineno">  786</span>{</div>
-<div class="line"><a id="l00787" name="l00787"></a><span class="lineno">  787</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
-<div class="line"><a id="l00788" name="l00788"></a><span class="lineno">  788</span>        QVariant typedValue;</div>
-<div class="line"><a id="l00789" name="l00789"></a><span class="lineno">  789</span>        QString errorString;</div>
-<div class="line"><a id="l00790" name="l00790"></a><span class="lineno">  790</span> </div>
-<div class="line"><a id="l00791" name="l00791"></a><span class="lineno">  791</span>        <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;convertAndValidateCooked(<a class="code hl_function" href="classFact.html#a3e9d5ceef2e73c8d71bc24b3fd873e67">cookedValue</a>, convertOnly, typedValue, errorString);</div>
-<div class="line"><a id="l00792" name="l00792"></a><span class="lineno">  792</span> </div>
-<div class="line"><a id="l00793" name="l00793"></a><span class="lineno">  793</span>        <span class="keywordflow">return</span> errorString;</div>
-<div class="line"><a id="l00794" name="l00794"></a><span class="lineno">  794</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00795" name="l00795"></a><span class="lineno">  795</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
-<div class="line"><a id="l00796" name="l00796"></a><span class="lineno">  796</span>        <span class="keywordflow">return</span> QStringLiteral(<span class="stringliteral">&quot;Internal error: Meta data pointer missing&quot;</span>);</div>
-<div class="line"><a id="l00797" name="l00797"></a><span class="lineno">  797</span>    }</div>
-<div class="line"><a id="l00798" name="l00798"></a><span class="lineno">  798</span>}</div>
-</div>
+<div class="line"><a id="l00791" name="l00791"></a><span class="lineno">  791</span> </div>
+<div class="foldopen" id="foldopen00792" data-start="{" data-end="}">
+<div class="line"><a id="l00792" name="l00792"></a><span class="lineno"><a class="line" href="classFact.html#ab278807889cd0544bcbfe53d94872b81">  792</a></span>QString <a class="code hl_function" href="classFact.html#ab278807889cd0544bcbfe53d94872b81">Fact::validate</a>(<span class="keyword">const</span> QString&amp; <a class="code hl_function" href="classFact.html#a3e9d5ceef2e73c8d71bc24b3fd873e67">cookedValue</a>, <span class="keywordtype">bool</span> convertOnly)</div>
+<div class="line"><a id="l00793" name="l00793"></a><span class="lineno">  793</span>{</div>
+<div class="line"><a id="l00794" name="l00794"></a><span class="lineno">  794</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
+<div class="line"><a id="l00795" name="l00795"></a><span class="lineno">  795</span>        QVariant typedValue;</div>
+<div class="line"><a id="l00796" name="l00796"></a><span class="lineno">  796</span>        QString errorString;</div>
+<div class="line"><a id="l00797" name="l00797"></a><span class="lineno">  797</span> </div>
+<div class="line"><a id="l00798" name="l00798"></a><span class="lineno">  798</span>        <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;convertAndValidateCooked(<a class="code hl_function" href="classFact.html#a3e9d5ceef2e73c8d71bc24b3fd873e67">cookedValue</a>, convertOnly, typedValue, errorString);</div>
 <div class="line"><a id="l00799" name="l00799"></a><span class="lineno">  799</span> </div>
-<div class="foldopen" id="foldopen00800" data-start="{" data-end="}">
-<div class="line"><a id="l00800" name="l00800"></a><span class="lineno"><a class="line" href="classFact.html#abd375a8e4568a376893f10c37dad950b">  800</a></span>QVariant <a class="code hl_function" href="classFact.html#abd375a8e4568a376893f10c37dad950b">Fact::clamp</a>(<span class="keyword">const</span> QString&amp; <a class="code hl_function" href="classFact.html#a3e9d5ceef2e73c8d71bc24b3fd873e67">cookedValue</a>)</div>
-<div class="line"><a id="l00801" name="l00801"></a><span class="lineno">  801</span>{</div>
-<div class="line"><a id="l00802" name="l00802"></a><span class="lineno">  802</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
-<div class="line"><a id="l00803" name="l00803"></a><span class="lineno">  803</span>        QVariant typedValue;</div>
-<div class="line"><a id="l00804" name="l00804"></a><span class="lineno">  804</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;clampValue(<a class="code hl_function" href="classFact.html#a3e9d5ceef2e73c8d71bc24b3fd873e67">cookedValue</a>, typedValue)) {</div>
-<div class="line"><a id="l00805" name="l00805"></a><span class="lineno">  805</span>            <span class="keywordflow">return</span> typedValue;</div>
-<div class="line"><a id="l00806" name="l00806"></a><span class="lineno">  806</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00807" name="l00807"></a><span class="lineno">  807</span>            <span class="comment">//-- If conversion failed, return current value</span></div>
-<div class="line"><a id="l00808" name="l00808"></a><span class="lineno">  808</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="classFact.html#af957b5ff4e64f545b43824e0a984f346">rawValue</a>();</div>
-<div class="line"><a id="l00809" name="l00809"></a><span class="lineno">  809</span>        }</div>
-<div class="line"><a id="l00810" name="l00810"></a><span class="lineno">  810</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00811" name="l00811"></a><span class="lineno">  811</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
-<div class="line"><a id="l00812" name="l00812"></a><span class="lineno">  812</span>    }</div>
-<div class="line"><a id="l00813" name="l00813"></a><span class="lineno">  813</span>    <span class="keywordflow">return</span> QVariant();</div>
-<div class="line"><a id="l00814" name="l00814"></a><span class="lineno">  814</span>}</div>
+<div class="line"><a id="l00800" name="l00800"></a><span class="lineno">  800</span>        <span class="keywordflow">return</span> errorString;</div>
+<div class="line"><a id="l00801" name="l00801"></a><span class="lineno">  801</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00802" name="l00802"></a><span class="lineno">  802</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
+<div class="line"><a id="l00803" name="l00803"></a><span class="lineno">  803</span>        <span class="keywordflow">return</span> QStringLiteral(<span class="stringliteral">&quot;Internal error: Meta data pointer missing&quot;</span>);</div>
+<div class="line"><a id="l00804" name="l00804"></a><span class="lineno">  804</span>    }</div>
+<div class="line"><a id="l00805" name="l00805"></a><span class="lineno">  805</span>}</div>
 </div>
-<div class="line"><a id="l00815" name="l00815"></a><span class="lineno">  815</span> </div>
-<div class="foldopen" id="foldopen00816" data-start="{" data-end="}">
-<div class="line"><a id="l00816" name="l00816"></a><span class="lineno"><a class="line" href="classFact.html#af8fed359b54d089f9f99592e9c1348c8">  816</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#af8fed359b54d089f9f99592e9c1348c8">Fact::vehicleRebootRequired</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00817" name="l00817"></a><span class="lineno">  817</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00818" name="l00818"></a><span class="lineno">  818</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
-<div class="line"><a id="l00819" name="l00819"></a><span class="lineno">  819</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;vehicleRebootRequired();</div>
-<div class="line"><a id="l00820" name="l00820"></a><span class="lineno">  820</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00821" name="l00821"></a><span class="lineno">  821</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
-<div class="line"><a id="l00822" name="l00822"></a><span class="lineno">  822</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00823" name="l00823"></a><span class="lineno">  823</span>    }</div>
-<div class="line"><a id="l00824" name="l00824"></a><span class="lineno">  824</span>}</div>
+<div class="line"><a id="l00806" name="l00806"></a><span class="lineno">  806</span> </div>
+<div class="foldopen" id="foldopen00807" data-start="{" data-end="}">
+<div class="line"><a id="l00807" name="l00807"></a><span class="lineno"><a class="line" href="classFact.html#abd375a8e4568a376893f10c37dad950b">  807</a></span>QVariant <a class="code hl_function" href="classFact.html#abd375a8e4568a376893f10c37dad950b">Fact::clamp</a>(<span class="keyword">const</span> QString&amp; <a class="code hl_function" href="classFact.html#a3e9d5ceef2e73c8d71bc24b3fd873e67">cookedValue</a>)</div>
+<div class="line"><a id="l00808" name="l00808"></a><span class="lineno">  808</span>{</div>
+<div class="line"><a id="l00809" name="l00809"></a><span class="lineno">  809</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
+<div class="line"><a id="l00810" name="l00810"></a><span class="lineno">  810</span>        QVariant typedValue;</div>
+<div class="line"><a id="l00811" name="l00811"></a><span class="lineno">  811</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;clampValue(<a class="code hl_function" href="classFact.html#a3e9d5ceef2e73c8d71bc24b3fd873e67">cookedValue</a>, typedValue)) {</div>
+<div class="line"><a id="l00812" name="l00812"></a><span class="lineno">  812</span>            <span class="keywordflow">return</span> typedValue;</div>
+<div class="line"><a id="l00813" name="l00813"></a><span class="lineno">  813</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00814" name="l00814"></a><span class="lineno">  814</span>            <span class="comment">//-- If conversion failed, return current value</span></div>
+<div class="line"><a id="l00815" name="l00815"></a><span class="lineno">  815</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="classFact.html#af957b5ff4e64f545b43824e0a984f346">rawValue</a>();</div>
+<div class="line"><a id="l00816" name="l00816"></a><span class="lineno">  816</span>        }</div>
+<div class="line"><a id="l00817" name="l00817"></a><span class="lineno">  817</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00818" name="l00818"></a><span class="lineno">  818</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
+<div class="line"><a id="l00819" name="l00819"></a><span class="lineno">  819</span>    }</div>
+<div class="line"><a id="l00820" name="l00820"></a><span class="lineno">  820</span>    <span class="keywordflow">return</span> QVariant();</div>
+<div class="line"><a id="l00821" name="l00821"></a><span class="lineno">  821</span>}</div>
 </div>
-<div class="line"><a id="l00825" name="l00825"></a><span class="lineno">  825</span> </div>
-<div class="foldopen" id="foldopen00826" data-start="{" data-end="}">
-<div class="line"><a id="l00826" name="l00826"></a><span class="lineno"><a class="line" href="classFact.html#a2afd9a7d4be036a95228d89c0132bb2e">  826</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#a2afd9a7d4be036a95228d89c0132bb2e">Fact::qgcRebootRequired</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00827" name="l00827"></a><span class="lineno">  827</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00828" name="l00828"></a><span class="lineno">  828</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
-<div class="line"><a id="l00829" name="l00829"></a><span class="lineno">  829</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;qgcRebootRequired();</div>
-<div class="line"><a id="l00830" name="l00830"></a><span class="lineno">  830</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00831" name="l00831"></a><span class="lineno">  831</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
-<div class="line"><a id="l00832" name="l00832"></a><span class="lineno">  832</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00833" name="l00833"></a><span class="lineno">  833</span>    }</div>
-<div class="line"><a id="l00834" name="l00834"></a><span class="lineno">  834</span>}</div>
+<div class="line"><a id="l00822" name="l00822"></a><span class="lineno">  822</span> </div>
+<div class="foldopen" id="foldopen00823" data-start="{" data-end="}">
+<div class="line"><a id="l00823" name="l00823"></a><span class="lineno"><a class="line" href="classFact.html#af8fed359b54d089f9f99592e9c1348c8">  823</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#af8fed359b54d089f9f99592e9c1348c8">Fact::vehicleRebootRequired</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00824" name="l00824"></a><span class="lineno">  824</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00825" name="l00825"></a><span class="lineno">  825</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
+<div class="line"><a id="l00826" name="l00826"></a><span class="lineno">  826</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;vehicleRebootRequired();</div>
+<div class="line"><a id="l00827" name="l00827"></a><span class="lineno">  827</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00828" name="l00828"></a><span class="lineno">  828</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
+<div class="line"><a id="l00829" name="l00829"></a><span class="lineno">  829</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00830" name="l00830"></a><span class="lineno">  830</span>    }</div>
+<div class="line"><a id="l00831" name="l00831"></a><span class="lineno">  831</span>}</div>
 </div>
-<div class="line"><a id="l00835" name="l00835"></a><span class="lineno">  835</span> </div>
-<div class="foldopen" id="foldopen00836" data-start="{" data-end="}">
-<div class="line"><a id="l00836" name="l00836"></a><span class="lineno"><a class="line" href="classFact.html#a8ffa5aa762cd4188e74b2911e62e001b">  836</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classFact.html#a8ffa5aa762cd4188e74b2911e62e001b">Fact::setSendValueChangedSignals</a>(<span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#a9952a25288d198c0de7ef18f3a9cf50f">sendValueChangedSignals</a>)</div>
-<div class="line"><a id="l00837" name="l00837"></a><span class="lineno">  837</span>{</div>
-<div class="line"><a id="l00838" name="l00838"></a><span class="lineno">  838</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="classFact.html#a9952a25288d198c0de7ef18f3a9cf50f">sendValueChangedSignals</a> != <a class="code hl_variable" href="classFact.html#a00e06bd771dbe47984ebe6d105368103">_sendValueChangedSignals</a>) {</div>
-<div class="line"><a id="l00839" name="l00839"></a><span class="lineno">  839</span>        <a class="code hl_variable" href="classFact.html#a00e06bd771dbe47984ebe6d105368103">_sendValueChangedSignals</a> = <a class="code hl_function" href="classFact.html#a9952a25288d198c0de7ef18f3a9cf50f">sendValueChangedSignals</a>;</div>
-<div class="line"><a id="l00840" name="l00840"></a><span class="lineno">  840</span>        emit <a class="code hl_signal" href="classFact.html#a475783e793727fecece694867901d736">sendValueChangedSignalsChanged</a>(<a class="code hl_variable" href="classFact.html#a00e06bd771dbe47984ebe6d105368103">_sendValueChangedSignals</a>);</div>
-<div class="line"><a id="l00841" name="l00841"></a><span class="lineno">  841</span>    }</div>
-<div class="line"><a id="l00842" name="l00842"></a><span class="lineno">  842</span>}</div>
+<div class="line"><a id="l00832" name="l00832"></a><span class="lineno">  832</span> </div>
+<div class="foldopen" id="foldopen00833" data-start="{" data-end="}">
+<div class="line"><a id="l00833" name="l00833"></a><span class="lineno"><a class="line" href="classFact.html#a2afd9a7d4be036a95228d89c0132bb2e">  833</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#a2afd9a7d4be036a95228d89c0132bb2e">Fact::qgcRebootRequired</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00834" name="l00834"></a><span class="lineno">  834</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00835" name="l00835"></a><span class="lineno">  835</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
+<div class="line"><a id="l00836" name="l00836"></a><span class="lineno">  836</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;qgcRebootRequired();</div>
+<div class="line"><a id="l00837" name="l00837"></a><span class="lineno">  837</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00838" name="l00838"></a><span class="lineno">  838</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
+<div class="line"><a id="l00839" name="l00839"></a><span class="lineno">  839</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00840" name="l00840"></a><span class="lineno">  840</span>    }</div>
+<div class="line"><a id="l00841" name="l00841"></a><span class="lineno">  841</span>}</div>
 </div>
-<div class="line"><a id="l00843" name="l00843"></a><span class="lineno">  843</span> </div>
-<div class="foldopen" id="foldopen00844" data-start="{" data-end="}">
-<div class="line"><a id="l00844" name="l00844"></a><span class="lineno"><a class="line" href="classFact.html#ad8334a2d25291649b106d8a2d2bcd9d3">  844</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classFact.html#ad8334a2d25291649b106d8a2d2bcd9d3">Fact::_sendValueChangedSignal</a>(<span class="keyword">const</span> QVariant&amp; value)</div>
-<div class="line"><a id="l00845" name="l00845"></a><span class="lineno">  845</span>{</div>
-<div class="line"><a id="l00846" name="l00846"></a><span class="lineno">  846</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a00e06bd771dbe47984ebe6d105368103">_sendValueChangedSignals</a>) {</div>
-<div class="line"><a id="l00847" name="l00847"></a><span class="lineno">  847</span>        emit <a class="code hl_signal" href="classFact.html#afa7388d8e1658154fc474e09b3a803d1">valueChanged</a>(value);</div>
-<div class="line"><a id="l00848" name="l00848"></a><span class="lineno">  848</span>        <a class="code hl_variable" href="classFact.html#a398eedfe7249f0681e43e876aad812c6">_deferredValueChangeSignal</a> = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00849" name="l00849"></a><span class="lineno">  849</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00850" name="l00850"></a><span class="lineno">  850</span>        <a class="code hl_variable" href="classFact.html#a398eedfe7249f0681e43e876aad812c6">_deferredValueChangeSignal</a> = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00851" name="l00851"></a><span class="lineno">  851</span>    }</div>
-<div class="line"><a id="l00852" name="l00852"></a><span class="lineno">  852</span>}</div>
+<div class="line"><a id="l00842" name="l00842"></a><span class="lineno">  842</span> </div>
+<div class="foldopen" id="foldopen00843" data-start="{" data-end="}">
+<div class="line"><a id="l00843" name="l00843"></a><span class="lineno"><a class="line" href="classFact.html#a8ffa5aa762cd4188e74b2911e62e001b">  843</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classFact.html#a8ffa5aa762cd4188e74b2911e62e001b">Fact::setSendValueChangedSignals</a>(<span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#a9952a25288d198c0de7ef18f3a9cf50f">sendValueChangedSignals</a>)</div>
+<div class="line"><a id="l00844" name="l00844"></a><span class="lineno">  844</span>{</div>
+<div class="line"><a id="l00845" name="l00845"></a><span class="lineno">  845</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="classFact.html#a9952a25288d198c0de7ef18f3a9cf50f">sendValueChangedSignals</a> != <a class="code hl_variable" href="classFact.html#a00e06bd771dbe47984ebe6d105368103">_sendValueChangedSignals</a>) {</div>
+<div class="line"><a id="l00846" name="l00846"></a><span class="lineno">  846</span>        <a class="code hl_variable" href="classFact.html#a00e06bd771dbe47984ebe6d105368103">_sendValueChangedSignals</a> = <a class="code hl_function" href="classFact.html#a9952a25288d198c0de7ef18f3a9cf50f">sendValueChangedSignals</a>;</div>
+<div class="line"><a id="l00847" name="l00847"></a><span class="lineno">  847</span>        emit <a class="code hl_signal" href="classFact.html#a475783e793727fecece694867901d736">sendValueChangedSignalsChanged</a>(<a class="code hl_variable" href="classFact.html#a00e06bd771dbe47984ebe6d105368103">_sendValueChangedSignals</a>);</div>
+<div class="line"><a id="l00848" name="l00848"></a><span class="lineno">  848</span>    }</div>
+<div class="line"><a id="l00849" name="l00849"></a><span class="lineno">  849</span>}</div>
 </div>
-<div class="line"><a id="l00853" name="l00853"></a><span class="lineno">  853</span> </div>
-<div class="foldopen" id="foldopen00854" data-start="{" data-end="}">
-<div class="line"><a id="l00854" name="l00854"></a><span class="lineno"><a class="line" href="classFact.html#a7e8c0a69711931ac204403d011b48a93">  854</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classFact.html#a7e8c0a69711931ac204403d011b48a93">Fact::sendDeferredValueChangedSignal</a>()</div>
-<div class="line"><a id="l00855" name="l00855"></a><span class="lineno">  855</span>{</div>
-<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a398eedfe7249f0681e43e876aad812c6">_deferredValueChangeSignal</a>) {</div>
-<div class="line"><a id="l00857" name="l00857"></a><span class="lineno">  857</span>        <a class="code hl_variable" href="classFact.html#a398eedfe7249f0681e43e876aad812c6">_deferredValueChangeSignal</a> = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00858" name="l00858"></a><span class="lineno">  858</span>        emit <a class="code hl_signal" href="classFact.html#afa7388d8e1658154fc474e09b3a803d1">valueChanged</a>(<a class="code hl_function" href="classFact.html#a3e9d5ceef2e73c8d71bc24b3fd873e67">cookedValue</a>());</div>
-<div class="line"><a id="l00859" name="l00859"></a><span class="lineno">  859</span>    }</div>
-<div class="line"><a id="l00860" name="l00860"></a><span class="lineno">  860</span>}</div>
+<div class="line"><a id="l00850" name="l00850"></a><span class="lineno">  850</span> </div>
+<div class="foldopen" id="foldopen00851" data-start="{" data-end="}">
+<div class="line"><a id="l00851" name="l00851"></a><span class="lineno"><a class="line" href="classFact.html#ad8334a2d25291649b106d8a2d2bcd9d3">  851</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classFact.html#ad8334a2d25291649b106d8a2d2bcd9d3">Fact::_sendValueChangedSignal</a>(<span class="keyword">const</span> QVariant&amp; value)</div>
+<div class="line"><a id="l00852" name="l00852"></a><span class="lineno">  852</span>{</div>
+<div class="line"><a id="l00853" name="l00853"></a><span class="lineno">  853</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a00e06bd771dbe47984ebe6d105368103">_sendValueChangedSignals</a>) {</div>
+<div class="line"><a id="l00854" name="l00854"></a><span class="lineno">  854</span>        emit <a class="code hl_signal" href="classFact.html#afa7388d8e1658154fc474e09b3a803d1">valueChanged</a>(value);</div>
+<div class="line"><a id="l00855" name="l00855"></a><span class="lineno">  855</span>        <a class="code hl_variable" href="classFact.html#a398eedfe7249f0681e43e876aad812c6">_deferredValueChangeSignal</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00857" name="l00857"></a><span class="lineno">  857</span>        <a class="code hl_variable" href="classFact.html#a398eedfe7249f0681e43e876aad812c6">_deferredValueChangeSignal</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00858" name="l00858"></a><span class="lineno">  858</span>    }</div>
+<div class="line"><a id="l00859" name="l00859"></a><span class="lineno">  859</span>}</div>
 </div>
-<div class="line"><a id="l00861" name="l00861"></a><span class="lineno">  861</span> </div>
-<div class="foldopen" id="foldopen00862" data-start="{" data-end="}">
-<div class="line"><a id="l00862" name="l00862"></a><span class="lineno"><a class="line" href="classFact.html#a1e02c4f85a26c5577b1de80979c17c56">  862</a></span>QString <a class="code hl_function" href="classFact.html#a1e02c4f85a26c5577b1de80979c17c56">Fact::enumOrValueString</a>()</div>
-<div class="line"><a id="l00863" name="l00863"></a><span class="lineno">  863</span>{</div>
-<div class="line"><a id="l00864" name="l00864"></a><span class="lineno">  864</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
-<div class="line"><a id="l00865" name="l00865"></a><span class="lineno">  865</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;enumStrings().count()) {</div>
-<div class="line"><a id="l00866" name="l00866"></a><span class="lineno">  866</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="classFact.html#aec43f1fc73330b81fcd4867c654a6096">enumStringValue</a>();</div>
-<div class="line"><a id="l00867" name="l00867"></a><span class="lineno">  867</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00868" name="l00868"></a><span class="lineno">  868</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="classFact.html#aa367b59430aa816f2fa12d300da18220">cookedValueString</a>();</div>
-<div class="line"><a id="l00869" name="l00869"></a><span class="lineno">  869</span>        }</div>
-<div class="line"><a id="l00870" name="l00870"></a><span class="lineno">  870</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00871" name="l00871"></a><span class="lineno">  871</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
-<div class="line"><a id="l00872" name="l00872"></a><span class="lineno">  872</span>    }</div>
-<div class="line"><a id="l00873" name="l00873"></a><span class="lineno">  873</span>    <span class="keywordflow">return</span> QString();</div>
-<div class="line"><a id="l00874" name="l00874"></a><span class="lineno">  874</span>}</div>
+<div class="line"><a id="l00860" name="l00860"></a><span class="lineno">  860</span> </div>
+<div class="foldopen" id="foldopen00861" data-start="{" data-end="}">
+<div class="line"><a id="l00861" name="l00861"></a><span class="lineno"><a class="line" href="classFact.html#a7e8c0a69711931ac204403d011b48a93">  861</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classFact.html#a7e8c0a69711931ac204403d011b48a93">Fact::sendDeferredValueChangedSignal</a>()</div>
+<div class="line"><a id="l00862" name="l00862"></a><span class="lineno">  862</span>{</div>
+<div class="line"><a id="l00863" name="l00863"></a><span class="lineno">  863</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a398eedfe7249f0681e43e876aad812c6">_deferredValueChangeSignal</a>) {</div>
+<div class="line"><a id="l00864" name="l00864"></a><span class="lineno">  864</span>        <a class="code hl_variable" href="classFact.html#a398eedfe7249f0681e43e876aad812c6">_deferredValueChangeSignal</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00865" name="l00865"></a><span class="lineno">  865</span>        emit <a class="code hl_signal" href="classFact.html#afa7388d8e1658154fc474e09b3a803d1">valueChanged</a>(<a class="code hl_function" href="classFact.html#a3e9d5ceef2e73c8d71bc24b3fd873e67">cookedValue</a>());</div>
+<div class="line"><a id="l00866" name="l00866"></a><span class="lineno">  866</span>    }</div>
+<div class="line"><a id="l00867" name="l00867"></a><span class="lineno">  867</span>}</div>
 </div>
-<div class="line"><a id="l00875" name="l00875"></a><span class="lineno">  875</span> </div>
-<div class="foldopen" id="foldopen00876" data-start="{" data-end="}">
-<div class="line"><a id="l00876" name="l00876"></a><span class="lineno"><a class="line" href="classFact.html#a7073e09ae2cb523d47aaf31039d0663d">  876</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="classFact.html#a7073e09ae2cb523d47aaf31039d0663d">Fact::rawIncrement</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00877" name="l00877"></a><span class="lineno">  877</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00878" name="l00878"></a><span class="lineno">  878</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
-<div class="line"><a id="l00879" name="l00879"></a><span class="lineno">  879</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;rawIncrement();</div>
-<div class="line"><a id="l00880" name="l00880"></a><span class="lineno">  880</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00881" name="l00881"></a><span class="lineno">  881</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
-<div class="line"><a id="l00882" name="l00882"></a><span class="lineno">  882</span>    }</div>
-<div class="line"><a id="l00883" name="l00883"></a><span class="lineno">  883</span>    <span class="keywordflow">return</span> std::numeric_limits&lt;double&gt;::quiet_NaN();</div>
-<div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span>}</div>
+<div class="line"><a id="l00868" name="l00868"></a><span class="lineno">  868</span> </div>
+<div class="foldopen" id="foldopen00869" data-start="{" data-end="}">
+<div class="line"><a id="l00869" name="l00869"></a><span class="lineno"><a class="line" href="classFact.html#a1e02c4f85a26c5577b1de80979c17c56">  869</a></span>QString <a class="code hl_function" href="classFact.html#a1e02c4f85a26c5577b1de80979c17c56">Fact::enumOrValueString</a>()</div>
+<div class="line"><a id="l00870" name="l00870"></a><span class="lineno">  870</span>{</div>
+<div class="line"><a id="l00871" name="l00871"></a><span class="lineno">  871</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
+<div class="line"><a id="l00872" name="l00872"></a><span class="lineno">  872</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;enumStrings().count()) {</div>
+<div class="line"><a id="l00873" name="l00873"></a><span class="lineno">  873</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="classFact.html#aec43f1fc73330b81fcd4867c654a6096">enumStringValue</a>();</div>
+<div class="line"><a id="l00874" name="l00874"></a><span class="lineno">  874</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00875" name="l00875"></a><span class="lineno">  875</span>            <span class="keywordflow">return</span> <a class="code hl_function" href="classFact.html#aa367b59430aa816f2fa12d300da18220">cookedValueString</a>();</div>
+<div class="line"><a id="l00876" name="l00876"></a><span class="lineno">  876</span>        }</div>
+<div class="line"><a id="l00877" name="l00877"></a><span class="lineno">  877</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00878" name="l00878"></a><span class="lineno">  878</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
+<div class="line"><a id="l00879" name="l00879"></a><span class="lineno">  879</span>    }</div>
+<div class="line"><a id="l00880" name="l00880"></a><span class="lineno">  880</span>    <span class="keywordflow">return</span> QString();</div>
+<div class="line"><a id="l00881" name="l00881"></a><span class="lineno">  881</span>}</div>
 </div>
-<div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span> </div>
-<div class="foldopen" id="foldopen00886" data-start="{" data-end="}">
-<div class="line"><a id="l00886" name="l00886"></a><span class="lineno"><a class="line" href="classFact.html#a956f805431ce3a0726cf004d5c954cc1">  886</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="classFact.html#a956f805431ce3a0726cf004d5c954cc1">Fact::cookedIncrement</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00887" name="l00887"></a><span class="lineno">  887</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00888" name="l00888"></a><span class="lineno">  888</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
-<div class="line"><a id="l00889" name="l00889"></a><span class="lineno">  889</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;cookedIncrement();</div>
-<div class="line"><a id="l00890" name="l00890"></a><span class="lineno">  890</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00891" name="l00891"></a><span class="lineno">  891</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
-<div class="line"><a id="l00892" name="l00892"></a><span class="lineno">  892</span>    }</div>
-<div class="line"><a id="l00893" name="l00893"></a><span class="lineno">  893</span>    <span class="keywordflow">return</span> std::numeric_limits&lt;double&gt;::quiet_NaN();</div>
-<div class="line"><a id="l00894" name="l00894"></a><span class="lineno">  894</span>}</div>
+<div class="line"><a id="l00882" name="l00882"></a><span class="lineno">  882</span> </div>
+<div class="foldopen" id="foldopen00883" data-start="{" data-end="}">
+<div class="line"><a id="l00883" name="l00883"></a><span class="lineno"><a class="line" href="classFact.html#a7073e09ae2cb523d47aaf31039d0663d">  883</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="classFact.html#a7073e09ae2cb523d47aaf31039d0663d">Fact::rawIncrement</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
+<div class="line"><a id="l00886" name="l00886"></a><span class="lineno">  886</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;rawIncrement();</div>
+<div class="line"><a id="l00887" name="l00887"></a><span class="lineno">  887</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00888" name="l00888"></a><span class="lineno">  888</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
+<div class="line"><a id="l00889" name="l00889"></a><span class="lineno">  889</span>    }</div>
+<div class="line"><a id="l00890" name="l00890"></a><span class="lineno">  890</span>    <span class="keywordflow">return</span> std::numeric_limits&lt;double&gt;::quiet_NaN();</div>
+<div class="line"><a id="l00891" name="l00891"></a><span class="lineno">  891</span>}</div>
 </div>
-<div class="line"><a id="l00895" name="l00895"></a><span class="lineno">  895</span> </div>
-<div class="foldopen" id="foldopen00896" data-start="{" data-end="}">
-<div class="line"><a id="l00896" name="l00896"></a><span class="lineno"><a class="line" href="classFact.html#af6bbbcc1d3054f97b257fc933e251a1b">  896</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#af6bbbcc1d3054f97b257fc933e251a1b">Fact::hasControl</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00897" name="l00897"></a><span class="lineno">  897</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00898" name="l00898"></a><span class="lineno">  898</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
-<div class="line"><a id="l00899" name="l00899"></a><span class="lineno">  899</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;hasControl();</div>
-<div class="line"><a id="l00900" name="l00900"></a><span class="lineno">  900</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00901" name="l00901"></a><span class="lineno">  901</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
-<div class="line"><a id="l00902" name="l00902"></a><span class="lineno">  902</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00903" name="l00903"></a><span class="lineno">  903</span>    }</div>
-<div class="line"><a id="l00904" name="l00904"></a><span class="lineno">  904</span>}</div>
+<div class="line"><a id="l00892" name="l00892"></a><span class="lineno">  892</span> </div>
+<div class="foldopen" id="foldopen00893" data-start="{" data-end="}">
+<div class="line"><a id="l00893" name="l00893"></a><span class="lineno"><a class="line" href="classFact.html#a956f805431ce3a0726cf004d5c954cc1">  893</a></span><span class="keywordtype">double</span> <a class="code hl_function" href="classFact.html#a956f805431ce3a0726cf004d5c954cc1">Fact::cookedIncrement</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00894" name="l00894"></a><span class="lineno">  894</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00895" name="l00895"></a><span class="lineno">  895</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
+<div class="line"><a id="l00896" name="l00896"></a><span class="lineno">  896</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;cookedIncrement();</div>
+<div class="line"><a id="l00897" name="l00897"></a><span class="lineno">  897</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00898" name="l00898"></a><span class="lineno">  898</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
+<div class="line"><a id="l00899" name="l00899"></a><span class="lineno">  899</span>    }</div>
+<div class="line"><a id="l00900" name="l00900"></a><span class="lineno">  900</span>    <span class="keywordflow">return</span> std::numeric_limits&lt;double&gt;::quiet_NaN();</div>
+<div class="line"><a id="l00901" name="l00901"></a><span class="lineno">  901</span>}</div>
 </div>
-<div class="line"><a id="l00905" name="l00905"></a><span class="lineno">  905</span> </div>
-<div class="foldopen" id="foldopen00906" data-start="{" data-end="}">
-<div class="line"><a id="l00906" name="l00906"></a><span class="lineno"><a class="line" href="classFact.html#a70cb765017da7f62842967b0c6da665f">  906</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#a70cb765017da7f62842967b0c6da665f">Fact::readOnly</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00907" name="l00907"></a><span class="lineno">  907</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00908" name="l00908"></a><span class="lineno">  908</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
-<div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;readOnly();</div>
-<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00911" name="l00911"></a><span class="lineno">  911</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
-<div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00913" name="l00913"></a><span class="lineno">  913</span>    }</div>
-<div class="line"><a id="l00914" name="l00914"></a><span class="lineno">  914</span>}</div>
+<div class="line"><a id="l00902" name="l00902"></a><span class="lineno">  902</span> </div>
+<div class="foldopen" id="foldopen00903" data-start="{" data-end="}">
+<div class="line"><a id="l00903" name="l00903"></a><span class="lineno"><a class="line" href="classFact.html#af6bbbcc1d3054f97b257fc933e251a1b">  903</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#af6bbbcc1d3054f97b257fc933e251a1b">Fact::hasControl</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00904" name="l00904"></a><span class="lineno">  904</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00905" name="l00905"></a><span class="lineno">  905</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
+<div class="line"><a id="l00906" name="l00906"></a><span class="lineno">  906</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;hasControl();</div>
+<div class="line"><a id="l00907" name="l00907"></a><span class="lineno">  907</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00908" name="l00908"></a><span class="lineno">  908</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
+<div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span>    }</div>
+<div class="line"><a id="l00911" name="l00911"></a><span class="lineno">  911</span>}</div>
 </div>
-<div class="line"><a id="l00915" name="l00915"></a><span class="lineno">  915</span> </div>
-<div class="foldopen" id="foldopen00916" data-start="{" data-end="}">
-<div class="line"><a id="l00916" name="l00916"></a><span class="lineno"><a class="line" href="classFact.html#a0c8ab7ba1f5ca41e81c7efbda8111a84">  916</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#a0c8ab7ba1f5ca41e81c7efbda8111a84">Fact::writeOnly</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00917" name="l00917"></a><span class="lineno">  917</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00918" name="l00918"></a><span class="lineno">  918</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
-<div class="line"><a id="l00919" name="l00919"></a><span class="lineno">  919</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;writeOnly();</div>
-<div class="line"><a id="l00920" name="l00920"></a><span class="lineno">  920</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00921" name="l00921"></a><span class="lineno">  921</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
-<div class="line"><a id="l00922" name="l00922"></a><span class="lineno">  922</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00923" name="l00923"></a><span class="lineno">  923</span>    }</div>
-<div class="line"><a id="l00924" name="l00924"></a><span class="lineno">  924</span>}</div>
+<div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span> </div>
+<div class="foldopen" id="foldopen00913" data-start="{" data-end="}">
+<div class="line"><a id="l00913" name="l00913"></a><span class="lineno"><a class="line" href="classFact.html#a70cb765017da7f62842967b0c6da665f">  913</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#a70cb765017da7f62842967b0c6da665f">Fact::readOnly</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00914" name="l00914"></a><span class="lineno">  914</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00915" name="l00915"></a><span class="lineno">  915</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
+<div class="line"><a id="l00916" name="l00916"></a><span class="lineno">  916</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;readOnly();</div>
+<div class="line"><a id="l00917" name="l00917"></a><span class="lineno">  917</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00918" name="l00918"></a><span class="lineno">  918</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
+<div class="line"><a id="l00919" name="l00919"></a><span class="lineno">  919</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00920" name="l00920"></a><span class="lineno">  920</span>    }</div>
+<div class="line"><a id="l00921" name="l00921"></a><span class="lineno">  921</span>}</div>
 </div>
-<div class="line"><a id="l00925" name="l00925"></a><span class="lineno">  925</span> </div>
-<div class="foldopen" id="foldopen00926" data-start="{" data-end="}">
-<div class="line"><a id="l00926" name="l00926"></a><span class="lineno"><a class="line" href="classFact.html#a9c88db2fc9015b22d361961a490506ea">  926</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#a9c88db2fc9015b22d361961a490506ea">Fact::volatileValue</a>()<span class="keyword"> const</span></div>
-<div class="line"><a id="l00927" name="l00927"></a><span class="lineno">  927</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00928" name="l00928"></a><span class="lineno">  928</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
-<div class="line"><a id="l00929" name="l00929"></a><span class="lineno">  929</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;volatileValue();</div>
-<div class="line"><a id="l00930" name="l00930"></a><span class="lineno">  930</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00931" name="l00931"></a><span class="lineno">  931</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
-<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00933" name="l00933"></a><span class="lineno">  933</span>    }</div>
-<div class="line"><a id="l00934" name="l00934"></a><span class="lineno">  934</span>}</div>
+<div class="line"><a id="l00922" name="l00922"></a><span class="lineno">  922</span> </div>
+<div class="foldopen" id="foldopen00923" data-start="{" data-end="}">
+<div class="line"><a id="l00923" name="l00923"></a><span class="lineno"><a class="line" href="classFact.html#a0c8ab7ba1f5ca41e81c7efbda8111a84">  923</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#a0c8ab7ba1f5ca41e81c7efbda8111a84">Fact::writeOnly</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00924" name="l00924"></a><span class="lineno">  924</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00925" name="l00925"></a><span class="lineno">  925</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
+<div class="line"><a id="l00926" name="l00926"></a><span class="lineno">  926</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;writeOnly();</div>
+<div class="line"><a id="l00927" name="l00927"></a><span class="lineno">  927</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00928" name="l00928"></a><span class="lineno">  928</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
+<div class="line"><a id="l00929" name="l00929"></a><span class="lineno">  929</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00930" name="l00930"></a><span class="lineno">  930</span>    }</div>
+<div class="line"><a id="l00931" name="l00931"></a><span class="lineno">  931</span>}</div>
 </div>
-<div class="line"><a id="l00935" name="l00935"></a><span class="lineno">  935</span> </div>
-<div class="line"><a id="l00936" name="l00936"></a><span class="lineno">  936</span><span class="keywordtype">void</span> Fact::_checkForRebootMessaging()</div>
-<div class="line"><a id="l00937" name="l00937"></a><span class="lineno">  937</span>{</div>
-<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span>    <span class="keywordflow">if</span> (<a class="code hl_define" href="QGCApplication_8h.html#abe2a07273da27b516191243d9e5afe46">qgcApp</a>()) {</div>
-<div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span>        <span class="comment">// showAppMessage() logs during unit tests (and additionally shows the real</span></div>
-<div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span>        <span class="comment">// dialog in UI test mode), so tests assert this messaging via expectAppMessage()</span></div>
-<div class="line"><a id="l00941" name="l00941"></a><span class="lineno">  941</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classFact.html#a2afd9a7d4be036a95228d89c0132bb2e">qgcRebootRequired</a>()) {</div>
-<div class="line"><a id="l00942" name="l00942"></a><span class="lineno">  942</span>            <a class="code hl_function" href="namespaceQGC.html#ac1160fca03370c03e04d55589c8f5f1b">QGC::showRebootAppMessage</a>(tr(<span class="stringliteral">&quot;Restart application for changes to take effect.&quot;</span>));</div>
-<div class="line"><a id="l00943" name="l00943"></a><span class="lineno">  943</span>        }</div>
-<div class="line"><a id="l00944" name="l00944"></a><span class="lineno">  944</span>    }</div>
-<div class="line"><a id="l00945" name="l00945"></a><span class="lineno">  945</span>}</div>
+<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span> </div>
+<div class="foldopen" id="foldopen00933" data-start="{" data-end="}">
+<div class="line"><a id="l00933" name="l00933"></a><span class="lineno"><a class="line" href="classFact.html#a9c88db2fc9015b22d361961a490506ea">  933</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classFact.html#a9c88db2fc9015b22d361961a490506ea">Fact::volatileValue</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00934" name="l00934"></a><span class="lineno">  934</span><span class="keyword"></span>{</div>
+<div class="line"><a id="l00935" name="l00935"></a><span class="lineno">  935</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>) {</div>
+<div class="line"><a id="l00936" name="l00936"></a><span class="lineno">  936</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classFact.html#a4e18d6e4801e1104b862bc4e3da8a9ff">_metaData</a>-&gt;volatileValue();</div>
+<div class="line"><a id="l00937" name="l00937"></a><span class="lineno">  937</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span>        qCWarning(FactLog) &lt;&lt; <a class="code hl_variable" href="classFact.html#a8a02f35db2f62c982548e96eb429225f">kMissingMetadata</a> &lt;&lt; <a class="code hl_function" href="classFact.html#aa401e05c7ffb56e27e99b30187d9a153">name</a>();</div>
+<div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span>    }</div>
+<div class="line"><a id="l00941" name="l00941"></a><span class="lineno">  941</span>}</div>
+</div>
+<div class="line"><a id="l00942" name="l00942"></a><span class="lineno">  942</span> </div>
+<div class="line"><a id="l00943" name="l00943"></a><span class="lineno">  943</span><span class="keywordtype">void</span> Fact::_checkForRebootMessaging()</div>
+<div class="line"><a id="l00944" name="l00944"></a><span class="lineno">  944</span>{</div>
+<div class="line"><a id="l00945" name="l00945"></a><span class="lineno">  945</span>    <span class="keywordflow">if</span> (<a class="code hl_define" href="QGCApplication_8h.html#abe2a07273da27b516191243d9e5afe46">qgcApp</a>()) {</div>
+<div class="line"><a id="l00946" name="l00946"></a><span class="lineno">  946</span>        <span class="comment">// showAppMessage() logs during unit tests (and additionally shows the real</span></div>
+<div class="line"><a id="l00947" name="l00947"></a><span class="lineno">  947</span>        <span class="comment">// dialog in UI test mode), so tests assert this messaging via expectAppMessage()</span></div>
+<div class="line"><a id="l00948" name="l00948"></a><span class="lineno">  948</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="classFact.html#a2afd9a7d4be036a95228d89c0132bb2e">qgcRebootRequired</a>()) {</div>
+<div class="line"><a id="l00949" name="l00949"></a><span class="lineno">  949</span>            <a class="code hl_function" href="namespaceQGC.html#ac1160fca03370c03e04d55589c8f5f1b">QGC::showRebootAppMessage</a>(tr(<span class="stringliteral">&quot;Restart application for changes to take effect.&quot;</span>));</div>
+<div class="line"><a id="l00950" name="l00950"></a><span class="lineno">  950</span>        }</div>
+<div class="line"><a id="l00951" name="l00951"></a><span class="lineno">  951</span>    }</div>
+<div class="line"><a id="l00952" name="l00952"></a><span class="lineno">  952</span>}</div>
 <div class="ttc" id="aAppMessages_8h_html"><div class="ttname"><a href="AppMessages_8h.html">AppMessages.h</a></div></div>
 <div class="ttc" id="aFact_8h_html"><div class="ttname"><a href="Fact_8h.html">Fact.h</a></div></div>
 <div class="ttc" id="aQGCApplication_8h_html"><div class="ttname"><a href="QGCApplication_8h.html">QGCApplication.h</a></div></div>
@@ -1212,14 +1219,14 @@ $(function() {
 <div class="ttc" id="aclassFact_html_a00e06bd771dbe47984ebe6d105368103"><div class="ttname"><a href="classFact.html#a00e06bd771dbe47984ebe6d105368103">Fact::_sendValueChangedSignals</a></div><div class="ttdeci">bool _sendValueChangedSignals</div><div class="ttdef"><b>Definition</b> <a href="Fact_8h_source.html#l00215">Fact.h:215</a></div></div>
 <div class="ttc" id="aclassFact_html_a03d01969a5812de98807e5e4477fb2a3"><div class="ttname"><a href="classFact.html#a03d01969a5812de98807e5e4477fb2a3">Fact::_name</a></div><div class="ttdeci">QString _name</div><div class="ttdef"><b>Definition</b> <a href="Fact_8h_source.html#l00209">Fact.h:209</a></div></div>
 <div class="ttc" id="aclassFact_html_a0ac9286412d0a8f2921fe647e2254392"><div class="ttname"><a href="classFact.html#a0ac9286412d0a8f2921fe647e2254392">Fact::bitmaskStrings</a></div><div class="ttdeci">QStringList bitmaskStrings() const</div><div class="ttdef"><b>Definition</b> <a href="#l00325">Fact.cc:325</a></div></div>
-<div class="ttc" id="aclassFact_html_a0c8ab7ba1f5ca41e81c7efbda8111a84"><div class="ttname"><a href="classFact.html#a0c8ab7ba1f5ca41e81c7efbda8111a84">Fact::writeOnly</a></div><div class="ttdeci">bool writeOnly() const</div><div class="ttdef"><b>Definition</b> <a href="#l00916">Fact.cc:916</a></div></div>
+<div class="ttc" id="aclassFact_html_a0c8ab7ba1f5ca41e81c7efbda8111a84"><div class="ttname"><a href="classFact.html#a0c8ab7ba1f5ca41e81c7efbda8111a84">Fact::writeOnly</a></div><div class="ttdeci">bool writeOnly() const</div><div class="ttdef"><b>Definition</b> <a href="#l00923">Fact.cc:923</a></div></div>
 <div class="ttc" id="aclassFact_html_a104c9463efab09d285256d04a0015ee9"><div class="ttname"><a href="classFact.html#a104c9463efab09d285256d04a0015ee9">Fact::valueIndex</a></div><div class="ttdeci">int valueIndex(const QString &amp;value) const</div><div class="ttdef"><b>Definition</b> <a href="#l00174">Fact.cc:174</a></div></div>
 <div class="ttc" id="aclassFact_html_a17f4477487a20688103b0d5769cf5c22"><div class="ttname"><a href="classFact.html#a17f4477487a20688103b0d5769cf5c22">Fact::enumIndex</a></div><div class="ttdeci">int enumIndex()</div><div class="ttdef"><b>Definition</b> <a href="#l00263">Fact.cc:263</a></div></div>
-<div class="ttc" id="aclassFact_html_a1e02c4f85a26c5577b1de80979c17c56"><div class="ttname"><a href="classFact.html#a1e02c4f85a26c5577b1de80979c17c56">Fact::enumOrValueString</a></div><div class="ttdeci">QString enumOrValueString()</div><div class="ttdef"><b>Definition</b> <a href="#l00862">Fact.cc:862</a></div></div>
+<div class="ttc" id="aclassFact_html_a1e02c4f85a26c5577b1de80979c17c56"><div class="ttname"><a href="classFact.html#a1e02c4f85a26c5577b1de80979c17c56">Fact::enumOrValueString</a></div><div class="ttdeci">QString enumOrValueString()</div><div class="ttdef"><b>Definition</b> <a href="#l00869">Fact.cc:869</a></div></div>
 <div class="ttc" id="aclassFact_html_a1e90806c23f13e47a833420b925cff9d"><div class="ttname"><a href="classFact.html#a1e90806c23f13e47a833420b925cff9d">Fact::setMetaData</a></div><div class="ttdeci">void setMetaData(FactMetaData *metaData, bool setDefaultFromMetaData=false)</div><div class="ttdef"><b>Definition</b> <a href="#l00739">Fact.cc:739</a></div></div>
 <div class="ttc" id="aclassFact_html_a27904b9fb70538fac4fa312e394475ff"><div class="ttname"><a href="classFact.html#a27904b9fb70538fac4fa312e394475ff">Fact::selectedBitmaskStrings</a></div><div class="ttdeci">QStringList selectedBitmaskStrings() const</div><div class="ttdoc">Provide a list of selected strings based on the fact value with the bitmaskString/bitmaskValues map.</div><div class="ttdef"><b>Definition</b> <a href="#l00345">Fact.cc:345</a></div></div>
 <div class="ttc" id="aclassFact_html_a28878a076e1dcafa00a081a101232c52"><div class="ttname"><a href="classFact.html#a28878a076e1dcafa00a081a101232c52">Fact::cookedUnits</a></div><div class="ttdeci">QString cookedUnits() const</div><div class="ttdef"><b>Definition</b> <a href="#l00569">Fact.cc:569</a></div></div>
-<div class="ttc" id="aclassFact_html_a2afd9a7d4be036a95228d89c0132bb2e"><div class="ttname"><a href="classFact.html#a2afd9a7d4be036a95228d89c0132bb2e">Fact::qgcRebootRequired</a></div><div class="ttdeci">bool qgcRebootRequired() const</div><div class="ttdef"><b>Definition</b> <a href="#l00826">Fact.cc:826</a></div></div>
+<div class="ttc" id="aclassFact_html_a2afd9a7d4be036a95228d89c0132bb2e"><div class="ttname"><a href="classFact.html#a2afd9a7d4be036a95228d89c0132bb2e">Fact::qgcRebootRequired</a></div><div class="ttdeci">bool qgcRebootRequired() const</div><div class="ttdef"><b>Definition</b> <a href="#l00833">Fact.cc:833</a></div></div>
 <div class="ttc" id="aclassFact_html_a2e7e254a6adc8e499215e2f6a4609e8c"><div class="ttname"><a href="classFact.html#a2e7e254a6adc8e499215e2f6a4609e8c">Fact::longDescription</a></div><div class="ttdeci">QString longDescription() const</div><div class="ttdef"><b>Definition</b> <a href="#l00549">Fact.cc:549</a></div></div>
 <div class="ttc" id="aclassFact_html_a2ea8a3f4e974459023b45bc00878176b"><div class="ttname"><a href="classFact.html#a2ea8a3f4e974459023b45bc00878176b">Fact::Fact</a></div><div class="ttdeci">Fact(QObject *parent=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="#l00017">Fact.cc:17</a></div></div>
 <div class="ttc" id="aclassFact_html_a3898710238232282162fda7a8800d669"><div class="ttname"><a href="classFact.html#a3898710238232282162fda7a8800d669">Fact::~Fact</a></div><div class="ttdeci">virtual ~Fact()</div><div class="ttdef"><b>Definition</b> <a href="#l00076">Fact.cc:76</a></div></div>
@@ -1234,16 +1241,16 @@ $(function() {
 <div class="ttc" id="aclassFact_html_a64c77b8088a074e06771dc43e362fee9"><div class="ttname"><a href="classFact.html#a64c77b8088a074e06771dc43e362fee9">Fact::cookedMaxString</a></div><div class="ttdeci">QString cookedMaxString() const</div><div class="ttdef"><b>Definition</b> <a href="#l00669">Fact.cc:669</a></div></div>
 <div class="ttc" id="aclassFact_html_a65974a0f75e68688c33ed9b07a047572"><div class="ttname"><a href="classFact.html#a65974a0f75e68688c33ed9b07a047572">Fact::metaData</a></div><div class="ttdeci">FactMetaData * metaData()</div><div class="ttdef"><b>Definition</b> <a href="Fact_8h_source.html#l00176">Fact.h:176</a></div></div>
 <div class="ttc" id="aclassFact_html_a68c141c888468985fe7b4d01d0599345"><div class="ttname"><a href="classFact.html#a68c141c888468985fe7b4d01d0599345">Fact::rawDefaultValue</a></div><div class="ttdeci">QVariant rawDefaultValue() const</div><div class="ttdef"><b>Definition</b> <a href="#l00491">Fact.cc:491</a></div></div>
-<div class="ttc" id="aclassFact_html_a693aa1e7dbfd9959b743f34f0b1228a6"><div class="ttname"><a href="classFact.html#a693aa1e7dbfd9959b743f34f0b1228a6">Fact::valueEqualsDefault</a></div><div class="ttdeci">bool valueEqualsDefault() const</div><div class="ttdef"><b>Definition</b> <a href="#l00761">Fact.cc:761</a></div></div>
+<div class="ttc" id="aclassFact_html_a693aa1e7dbfd9959b743f34f0b1228a6"><div class="ttname"><a href="classFact.html#a693aa1e7dbfd9959b743f34f0b1228a6">Fact::valueEqualsDefault</a></div><div class="ttdeci">bool valueEqualsDefault() const</div><div class="ttdef"><b>Definition</b> <a href="#l00768">Fact.cc:768</a></div></div>
 <div class="ttc" id="aclassFact_html_a6ee724ca86d4f9d993abc8824562d1e0"><div class="ttname"><a href="classFact.html#a6ee724ca86d4f9d993abc8824562d1e0">Fact::_type</a></div><div class="ttdeci">FactMetaData::ValueType_t _type</div><div class="ttdef"><b>Definition</b> <a href="Fact_8h_source.html#l00213">Fact.h:213</a></div></div>
-<div class="ttc" id="aclassFact_html_a7073e09ae2cb523d47aaf31039d0663d"><div class="ttname"><a href="classFact.html#a7073e09ae2cb523d47aaf31039d0663d">Fact::rawIncrement</a></div><div class="ttdeci">double rawIncrement() const</div><div class="ttdef"><b>Definition</b> <a href="#l00876">Fact.cc:876</a></div></div>
+<div class="ttc" id="aclassFact_html_a7073e09ae2cb523d47aaf31039d0663d"><div class="ttname"><a href="classFact.html#a7073e09ae2cb523d47aaf31039d0663d">Fact::rawIncrement</a></div><div class="ttdeci">double rawIncrement() const</div><div class="ttdef"><b>Definition</b> <a href="#l00883">Fact.cc:883</a></div></div>
 <div class="ttc" id="aclassFact_html_a70a06e73ec91e821e05438ebfa3f8df1"><div class="ttname"><a href="classFact.html#a70a06e73ec91e821e05438ebfa3f8df1">Fact::maxIsDefaultForType</a></div><div class="ttdeci">bool maxIsDefaultForType() const</div><div class="ttdef"><b>Definition</b> <a href="#l00689">Fact.cc:689</a></div></div>
-<div class="ttc" id="aclassFact_html_a70cb765017da7f62842967b0c6da665f"><div class="ttname"><a href="classFact.html#a70cb765017da7f62842967b0c6da665f">Fact::readOnly</a></div><div class="ttdeci">bool readOnly() const</div><div class="ttdef"><b>Definition</b> <a href="#l00906">Fact.cc:906</a></div></div>
+<div class="ttc" id="aclassFact_html_a70cb765017da7f62842967b0c6da665f"><div class="ttname"><a href="classFact.html#a70cb765017da7f62842967b0c6da665f">Fact::readOnly</a></div><div class="ttdeci">bool readOnly() const</div><div class="ttdef"><b>Definition</b> <a href="#l00913">Fact.cc:913</a></div></div>
 <div class="ttc" id="aclassFact_html_a72aa53c1900e3409228dabad575dedf7"><div class="ttname"><a href="classFact.html#a72aa53c1900e3409228dabad575dedf7">Fact::cookedMinString</a></div><div class="ttdeci">QString cookedMinString() const</div><div class="ttdef"><b>Definition</b> <a href="#l00619">Fact.cc:619</a></div></div>
 <div class="ttc" id="aclassFact_html_a75b174055279cb7ff1c6bd77296ea9c4"><div class="ttname"><a href="classFact.html#a75b174055279cb7ff1c6bd77296ea9c4">Fact::componentId</a></div><div class="ttdeci">int componentId() const</div><div class="ttdef"><b>Definition</b> <a href="Fact_8h_source.html#l00096">Fact.h:96</a></div></div>
 <div class="ttc" id="aclassFact_html_a77a3c19e40540ddd2d551143b4cf6e18"><div class="ttname"><a href="classFact.html#a77a3c19e40540ddd2d551143b4cf6e18">Fact::cookedUserMinString</a></div><div class="ttdeci">QString cookedUserMinString() const</div><div class="ttdef"><b>Definition</b> <a href="#l00624">Fact.cc:624</a></div></div>
 <div class="ttc" id="aclassFact_html_a7bf7ab3717bf4b973dd0a0e7bc2a0126"><div class="ttname"><a href="classFact.html#a7bf7ab3717bf4b973dd0a0e7bc2a0126">Fact::setEnumInfo</a></div><div class="ttdeci">void setEnumInfo(const QStringList &amp;strings, const QVariantList &amp;values)</div><div class="ttdoc">Generally this is done during parsing. But if you know what you are doing, you can.</div><div class="ttdef"><b>Definition</b> <a href="#l00315">Fact.cc:315</a></div></div>
-<div class="ttc" id="aclassFact_html_a7e8c0a69711931ac204403d011b48a93"><div class="ttname"><a href="classFact.html#a7e8c0a69711931ac204403d011b48a93">Fact::sendDeferredValueChangedSignal</a></div><div class="ttdeci">void sendDeferredValueChangedSignal()</div><div class="ttdef"><b>Definition</b> <a href="#l00854">Fact.cc:854</a></div></div>
+<div class="ttc" id="aclassFact_html_a7e8c0a69711931ac204403d011b48a93"><div class="ttname"><a href="classFact.html#a7e8c0a69711931ac204403d011b48a93">Fact::sendDeferredValueChangedSignal</a></div><div class="ttdeci">void sendDeferredValueChangedSignal()</div><div class="ttdef"><b>Definition</b> <a href="#l00861">Fact.cc:861</a></div></div>
 <div class="ttc" id="aclassFact_html_a819c560fd3733a300049475c918a663d"><div class="ttname"><a href="classFact.html#a819c560fd3733a300049475c918a663d">Fact::cookedUserMax</a></div><div class="ttdeci">QVariant cookedUserMax() const</div><div class="ttdef"><b>Definition</b> <a href="#l00659">Fact.cc:659</a></div></div>
 <div class="ttc" id="aclassFact_html_a82e6566d0a82dff95e66e7ccef8e5983"><div class="ttname"><a href="classFact.html#a82e6566d0a82dff95e66e7ccef8e5983">Fact::invalidValueString</a></div><div class="ttdeci">QString invalidValueString() const</div><div class="ttdef"><b>Definition</b> <a href="Fact_8h_source.html#l00135">Fact.h:135</a></div></div>
 <div class="ttc" id="aclassFact_html_a832a24b1e80771c8bf76dc9fbf699fad"><div class="ttname"><a href="classFact.html#a832a24b1e80771c8bf76dc9fbf699fad">Fact::rawValueChanged</a></div><div class="ttdeci">void rawValueChanged(const QVariant &amp;value)</div></div>
@@ -1252,19 +1259,19 @@ $(function() {
 <div class="ttc" id="aclassFact_html_a8a02f35db2f62c982548e96eb429225f"><div class="ttname"><a href="classFact.html#a8a02f35db2f62c982548e96eb429225f">Fact::kMissingMetadata</a></div><div class="ttdeci">static constexpr const char * kMissingMetadata</div><div class="ttdef"><b>Definition</b> <a href="Fact_8h_source.html#l00218">Fact.h:218</a></div></div>
 <div class="ttc" id="aclassFact_html_a8e38fd84fcf21dec8e48c27a6f2ff3dc"><div class="ttname"><a href="classFact.html#a8e38fd84fcf21dec8e48c27a6f2ff3dc">Fact::group</a></div><div class="ttdeci">QString group() const</div><div class="ttdef"><b>Definition</b> <a href="#l00729">Fact.cc:729</a></div></div>
 <div class="ttc" id="aclassFact_html_a8eab35ae3fc440cc661256dfb9910901"><div class="ttname"><a href="classFact.html#a8eab35ae3fc440cc661256dfb9910901">Fact::type</a></div><div class="ttdeci">FactMetaData::ValueType_t type() const</div><div class="ttdef"><b>Definition</b> <a href="Fact_8h_source.html#l00131">Fact.h:131</a></div></div>
-<div class="ttc" id="aclassFact_html_a8ffa5aa762cd4188e74b2911e62e001b"><div class="ttname"><a href="classFact.html#a8ffa5aa762cd4188e74b2911e62e001b">Fact::setSendValueChangedSignals</a></div><div class="ttdeci">void setSendValueChangedSignals(bool sendValueChangedSignals)</div><div class="ttdef"><b>Definition</b> <a href="#l00836">Fact.cc:836</a></div></div>
+<div class="ttc" id="aclassFact_html_a8ffa5aa762cd4188e74b2911e62e001b"><div class="ttname"><a href="classFact.html#a8ffa5aa762cd4188e74b2911e62e001b">Fact::setSendValueChangedSignals</a></div><div class="ttdeci">void setSendValueChangedSignals(bool sendValueChangedSignals)</div><div class="ttdef"><b>Definition</b> <a href="#l00843">Fact.cc:843</a></div></div>
 <div class="ttc" id="aclassFact_html_a901fb655cc1045a4384078e55cb5b1bf"><div class="ttname"><a href="classFact.html#a901fb655cc1045a4384078e55cb5b1bf">Fact::cookedUserMin</a></div><div class="ttdeci">QVariant cookedUserMin() const</div><div class="ttdef"><b>Definition</b> <a href="#l00609">Fact.cc:609</a></div></div>
 <div class="ttc" id="aclassFact_html_a91309a6d55986119be8ca62b99d1fd73"><div class="ttname"><a href="classFact.html#a91309a6d55986119be8ca62b99d1fd73">Fact::cookedDefaultValueString</a></div><div class="ttdeci">QString cookedDefaultValueString() const</div><div class="ttdef"><b>Definition</b> <a href="#l00517">Fact.cc:517</a></div></div>
 <div class="ttc" id="aclassFact_html_a9239c010cc5ef9043f3a2c3bc7b4d168"><div class="ttname"><a href="classFact.html#a9239c010cc5ef9043f3a2c3bc7b4d168">Fact::operator=</a></div><div class="ttdeci">const Fact &amp; operator=(const Fact &amp;other)</div><div class="ttdef"><b>Definition</b> <a href="#l00086">Fact.cc:86</a></div></div>
 <div class="ttc" id="aclassFact_html_a941ad5efb3b16a542f1eb9d764e22a61"><div class="ttname"><a href="classFact.html#a941ad5efb3b16a542f1eb9d764e22a61">Fact::cookedMin</a></div><div class="ttdeci">QVariant cookedMin() const</div><div class="ttdef"><b>Definition</b> <a href="#l00589">Fact.cc:589</a></div></div>
-<div class="ttc" id="aclassFact_html_a956f805431ce3a0726cf004d5c954cc1"><div class="ttname"><a href="classFact.html#a956f805431ce3a0726cf004d5c954cc1">Fact::cookedIncrement</a></div><div class="ttdeci">double cookedIncrement() const</div><div class="ttdef"><b>Definition</b> <a href="#l00886">Fact.cc:886</a></div></div>
+<div class="ttc" id="aclassFact_html_a956f805431ce3a0726cf004d5c954cc1"><div class="ttname"><a href="classFact.html#a956f805431ce3a0726cf004d5c954cc1">Fact::cookedIncrement</a></div><div class="ttdeci">double cookedIncrement() const</div><div class="ttdef"><b>Definition</b> <a href="#l00893">Fact.cc:893</a></div></div>
 <div class="ttc" id="aclassFact_html_a97ae78fa691fffbcdab5e95dec562469"><div class="ttname"><a href="classFact.html#a97ae78fa691fffbcdab5e95dec562469">Fact::setRawValue</a></div><div class="ttdeci">void setRawValue(const QVariant &amp;value)</div><div class="ttdef"><b>Definition</b> <a href="#l00136">Fact.cc:136</a></div></div>
 <div class="ttc" id="aclassFact_html_a97b086b758f6846563e1f8e4a1f2fe55"><div class="ttname"><a href="classFact.html#a97b086b758f6846563e1f8e4a1f2fe55">Fact::rawValueString</a></div><div class="ttdeci">QString rawValueString() const</div><div class="ttdef"><b>Definition</b> <a href="#l00481">Fact.cc:481</a></div></div>
 <div class="ttc" id="aclassFact_html_a984da21c14d6b84cba9c1de4a2f38e19"><div class="ttname"><a href="classFact.html#a984da21c14d6b84cba9c1de4a2f38e19">Fact::setEnumIndex</a></div><div class="ttdeci">void setEnumIndex(int index)</div><div class="ttdef"><b>Definition</b> <a href="#l00191">Fact.cc:191</a></div></div>
 <div class="ttc" id="aclassFact_html_a9952a25288d198c0de7ef18f3a9cf50f"><div class="ttname"><a href="classFact.html#a9952a25288d198c0de7ef18f3a9cf50f">Fact::sendValueChangedSignals</a></div><div class="ttdeci">bool sendValueChangedSignals() const</div><div class="ttdef"><b>Definition</b> <a href="Fact_8h_source.html#l00163">Fact.h:163</a></div></div>
-<div class="ttc" id="aclassFact_html_a9abdd72e46e3cb9760a0dfea45ffedc9"><div class="ttname"><a href="classFact.html#a9abdd72e46e3cb9760a0dfea45ffedc9">Fact::defaultValueAvailable</a></div><div class="ttdeci">bool defaultValueAvailable() const</div><div class="ttdef"><b>Definition</b> <a href="#l00775">Fact.cc:775</a></div></div>
+<div class="ttc" id="aclassFact_html_a9abdd72e46e3cb9760a0dfea45ffedc9"><div class="ttname"><a href="classFact.html#a9abdd72e46e3cb9760a0dfea45ffedc9">Fact::defaultValueAvailable</a></div><div class="ttdeci">bool defaultValueAvailable() const</div><div class="ttdef"><b>Definition</b> <a href="#l00782">Fact.cc:782</a></div></div>
 <div class="ttc" id="aclassFact_html_a9c3b9a07665a587985a9ae3c3da05b22"><div class="ttname"><a href="classFact.html#a9c3b9a07665a587985a9ae3c3da05b22">Fact::rawUserMax</a></div><div class="ttdeci">QVariant rawUserMax() const</div><div class="ttdef"><b>Definition</b> <a href="#l00649">Fact.cc:649</a></div></div>
-<div class="ttc" id="aclassFact_html_a9c88db2fc9015b22d361961a490506ea"><div class="ttname"><a href="classFact.html#a9c88db2fc9015b22d361961a490506ea">Fact::volatileValue</a></div><div class="ttdeci">bool volatileValue() const</div><div class="ttdef"><b>Definition</b> <a href="#l00926">Fact.cc:926</a></div></div>
+<div class="ttc" id="aclassFact_html_a9c88db2fc9015b22d361961a490506ea"><div class="ttname"><a href="classFact.html#a9c88db2fc9015b22d361961a490506ea">Fact::volatileValue</a></div><div class="ttdeci">bool volatileValue() const</div><div class="ttdef"><b>Definition</b> <a href="#l00933">Fact.cc:933</a></div></div>
 <div class="ttc" id="aclassFact_html_a9e30c6da36806ca35c845ee594500f2a"><div class="ttname"><a href="classFact.html#a9e30c6da36806ca35c845ee594500f2a">Fact::rawMax</a></div><div class="ttdeci">QVariant rawMax() const</div><div class="ttdef"><b>Definition</b> <a href="#l00629">Fact.cc:629</a></div></div>
 <div class="ttc" id="aclassFact_html_a9f130faab9c48c5dcd6106f1be7f631d"><div class="ttname"><a href="classFact.html#a9f130faab9c48c5dcd6106f1be7f631d">Fact::forceSetRawValue</a></div><div class="ttdeci">void forceSetRawValue(const QVariant &amp;value)</div><div class="ttdoc">Sets and sends new value to vehicle even if value is the same.</div><div class="ttdef"><b>Definition</b> <a href="#l00113">Fact.cc:113</a></div></div>
 <div class="ttc" id="aclassFact_html_aa11853bbdd90867c799c3c473925d834"><div class="ttname"><a href="classFact.html#aa11853bbdd90867c799c3c473925d834">Fact::decimalPlaces</a></div><div class="ttdeci">int decimalPlaces() const</div><div class="ttdef"><b>Definition</b> <a href="#l00699">Fact.cc:699</a></div></div>
@@ -1277,17 +1284,17 @@ $(function() {
 <div class="ttc" id="aclassFact_html_aaaed418bb88a0fb2d60ec7baa752c134"><div class="ttname"><a href="classFact.html#aaaed418bb88a0fb2d60ec7baa752c134">Fact::bitmaskValues</a></div><div class="ttdeci">QVariantList bitmaskValues() const</div><div class="ttdef"><b>Definition</b> <a href="#l00335">Fact.cc:335</a></div></div>
 <div class="ttc" id="aclassFact_html_ab2002cb2dcc08b75709659e343ee5025"><div class="ttname"><a href="classFact.html#ab2002cb2dcc08b75709659e343ee5025">Fact::cookedMax</a></div><div class="ttdeci">QVariant cookedMax() const</div><div class="ttdef"><b>Definition</b> <a href="#l00639">Fact.cc:639</a></div></div>
 <div class="ttc" id="aclassFact_html_ab24aa2e5bb92a170613fe92918924d2c"><div class="ttname"><a href="classFact.html#ab24aa2e5bb92a170613fe92918924d2c">Fact::rawMin</a></div><div class="ttdeci">QVariant rawMin() const</div><div class="ttdef"><b>Definition</b> <a href="#l00579">Fact.cc:579</a></div></div>
-<div class="ttc" id="aclassFact_html_ab278807889cd0544bcbfe53d94872b81"><div class="ttname"><a href="classFact.html#ab278807889cd0544bcbfe53d94872b81">Fact::validate</a></div><div class="ttdeci">Q_INVOKABLE QString validate(const QString &amp;cookedValue, bool convertOnly)</div><div class="ttdef"><b>Definition</b> <a href="#l00785">Fact.cc:785</a></div></div>
+<div class="ttc" id="aclassFact_html_ab278807889cd0544bcbfe53d94872b81"><div class="ttname"><a href="classFact.html#ab278807889cd0544bcbfe53d94872b81">Fact::validate</a></div><div class="ttdeci">Q_INVOKABLE QString validate(const QString &amp;cookedValue, bool convertOnly)</div><div class="ttdef"><b>Definition</b> <a href="#l00792">Fact.cc:792</a></div></div>
 <div class="ttc" id="aclassFact_html_ab478601d74b432ed34beb16a99a978d5"><div class="ttname"><a href="classFact.html#ab478601d74b432ed34beb16a99a978d5">Fact::setEnumStringValue</a></div><div class="ttdeci">void setEnumStringValue(const QString &amp;value)</div><div class="ttdef"><b>Definition</b> <a href="#l00183">Fact.cc:183</a></div></div>
 <div class="ttc" id="aclassFact_html_ab99b2cbaa9b5ef2932a3fe560bcdb1da"><div class="ttname"><a href="classFact.html#ab99b2cbaa9b5ef2932a3fe560bcdb1da">Fact::_componentId</a></div><div class="ttdeci">int _componentId</div><div class="ttdef"><b>Definition</b> <a href="Fact_8h_source.html#l00210">Fact.h:210</a></div></div>
 <div class="ttc" id="aclassFact_html_aba61c396bd9e654468214fb150a341b4"><div class="ttname"><a href="classFact.html#aba61c396bd9e654468214fb150a341b4">Fact::rawUnits</a></div><div class="ttdeci">QString rawUnits() const</div><div class="ttdef"><b>Definition</b> <a href="#l00559">Fact.cc:559</a></div></div>
-<div class="ttc" id="aclassFact_html_abd375a8e4568a376893f10c37dad950b"><div class="ttname"><a href="classFact.html#abd375a8e4568a376893f10c37dad950b">Fact::clamp</a></div><div class="ttdeci">Q_INVOKABLE QVariant clamp(const QString &amp;cookedValue)</div><div class="ttdoc">Convert and clamp value.</div><div class="ttdef"><b>Definition</b> <a href="#l00800">Fact.cc:800</a></div></div>
+<div class="ttc" id="aclassFact_html_abd375a8e4568a376893f10c37dad950b"><div class="ttname"><a href="classFact.html#abd375a8e4568a376893f10c37dad950b">Fact::clamp</a></div><div class="ttdeci">Q_INVOKABLE QVariant clamp(const QString &amp;cookedValue)</div><div class="ttdoc">Convert and clamp value.</div><div class="ttdef"><b>Definition</b> <a href="#l00807">Fact.cc:807</a></div></div>
 <div class="ttc" id="aclassFact_html_ac0a8193a58699d6ef83e1ae2b821c5bf"><div class="ttname"><a href="classFact.html#ac0a8193a58699d6ef83e1ae2b821c5bf">Fact::_variantToString</a></div><div class="ttdeci">QString _variantToString(const QVariant &amp;variant, int decimalPlaces) const</div><div class="ttdef"><b>Definition</b> <a href="#l00373">Fact.cc:373</a></div></div>
 <div class="ttc" id="aclassFact_html_ac7326f574f941c0ef477c076289315ba"><div class="ttname"><a href="classFact.html#ac7326f574f941c0ef477c076289315ba">Fact::cookedDefaultValue</a></div><div class="ttdeci">QVariant cookedDefaultValue() const</div><div class="ttdef"><b>Definition</b> <a href="#l00504">Fact.cc:504</a></div></div>
 <div class="ttc" id="aclassFact_html_ac83bbaba377b26a2f083a6a20a7416a2"><div class="ttname"><a href="classFact.html#ac83bbaba377b26a2f083a6a20a7416a2">Fact::category</a></div><div class="ttdeci">QString category() const</div><div class="ttdef"><b>Definition</b> <a href="#l00719">Fact.cc:719</a></div></div>
 <div class="ttc" id="aclassFact_html_acfe9a26d3a9619da5c6034ca830e0d1e"><div class="ttname"><a href="classFact.html#acfe9a26d3a9619da5c6034ca830e0d1e">Fact::minIsDefaultForType</a></div><div class="ttdeci">bool minIsDefaultForType() const</div><div class="ttdef"><b>Definition</b> <a href="#l00679">Fact.cc:679</a></div></div>
 <div class="ttc" id="aclassFact_html_ad1f9557b766028569b00ccec711f4687"><div class="ttname"><a href="classFact.html#ad1f9557b766028569b00ccec711f4687">Fact::_rawValue</a></div><div class="ttdeci">QVariant _rawValue</div><div class="ttdef"><b>Definition</b> <a href="Fact_8h_source.html#l00211">Fact.h:211</a></div></div>
-<div class="ttc" id="aclassFact_html_ad8334a2d25291649b106d8a2d2bcd9d3"><div class="ttname"><a href="classFact.html#ad8334a2d25291649b106d8a2d2bcd9d3">Fact::_sendValueChangedSignal</a></div><div class="ttdeci">void _sendValueChangedSignal(const QVariant &amp;value)</div><div class="ttdef"><b>Definition</b> <a href="#l00844">Fact.cc:844</a></div></div>
+<div class="ttc" id="aclassFact_html_ad8334a2d25291649b106d8a2d2bcd9d3"><div class="ttname"><a href="classFact.html#ad8334a2d25291649b106d8a2d2bcd9d3">Fact::_sendValueChangedSignal</a></div><div class="ttdeci">void _sendValueChangedSignal(const QVariant &amp;value)</div><div class="ttdef"><b>Definition</b> <a href="#l00851">Fact.cc:851</a></div></div>
 <div class="ttc" id="aclassFact_html_ada4b1d630a8d1cac3ac134f171aeaf58"><div class="ttname"><a href="classFact.html#ada4b1d630a8d1cac3ac134f171aeaf58">Fact::maxStringLength</a></div><div class="ttdeci">int maxStringLength() const</div><div class="ttdef"><b>Definition</b> <a href="#l00709">Fact.cc:709</a></div></div>
 <div class="ttc" id="aclassFact_html_ae2dfec215fd424ba40555dbc19b2260d"><div class="ttname"><a href="classFact.html#ae2dfec215fd424ba40555dbc19b2260d">Fact::setCookedValue</a></div><div class="ttdeci">void setCookedValue(const QVariant &amp;value)</div><div class="ttdef"><b>Definition</b> <a href="#l00165">Fact.cc:165</a></div></div>
 <div class="ttc" id="aclassFact_html_ae4a8b70777950b1477d2873ce2315c7f"><div class="ttname"><a href="classFact.html#ae4a8b70777950b1477d2873ce2315c7f">Fact::rawUserMin</a></div><div class="ttdeci">QVariant rawUserMin() const</div><div class="ttdef"><b>Definition</b> <a href="#l00599">Fact.cc:599</a></div></div>
@@ -1295,11 +1302,11 @@ $(function() {
 <div class="ttc" id="aclassFact_html_aec43f1fc73330b81fcd4867c654a6096"><div class="ttname"><a href="classFact.html#aec43f1fc73330b81fcd4867c654a6096">Fact::enumStringValue</a></div><div class="ttdeci">QString enumStringValue()</div><div class="ttdef"><b>Definition</b> <a href="#l00249">Fact.cc:249</a></div></div>
 <div class="ttc" id="aclassFact_html_aeeffa9bc7376bb1dba9c02a8eb817550"><div class="ttname"><a href="classFact.html#aeeffa9bc7376bb1dba9c02a8eb817550">Fact::label</a></div><div class="ttdeci">QString label() const</div><div class="ttdef"><b>Definition</b> <a href="#l00532">Fact.cc:532</a></div></div>
 <div class="ttc" id="aclassFact_html_af661ea32e72590bb7df81b93cefd8806"><div class="ttname"><a href="classFact.html#af661ea32e72590bb7df81b93cefd8806">Fact::vehicleUpdated</a></div><div class="ttdeci">void vehicleUpdated(const QVariant &amp;value)</div><div class="ttdoc">Signalled when the param write ack comes back from the vehicle.</div></div>
-<div class="ttc" id="aclassFact_html_af6bbbcc1d3054f97b257fc933e251a1b"><div class="ttname"><a href="classFact.html#af6bbbcc1d3054f97b257fc933e251a1b">Fact::hasControl</a></div><div class="ttdeci">bool hasControl() const</div><div class="ttdef"><b>Definition</b> <a href="#l00896">Fact.cc:896</a></div></div>
-<div class="ttc" id="aclassFact_html_af8fed359b54d089f9f99592e9c1348c8"><div class="ttname"><a href="classFact.html#af8fed359b54d089f9f99592e9c1348c8">Fact::vehicleRebootRequired</a></div><div class="ttdeci">bool vehicleRebootRequired() const</div><div class="ttdef"><b>Definition</b> <a href="#l00816">Fact.cc:816</a></div></div>
+<div class="ttc" id="aclassFact_html_af6bbbcc1d3054f97b257fc933e251a1b"><div class="ttname"><a href="classFact.html#af6bbbcc1d3054f97b257fc933e251a1b">Fact::hasControl</a></div><div class="ttdeci">bool hasControl() const</div><div class="ttdef"><b>Definition</b> <a href="#l00903">Fact.cc:903</a></div></div>
+<div class="ttc" id="aclassFact_html_af8fed359b54d089f9f99592e9c1348c8"><div class="ttname"><a href="classFact.html#af8fed359b54d089f9f99592e9c1348c8">Fact::vehicleRebootRequired</a></div><div class="ttdeci">bool vehicleRebootRequired() const</div><div class="ttdef"><b>Definition</b> <a href="#l00823">Fact.cc:823</a></div></div>
 <div class="ttc" id="aclassFact_html_af957b5ff4e64f545b43824e0a984f346"><div class="ttname"><a href="classFact.html#af957b5ff4e64f545b43824e0a984f346">Fact::rawValue</a></div><div class="ttdeci">QVariant rawValue() const</div><div class="ttdef"><b>Definition</b> <a href="Fact_8h_source.html#l00091">Fact.h:91</a></div></div>
 <div class="ttc" id="aclassFact_html_afa7388d8e1658154fc474e09b3a803d1"><div class="ttname"><a href="classFact.html#afa7388d8e1658154fc474e09b3a803d1">Fact::valueChanged</a></div><div class="ttdeci">void valueChanged(const QVariant &amp;value)</div><div class="ttdoc">This signal is only meant for use by the QT property system. It should not be connected to by client ...</div></div>
-<div class="ttc" id="aclassSettingsManager_html_aa1930bc48a28bb5acd1d678d615af063"><div class="ttname"><a href="classSettingsManager.html#aa1930bc48a28bb5acd1d678d615af063">SettingsManager::adjustSettingMetaData</a></div><div class="ttdeci">static void adjustSettingMetaData(const QString &amp;settingsGroup, FactMetaData &amp;metaData, bool &amp;userVisible)</div><div class="ttdef"><b>Definition</b> <a href="SettingsManager_8cc_source.html#l00313">SettingsManager.cc:313</a></div></div>
+<div class="ttc" id="aclassSettingsManager_html_aa1930bc48a28bb5acd1d678d615af063"><div class="ttname"><a href="classSettingsManager.html#aa1930bc48a28bb5acd1d678d615af063">SettingsManager::adjustSettingMetaData</a></div><div class="ttdeci">static void adjustSettingMetaData(const QString &amp;settingsGroup, FactMetaData &amp;metaData, bool &amp;userVisible)</div><div class="ttdef"><b>Definition</b> <a href="SettingsManager_8cc_source.html#l00320">SettingsManager.cc:320</a></div></div>
 <div class="ttc" id="anamespaceQGC_html_a3f3f3b566af17170d0554bf503695719"><div class="ttname"><a href="namespaceQGC.html#a3f3f3b566af17170d0554bf503695719">QGC::runningUnitTests</a></div><div class="ttdeci">bool runningUnitTests()</div><div class="ttdef"><b>Definition</b> <a href="AppMessages_8cc_source.html#l00030">AppMessages.cc:30</a></div></div>
 <div class="ttc" id="anamespaceQGC_html_ac1160fca03370c03e04d55589c8f5f1b"><div class="ttname"><a href="namespaceQGC.html#ac1160fca03370c03e04d55589c8f5f1b">QGC::showRebootAppMessage</a></div><div class="ttdeci">void showRebootAppMessage(const QString &amp;message, const QString &amp;title)</div><div class="ttdoc">Modal reboot-required message. Debounced within 2 minutes.</div><div class="ttdef"><b>Definition</b> <a href="AppMessages_8cc_source.html#l00023">AppMessages.cc:23</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

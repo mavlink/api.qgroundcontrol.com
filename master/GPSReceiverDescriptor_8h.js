@@ -12,5 +12,6 @@ var GPSReceiverDescriptor_8h =
     [ "gpsReceiverName", "GPSReceiverDescriptor_8h.html#a84ccc21fb686dc701f9eee0935753b4c", null ],
     [ "gpsReceiverPresentation", "GPSReceiverDescriptor_8h.html#af9abfb2032fe1a56ae6b8f9e9daf269f", null ],
     [ "gpsReceiverTypeForManufacturer", "GPSReceiverDescriptor_8h.html#aca92509b3f9da6435a20137b9ebb5583", null ],
+    [ "gpsRequiresValidBaseForCorrections", "GPSReceiverDescriptor_8h.html#a71f637577fb74203597be5f73450973b", null ],
     [ "GPS_AUTOMATIC_MANUFACTURER", "GPSReceiverDescriptor_8h.html#a92a00c6aa20fac3650010cb7a9e29cc5", null ]
 ];

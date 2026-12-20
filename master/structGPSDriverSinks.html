@@ -114,15 +114,35 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a440d6d7dac6688fbd2ea89d83b5e18d1" id="r_a440d6d7dac6688fbd2ea89d83b5e18d1"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(const <a class="el" href="structGPSPositionReport.html">GPSPositionReport</a> &amp;)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a440d6d7dac6688fbd2ea89d83b5e18d1">onPosition</a></td></tr>
 <tr class="memitem:a1fe8224153f0d66142881618dd5d9938" id="r_a1fe8224153f0d66142881618dd5d9938"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(const <a class="el" href="structGPSSatelliteReport.html">GPSSatelliteReport</a> &amp;)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1fe8224153f0d66142881618dd5d9938">onSatelliteInfo</a></td></tr>
 <tr class="memitem:adf7dbe088f874eb6d6d22e6c7f9663c7" id="r_adf7dbe088f874eb6d6d22e6c7f9663c7"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(const QByteArray &amp;)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf7dbe088f874eb6d6d22e6c7f9663c7">onRTCM</a></td></tr>
-<tr class="memdesc:adf7dbe088f874eb6d6d22e6c7f9663c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">One complete frame; copying it shares the receiver's buffer.  <br /></td></tr>
+<tr class="memdesc:adf7dbe088f874eb6d6d22e6c7f9663c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">One complete frame after configuration. Except for passive and Septentrio input, the base must be valid.  <br /></td></tr>
 <tr class="memitem:ab624db9787b828a71bb5761660ae8711" id="r_ab624db9787b828a71bb5761660ae8711"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(const <a class="el" href="structGPSSurveyReport.html">GPSSurveyReport</a> &amp;)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab624db9787b828a71bb5761660ae8711">onSurveyIn</a></td></tr>
 <tr class="memitem:af95c0e34625d292275d3bc3ad7b0c8ca" id="r_af95c0e34625d292275d3bc3ad7b0c8ca"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(<a class="el" href="namespaceGPSTypes.html#a6efb637c8d7acc0f23da31cf1f2dba80">GPSType</a>)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af95c0e34625d292275d3bc3ad7b0c8ca">onReceiverDetected</a></td></tr>
+<tr class="memitem:acc4a81c4000c2cf9665be6648d6e070e" id="r_acc4a81c4000c2cf9665be6648d6e070e"><td class="memItemLeft" align="right" valign="top">std::function&lt; void(unsigned baud, unsigned index, unsigned count)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc4a81c4000c2cf9665be6648d6e070e">onBaudProbeStarted</a></td></tr>
+<tr class="memdesc:acc4a81c4000c2cf9665be6648d6e070e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The passive receiver has begun listening at this candidate rate.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Sinks the driver pushes decoded data into, invoked on the caller thread from within configure()/receiveOutcome(). Sinks must not call back into the driver. </p>
 
-<p class="definition">Definition at line <a class="el" href="GPSDriver_8h_source.html#l00027">27</a> of file <a class="el" href="GPSDriver_8h_source.html">GPSDriver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSDriver_8h_source.html#l00029">29</a> of file <a class="el" href="GPSDriver_8h_source.html">GPSDriver.h</a>.</p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="acc4a81c4000c2cf9665be6648d6e070e" name="acc4a81c4000c2cf9665be6648d6e070e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc4a81c4000c2cf9665be6648d6e070e">&#9670;&#160;</a></span>onBaudProbeStarted</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::function&lt;void(unsigned baud, unsigned index, unsigned count)&gt; GPSDriverSinks::onBaudProbeStarted</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The passive receiver has begun listening at this candidate rate. </p>
+
+<p class="definition">Definition at line <a class="el" href="GPSDriver_8h_source.html#l00041">41</a> of file <a class="el" href="GPSDriver_8h_source.html">GPSDriver.h</a>.</p>
+
+</div>
+</div>
 <a id="a440d6d7dac6688fbd2ea89d83b5e18d1" name="a440d6d7dac6688fbd2ea89d83b5e18d1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a440d6d7dac6688fbd2ea89d83b5e18d1">&#9670;&#160;</a></span>onPosition</h2>
 
@@ -135,7 +155,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GPSDriver_8h_source.html#l00029">29</a> of file <a class="el" href="GPSDriver_8h_source.html">GPSDriver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSDriver_8h_source.html#l00031">31</a> of file <a class="el" href="GPSDriver_8h_source.html">GPSDriver.h</a>.</p>
 
 </div>
 </div>
@@ -152,7 +172,7 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>The family a GPSType::automatic driver detected, before it configures the receiver. A passive driver reports the protocol its input carries once identified and whenever it changes: the family whose native protocol it decodes, or GPSType::passive for standard <a class="el" href="namespaceNMEA.html">NMEA</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="GPSDriver_8h_source.html#l00037">37</a> of file <a class="el" href="GPSDriver_8h_source.html">GPSDriver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSDriver_8h_source.html#l00039">39</a> of file <a class="el" href="GPSDriver_8h_source.html">GPSDriver.h</a>.</p>
 
 </div>
 </div>
@@ -168,9 +188,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>One complete frame; copying it shares the receiver's buffer. </p>
+<p>One complete frame after configuration. Except for passive and Septentrio input, the base must be valid. </p>
 
-<p class="definition">Definition at line <a class="el" href="GPSDriver_8h_source.html#l00032">32</a> of file <a class="el" href="GPSDriver_8h_source.html">GPSDriver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSDriver_8h_source.html#l00034">34</a> of file <a class="el" href="GPSDriver_8h_source.html">GPSDriver.h</a>.</p>
 
 </div>
 </div>
@@ -186,7 +206,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GPSDriver_8h_source.html#l00030">30</a> of file <a class="el" href="GPSDriver_8h_source.html">GPSDriver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSDriver_8h_source.html#l00032">32</a> of file <a class="el" href="GPSDriver_8h_source.html">GPSDriver.h</a>.</p>
 
 </div>
 </div>
@@ -202,7 +222,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GPSDriver_8h_source.html#l00033">33</a> of file <a class="el" href="GPSDriver_8h_source.html">GPSDriver.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSDriver_8h_source.html#l00035">35</a> of file <a class="el" href="GPSDriver_8h_source.html">GPSDriver.h</a>.</p>
 
 </div>
 </div>

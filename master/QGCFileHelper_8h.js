@@ -19,6 +19,7 @@ var QGCFileHelper_8h =
     [ "QGCFileHelper::optimalBufferSize", "namespaceQGCFileHelper.html#ac25ae676a345f58997140a5fdb75bd2e", null ],
     [ "QGCFileHelper::readFile", "namespaceQGCFileHelper.html#a4f9efe6ab144a918021750c36323f2a2", null ],
     [ "QGCFileHelper::replaceFileFromTemp", "namespaceQGCFileHelper.html#ac8e13f1003ec424571d947d4dbe6102c", null ],
+    [ "QGCFileHelper::safeFileName", "namespaceQGCFileHelper.html#a5d04e73df02256c90e507db9ef8786af", null ],
     [ "QGCFileHelper::tempDirectory", "namespaceQGCFileHelper.html#af608581ec52090c2f7ca51e18cb4bb3e", null ],
     [ "QGCFileHelper::toLocalPath", "namespaceQGCFileHelper.html#a5f2e6419a9f9d9aa39df6377581882c4", null ],
     [ "QGCFileHelper::toLocalPath", "namespaceQGCFileHelper.html#ad5271d8dd4854c4d8575b545e12d4c1a", null ],

@@ -257,6 +257,19 @@ var namespaces_dup =
         [ "CorrectionsOnly", "namespaceGPSConnectionErrors.html#a2ff0fc1851f78a580d11991e4de40168af4bcd1a9d91d7dd1eb0e1c02b43cc0bf", null ]
       ] ]
     ] ],
+    [ "GPSConstellationForeign", "namespaceGPSConstellationForeign.html", null ],
+    [ "GPSConstellations", "namespaceGPSConstellations.html", [
+      [ "GPSConstellation", "namespaceGPSConstellations.html#a940b7d31b817d198131187d5e113c7dd", [
+        [ "Unknown", "namespaceGPSConstellations.html#a940b7d31b817d198131187d5e113c7dda88183b946cc5f0e8c96b2e66e1c74a7e", null ],
+        [ "GPS", "namespaceGPSConstellations.html#a940b7d31b817d198131187d5e113c7dda8c578de37278ada488d763ea86c5cf20", null ],
+        [ "GLONASS", "namespaceGPSConstellations.html#a940b7d31b817d198131187d5e113c7dda48549df6f41418cb94b963fe84894cd6", null ],
+        [ "Galileo", "namespaceGPSConstellations.html#a940b7d31b817d198131187d5e113c7dda380ece00e3a5c3b9c876cbeb0c8a38bb", null ],
+        [ "BeiDou", "namespaceGPSConstellations.html#a940b7d31b817d198131187d5e113c7dda532e1e7daeef2562426638f7092cf9a6", null ],
+        [ "QZSS", "namespaceGPSConstellations.html#a940b7d31b817d198131187d5e113c7dda10b5ac7cdca8f06ca82238f8f3b2d119", null ],
+        [ "SBAS", "namespaceGPSConstellations.html#a940b7d31b817d198131187d5e113c7dda34dd33959e729910d676a3108e81ac7f", null ],
+        [ "NavIC", "namespaceGPSConstellations.html#a940b7d31b817d198131187d5e113c7dda484c278c53f4efde35098108fe89a175", null ]
+      ] ]
+    ] ],
     [ "GPSDecodedData", "namespaceGPSDecodedData.html", "namespaceGPSDecodedData" ],
     [ "GPSFixQualities", "namespaceGPSFixQualities.html", [
       [ "GPSFixQuality", "namespaceGPSFixQualities.html#acb09a6143790b4ca000dad228a7b3748", [
@@ -397,6 +410,7 @@ var namespaces_dup =
         [ "RequestRejected", "namespaceNTRIPErrors.html#ab3a74ce3b95766f53d1e1a5a33a22d17a59f2fed28cb9b7fd88389e11c1c76e11", null ],
         [ "HeaderTooLarge", "namespaceNTRIPErrors.html#ab3a74ce3b95766f53d1e1a5a33a22d17a4288d611b2248085168553e28116556a", null ],
         [ "InvalidMountpoint", "namespaceNTRIPErrors.html#ab3a74ce3b95766f53d1e1a5a33a22d17a271318cfb86545f2816bf0dee039990a", null ],
+        [ "InvalidStream", "namespaceNTRIPErrors.html#ab3a74ce3b95766f53d1e1a5a33a22d17acc63140150e3b524cba78826fb007adf", null ],
         [ "InvalidConfig", "namespaceNTRIPErrors.html#ab3a74ce3b95766f53d1e1a5a33a22d17a636bc5ca1e0ceb3e4c67067618d7ae09", null ],
         [ "Unknown", "namespaceNTRIPErrors.html#ab3a74ce3b95766f53d1e1a5a33a22d17a88183b946cc5f0e8c96b2e66e1c74a7e", null ]
       ] ]
@@ -406,7 +420,11 @@ var namespaces_dup =
       [ "isSelfSignedOnly", "namespaceNTRIPTlsPolicy.html#a73c04ae0fe0305de2af0ed2d8624dc44", null ]
     ] ],
     [ "Passive", "namespacePassive.html", [
-      [ "FAMILY", "namespacePassive.html#a0e9553a8acdab2d6614e716faa18e984", null ]
+      [ "FAMILY", "namespacePassive.html#a0e9553a8acdab2d6614e716faa18e984", null ],
+      [ "LISTEN_BUDGET", "namespacePassive.html#a54d46a7967562ccb3181045356806344", null ],
+      [ "LISTEN_RATES", "namespacePassive.html#ad03d905249afd253cfb9bc7283af6537", null ],
+      [ "LISTEN_WINDOW", "namespacePassive.html#a66b079b4c0bdf1138e0d77399cfb87df", null ],
+      [ "SOURCE_TIMEOUT", "namespacePassive.html#a1f208d8dcdc16543e162a08bd0151378", null ]
     ] ],
     [ "PatchMesh", "namespacePatchMesh.html", "namespacePatchMesh" ],
     [ "Platform", "namespacePlatform.html", [
@@ -441,6 +459,7 @@ var namespaces_dup =
       [ "optimalBufferSize", "namespaceQGCFileHelper.html#ac25ae676a345f58997140a5fdb75bd2e", null ],
       [ "readFile", "namespaceQGCFileHelper.html#a4f9efe6ab144a918021750c36323f2a2", null ],
       [ "replaceFileFromTemp", "namespaceQGCFileHelper.html#ac8e13f1003ec424571d947d4dbe6102c", null ],
+      [ "safeFileName", "namespaceQGCFileHelper.html#a5d04e73df02256c90e507db9ef8786af", null ],
       [ "tempDirectory", "namespaceQGCFileHelper.html#af608581ec52090c2f7ca51e18cb4bb3e", null ],
       [ "toLocalPath", "namespaceQGCFileHelper.html#a5f2e6419a9f9d9aa39df6377581882c4", null ],
       [ "toLocalPath", "namespaceQGCFileHelper.html#ad5271d8dd4854c4d8575b545e12d4c1a", null ],
@@ -491,7 +510,9 @@ var namespaces_dup =
     [ "QGCSensors", "namespaceQGCSensors.html", "namespaceQGCSensors" ],
     [ "QGCSqlHelper", "namespaceQGCSqlHelper.html", "namespaceQGCSqlHelper" ],
     [ "QGCUnitTest", "namespaceQGCUnitTest.html", [
-      [ "handleTestOptions", "namespaceQGCUnitTest.html#afae112541c133456dbad0bc2d6f68247", null ]
+      [ "canRunLightweight", "namespaceQGCUnitTest.html#a273cfbab3e7da1ff8e627bedc083d30f", null ],
+      [ "handleTestOptions", "namespaceQGCUnitTest.html#afae112541c133456dbad0bc2d6f68247", null ],
+      [ "runLightweightTests", "namespaceQGCUnitTest.html#a70f457ba7854c9fcaf295b14676cf640", null ]
     ] ],
     [ "Quectel", "namespaceQuectel.html", "namespaceQuectel" ],
     [ "QuectelCodec", "namespaceQuectelCodec.html", "namespaceQuectelCodec" ],

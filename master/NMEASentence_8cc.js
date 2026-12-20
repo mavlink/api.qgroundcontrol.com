@@ -8,6 +8,7 @@ var NMEASentence_8cc =
     [ "NMEAUtils::frame", "namespaceNMEAUtils.html#aed4283de7d9bc9648d201a305abfde7f", null ],
     [ "NMEA::gga", "namespaceNMEA.html#ad6ebc662542c222da635347fffa0c6e9", null ],
     [ "NMEA::gll", "namespaceNMEA.html#a8bd142518e4e31038a09a8ec9e0d37e4", null ],
+    [ "NMEA::gns", "namespaceNMEA.html#aacb4081404c945367ccadedbe1896cf2", null ],
     [ "NMEA::gst", "namespaceNMEA.html#ae05d0ab634cc24ef8fe8b9effb7dfd67", null ],
     [ "NMEA::hexNumber", "namespaceNMEA.html#ab1500c3366a33d1d9cabeb1042d4e86a", null ],
     [ "NMEA::isStandardSentence", "namespaceNMEA.html#af58682ba5f8ebfeed8d08c822ebce67a", null ],
@@ -17,7 +18,7 @@ var NMEASentence_8cc =
     [ "NMEA::rmc", "namespaceNMEA.html#a85e233695cba33c1670fc21571023e78", null ],
     [ "NMEA::rmcDate", "namespaceNMEA.html#a51172f79a7d1b7460360e71a7df9d25e", null ],
     [ "NMEA::sentence", "namespaceNMEA.html#a4133f24038f6486ff5cdec2e5797191f", null ],
-    [ "NMEA::splitFields", "namespaceNMEA.html#afc53552f644dff9eabd6ac13fb7c2c37", null ],
+    [ "NMEA::splitFields", "namespaceNMEA.html#a873dd80b3207ab8bc93ef3b4aa5f0615", null ],
     [ "NMEA::utcMilliseconds", "namespaceNMEA.html#a74311dec8ddfc47083cfafe1d9be7d3a", null ],
     [ "NMEA::vtg", "namespaceNMEA.html#ad87f24add929d784f577dbba1bf2ab13", null ],
     [ "NMEA::zda", "namespaceNMEA.html#a0b5837b7e93453f1b1bf2176684117df", null ]

@@ -3,6 +3,7 @@ var classGPSReceiverWorker =
     [ "TransportFactory", "classGPSReceiverWorker.html#ae8c5d0652974f63396384308fd3ad749", null ],
     [ "GPSReceiverWorker", "classGPSReceiverWorker.html#a0f334d5ac3e40856a1f10ae188df7bce", null ],
     [ "~GPSReceiverWorker", "classGPSReceiverWorker.html#acb494d6a1ef996a9f5aca26e8b40d192", null ],
+    [ "baudProbeStarted", "classGPSReceiverWorker.html#aec389cf1fff8c3b743a288af9081e8f5", null ],
     [ "connectionError", "classGPSReceiverWorker.html#a3c61d300743fbf5a54c9daf9b688d074", null ],
     [ "finished", "classGPSReceiverWorker.html#a67fd746a29ebb6f14be451c4f06d2004", null ],
     [ "inputProblem", "classGPSReceiverWorker.html#a1bdee2c2e5928bffe369ace49558faca", null ],
@@ -18,6 +19,7 @@ var classGPSReceiverWorker =
     [ "wait", "classGPSReceiverWorker.html#a3c9df9031033d4e578ebf600466fd890", null ],
     [ "GPSReceiverTest", "classGPSReceiverWorker.html#a73e5b4645dda607a32a4f6bd9c8b60dc", null ],
     [ "GPSReceiverWorkerTest", "classGPSReceiverWorker.html#aed2dca9d7c7dc5bbca040abc3baf3c8d", null ],
+    [ "IDLE_SESSION_TIMEOUT", "classGPSReceiverWorker.html#a3b8e1c72f865386eed6130fa117428c8", null ],
     [ "RECEIVE_TIMEOUT", "classGPSReceiverWorker.html#a070e888bd3e47b77754696ea23472b41", null ],
     [ "USEFUL_DATA_TIMEOUT", "classGPSReceiverWorker.html#ae9fe1ed161470631bcfc70ade2229446", null ]
 ];

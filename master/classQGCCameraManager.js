@@ -33,8 +33,6 @@ var classQGCCameraManager =
     [ "currentCameraChanged", "classQGCCameraManager.html#a9b198e79ee0e280e3a6043594bc31ee9", null ],
     [ "currentCameraInstance", "classQGCCameraManager.html#a4e57350b7cfb3bafa77a7fd0c0e27e29", null ],
     [ "currentStreamInstance", "classQGCCameraManager.html#a5716d5c45aea161881d82e3a8d139105", null ],
-    [ "currentZoomLevel", "classQGCCameraManager.html#ad21938536dbb15138becfe7ca3b115e0", null ],
-    [ "currentZoomLevelChanged", "classQGCCameraManager.html#a041a450455e7ad0bacb4ee90232dfbfa", null ],
     [ "findCameraStruct", "classQGCCameraManager.html#ab3f28b54788ab67824c47184328f4335", null ],
     [ "requestCameraFovForComp", "classQGCCameraManager.html#a37c2f727d03f3f8df5b415be7c6bab1b", null ],
     [ "setCurrentCamera", "classQGCCameraManager.html#a09e92ed15fd8d03d5aa477a7fca398b1", null ],

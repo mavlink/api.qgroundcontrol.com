@@ -1,6 +1,7 @@
 var GPSDriver_8h =
 [
     [ "GPSDriverSinks", "structGPSDriverSinks.html", "structGPSDriverSinks" ],
+    [ "GPSDriverObserver", "structGPSDriverObserver.html", "structGPSDriverObserver" ],
     [ "GPSReceiveResult", "structGPSReceiveResult.html", "structGPSReceiveResult" ],
     [ "GPSDriver", "classGPSDriver.html", "classGPSDriver" ],
     [ "GPSReceiveLiveness", "GPSDriver_8h.html#a86fdc02d9d86521b92c2d00763b2ee0a", [

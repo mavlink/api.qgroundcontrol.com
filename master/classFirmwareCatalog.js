@@ -1,0 +1,25 @@
+var classFirmwareCatalog =
+[
+    [ "Entry", "structFirmwareCatalog_1_1Entry.html", "structFirmwareCatalog_1_1Entry" ],
+    [ "ReleaseNotes", "structFirmwareCatalog_1_1ReleaseNotes.html", "structFirmwareCatalog_1_1ReleaseNotes" ],
+    [ "BuildType", "classFirmwareCatalog.html#aa0d9b68b2356eee0249e0e0c9c5f95ff", null ],
+    [ "Stack", "classFirmwareCatalog.html#a8e9a9b9831bf6ddd874d352a79a2824c", null ],
+    [ "VehicleType", "classFirmwareCatalog.html#a1dc4d3dffd9dfb52f9cdbf61cac3c682", null ],
+    [ "FirmwareCatalog", "classFirmwareCatalog.html#a98c0a84514ee8f93224f571212a39c3c", null ],
+    [ "arduPilotManifestChanged", "classFirmwareCatalog.html#a4241feaaaa87d740e67ec0ec01fcdec0", null ],
+    [ "arduPilotManifestKnown", "classFirmwareCatalog.html#aeb2d10c2dceaf33339208015589703c1", null ],
+    [ "arduPilotNotesChanged", "classFirmwareCatalog.html#a696aa1351d7f3232f1d62a01d7aa38e9", null ],
+    [ "arduPilotVersionForCommit", "classFirmwareCatalog.html#a986f59c023bb6e0b89ca5e09c6bc6651", null ],
+    [ "compareVersions", "classFirmwareCatalog.html#ae51948c6ec6f85618dbdec06fa9042e4", null ],
+    [ "downloadArduPilotManifest", "classFirmwareCatalog.html#ac10df3f3f72e06e1073a203ca428ed23", null ],
+    [ "downloadArduPilotNotes", "classFirmwareCatalog.html#ae42be7887bbd7318b031c1cbf495ce56", null ],
+    [ "downloadingArduPilotManifest", "classFirmwareCatalog.html#a8cbaa94472542d8df87139a8aa50942e", null ],
+    [ "downloadingArduPilotManifestChanged", "classFirmwareCatalog.html#a17ab8ef7c070775d3dfc9e74a4bc2865", null ],
+    [ "downloadingArduPilotNotes", "classFirmwareCatalog.html#a53c73dcc953b272cd41e380eb67f493c", null ],
+    [ "downloadPX4Versions", "classFirmwareCatalog.html#a85b4aa9de7abf22a56180e617882a53d", null ],
+    [ "entries", "classFirmwareCatalog.html#a20e0e0a0ed9cd2811a1d0f67f0ffdbb6", null ],
+    [ "px4BetaOlderThanStable", "classFirmwareCatalog.html#ab60c8c0bd44a2629b9e38508faef8d89", null ],
+    [ "px4Version", "classFirmwareCatalog.html#abd23456dfd32ce99d10479d42988544c", null ],
+    [ "px4VersionsChanged", "classFirmwareCatalog.html#a1859bd09dd5da38dfc3af1894320f4df", null ],
+    [ "releaseNotes", "classFirmwareCatalog.html#a29a203550d50d070f8ed87ecb68cb9de", null ]
+];

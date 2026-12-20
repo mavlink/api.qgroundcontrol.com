@@ -19,6 +19,8 @@ var classMissionSettingsItem =
     [ "exitCoordinate", "classMissionSettingsItem.html#a37f0689cd3d284973e353b70ed6bbd90", null ],
     [ "exitCoordinateSameAsEntry", "classMissionSettingsItem.html#a72d02e940156c04efbfa57e389efa6aa", null ],
     [ "greatestDistanceTo", "classMissionSettingsItem.html#ae087fcaf69146b7755dce5c00720cb79", null ],
+    [ "homePositionFromVehicle", "classMissionSettingsItem.html#ade2a40b7b80a7ff5da78e6da42a8346a", null ],
+    [ "homePositionFromVehicleChanged", "classMissionSettingsItem.html#acfd5fea2ca8c9659def2b52b1c12fd02", null ],
     [ "isSimpleItem", "classMissionSettingsItem.html#a32f8185cb47289335c80ccf247b0e5e9", null ],
     [ "isSingleItem", "classMissionSettingsItem.html#a7a97319b91d426d5f34cc00d6148824d", null ],
     [ "isStandaloneCoordinate", "classMissionSettingsItem.html#acda63adde453947015dd36458f9d7e0c", null ],

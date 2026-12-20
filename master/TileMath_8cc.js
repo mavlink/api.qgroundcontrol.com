@@ -1,5 +1,6 @@
 var TileMath_8cc =
 [
+    [ "TileMath::ancestorAtZoom", "namespaceTileMath.html#a23ffd225ee1d75297feef7c223eb1a87", null ],
     [ "TileMath::canonicalKey", "namespaceTileMath.html#accdd96e5205e00172c7251363f71a515", null ],
     [ "TileMath::geoToWorld", "namespaceTileMath.html#a500796bcc80f85a93f999e52323ee3c4", null ],
     [ "TileMath::isValidKey", "namespaceTileMath.html#a607d7ba840effea7012acf92705c5b9c", null ],

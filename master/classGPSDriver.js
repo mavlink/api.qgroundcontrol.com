@@ -1,7 +1,7 @@
 var classGPSDriver =
 [
     [ "State", "structGPSDriver_1_1State.html", "structGPSDriver_1_1State" ],
-    [ "GPSDriver", "classGPSDriver.html#ace8251fbea5c323d859e03bdafdeb1b4", null ],
+    [ "GPSDriver", "classGPSDriver.html#a4c04c95f009112a9460abed824a8e60c", null ],
     [ "~GPSDriver", "classGPSDriver.html#acb4460f8bb040757d60477f0dbd36829", null ],
     [ "configurationError", "classGPSDriver.html#a7b5c6c61fdcb3147fe28f4989c18a743", null ],
     [ "configurationEvidence", "classGPSDriver.html#ae80486b3f4d82fa91c02229a5c89e175", null ],

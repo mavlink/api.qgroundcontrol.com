@@ -23,5 +23,5 @@ var GPSReceiverConfig_8h =
     [ "gpsReceiverConfigForDetected", "GPSReceiverConfig_8h.html#a4e673238a28f76658aa2d28ccfef5c0a", null ],
     [ "gpsValidateBaseStationConfig", "GPSReceiverConfig_8h.html#a9c8345e9ecafef79713cf115afd5cd6b", null ],
     [ "gpsValidateReceiverConfig", "GPSReceiverConfig_8h.html#ad1ed6ec244efcbd5448bad26e15bb691", null ],
-    [ "gpsValidBaudRate", "GPSReceiverConfig_8h.html#aa292ec1c832b7dd90e00bd772b2164a8", null ]
+    [ "gpsValidExplicitBaudRate", "GPSReceiverConfig_8h.html#a692c02fe4f0b56c6a19f847b4eb65408", null ]
 ];

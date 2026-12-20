@@ -129,6 +129,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:add31ef31acd5d4001f64d4a6b766f14e" id="r_add31ef31acd5d4001f64d4a6b766f14e"><td class="memItemLeft" align="right" valign="top">virtual std::chrono::milliseconds&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add31ef31acd5d4001f64d4a6b766f14e">configurationWriteTimeout</a> () const</td></tr>
 <tr class="memitem:a282a3848ae54bc5a289bfc56cca67a1a" id="r_a282a3848ae54bc5a289bfc56cca67a1a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structGPSWriteResult.html">GPSWriteResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a282a3848ae54bc5a289bfc56cca67a1a">write</a> (QByteArrayView bytes, QDeadlineTimer deadline)</td></tr>
 <tr class="memitem:a33f07a890aee237d348a5d27a8cf493e" id="r_a33f07a890aee237d348a5d27a8cf493e"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33f07a890aee237d348a5d27a8cf493e">setBaudrate</a> (unsigned baudrate)</td></tr>
+<tr class="memitem:aa6d892b89b1d50ba1147af303298d51d" id="r_aa6d892b89b1d50ba1147af303298d51d"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6d892b89b1d50ba1147af303298d51d">discardInput</a> ()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
@@ -139,6 +140,8 @@ Static Public Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
+<tr class="memitem:a0aaca024b10d8ee786e10576d69e6fe6" id="r_a0aaca024b10d8ee786e10576d69e6fe6"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="structGPSWriteResult.html">GPSWriteResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0aaca024b10d8ee786e10576d69e6fe6">writeExpired</a> (QByteArrayView)</td></tr>
+<tr class="memdesc:a0aaca024b10d8ee786e10576d69e6fe6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Real links must not start an expired write. A transport on a virtual clock can use its own time base.  <br /></td></tr>
 <tr class="memitem:a9319abb3976cc9e9bb941a8bc2d9481d" id="r_a9319abb3976cc9e9bb941a8bc2d9481d"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="structGPSWriteResult.html">GPSWriteResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9319abb3976cc9e9bb941a8bc2d9481d">writeData</a> (QByteArrayView bytes, QDeadlineTimer deadline)=0</td></tr>
 <tr class="memdesc:a9319abb3976cc9e9bb941a8bc2d9481d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receives non-empty bytes and an unexpired, capped deadline that implementations must honor.  <br /></td></tr>
 </table>
@@ -266,6 +269,36 @@ Protected Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="aa6d892b89b1d50ba1147af303298d51d" name="aa6d892b89b1d50ba1147af303298d51d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6d892b89b1d50ba1147af303298d51d">&#9670;&#160;</a></span>discardInput()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual bool GPSTransport::discardInput </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Discard bytes buffered at an earlier rate before listening for a passive baud probe. Transports without a serial input queue have nothing to discard. </p>
+
+<p>Reimplemented in <a class="el" href="classSerialGPSTransport.html#a0432beba93b8057e8fe407deec0c5a04">SerialGPSTransport</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="GPSTransport_8h_source.html#l00113">113</a> of file <a class="el" href="GPSTransport_8h_source.html">GPSTransport.h</a>.</p>
+
+</div>
+</div>
 <a id="a223b49ad2995b3f0586baf0387c1f7e0" name="a223b49ad2995b3f0586baf0387c1f7e0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a223b49ad2995b3f0586baf0387c1f7e0">&#9670;&#160;</a></span>fatalError()</h2>
 
@@ -353,7 +386,7 @@ Protected Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="GPSTransport_8h_source.html#l00080">80</a> of file <a class="el" href="GPSTransport_8h_source.html">GPSTransport.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="SerialGPSTransport_8cc_source.html#l00054">SerialGPSTransport::open()</a>, <a class="el" href="TCPGPSTransport_8cc_source.html#l00036">TCPGPSTransport::open()</a>, <a class="el" href="UDPGPSTransport_8cc_source.html#l00022">UDPGPSTransport::open()</a>, <a class="el" href="GPSDeviceTransport_8cc_source.html#l00014">GPSDeviceTransport::read()</a>, <a class="el" href="GPSTransport_8cc_source.html#l00041">setBaudrate()</a>, <a class="el" href="SerialGPSTransport_8cc_source.html#l00157">SerialGPSTransport::setBaudrate()</a>, <a class="el" href="GPSDeviceTransport_8cc_source.html#l00163">GPSDeviceTransport::waitForDevice()</a>, <a class="el" href="SerialGPSTransport_8cc_source.html#l00118">SerialGPSTransport::waitReadable()</a>, <a class="el" href="GPSDeviceTransport_8cc_source.html#l00126">GPSDeviceTransport::waitUntil()</a>, <a class="el" href="GPSTransport_8cc_source.html#l00021">write()</a>, and <a class="el" href="GPSDeviceTransport_8cc_source.html#l00063">GPSDeviceTransport::writeData()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="SerialGPSTransport_8cc_source.html#l00157">SerialGPSTransport::discardInput()</a>, <a class="el" href="SerialGPSTransport_8cc_source.html#l00054">SerialGPSTransport::open()</a>, <a class="el" href="TCPGPSTransport_8cc_source.html#l00036">TCPGPSTransport::open()</a>, <a class="el" href="UDPGPSTransport_8cc_source.html#l00022">UDPGPSTransport::open()</a>, <a class="el" href="GPSDeviceTransport_8cc_source.html#l00014">GPSDeviceTransport::read()</a>, <a class="el" href="GPSTransport_8cc_source.html#l00041">setBaudrate()</a>, <a class="el" href="SerialGPSTransport_8cc_source.html#l00162">SerialGPSTransport::setBaudrate()</a>, <a class="el" href="GPSDeviceTransport_8cc_source.html#l00163">GPSDeviceTransport::waitForDevice()</a>, <a class="el" href="SerialGPSTransport_8cc_source.html#l00118">SerialGPSTransport::waitReadable()</a>, <a class="el" href="GPSDeviceTransport_8cc_source.html#l00126">GPSDeviceTransport::waitUntil()</a>, <a class="el" href="GPSTransport_8cc_source.html#l00021">write()</a>, and <a class="el" href="GPSDeviceTransport_8cc_source.html#l00063">GPSDeviceTransport::writeData()</a>.</p>
 
 </div>
 </div>
@@ -470,7 +503,7 @@ Protected Member Functions</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="GPSTransport_8cc_source.html#l00021">21</a> of file <a class="el" href="GPSTransport_8cc_source.html">GPSTransport.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GPSTransport_8h_source.html#l00036">Cancelled</a>, <a class="el" href="GPSTransport_8h_source.html#l00034">Completed</a>, <a class="el" href="GPSTransport_8cc_source.html#l00036">configurationWriteTimeout()</a>, <a class="el" href="GPSTransport_8h_source.html#l00080">isCancelled()</a>, <a class="el" href="GPSTransport_8h_source.html#l00035">TimedOut</a>, and <a class="el" href="#a9319abb3976cc9e9bb941a8bc2d9481d">writeData()</a>.</p>
+<p class="reference">References <a class="el" href="GPSTransport_8h_source.html#l00036">Cancelled</a>, <a class="el" href="GPSTransport_8h_source.html#l00034">Completed</a>, <a class="el" href="GPSTransport_8cc_source.html#l00036">configurationWriteTimeout()</a>, <a class="el" href="GPSTransport_8h_source.html#l00080">isCancelled()</a>, <a class="el" href="#a9319abb3976cc9e9bb941a8bc2d9481d">writeData()</a>, and <a class="el" href="GPSTransport_8h_source.html#l00117">writeExpired()</a>.</p>
 
 </div>
 </div>
@@ -504,6 +537,39 @@ Protected Member Functions</h2></td></tr>
 <p>Receives non-empty bytes and an unexpired, capped deadline that implementations must honor. </p>
 
 <p>Implemented in <a class="el" href="classGPSDeviceTransport.html#a519e77585b7efd2b943876a27d26f62f">GPSDeviceTransport</a>, and <a class="el" href="classUDPGPSTransport.html#a9a130162b912ac0ae8ab2d2d2c6b3763">UDPGPSTransport</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="GPSTransport_8cc_source.html#l00021">write()</a>.</p>
+
+</div>
+</div>
+<a id="a0aaca024b10d8ee786e10576d69e6fe6" name="a0aaca024b10d8ee786e10576d69e6fe6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0aaca024b10d8ee786e10576d69e6fe6">&#9670;&#160;</a></span>writeExpired()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="structGPSWriteResult.html">GPSWriteResult</a> GPSTransport::writeExpired </td>
+          <td>(</td>
+          <td class="paramtype">QByteArrayView</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Real links must not start an expired write. A transport on a virtual clock can use its own time base. </p>
+
+<p class="definition">Definition at line <a class="el" href="GPSTransport_8h_source.html#l00117">117</a> of file <a class="el" href="GPSTransport_8h_source.html">GPSTransport.h</a>.</p>
+
+<p class="reference">References <a class="el" href="GPSTransport_8h_source.html#l00035">TimedOut</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="GPSTransport_8cc_source.html#l00021">write()</a>.</p>
 

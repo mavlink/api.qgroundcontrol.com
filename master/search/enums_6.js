@@ -7,7 +7,7 @@ var searchData=
   ['gpsbaudstatus_4',['GPSBaudStatus',['../GPSCommandChannel_8h.html#a45f1b6972723b99f763c1f4c25fd43d4',1,'GPSCommandChannel.h']]],
   ['gpscommandoutcome_5',['GPSCommandOutcome',['../GPSCommand_8h.html#a2a7dc0431ba489af2f1ea100397a3fe2',1,'GPSCommand.h']]],
   ['gpsconnectionerror_6',['GPSConnectionError',['../namespaceGPSConnectionErrors.html#afbe09a1852be468fdef6c9a8a2cfb6f1',1,'GPSConnectionErrors']]],
-  ['gpsconstellation_7',['GPSConstellation',['../GPSReceiverReports_8h.html#a43579d1af08197c81deb36670a1c50d0',1,'GPSReceiverReports.h']]],
+  ['gpsconstellation_7',['GPSConstellation',['../namespaceGPSConstellations.html#a940b7d31b817d198131187d5e113c7dd',1,'GPSConstellations']]],
   ['gpsfixquality_8',['GPSFixQuality',['../namespaceGPSFixQualities.html#acb09a6143790b4ca000dad228a7b3748',1,'GPSFixQualities']]],
   ['gpsframekind_9',['GPSFrameKind',['../GPSStreamDemux_8h.html#a33de0377f686364211c5977fd3ea2f24',1,'GPSStreamDemux.h']]],
   ['gpsinputproblem_10',['GPSInputProblem',['../namespaceGPSConnectionErrors.html#a2ff0fc1851f78a580d11991e4de40168',1,'GPSConnectionErrors']]],

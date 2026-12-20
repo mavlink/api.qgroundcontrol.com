@@ -50,13 +50,12 @@ var searchData=
   ['configurationvaluecursor_47',['ConfigurationValueCursor',['../classUBX_1_1ConfigurationValueCursor.html',1,'UBX']]],
   ['configurationvalues_48',['ConfigurationValues',['../structUBX_1_1ConfigurationValues.html',1,'UBX']]],
   ['connection_49',['Connection',['../structGPSReceiverSession_1_1Connection.html',1,'GPSReceiverSession']]],
-  ['constellation_50',['Constellation',['../structGPSDecodedSatellites_1_1Constellation.html',1,'GPSDecodedSatellites']]],
-  ['controls_51',['Controls',['../structUVCCameraController_1_1Controls.html',1,'UVCCameraController']]],
-  ['coordinfo_5ft_52',['CoordInfo_t',['../structTransectStyleComplexItem_1_1CoordInfo__t.html',1,'TransectStyleComplexItem']]],
-  ['corridorscancomplexitem_53',['CorridorScanComplexItem',['../classCorridorScanComplexItem.html',1,'']]],
-  ['corridorscanplancreator_54',['CorridorScanPlanCreator',['../classCorridorScanPlanCreator.html',1,'']]],
-  ['counters_55',['Counters',['../structFFmpegStreamSession_1_1Counters.html',1,'FFmpegStreamSession::Counters'],['../structVideoStreamStatsMeter_1_1Counters.html',1,'VideoStreamStatsMeter::Counters']]],
-  ['crossing_56',['Crossing',['../structDrapedPolygon_1_1Crossing.html',1,'DrapedPolygon']]],
-  ['customurlmapprovider_57',['CustomURLMapProvider',['../classCustomURLMapProvider.html',1,'']]],
-  ['cyberjapanmapprovider_58',['CyberJapanMapProvider',['../classCyberJapanMapProvider.html',1,'']]]
+  ['controls_50',['Controls',['../structUVCCameraController_1_1Controls.html',1,'UVCCameraController']]],
+  ['coordinfo_5ft_51',['CoordInfo_t',['../structTransectStyleComplexItem_1_1CoordInfo__t.html',1,'TransectStyleComplexItem']]],
+  ['corridorscancomplexitem_52',['CorridorScanComplexItem',['../classCorridorScanComplexItem.html',1,'']]],
+  ['corridorscanplancreator_53',['CorridorScanPlanCreator',['../classCorridorScanPlanCreator.html',1,'']]],
+  ['counters_54',['Counters',['../structFFmpegStreamSession_1_1Counters.html',1,'FFmpegStreamSession::Counters'],['../structVideoStreamStatsMeter_1_1Counters.html',1,'VideoStreamStatsMeter::Counters']]],
+  ['crossing_55',['Crossing',['../structDrapedPolygon_1_1Crossing.html',1,'DrapedPolygon']]],
+  ['customurlmapprovider_56',['CustomURLMapProvider',['../classCustomURLMapProvider.html',1,'']]],
+  ['cyberjapanmapprovider_57',['CyberJapanMapProvider',['../classCyberJapanMapProvider.html',1,'']]]
 ];

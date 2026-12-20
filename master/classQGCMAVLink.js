@@ -57,6 +57,7 @@ var classQGCMAVLink =
     [ "vehicleClassToUserVisibleString", "classQGCMAVLink.html#a161892ebe440d352ea90a3b2237020c2", null ],
     [ "vehicleTypeFromString", "classQGCMAVLink.html#a9f87d8314f1ba762113ab9f875aa2d22", null ],
     [ "FirmwareClassArduPilot", "classQGCMAVLink.html#ae67cf4739c9329360431b003d69a881e", null ],
+    [ "FirmwareClassBetaflight", "classQGCMAVLink.html#ab202fcde02d0147d6269a9f8591f40d9", null ],
     [ "FirmwareClassGeneric", "classQGCMAVLink.html#a89c10d75941dd52e08a3413d2574520d", null ],
     [ "FirmwareClassPX4", "classQGCMAVLink.html#a6dcb8d1e431adad17c51470f0ee96897", null ],
     [ "mavlinkCompIdHash", "classQGCMAVLink.html#aa58e05a149424ebb64d72419622be332", null ],

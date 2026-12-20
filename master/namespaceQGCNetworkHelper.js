@@ -61,6 +61,7 @@ var namespaceQGCNetworkHelper =
     [ "isRedirect", "namespaceQGCNetworkHelper.html#a356d2fa48b4b162a0ce4c4e9e9ecea69", null ],
     [ "isSslAvailable", "namespaceQGCNetworkHelper.html#aee30e1ca155e8e9d4533fc6b48573fc7", null ],
     [ "isSuccess", "namespaceQGCNetworkHelper.html#a0571ec3565654093f8e8deb0b74d68f4", null ],
+    [ "isValidHttpUrl", "namespaceQGCNetworkHelper.html#a9b69ec6758e66a0113d1f6d87dc30546", null ],
     [ "isValidUrl", "namespaceQGCNetworkHelper.html#aaae91171282372d66e7316449ec140d3", null ],
     [ "loadCaCertificates", "namespaceQGCNetworkHelper.html#a156cfadb4b06f782e482d35ca9c157ea", null ],
     [ "loadClientCertAndKey", "namespaceQGCNetworkHelper.html#a658379932e13036a7e649f18cba5310b", null ],

@@ -45,6 +45,7 @@ var classFirmwarePlugin =
     [ "createVehicleReadiness", "classFirmwarePlugin.html#a3670156468b0d945804ec3653c055c68", null ],
     [ "defaultJoystickTXMode", "classFirmwarePlugin.html#adbfa52c513ab756f8002b0e4a9381d5d", null ],
     [ "expandedToolbarIndicatorSource", "classFirmwarePlugin.html#a794f3c55a637541770129e16c59a708e", null ],
+    [ "expectsComponentMetadata", "classFirmwarePlugin.html#ac181aa7f433a1eef8ce883952378b03d", null ],
     [ "factGroups", "classFirmwarePlugin.html#ae1e138db8dd564eaab6d646d5fd7cbde", null ],
     [ "fixedWingAirSpeedLimitsAvailable", "classFirmwarePlugin.html#a5714fe50573d07e9e619781243dfd3c5", null ],
     [ "flightMode", "classFirmwarePlugin.html#a6d150cc333322e4bc92d02cc28831931", null ],

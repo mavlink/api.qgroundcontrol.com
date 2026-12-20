@@ -16,7 +16,8 @@ var classGPSSourceHealth =
     [ "setFreshnessTimeout", "classGPSSourceHealth.html#a2b0938bda95c91eda1e119d28c7fa4b3", null ],
     [ "state", "classGPSSourceHealth.html#ae4dc772b18b00cd288177ea50d6e135f", null ],
     [ "updateObservation", "classGPSSourceHealth.html#a9113cec451a30deef392a19c4e1b7f01", null ],
+    [ "updateSatellitesUsed", "classGPSSourceHealth.html#a1b740f61bf03e0cc2088614c071a4f5b", null ],
     [ "GPSSourceHealthTest", "classGPSSourceHealth.html#aa9d8274a72761a20201df1fd366b9f27", null ],
     [ "PositionManagerTest", "classGPSSourceHealth.html#ab45ac32aecac2bc376745278e825b153", null ],
-    [ "FRESHNESS_TIMEOUT", "classGPSSourceHealth.html#acba5bf136b80ab0caf68d42f57d037f1", null ]
+    [ "FRESHNESS_TIMEOUT", "classGPSSourceHealth.html#ad9637a2d3303c144f3558164f2a82e35", null ]
 ];

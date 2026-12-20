@@ -1,6 +1,7 @@
 var GPSProtocolMath_8h =
 [
     [ "GPSProtocolMath::Ecef", "structGPSProtocolMath_1_1Ecef.html", "structGPSProtocolMath_1_1Ecef" ],
+    [ "GPSProtocolMath::checkFixedBase", "namespaceGPSProtocolMath.html#add3966c58a48ea9d3ff594334025c23d", null ],
     [ "GPSProtocolMath::degreesFromE7", "namespaceGPSProtocolMath.html#a8e57a8a80e6a5068977cb4eaee3649ea", null ],
     [ "GPSProtocolMath::distance", "namespaceGPSProtocolMath.html#ac4189d7b74a062002bbfcee138c1c69f", null ],
     [ "GPSProtocolMath::fromEcef", "namespaceGPSProtocolMath.html#aeb8709e9364a91e7a321c763b34342c0", null ],

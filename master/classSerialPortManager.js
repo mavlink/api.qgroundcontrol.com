@@ -9,6 +9,7 @@ var classSerialPortManager =
     [ "availablePorts", "classSerialPortManager.html#aaeb79ef2312207cb65c6910762afa12a", null ],
     [ "canAutoConnectPort", "classSerialPortManager.html#a65a0169410d3988313956c96d2c8d694", null ],
     [ "canReservePort", "classSerialPortManager.html#a267779e9c409d7ebe0b86cd1d6860483", null ],
+    [ "deviceLocation", "classSerialPortManager.html#a5f8c49dab443496510361bbba0b5722c", null ],
     [ "displayName", "classSerialPortManager.html#ac6ac9b536276748cb3ba2916dec16adf", null ],
     [ "excludeFromAutoConnect", "classSerialPortManager.html#aa21d49e21083c5a0f260ab56b4a8b01f", null ],
     [ "hasAccess", "classSerialPortManager.html#a2d3c10098e0c26ebf6bdd08e3db663b4", null ],
@@ -17,8 +18,11 @@ var classSerialPortManager =
     [ "isPortReserved", "classSerialPortManager.html#a54f2cb992ce470000ac3d3d6de468f19", null ],
     [ "isPrimaryInterface", "classSerialPortManager.html#a8b707e16081a117c11c87906b4e7e28b", null ],
     [ "isSamePort", "classSerialPortManager.html#aa035e70d4a61b550d28fe4dccebc2eb3", null ],
+    [ "linkTarget", "classSerialPortManager.html#a4ca0ce35707e8008c2fc8b65b6a697b8", null ],
     [ "persistentName", "classSerialPortManager.html#af58f896aabe7042b5fa478d957204f2f", null ],
+    [ "physicalDeviceId", "classSerialPortManager.html#a099cebd355d21b77fee50c62b0dc6ad7", null ],
     [ "port", "classSerialPortManager.html#acc7fe3fcb23744d339bc481728deb08d", null ],
+    [ "portLinks", "classSerialPortManager.html#a58605a84fddf15e9913d85042acf5a86", null ],
     [ "portsEnumerated", "classSerialPortManager.html#ad026a52a79a8743f234d7fdf4671ea9a", null ],
     [ "requestAccess", "classSerialPortManager.html#af36ed57b0c4868c74c39105445788ed1", null ],
     [ "rescan", "classSerialPortManager.html#add4f3d102d8ce1e0dc57899b9fa8d8d8", null ],
@@ -29,5 +33,6 @@ var classSerialPortManager =
     [ "supportedBaudRates", "classSerialPortManager.html#a12ee56d5034670ee8f9e9950be98885a", null ],
     [ "GPSReceiverConnectionPolicyTest", "classSerialPortManager.html#a03660132d0990fe79ba1c97429ff7eea", null ],
     [ "LinkManagerTest", "classSerialPortManager.html#a87260222c92771ce06df4c4f915b1c4c", null ],
+    [ "SerialPortManagerTest", "classSerialPortManager.html#ad3ea6c5bc8c21291f76e6fc8e03719cc", null ],
     [ "NEW_PORT_SETTLE_DELAY", "classSerialPortManager.html#a9d8c737b0c4d9e277e4409585a040f2a", null ]
 ];

@@ -3,6 +3,7 @@ var structUBX_1_1NavPvt =
     [ "day", "structUBX_1_1NavPvt.html#a497c2f2e1e54fddef3108e7e7879f37f", null ],
     [ "fixType", "structUBX_1_1NavPvt.html#a8c53e87dc1083448785fcbd6d5671227", null ],
     [ "flags", "structUBX_1_1NavPvt.html#aa8bc5ef95c948bae88ca417265cfc6e4", null ],
+    [ "flags3", "structUBX_1_1NavPvt.html#a4da5e772aa2ce80a1be0e256039a5e79", null ],
     [ "gSpeed", "structUBX_1_1NavPvt.html#a9c3780c2bfb94ff8227fe2379dbfcbb6", null ],
     [ "hAcc", "structUBX_1_1NavPvt.html#ad62e7c6dc10395036af6572aec18cfc1", null ],
     [ "headMot", "structUBX_1_1NavPvt.html#a8c0884cf33b13971c4704428cb641847", null ],

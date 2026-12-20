@@ -15,6 +15,7 @@ var classQGroundControlQmlGlobal =
     [ "altitudeFrameShortDescription", "classQGroundControlQmlGlobal.html#ac77b17feb1d3085684781cce8452b441", null ],
     [ "apmFirmwareSupported", "classQGroundControlQmlGlobal.html#ae1b6023975d5d493139ece3a04bf3d77", null ],
     [ "appName", "classQGroundControlQmlGlobal.html#a87d11d9bdae73668a37b716a30929542", null ],
+    [ "betaflightFirmwareSupported", "classQGroundControlQmlGlobal.html#ae4885858c6fb3f3575328f8d185faee7", null ],
     [ "bigSizeToString", "classQGroundControlQmlGlobal.html#a7e6c5ab63e337cd26b69ae507f802533", null ],
     [ "copyToClipboard", "classQGroundControlQmlGlobal.html#ae3f41b9a5efb3206e62169985a4775c1", null ],
     [ "corePlugin", "classQGroundControlQmlGlobal.html#ab05e0a149219ee6df07c21108424e903", null ],

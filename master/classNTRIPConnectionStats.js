@@ -8,6 +8,7 @@ var classNTRIPConnectionStats =
     [ "dataUsageHigh", "classNTRIPConnectionStats.html#a219e99d44b5249d2453fb9f83948daae", null ],
     [ "messageCountsById", "classNTRIPConnectionStats.html#ac9ff83d9e0d40c250ca54d6e278cb2af", null ],
     [ "messagesReceived", "classNTRIPConnectionStats.html#a254246ef562b0fafb1b77737bdbd42dc", null ],
+    [ "recentMessageIds", "classNTRIPConnectionStats.html#ab55084fd25976c7553711b7130c2a79e", null ],
     [ "recordMessage", "classNTRIPConnectionStats.html#a05f02ce946336eecc8fc024bbbba5c5a", null ],
     [ "reset", "classNTRIPConnectionStats.html#a978fc9c4c5215fd1afce639984a002a9", null ],
     [ "start", "classNTRIPConnectionStats.html#ab688ce5423bf005a00fbfa58d26dac97", null ],

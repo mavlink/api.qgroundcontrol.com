@@ -2,7 +2,6 @@ var GPSProtocolEvent_8h =
 [
     [ "GPSDecodedPosition", "structGPSDecodedPosition.html", "structGPSDecodedPosition" ],
     [ "GPSDecodedSatellites", "structGPSDecodedSatellites.html", "structGPSDecodedSatellites" ],
-    [ "GPSDecodedSatellites::Constellation", "structGPSDecodedSatellites_1_1Constellation.html", "structGPSDecodedSatellites_1_1Constellation" ],
     [ "GPSDecodedSatelliteUsage", "structGPSDecodedSatelliteUsage.html", "structGPSDecodedSatelliteUsage" ],
     [ "GPSRTCMFrame", "structGPSRTCMFrame.html", "structGPSRTCMFrame" ],
     [ "GPSInputProtocol", "structGPSInputProtocol.html", "structGPSInputProtocol" ],

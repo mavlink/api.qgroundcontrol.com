@@ -118,6 +118,8 @@ Classes</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:a1a047cd563116e55b501394e298b1431" id="r_a1a047cd563116e55b501394e298b1431"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structGPSProtocolMath_1_1Ecef.html">Ecef</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a047cd563116e55b501394e298b1431">toEcef</a> (const <a class="el" href="structGPSEllipsoidPosition.html">GPSEllipsoidPosition</a> &amp;position)</td></tr>
 <tr class="memitem:aeb8709e9364a91e7a321c763b34342c0" id="r_aeb8709e9364a91e7a321c763b34342c0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structGPSEllipsoidPosition.html">GPSEllipsoidPosition</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb8709e9364a91e7a321c763b34342c0">fromEcef</a> (const <a class="el" href="structGPSProtocolMath_1_1Ecef.html">Ecef</a> &amp;position)</td></tr>
+<tr class="memitem:add3966c58a48ea9d3ff594334025c23d" id="r_add3966c58a48ea9d3ff594334025c23d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structGPSFixedBaseCheck.html">GPSFixedBaseCheck</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add3966c58a48ea9d3ff594334025c23d">checkFixedBase</a> (const <a class="el" href="structGPSEllipsoidPosition.html">GPSEllipsoidPosition</a> &amp;fixed, const <a class="el" href="structGPSEllipsoidPosition.html">GPSEllipsoidPosition</a> &amp;measured)</td></tr>
+<tr class="memdesc:add3966c58a48ea9d3ff594334025c23d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare WGS84 positions in three dimensions, including ellipsoid height.  <br /></td></tr>
 <tr class="memitem:a557aad702d97a8cdbd85294dd96afafd" id="r_a557aad702d97a8cdbd85294dd96afafd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a557aad702d97a8cdbd85294dd96afafd">nearEarthSurface</a> (const <a class="el" href="structGPSProtocolMath_1_1Ecef.html">Ecef</a> &amp;position)</td></tr>
 <tr class="memitem:aef1c0641d8d33189b41c1ea4e55bcae6" id="r_aef1c0641d8d33189b41c1ea4e55bcae6"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef1c0641d8d33189b41c1ea4e55bcae6">utcMicroseconds</a> (int year, int month, int day, int hour, int minute, int second, int32_t nsec)</td></tr>
 <tr class="memitem:a8e57a8a80e6a5068977cb4eaee3649ea" id="r_a8e57a8a80e6a5068977cb4eaee3649ea"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e57a8a80e6a5068977cb4eaee3649ea">degreesFromE7</a> (int32_t value)</td></tr>
@@ -140,6 +142,41 @@ Variables</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Unit conversions and geodesy shared by receiver families and their callers. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="add3966c58a48ea9d3ff594334025c23d" name="add3966c58a48ea9d3ff594334025c23d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add3966c58a48ea9d3ff594334025c23d">&#9670;&#160;</a></span>checkFixedBase()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structGPSFixedBaseCheck.html">GPSFixedBaseCheck</a> GPSProtocolMath::checkFixedBase </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structGPSEllipsoidPosition.html">GPSEllipsoidPosition</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>fixed</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structGPSEllipsoidPosition.html">GPSEllipsoidPosition</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>measured</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compare WGS84 positions in three dimensions, including ellipsoid height. </p>
+
+<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8cc_source.html#l00030">30</a> of file <a class="el" href="GPSProtocolMath_8cc_source.html">GPSProtocolMath.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="GPSProtocolMath_8h_source.html#l00064">distance()</a>, <a class="el" href="GPSReceiverReports_8h_source.html#l00295">GPSFixedBaseCheck::PLAUSIBLE_DISTANCE_METERS</a>, and <a class="el" href="GPSProtocolMath_8cc_source.html#l00014">toEcef()</a>.</p>
+
+</div>
+</div>
 <a id="a8e57a8a80e6a5068977cb4eaee3649ea" name="a8e57a8a80e6a5068977cb4eaee3649ea"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8e57a8a80e6a5068977cb4eaee3649ea">&#9670;&#160;</a></span>degreesFromE7()</h2>
 
@@ -165,9 +202,9 @@ Variables</h2></td></tr>
 
 <p>Degrees of a coordinate in 1e-7 degree units, as u-blox and MAVLink send them. </p>
 
-<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8h_source.html#l00023">23</a> of file <a class="el" href="GPSProtocolMath_8h_source.html">GPSProtocolMath.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8h_source.html#l00027">27</a> of file <a class="el" href="GPSProtocolMath_8h_source.html">GPSProtocolMath.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="UBXMessageSchema_8h_source.html#l00411">UBX::coordinateDegrees()</a>, and <a class="el" href="NTRIPVehicleGgaSource_8cc_source.html#l00087">NTRIPVehicleGgaSource::setVehicle()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="UBXMessageSchema_8h_source.html#l00421">UBX::coordinateDegrees()</a>, and <a class="el" href="NTRIPVehicleGgaSource_8cc_source.html#l00127">NTRIPVehicleGgaSource::setVehicle()</a>.</p>
 
 </div>
 </div>
@@ -200,9 +237,11 @@ Variables</h2></td></tr>
 
 <p>Straight-line distance between <em class="arg">left</em> and <em class="arg">right</em>, in metres. </p>
 
-<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8h_source.html#l00060">60</a> of file <a class="el" href="GPSProtocolMath_8h_source.html">GPSProtocolMath.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8h_source.html#l00064">64</a> of file <a class="el" href="GPSProtocolMath_8h_source.html">GPSProtocolMath.h</a>.</p>
 
-<p class="reference">References <a class="el" href="GPSProtocolMath_8h_source.html#l00051">GPSProtocolMath::Ecef::x</a>, <a class="el" href="GPSProtocolMath_8h_source.html#l00052">GPSProtocolMath::Ecef::y</a>, and <a class="el" href="GPSProtocolMath_8h_source.html#l00053">GPSProtocolMath::Ecef::z</a>.</p>
+<p class="reference">References <a class="el" href="GPSProtocolMath_8h_source.html#l00055">GPSProtocolMath::Ecef::x</a>, <a class="el" href="GPSProtocolMath_8h_source.html#l00056">GPSProtocolMath::Ecef::y</a>, and <a class="el" href="GPSProtocolMath_8h_source.html#l00057">GPSProtocolMath::Ecef::z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="GPSProtocolMath_8cc_source.html#l00030">checkFixedBase()</a>.</p>
 
 </div>
 </div>
@@ -233,6 +272,8 @@ Variables</h2></td></tr>
 
 <p class="reference">References <a class="el" href="GPSReceiverConfig_8h_source.html#l00017">GPSEllipsoidPosition::altitudeMeters</a>, <a class="el" href="GPSReceiverConfig_8h_source.html#l00015">GPSEllipsoidPosition::latitudeDegrees</a>, and <a class="el" href="GPSReceiverConfig_8h_source.html#l00016">GPSEllipsoidPosition::longitudeDegrees</a>.</p>
 
+<p class="reference">Referenced by <a class="el" href="RTCMStationPosition_8cc_source.html#l00026">RTCMStationPosition::fromFrame()</a>.</p>
+
 </div>
 </div>
 <a id="a243ffc6a09022f3a5284fd35d9d2b764" name="a243ffc6a09022f3a5284fd35d9d2b764"></a>
@@ -258,9 +299,9 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8h_source.html#l00028">28</a> of file <a class="el" href="GPSProtocolMath_8h_source.html">GPSProtocolMath.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8h_source.html#l00032">32</a> of file <a class="el" href="GPSProtocolMath_8h_source.html">GPSProtocolMath.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="NTRIPVehicleGgaSource_8cc_source.html#l00087">NTRIPVehicleGgaSource::setVehicle()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="NTRIPVehicleGgaSource_8cc_source.html#l00127">NTRIPVehicleGgaSource::setVehicle()</a>.</p>
 
 </div>
 </div>
@@ -288,7 +329,9 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Whether <em class="arg">position</em> lies 6000 to 7000 km from the Earth's centre, as a receiver's coordinates do; false for the zero or unknown coordinates of an unset base. </p>
 
-<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8cc_source.html#l00030">30</a> of file <a class="el" href="GPSProtocolMath_8cc_source.html">GPSProtocolMath.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8cc_source.html#l00048">48</a> of file <a class="el" href="GPSProtocolMath_8cc_source.html">GPSProtocolMath.cc</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="RTCMStationPosition_8cc_source.html#l00026">RTCMStationPosition::fromFrame()</a>.</p>
 
 </div>
 </div>
@@ -317,7 +360,7 @@ Variables</h2></td></tr>
 
 <p><em class="arg">meters</em> rounded to whole millimetres. </p>
 
-<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8h_source.html#l00034">34</a> of file <a class="el" href="GPSProtocolMath_8h_source.html">GPSProtocolMath.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8h_source.html#l00038">38</a> of file <a class="el" href="GPSProtocolMath_8h_source.html">GPSProtocolMath.h</a>.</p>
 
 </div>
 </div>
@@ -346,7 +389,7 @@ Variables</h2></td></tr>
 
 <p><em class="arg">meters</em> in 0.1 mm, truncated toward zero. Empty when not finite, negative or beyond a 32-bit unsigned field. </p>
 
-<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8h_source.html#l00040">40</a> of file <a class="el" href="GPSProtocolMath_8h_source.html">GPSProtocolMath.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8h_source.html#l00044">44</a> of file <a class="el" href="GPSProtocolMath_8h_source.html">GPSProtocolMath.h</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="GPSReceiverConfig_8cc_source.html#l00011">gpsValidateBaseStationConfig()</a>.</p>
 
@@ -377,7 +420,9 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8cc_source.html#l00014">14</a> of file <a class="el" href="GPSProtocolMath_8cc_source.html">GPSProtocolMath.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GPSProtocolMath_8h_source.html#l00051">GPSProtocolMath::Ecef::x</a>, <a class="el" href="GPSProtocolMath_8h_source.html#l00052">GPSProtocolMath::Ecef::y</a>, and <a class="el" href="GPSProtocolMath_8h_source.html#l00053">GPSProtocolMath::Ecef::z</a>.</p>
+<p class="reference">References <a class="el" href="GPSProtocolMath_8h_source.html#l00055">GPSProtocolMath::Ecef::x</a>, <a class="el" href="GPSProtocolMath_8h_source.html#l00056">GPSProtocolMath::Ecef::y</a>, and <a class="el" href="GPSProtocolMath_8h_source.html#l00057">GPSProtocolMath::Ecef::z</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="GPSProtocolMath_8cc_source.html#l00030">checkFixedBase()</a>.</p>
 
 </div>
 </div>
@@ -434,9 +479,9 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 <p>Microseconds since the Unix epoch of a receiver's UTC calendar fields plus <em class="arg">nsec</em>, which may be negative. Fields beyond their range carry into the next larger unit, as a leap second's 60 does. 0 when the date is implausible or beyond the platform's time_t. </p>
 
-<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8cc_source.html#l00036">36</a> of file <a class="el" href="GPSProtocolMath_8cc_source.html">GPSProtocolMath.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8cc_source.html#l00054">54</a> of file <a class="el" href="GPSProtocolMath_8cc_source.html">GPSProtocolMath.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GPSProtocolMath_8h_source.html#l00020">UTC_PLAUSIBILITY_FLOOR_SECS</a>.</p>
+<p class="reference">References <a class="el" href="GPSProtocolMath_8h_source.html#l00024">UTC_PLAUSIBILITY_FLOOR_SECS</a>.</p>
 
 </div>
 </div>
@@ -461,7 +506,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8h_source.html#l00017">17</a> of file <a class="el" href="GPSProtocolMath_8h_source.html">GPSProtocolMath.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8h_source.html#l00021">21</a> of file <a class="el" href="GPSProtocolMath_8h_source.html">GPSProtocolMath.h</a>.</p>
 
 </div>
 </div>
@@ -485,7 +530,7 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8h_source.html#l00018">18</a> of file <a class="el" href="GPSProtocolMath_8h_source.html">GPSProtocolMath.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8h_source.html#l00022">22</a> of file <a class="el" href="GPSProtocolMath_8h_source.html">GPSProtocolMath.h</a>.</p>
 
 </div>
 </div>
@@ -511,9 +556,9 @@ Variables</h2></td></tr>
 
 <p>Receiver dates before this instant (2009-02-13) are implausible and reported as unknown. </p>
 
-<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8h_source.html#l00020">20</a> of file <a class="el" href="GPSProtocolMath_8h_source.html">GPSProtocolMath.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSProtocolMath_8h_source.html#l00024">24</a> of file <a class="el" href="GPSProtocolMath_8h_source.html">GPSProtocolMath.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GPSProtocolMath_8cc_source.html#l00036">utcMicroseconds()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GPSProtocolMath_8cc_source.html#l00054">utcMicroseconds()</a>.</p>
 
 </div>
 </div>

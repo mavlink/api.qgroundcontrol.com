@@ -6,7 +6,8 @@ var searchData=
   ['heightfield_3',['HeightField',['../classHeightField.html',1,'']]],
   ['heightsource_4',['HeightSource',['../classHeightSource.html',1,'']]],
   ['hole_5',['Hole',['../structSurfaceAnalysis_1_1Hole.html',1,'SurfaceAnalysis']]],
-  ['horizontalfactvaluegrid_6',['HorizontalFactValueGrid',['../classHorizontalFactValueGrid.html',1,'']]],
-  ['hwresolvedpathcache_7',['HwResolvedPathCache',['../structHwResolvedPathCache.html',1,'']]],
-  ['hwvideobuffercontext_8',['HwVideoBufferContext',['../structHwVideoBufferContext.html',1,'']]]
+  ['homepositioncoordinator_6',['HomePositionCoordinator',['../classHomePositionCoordinator.html',1,'']]],
+  ['horizontalfactvaluegrid_7',['HorizontalFactValueGrid',['../classHorizontalFactValueGrid.html',1,'']]],
+  ['hwresolvedpathcache_8',['HwResolvedPathCache',['../structHwResolvedPathCache.html',1,'']]],
+  ['hwvideobuffercontext_9',['HwVideoBufferContext',['../structHwVideoBufferContext.html',1,'']]]
 ];

@@ -12,6 +12,7 @@ var classAPMFirmwarePlugin =
     [ "calcAltOffsetPT", "classAPMFirmwarePlugin.html#a369fa931b60f3ae46f7e27a21a1ae2f7", null ],
     [ "createVehicleReadiness", "classAPMFirmwarePlugin.html#a81556bf17f8388a9496271d91f656a49", null ],
     [ "expandedToolbarIndicatorSource", "classAPMFirmwarePlugin.html#a110b844d3987b3d697816096788fadb5", null ],
+    [ "expectsComponentMetadata", "classAPMFirmwarePlugin.html#adde2732dbb01b2c205478c867d3c3d90", null ],
     [ "fixedWingAirSpeedLimitsAvailable", "classAPMFirmwarePlugin.html#a4f327d225f4e01bdd25b1ee9ed0f83cf", null ],
     [ "flightMode", "classAPMFirmwarePlugin.html#a1adc5b276060859f08656a6b0e4850ce", null ],
     [ "flightModes", "classAPMFirmwarePlugin.html#a7a6404fcc5c0ac1bfddd7eef85ea35de", null ],

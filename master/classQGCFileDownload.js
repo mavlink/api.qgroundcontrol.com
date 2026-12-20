@@ -28,6 +28,7 @@ var classQGCFileDownload =
     [ "localPath", "classQGCFileDownload.html#a6a30960a8c99e76a6b6470860bdefd12", null ],
     [ "localPathChanged", "classQGCFileDownload.html#a265f7c17864aef170e270e336caeef5b", null ],
     [ "networkManager", "classQGCFileDownload.html#a9a691a56d1c08abe01ce106d07547be5", null ],
+    [ "outputFileName", "classQGCFileDownload.html#ac7f86817a0cd0b81422ac15f567598d8", null ],
     [ "outputPath", "classQGCFileDownload.html#a9bc5ca33fafe8cc338b0945bba17b5ad", null ],
     [ "outputPathChanged", "classQGCFileDownload.html#aca0024f502cb1e615fcfa8fec9030d47", null ],
     [ "progress", "classQGCFileDownload.html#ae5765605c2e7ae7fc79e49fdff493e81", null ],

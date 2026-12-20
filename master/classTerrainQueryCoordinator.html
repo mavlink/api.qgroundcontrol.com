@@ -124,21 +124,27 @@ $(function() {
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classTerrainQueryCoordinator__coll__graph.svg" width="191" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-signals" class="groupheader"><a id="signals" name="signals"></a>
+Signals</h2></td></tr>
+<tr class="memitem:a4cb8d50fc292493354171a3253c07a65" id="r_a4cb8d50fc292493354171a3253c07a65"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4cb8d50fc292493354171a3253c07a65">homeAltitudeReady</a> (const QGeoCoordinate &amp;coord, double altitudeAMSL)</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ab6f65254381c77401e40a24855d45654" id="r_ab6f65254381c77401e40a24855d45654"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab6f65254381c77401e40a24855d45654">TerrainQueryCoordinator</a> (<a class="el" href="classVehicle.html">Vehicle</a> *vehicle)</td></tr>
-<tr class="memitem:a9dee6ad9d9dea33d5c70f87e571897c8" id="r_a9dee6ad9d9dea33d5c70f87e571897c8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9dee6ad9d9dea33d5c70f87e571897c8">doSetHomeWithTerrain</a> (const QGeoCoordinate &amp;coord)</td></tr>
+<tr class="memitem:aa3156143204b0856390b3a0c0e81b148" id="r_aa3156143204b0856390b3a0c0e81b148"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa3156143204b0856390b3a0c0e81b148">requestHomeAltitude</a> (const QGeoCoordinate &amp;coord)</td></tr>
+<tr class="memitem:ac0fbd569ba8bfa275ab24850a38fccf5" id="r_ac0fbd569ba8bfa275ab24850a38fccf5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0fbd569ba8bfa275ab24850a38fccf5">homeAltitudePending</a> () const</td></tr>
+<tr class="memitem:adff9937d1c6fd3fb6dd45427bd98248f" id="r_adff9937d1c6fd3fb6dd45427bd98248f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adff9937d1c6fd3fb6dd45427bd98248f">cancelHomeAltitude</a> ()</td></tr>
 <tr class="memitem:a21eb96b03374eed92f14298355f2a326" id="r_a21eb96b03374eed92f14298355f2a326"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21eb96b03374eed92f14298355f2a326">updateAltAboveTerrain</a> ()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Coordinates the terrain-query workflows attached to a <a class="el" href="classVehicle.html">Vehicle</a>: </p>
 <ol type="1">
-<li>DO_SET_HOME: query terrain altitude for the target coord, then send MAV_CMD_DO_SET_HOME with a sanity-checked AMSL altitude.</li>
+<li>Manual home: resolve and validate the terrain altitude at the selected coordinate.</li>
 <li>Altitude-above-terrain polling: on <a class="el" href="classVehicle.html">Vehicle</a> coordinate updates, query terrain and update the vehicle's altitudeAboveTerr fact, throttled by time/distance.</li>
 </ol>
-<p>Each workflow owns a single outstanding <a class="el" href="classTerrainRequest.html">TerrainRequest</a>; starting a new request while one is in flight cancels the previous one. Callbacks access the <a class="el" href="classVehicle.html">Vehicle</a> to send commands or write facts. </p>
+<p>Each workflow owns a single outstanding <a class="el" href="classTerrainRequest.html">TerrainRequest</a>; starting a new request while one is in flight cancels the previous one. </p>
 
-<p class="definition">Definition at line <a class="el" href="TerrainQueryCoordinator_8h_source.html#l00022">22</a> of file <a class="el" href="TerrainQueryCoordinator_8h_source.html">TerrainQueryCoordinator.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TerrainQueryCoordinator_8h_source.html#l00020">20</a> of file <a class="el" href="TerrainQueryCoordinator_8h_source.html">TerrainQueryCoordinator.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ab6f65254381c77401e40a24855d45654" name="ab6f65254381c77401e40a24855d45654"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab6f65254381c77401e40a24855d45654">&#9670;&#160;</a></span>TerrainQueryCoordinator()</h2>
@@ -163,30 +169,114 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="TerrainQueryCoordinator_8cc_source.html#l00026">26</a> of file <a class="el" href="TerrainQueryCoordinator_8cc_source.html">TerrainQueryCoordinator.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TerrainQueryCoordinator_8cc_source.html#l00025">25</a> of file <a class="el" href="TerrainQueryCoordinator_8cc_source.html">TerrainQueryCoordinator.cc</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a9dee6ad9d9dea33d5c70f87e571897c8" name="a9dee6ad9d9dea33d5c70f87e571897c8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9dee6ad9d9dea33d5c70f87e571897c8">&#9670;&#160;</a></span>doSetHomeWithTerrain()</h2>
+<a id="adff9937d1c6fd3fb6dd45427bd98248f" name="adff9937d1c6fd3fb6dd45427bd98248f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adff9937d1c6fd3fb6dd45427bd98248f">&#9670;&#160;</a></span>cancelHomeAltitude()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TerrainQueryCoordinator::cancelHomeAltitude </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="TerrainQueryCoordinator_8h_source.html#l00029">29</a> of file <a class="el" href="TerrainQueryCoordinator_8h_source.html">TerrainQueryCoordinator.h</a>.</p>
+
+</div>
+</div>
+<a id="ac0fbd569ba8bfa275ab24850a38fccf5" name="ac0fbd569ba8bfa275ab24850a38fccf5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0fbd569ba8bfa275ab24850a38fccf5">&#9670;&#160;</a></span>homeAltitudePending()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool TerrainQueryCoordinator::homeAltitudePending </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="TerrainQueryCoordinator_8h_source.html#l00028">28</a> of file <a class="el" href="TerrainQueryCoordinator_8h_source.html">TerrainQueryCoordinator.h</a>.</p>
+
+</div>
+</div>
+<a id="a4cb8d50fc292493354171a3253c07a65" name="a4cb8d50fc292493354171a3253c07a65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cb8d50fc292493354171a3253c07a65">&#9670;&#160;</a></span>homeAltitudeReady</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void TerrainQueryCoordinator::homeAltitudeReady </td>
+          <td>(</td>
+          <td class="paramtype">const QGeoCoordinate &amp;</td>          <td class="paramname"><span class="paramname"><em>coord</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>altitudeAMSL</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">Referenced by <a class="el" href="HomePositionCoordinator_8cc_source.html#l00014">HomePositionCoordinator::HomePositionCoordinator()</a>, and <a class="el" href="TerrainQueryCoordinator_8cc_source.html#l00032">requestHomeAltitude()</a>.</p>
+
+</div>
+</div>
+<a id="aa3156143204b0856390b3a0c0e81b148" name="aa3156143204b0856390b3a0c0e81b148"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3156143204b0856390b3a0c0e81b148">&#9670;&#160;</a></span>requestHomeAltitude()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void TerrainQueryCoordinator::doSetHomeWithTerrain </td>
+          <td class="memname">void TerrainQueryCoordinator::requestHomeAltitude </td>
           <td>(</td>
           <td class="paramtype">const QGeoCoordinate &amp;</td>          <td class="paramname"><span class="paramname"><em>coord</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>DO_SET_HOME terrain-backed flow. Starts a terrain query; when it resolves, sends MAV_CMD_DO_SET_HOME if the coordinate and resolved altitude are valid. </p>
 
-<p class="definition">Definition at line <a class="el" href="TerrainQueryCoordinator_8cc_source.html#l00033">33</a> of file <a class="el" href="TerrainQueryCoordinator_8cc_source.html">TerrainQueryCoordinator.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TerrainQueryCoordinator_8cc_source.html#l00032">32</a> of file <a class="el" href="TerrainQueryCoordinator_8cc_source.html">TerrainQueryCoordinator.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="TerrainElevation_8cc_source.html#l00025">TerrainElevation::instance()</a>, and <a class="el" href="TerrainElevation_8cc_source.html#l00096">TerrainElevation::requestHeights()</a>.</p>
+<p class="reference">References <a class="el" href="#a4cb8d50fc292493354171a3253c07a65">homeAltitudeReady()</a>, <a class="el" href="TerrainElevation_8cc_source.html#l00025">TerrainElevation::instance()</a>, <a class="el" href="TerrainElevation_8cc_source.html#l00096">TerrainElevation::requestHeights()</a>, and <a class="el" href="AppMessages_8cc_source.html#l00009">QGC::showAppMessage()</a>.</p>
 
 </div>
 </div>
@@ -206,7 +296,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Periodic altitude-above-terrain query. Connected to <a class="el" href="classVehicle.html#a6ee34bff80044420b85875a5eacdef92">Vehicle::coordinateChanged</a>. Throttled by time (500 ms min) and distance/altitude deltas (2 m / 0.5 m). </p>
 
-<p class="definition">Definition at line <a class="el" href="TerrainQueryCoordinator_8cc_source.html#l00073">73</a> of file <a class="el" href="TerrainQueryCoordinator_8cc_source.html">TerrainQueryCoordinator.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="TerrainQueryCoordinator_8cc_source.html#l00048">48</a> of file <a class="el" href="TerrainQueryCoordinator_8cc_source.html">TerrainQueryCoordinator.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="TerrainElevation_8cc_source.html#l00025">TerrainElevation::instance()</a>, and <a class="el" href="TerrainElevation_8cc_source.html#l00096">TerrainElevation::requestHeights()</a>.</p>
 

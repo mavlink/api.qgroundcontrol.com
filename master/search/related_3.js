@@ -10,7 +10,7 @@ var searchData=
   ['gpsdeadlinescope_7',['GPSDeadlineScope',['../classGPSCommandChannel.html#a62d569bc6da14c7547d4f08124a81c24',1,'GPSCommandChannel']]],
   ['gpsdecodecontext_8',['GPSDecodeContext',['../classGPSCommandChannel.html#a3127c76494e143639ea813175fd82c66',1,'GPSCommandChannel']]],
   ['gpsmanager_9',['GPSManager',['../classGPSReceiverFactGroup.html#a11b36dee082d9c41dd56c5d9716ec85c',1,'GPSReceiverFactGroup']]],
-  ['gpsmanagertest_10',['GPSManagerTest',['../classGPSManager.html#ae597956d04a0c18f0345038898632a34',1,'GPSManager::GPSManagerTest()'],['../classGPSSettingsBindings.html#ae597956d04a0c18f0345038898632a34',1,'GPSSettingsBindings::GPSManagerTest()']]],
+  ['gpsmanagertest_10',['GPSManagerTest',['../classGPSManager.html#ae597956d04a0c18f0345038898632a34',1,'GPSManager']]],
   ['gpsprotocolruntime_11',['GPSProtocolRuntime',['../classGPSCommandChannel.html#a54b549961e8ee88b52544c72682bbb58',1,'GPSCommandChannel::GPSProtocolRuntime()'],['../classGPSDecodeContext.html#a54b549961e8ee88b52544c72682bbb58',1,'GPSDecodeContext::GPSProtocolRuntime()']]],
   ['gpsreceiver_12',['GPSReceiver',['../classGPSReceiverFactGroup.html#a61d49296c96f7a67776b08289d0a78c4',1,'GPSReceiverFactGroup']]],
   ['gpsreceiverconnectionpolicytest_13',['GPSReceiverConnectionPolicyTest',['../classSerialPortManager.html#a03660132d0990fe79ba1c97429ff7eea',1,'SerialPortManager::GPSReceiverConnectionPolicyTest()'],['../classGPSReceiver.html#a03660132d0990fe79ba1c97429ff7eea',1,'GPSReceiver::GPSReceiverConnectionPolicyTest()'],['../classGPSReceiverConnectionPolicy.html#a03660132d0990fe79ba1c97429ff7eea',1,'GPSReceiverConnectionPolicy::GPSReceiverConnectionPolicyTest()']]],

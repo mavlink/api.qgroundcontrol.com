@@ -737,120 +737,121 @@ $(function() {
 <div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span>    /// Ground station location</div>
 <div class="line"><a id="l00630" name="l00630"></a><span class="lineno">  630</span>    GeoMapItem {</div>
 <div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span>        id: gcsIndicator</div>
-<div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span> </div>
-<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span>        scene: geoScene</div>
-<div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span>        surfaceModel: patchModel</div>
-<div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span>        coordinate: gcsIndicator._gcsPosition</div>
-<div class="line"><a id="l00636" name="l00636"></a><span class="lineno">  636</span>        anchorPoint: Qt.point(gcsImage.width / 2, gcsImage.height / 2)</div>
-<div class="line"><a id="l00637" name="l00637"></a><span class="lineno">  637</span>        width: gcsImage.width</div>
-<div class="line"><a id="l00638" name="l00638"></a><span class="lineno">  638</span>        height: gcsImage.height</div>
-<div class="line"><a id="l00639" name="l00639"></a><span class="lineno">  639</span>        visible: root.showGCSLocation &amp;&amp; gcsIndicator._gcsPosition.isValid</div>
-<div class="line"><a id="l00640" name="l00640"></a><span class="lineno">  640</span> </div>
-<div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span>        readonly property var _gcsPosition: QGroundControl.positionManager.gcsPosition</div>
-<div class="line"><a id="l00642" name="l00642"></a><span class="lineno">  642</span>        readonly property real _gcsHeading: QGroundControl.positionManager.gcsHeading</div>
-<div class="line"><a id="l00643" name="l00643"></a><span class="lineno">  643</span> </div>
-<div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span>        Image {</div>
-<div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span>            id: gcsImage</div>
-<div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span>            source: isNaN(gcsIndicator._gcsHeading) ? &quot;/res/QGCLogoFull.svg&quot; : &quot;/res/QGCLogoArrow.svg&quot;</div>
-<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span>            mipmap: true</div>
-<div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span>            antialiasing: true</div>
-<div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span>            fillMode: Image.PreserveAspectFit</div>
-<div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>            height: ScreenTools.defaultFontPixelHeight * (isNaN(gcsIndicator._gcsHeading) ? 1.75 : 2.5)</div>
-<div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span>            sourceSize.height: height</div>
-<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span>            transform: Rotation {</div>
-<div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span>                origin.x: gcsImage.width / 2</div>
-<div class="line"><a id="l00654" name="l00654"></a><span class="lineno">  654</span>                origin.y: gcsImage.height / 2</div>
-<div class="line"><a id="l00655" name="l00655"></a><span class="lineno">  655</span>                // Camera heading rotates map north on screen; the arrow follows</div>
-<div class="line"><a id="l00656" name="l00656"></a><span class="lineno">  656</span>                angle: isNaN(gcsIndicator._gcsHeading) ? 0 : gcsIndicator._gcsHeading + geoCamera.heading</div>
-<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span>            }</div>
-<div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span>        }</div>
-<div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span>    }</div>
-<div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span> </div>
-<div class="line"><a id="l00661" name="l00661"></a><span class="lineno">  661</span>    DebugView {</div>
-<div class="line"><a id="l00662" name="l00662"></a><span class="lineno">  662</span>        objectName: &quot;geoMapRenderStats&quot;</div>
-<div class="line"><a id="l00663" name="l00663"></a><span class="lineno">  663</span>        anchors.left: parent.left</div>
-<div class="line"><a id="l00664" name="l00664"></a><span class="lineno">  664</span>        anchors.top: parent.top</div>
-<div class="line"><a id="l00665" name="l00665"></a><span class="lineno">  665</span>        source: viewport</div>
-<div class="line"><a id="l00666" name="l00666"></a><span class="lineno">  666</span>        visible: root.renderStats</div>
-<div class="line"><a id="l00667" name="l00667"></a><span class="lineno">  667</span>        resourceDetailsVisible: true</div>
-<div class="line"><a id="l00668" name="l00668"></a><span class="lineno">  668</span>    }</div>
-<div class="line"><a id="l00669" name="l00669"></a><span class="lineno">  669</span> </div>
-<div class="line"><a id="l00670" name="l00670"></a><span class="lineno">  670</span>    NumberAnimation {</div>
-<div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span>        id: tiltAnimation</div>
-<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span>        target: geoCamera</div>
-<div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span>        property: &quot;tilt&quot;</div>
-<div class="line"><a id="l00674" name="l00674"></a><span class="lineno">  674</span>        duration: root.cameraAnimationMs</div>
-<div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span>        easing.type: Easing.InOutQuad</div>
-<div class="line"><a id="l00676" name="l00676"></a><span class="lineno">  676</span>    }</div>
-<div class="line"><a id="l00677" name="l00677"></a><span class="lineno">  677</span> </div>
-<div class="line"><a id="l00678" name="l00678"></a><span class="lineno">  678</span>    NumberAnimation {</div>
-<div class="line"><a id="l00679" name="l00679"></a><span class="lineno">  679</span>        id: headingAnimation</div>
-<div class="line"><a id="l00680" name="l00680"></a><span class="lineno">  680</span>        target: geoCamera</div>
-<div class="line"><a id="l00681" name="l00681"></a><span class="lineno">  681</span>        property: &quot;heading&quot;</div>
-<div class="line"><a id="l00682" name="l00682"></a><span class="lineno">  682</span>        duration: root.cameraAnimationMs</div>
-<div class="line"><a id="l00683" name="l00683"></a><span class="lineno">  683</span>        easing.type: Easing.InOutQuad</div>
-<div class="line"><a id="l00684" name="l00684"></a><span class="lineno">  684</span>    }</div>
-<div class="line"><a id="l00685" name="l00685"></a><span class="lineno">  685</span> </div>
-<div class="line"><a id="l00686" name="l00686"></a><span class="lineno">  686</span>    NumberAnimation {</div>
-<div class="line"><a id="l00687" name="l00687"></a><span class="lineno">  687</span>        id: terrainAnimation</div>
-<div class="line"><a id="l00688" name="l00688"></a><span class="lineno">  688</span>        target: geoScene</div>
-<div class="line"><a id="l00689" name="l00689"></a><span class="lineno">  689</span>        property: &quot;terrainScale&quot;</div>
-<div class="line"><a id="l00690" name="l00690"></a><span class="lineno">  690</span>        duration: root.cameraAnimationMs</div>
-<div class="line"><a id="l00691" name="l00691"></a><span class="lineno">  691</span>        easing.type: Easing.InOutQuad</div>
-<div class="line"><a id="l00692" name="l00692"></a><span class="lineno">  692</span>    }</div>
-<div class="line"><a id="l00693" name="l00693"></a><span class="lineno">  693</span> </div>
-<div class="line"><a id="l00694" name="l00694"></a><span class="lineno">  694</span>    CoordinateAnimation {</div>
-<div class="line"><a id="l00695" name="l00695"></a><span class="lineno">  695</span>        id: recenterAnimation</div>
-<div class="line"><a id="l00696" name="l00696"></a><span class="lineno">  696</span>        target: geoCamera</div>
-<div class="line"><a id="l00697" name="l00697"></a><span class="lineno">  697</span>        property: &quot;center&quot;</div>
-<div class="line"><a id="l00698" name="l00698"></a><span class="lineno">  698</span>        duration: 1000</div>
-<div class="line"><a id="l00699" name="l00699"></a><span class="lineno">  699</span>        easing.type: Easing.InOutQuad</div>
-<div class="line"><a id="l00700" name="l00700"></a><span class="lineno">  700</span>    }</div>
-<div class="line"><a id="l00701" name="l00701"></a><span class="lineno">  701</span> </div>
-<div class="line"><a id="l00702" name="l00702"></a><span class="lineno">  702</span>    // Single transition path for every mode writer (button, goTo2D/3D,</div>
-<div class="line"><a id="l00703" name="l00703"></a><span class="lineno">  703</span>    // C++): mode changes always animate tilt and terrain to the mode&#39;s</div>
-<div class="line"><a id="l00704" name="l00704"></a><span class="lineno">  704</span>    // targets, so camera state and terrain displacement cannot desync</div>
-<div class="line"><a id="l00705" name="l00705"></a><span class="lineno">  705</span>    Connections {</div>
-<div class="line"><a id="l00706" name="l00706"></a><span class="lineno">  706</span>        target: geoCamera</div>
-<div class="line"><a id="l00707" name="l00707"></a><span class="lineno">  707</span>        function onModeChanged() {</div>
-<div class="line"><a id="l00708" name="l00708"></a><span class="lineno">  708</span>            tiltAnimation.stop()</div>
-<div class="line"><a id="l00709" name="l00709"></a><span class="lineno">  709</span>            tiltAnimation.to = root._defaultTiltForMode(geoCamera.mode)</div>
-<div class="line"><a id="l00710" name="l00710"></a><span class="lineno">  710</span>            tiltAnimation.start()</div>
-<div class="line"><a id="l00711" name="l00711"></a><span class="lineno">  711</span>            terrainAnimation.stop()</div>
-<div class="line"><a id="l00712" name="l00712"></a><span class="lineno">  712</span>            terrainAnimation.to = root._terrainScaleForMode(geoCamera.mode)</div>
-<div class="line"><a id="l00713" name="l00713"></a><span class="lineno">  713</span>            terrainAnimation.start()</div>
-<div class="line"><a id="l00714" name="l00714"></a><span class="lineno">  714</span>        }</div>
-<div class="line"><a id="l00715" name="l00715"></a><span class="lineno">  715</span>        function onCenterChanged() {</div>
-<div class="line"><a id="l00716" name="l00716"></a><span class="lineno">  716</span>            root._updateCenterElevation()</div>
-<div class="line"><a id="l00717" name="l00717"></a><span class="lineno">  717</span>        }</div>
-<div class="line"><a id="l00718" name="l00718"></a><span class="lineno">  718</span>    }</div>
-<div class="line"><a id="l00719" name="l00719"></a><span class="lineno">  719</span> </div>
-<div class="line"><a id="l00720" name="l00720"></a><span class="lineno">  720</span>    Connections {</div>
-<div class="line"><a id="l00721" name="l00721"></a><span class="lineno">  721</span>        target: patchModel</div>
-<div class="line"><a id="l00722" name="l00722"></a><span class="lineno">  722</span>        function onTerrainDataChanged() {</div>
-<div class="line"><a id="l00723" name="l00723"></a><span class="lineno">  723</span>            root._updateCenterElevation()</div>
-<div class="line"><a id="l00724" name="l00724"></a><span class="lineno">  724</span>            root._updateHomeTerrainBias()</div>
-<div class="line"><a id="l00725" name="l00725"></a><span class="lineno">  725</span>        }</div>
-<div class="line"><a id="l00726" name="l00726"></a><span class="lineno">  726</span>    }</div>
-<div class="line"><a id="l00727" name="l00727"></a><span class="lineno">  727</span> </div>
-<div class="line"><a id="l00728" name="l00728"></a><span class="lineno">  728</span>    Connections {</div>
-<div class="line"><a id="l00729" name="l00729"></a><span class="lineno">  729</span>        target: geoScene</div>
-<div class="line"><a id="l00730" name="l00730"></a><span class="lineno">  730</span>        function onTerrainScaleChanged() {</div>
-<div class="line"><a id="l00731" name="l00731"></a><span class="lineno">  731</span>            root._updateCenterElevation()</div>
-<div class="line"><a id="l00732" name="l00732"></a><span class="lineno">  732</span>        }</div>
-<div class="line"><a id="l00733" name="l00733"></a><span class="lineno">  733</span>        // verticalScale depends on the scene origin</div>
-<div class="line"><a id="l00734" name="l00734"></a><span class="lineno">  734</span>        function onSceneOriginChanged() {</div>
-<div class="line"><a id="l00735" name="l00735"></a><span class="lineno">  735</span>            root._updateCenterElevation()</div>
-<div class="line"><a id="l00736" name="l00736"></a><span class="lineno">  736</span>        }</div>
-<div class="line"><a id="l00737" name="l00737"></a><span class="lineno">  737</span>    }</div>
-<div class="line"><a id="l00738" name="l00738"></a><span class="lineno">  738</span> </div>
-<div class="line"><a id="l00739" name="l00739"></a><span class="lineno">  739</span>    Connections {</div>
-<div class="line"><a id="l00740" name="l00740"></a><span class="lineno">  740</span>        target: root._activeVehicle</div>
-<div class="line"><a id="l00741" name="l00741"></a><span class="lineno">  741</span>        function onHomePositionChanged() {</div>
-<div class="line"><a id="l00742" name="l00742"></a><span class="lineno">  742</span>            root._updateHomeTerrainBias()</div>
-<div class="line"><a id="l00743" name="l00743"></a><span class="lineno">  743</span>        }</div>
-<div class="line"><a id="l00744" name="l00744"></a><span class="lineno">  744</span>    }</div>
-<div class="line"><a id="l00745" name="l00745"></a><span class="lineno">  745</span>}</div>
+<div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span>        objectName: &quot;geoMapGcsIndicator&quot;</div>
+<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span> </div>
+<div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span>        scene: geoScene</div>
+<div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span>        surfaceModel: patchModel</div>
+<div class="line"><a id="l00636" name="l00636"></a><span class="lineno">  636</span>        coordinate: QGroundControl.positionManager.gcsMarkerPosition</div>
+<div class="line"><a id="l00637" name="l00637"></a><span class="lineno">  637</span>        anchorPoint: Qt.point(gcsImage.width / 2, gcsImage.height / 2)</div>
+<div class="line"><a id="l00638" name="l00638"></a><span class="lineno">  638</span>        width: gcsImage.width</div>
+<div class="line"><a id="l00639" name="l00639"></a><span class="lineno">  639</span>        height: gcsImage.height</div>
+<div class="line"><a id="l00640" name="l00640"></a><span class="lineno">  640</span>        visible: root.showGCSLocation &amp;&amp; gcsIndicator.coordinate.isValid</div>
+<div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span>        opacity: QGroundControl.positionManager.gcsPosition.isValid ? 1 : 0.5</div>
+<div class="line"><a id="l00642" name="l00642"></a><span class="lineno">  642</span> </div>
+<div class="line"><a id="l00643" name="l00643"></a><span class="lineno">  643</span>        readonly property real _gcsHeading: QGroundControl.positionManager.gcsHeading</div>
+<div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span> </div>
+<div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span>        Image {</div>
+<div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span>            id: gcsImage</div>
+<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span>            source: isNaN(gcsIndicator._gcsHeading) ? &quot;/res/QGCLogoFull.svg&quot; : &quot;/res/QGCLogoArrow.svg&quot;</div>
+<div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span>            mipmap: true</div>
+<div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span>            antialiasing: true</div>
+<div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>            fillMode: Image.PreserveAspectFit</div>
+<div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span>            height: ScreenTools.defaultFontPixelHeight * (isNaN(gcsIndicator._gcsHeading) ? 1.75 : 2.5)</div>
+<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span>            sourceSize.height: height</div>
+<div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span>            transform: Rotation {</div>
+<div class="line"><a id="l00654" name="l00654"></a><span class="lineno">  654</span>                origin.x: gcsImage.width / 2</div>
+<div class="line"><a id="l00655" name="l00655"></a><span class="lineno">  655</span>                origin.y: gcsImage.height / 2</div>
+<div class="line"><a id="l00656" name="l00656"></a><span class="lineno">  656</span>                // Camera heading rotates map north on screen; the arrow follows</div>
+<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span>                angle: isNaN(gcsIndicator._gcsHeading) ? 0 : gcsIndicator._gcsHeading + geoCamera.heading</div>
+<div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span>            }</div>
+<div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span>        }</div>
+<div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span>    }</div>
+<div class="line"><a id="l00661" name="l00661"></a><span class="lineno">  661</span> </div>
+<div class="line"><a id="l00662" name="l00662"></a><span class="lineno">  662</span>    DebugView {</div>
+<div class="line"><a id="l00663" name="l00663"></a><span class="lineno">  663</span>        objectName: &quot;geoMapRenderStats&quot;</div>
+<div class="line"><a id="l00664" name="l00664"></a><span class="lineno">  664</span>        anchors.left: parent.left</div>
+<div class="line"><a id="l00665" name="l00665"></a><span class="lineno">  665</span>        anchors.top: parent.top</div>
+<div class="line"><a id="l00666" name="l00666"></a><span class="lineno">  666</span>        source: viewport</div>
+<div class="line"><a id="l00667" name="l00667"></a><span class="lineno">  667</span>        visible: root.renderStats</div>
+<div class="line"><a id="l00668" name="l00668"></a><span class="lineno">  668</span>        resourceDetailsVisible: true</div>
+<div class="line"><a id="l00669" name="l00669"></a><span class="lineno">  669</span>    }</div>
+<div class="line"><a id="l00670" name="l00670"></a><span class="lineno">  670</span> </div>
+<div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span>    NumberAnimation {</div>
+<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span>        id: tiltAnimation</div>
+<div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span>        target: geoCamera</div>
+<div class="line"><a id="l00674" name="l00674"></a><span class="lineno">  674</span>        property: &quot;tilt&quot;</div>
+<div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span>        duration: root.cameraAnimationMs</div>
+<div class="line"><a id="l00676" name="l00676"></a><span class="lineno">  676</span>        easing.type: Easing.InOutQuad</div>
+<div class="line"><a id="l00677" name="l00677"></a><span class="lineno">  677</span>    }</div>
+<div class="line"><a id="l00678" name="l00678"></a><span class="lineno">  678</span> </div>
+<div class="line"><a id="l00679" name="l00679"></a><span class="lineno">  679</span>    NumberAnimation {</div>
+<div class="line"><a id="l00680" name="l00680"></a><span class="lineno">  680</span>        id: headingAnimation</div>
+<div class="line"><a id="l00681" name="l00681"></a><span class="lineno">  681</span>        target: geoCamera</div>
+<div class="line"><a id="l00682" name="l00682"></a><span class="lineno">  682</span>        property: &quot;heading&quot;</div>
+<div class="line"><a id="l00683" name="l00683"></a><span class="lineno">  683</span>        duration: root.cameraAnimationMs</div>
+<div class="line"><a id="l00684" name="l00684"></a><span class="lineno">  684</span>        easing.type: Easing.InOutQuad</div>
+<div class="line"><a id="l00685" name="l00685"></a><span class="lineno">  685</span>    }</div>
+<div class="line"><a id="l00686" name="l00686"></a><span class="lineno">  686</span> </div>
+<div class="line"><a id="l00687" name="l00687"></a><span class="lineno">  687</span>    NumberAnimation {</div>
+<div class="line"><a id="l00688" name="l00688"></a><span class="lineno">  688</span>        id: terrainAnimation</div>
+<div class="line"><a id="l00689" name="l00689"></a><span class="lineno">  689</span>        target: geoScene</div>
+<div class="line"><a id="l00690" name="l00690"></a><span class="lineno">  690</span>        property: &quot;terrainScale&quot;</div>
+<div class="line"><a id="l00691" name="l00691"></a><span class="lineno">  691</span>        duration: root.cameraAnimationMs</div>
+<div class="line"><a id="l00692" name="l00692"></a><span class="lineno">  692</span>        easing.type: Easing.InOutQuad</div>
+<div class="line"><a id="l00693" name="l00693"></a><span class="lineno">  693</span>    }</div>
+<div class="line"><a id="l00694" name="l00694"></a><span class="lineno">  694</span> </div>
+<div class="line"><a id="l00695" name="l00695"></a><span class="lineno">  695</span>    CoordinateAnimation {</div>
+<div class="line"><a id="l00696" name="l00696"></a><span class="lineno">  696</span>        id: recenterAnimation</div>
+<div class="line"><a id="l00697" name="l00697"></a><span class="lineno">  697</span>        target: geoCamera</div>
+<div class="line"><a id="l00698" name="l00698"></a><span class="lineno">  698</span>        property: &quot;center&quot;</div>
+<div class="line"><a id="l00699" name="l00699"></a><span class="lineno">  699</span>        duration: 1000</div>
+<div class="line"><a id="l00700" name="l00700"></a><span class="lineno">  700</span>        easing.type: Easing.InOutQuad</div>
+<div class="line"><a id="l00701" name="l00701"></a><span class="lineno">  701</span>    }</div>
+<div class="line"><a id="l00702" name="l00702"></a><span class="lineno">  702</span> </div>
+<div class="line"><a id="l00703" name="l00703"></a><span class="lineno">  703</span>    // Single transition path for every mode writer (button, goTo2D/3D,</div>
+<div class="line"><a id="l00704" name="l00704"></a><span class="lineno">  704</span>    // C++): mode changes always animate tilt and terrain to the mode&#39;s</div>
+<div class="line"><a id="l00705" name="l00705"></a><span class="lineno">  705</span>    // targets, so camera state and terrain displacement cannot desync</div>
+<div class="line"><a id="l00706" name="l00706"></a><span class="lineno">  706</span>    Connections {</div>
+<div class="line"><a id="l00707" name="l00707"></a><span class="lineno">  707</span>        target: geoCamera</div>
+<div class="line"><a id="l00708" name="l00708"></a><span class="lineno">  708</span>        function onModeChanged() {</div>
+<div class="line"><a id="l00709" name="l00709"></a><span class="lineno">  709</span>            tiltAnimation.stop()</div>
+<div class="line"><a id="l00710" name="l00710"></a><span class="lineno">  710</span>            tiltAnimation.to = root._defaultTiltForMode(geoCamera.mode)</div>
+<div class="line"><a id="l00711" name="l00711"></a><span class="lineno">  711</span>            tiltAnimation.start()</div>
+<div class="line"><a id="l00712" name="l00712"></a><span class="lineno">  712</span>            terrainAnimation.stop()</div>
+<div class="line"><a id="l00713" name="l00713"></a><span class="lineno">  713</span>            terrainAnimation.to = root._terrainScaleForMode(geoCamera.mode)</div>
+<div class="line"><a id="l00714" name="l00714"></a><span class="lineno">  714</span>            terrainAnimation.start()</div>
+<div class="line"><a id="l00715" name="l00715"></a><span class="lineno">  715</span>        }</div>
+<div class="line"><a id="l00716" name="l00716"></a><span class="lineno">  716</span>        function onCenterChanged() {</div>
+<div class="line"><a id="l00717" name="l00717"></a><span class="lineno">  717</span>            root._updateCenterElevation()</div>
+<div class="line"><a id="l00718" name="l00718"></a><span class="lineno">  718</span>        }</div>
+<div class="line"><a id="l00719" name="l00719"></a><span class="lineno">  719</span>    }</div>
+<div class="line"><a id="l00720" name="l00720"></a><span class="lineno">  720</span> </div>
+<div class="line"><a id="l00721" name="l00721"></a><span class="lineno">  721</span>    Connections {</div>
+<div class="line"><a id="l00722" name="l00722"></a><span class="lineno">  722</span>        target: patchModel</div>
+<div class="line"><a id="l00723" name="l00723"></a><span class="lineno">  723</span>        function onTerrainDataChanged() {</div>
+<div class="line"><a id="l00724" name="l00724"></a><span class="lineno">  724</span>            root._updateCenterElevation()</div>
+<div class="line"><a id="l00725" name="l00725"></a><span class="lineno">  725</span>            root._updateHomeTerrainBias()</div>
+<div class="line"><a id="l00726" name="l00726"></a><span class="lineno">  726</span>        }</div>
+<div class="line"><a id="l00727" name="l00727"></a><span class="lineno">  727</span>    }</div>
+<div class="line"><a id="l00728" name="l00728"></a><span class="lineno">  728</span> </div>
+<div class="line"><a id="l00729" name="l00729"></a><span class="lineno">  729</span>    Connections {</div>
+<div class="line"><a id="l00730" name="l00730"></a><span class="lineno">  730</span>        target: geoScene</div>
+<div class="line"><a id="l00731" name="l00731"></a><span class="lineno">  731</span>        function onTerrainScaleChanged() {</div>
+<div class="line"><a id="l00732" name="l00732"></a><span class="lineno">  732</span>            root._updateCenterElevation()</div>
+<div class="line"><a id="l00733" name="l00733"></a><span class="lineno">  733</span>        }</div>
+<div class="line"><a id="l00734" name="l00734"></a><span class="lineno">  734</span>        // verticalScale depends on the scene origin</div>
+<div class="line"><a id="l00735" name="l00735"></a><span class="lineno">  735</span>        function onSceneOriginChanged() {</div>
+<div class="line"><a id="l00736" name="l00736"></a><span class="lineno">  736</span>            root._updateCenterElevation()</div>
+<div class="line"><a id="l00737" name="l00737"></a><span class="lineno">  737</span>        }</div>
+<div class="line"><a id="l00738" name="l00738"></a><span class="lineno">  738</span>    }</div>
+<div class="line"><a id="l00739" name="l00739"></a><span class="lineno">  739</span> </div>
+<div class="line"><a id="l00740" name="l00740"></a><span class="lineno">  740</span>    Connections {</div>
+<div class="line"><a id="l00741" name="l00741"></a><span class="lineno">  741</span>        target: root._activeVehicle</div>
+<div class="line"><a id="l00742" name="l00742"></a><span class="lineno">  742</span>        function onHomePositionChanged() {</div>
+<div class="line"><a id="l00743" name="l00743"></a><span class="lineno">  743</span>            root._updateHomeTerrainBias()</div>
+<div class="line"><a id="l00744" name="l00744"></a><span class="lineno">  744</span>        }</div>
+<div class="line"><a id="l00745" name="l00745"></a><span class="lineno">  745</span>    }</div>
+<div class="line"><a id="l00746" name="l00746"></a><span class="lineno">  746</span>}</div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

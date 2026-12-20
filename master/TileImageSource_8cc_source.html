@@ -196,238 +196,243 @@ $(function() {
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    }</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    qCDebug(GeoMapTileImageSourceVerboseLog) &lt;&lt; <span class="stringliteral">&quot;requestTileImage: key&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;requestId&quot;</span> &lt;&lt; requestId;</div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    _lookUp(requestId, key, key);</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keywordflow">return</span> requestId;</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>}</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="comment">// Start from the finest tile the provider actually has: past its maximumZoom() the server</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="comment">// answers with a placeholder that decodes fine, so the coarser-tile fallback would never</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="comment">// kick in. Asking for the ancestor straight away gives the requested tile its part of it.</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="QGCMapUrlEngine_8h.html#af832193a053bfc43c1594f8ddfb27c69">SharedMapProvider</a> provider = <a class="code hl_function" href="classUrlFactory.html#a62efc34e34758838498a9a55805591ae">UrlFactory::getMapProviderFromMapId</a>(_mapId);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keyword">const</span> <span class="keywordtype">int</span> maximumZoom = provider ? provider-&gt;maximumZoom() : <a class="code hl_variable" href="namespaceTileMath.html#a58825ec7f41e70e329ea5abfa926f442">TileMath::kMaxZoom</a>;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    _lookUp(requestId, key, <a class="code hl_function" href="namespaceTileMath.html#a23ffd225ee1d75297feef7c223eb1a87">TileMath::ancestorAtZoom</a>(key, maximumZoom));</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordflow">return</span> requestId;</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>}</div>
 </div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="keywordtype">void</span> TileImageSource::_lookUp(<span class="keywordtype">int</span> requestId, <span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; requestedKey, <span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; key)</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>{</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <span class="keywordflow">if</span> (_tilesWithoutImagery.contains(key)) {</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <span class="keywordflow">if</span> (!_lookUpCoarserTile(requestId, requestedKey, key)) {</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            <span class="comment">// Asking for it again would get the same answer, on every retry of a tile that stays in view</span></div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>            qCDebug(GeoMapTileImageSourceLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; requestedKey &lt;&lt; <span class="stringliteral">&quot;is known to have no imagery&quot;</span>;</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>            _failAsync(requestId);</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        }</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    }</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    _requestLookup.insert(requestId, key);</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keyword">const</span> <span class="keyword">auto</span> lookup = _lookups.find(key);</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <span class="keywordflow">if</span> (lookup != _lookups.end()) {</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        lookup-&gt;waiters.append(Waiter{requestId, requestedKey});</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    }</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    _lookups.insert(key, Lookup{{Waiter{requestId, requestedKey}}, <span class="keyword">nullptr</span>});</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    QGCFetchTileTask* <span class="keyword">const</span> task = <a class="code hl_function" href="classQGCMapEngine.html#abbd0a3cccebedcfb9b15b6573c587a8e">QGCMapEngine::createFetchTileTask</a>(_mapType, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a36b8d600db4c219c5eacd36d400ef795">x</a>, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a90ff09d6fb74eaba245147d626b94964">y</a>, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a60e3f0444cfc5f888bcc2c06ec323f48">zoom</a>);</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    connect(task, &amp;<a class="code hl_signal" href="classQGCFetchTileTask.html#ac77e1719838b4acb29907a8e6558e33c">QGCFetchTileTask::tileFetched</a>, <span class="keyword">this</span>, [<span class="keyword">this</span>, key](QGCCacheTile* tile) {</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        <span class="keyword">const</span> std::unique_ptr&lt;QGCCacheTile&gt; guard(tile);  <span class="comment">// caller-owned per task contract</span></div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        <span class="keywordflow">if</span> (!_stillWanted(key)) {</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>            <span class="keywordflow">return</span>;                                       <span class="comment">// cancelled while the lookup was in flight</span></div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        }</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="keywordflow">if</span> (!tile || tile-&gt;<a class="code hl_variable" href="structQGCCacheTile.html#a2f8295e1e5a03670dd4a72e59982d053">img</a>.isEmpty()) {</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>            qCDebug(GeoMapTileImageSourceLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;cache returned empty tile, fetching from network&quot;</span>;</div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>            _fetchFromNetwork(key);</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span><span class="keywordtype">void</span> TileImageSource::_lookUp(<span class="keywordtype">int</span> requestId, <span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; requestedKey, <span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; key)</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>{</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keywordflow">if</span> (_tilesWithoutImagery.contains(key)) {</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordflow">if</span> (!_lookUpCoarserTile(requestId, requestedKey, key)) {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>            <span class="comment">// Asking for it again would get the same answer, on every retry of a tile that stays in view</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            qCDebug(GeoMapTileImageSourceLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; requestedKey &lt;&lt; <span class="stringliteral">&quot;is known to have no imagery&quot;</span>;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>            _failAsync(requestId);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        }</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    }</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    _requestLookup.insert(requestId, key);</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="keyword">const</span> <span class="keyword">auto</span> lookup = _lookups.find(key);</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keywordflow">if</span> (lookup != _lookups.end()) {</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        lookup-&gt;waiters.append(Waiter{requestId, requestedKey});</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    }</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    _lookups.insert(key, Lookup{{Waiter{requestId, requestedKey}}, <span class="keyword">nullptr</span>});</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    QGCFetchTileTask* <span class="keyword">const</span> task = <a class="code hl_function" href="classQGCMapEngine.html#abbd0a3cccebedcfb9b15b6573c587a8e">QGCMapEngine::createFetchTileTask</a>(_mapType, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a36b8d600db4c219c5eacd36d400ef795">x</a>, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a90ff09d6fb74eaba245147d626b94964">y</a>, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a60e3f0444cfc5f888bcc2c06ec323f48">zoom</a>);</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    connect(task, &amp;<a class="code hl_signal" href="classQGCFetchTileTask.html#ac77e1719838b4acb29907a8e6558e33c">QGCFetchTileTask::tileFetched</a>, <span class="keyword">this</span>, [<span class="keyword">this</span>, key](QGCCacheTile* tile) {</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        <span class="keyword">const</span> std::unique_ptr&lt;QGCCacheTile&gt; guard(tile);  <span class="comment">// caller-owned per task contract</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        <span class="keywordflow">if</span> (!_stillWanted(key)) {</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>            <span class="keywordflow">return</span>;                                       <span class="comment">// cancelled while the lookup was in flight</span></div>
 <div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        }</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        _deliver(key, tile-&gt;<a class="code hl_variable" href="structQGCCacheTile.html#a2f8295e1e5a03670dd4a72e59982d053">img</a>);</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    });</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    connect(task, &amp;<a class="code hl_signal" href="classQGCMapTask.html#af536a55c8b6ba5b1f15ca7e326030846">QGCMapTask::error</a>, <span class="keyword">this</span>, [<span class="keyword">this</span>, key](<a class="code hl_enumeration" href="classQGCMapTask.html#a69ac69d198c7e296bd46daf594702f31">QGCMapTask::TaskType</a>, <span class="keyword">const</span> QString&amp;) {</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        <span class="keywordflow">if</span> (!_stillWanted(key)) {</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        }</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        qCDebug(GeoMapTileImageSourceVerboseLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;not cached, fetching from network&quot;</span>;</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        _fetchFromNetwork(key);</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    });</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="QGCMapEngine_8cpp.html#ab09e9c4023ab7003619cdce55949d386">getQGCMapEngine</a>()-&gt;addTask(task)) {</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        qCDebug(GeoMapTileImageSourceLog) &lt;&lt; <span class="stringliteral">&quot;could not queue cache lookup for&quot;</span> &lt;&lt; key;</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        task-&gt;deleteLater();  <span class="comment">// never enqueued: the worker will not clean it up</span></div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> Waiter&amp; waiter : _takeWaiters(key)) {</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>            _failAsync(waiter.requestId);</div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        }</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    }</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>}</div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="keywordtype">bool</span> TileImageSource::_lookUpCoarserTile(<span class="keywordtype">int</span> requestId, <span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; requestedKey, <span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; key)</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>{</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keywordflow">if</span> ((key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a60e3f0444cfc5f888bcc2c06ec323f48">zoom</a> &lt;= <a class="code hl_variable" href="namespaceTileMath.html#a91878aeeb309fb2dc2157baf1497ca69">TileMath::kMinZoom</a>) || ((requestedKey.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a60e3f0444cfc5f888bcc2c06ec323f48">zoom</a> - key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a60e3f0444cfc5f888bcc2c06ec323f48">zoom</a>) &gt;= <a class="code hl_variable" href="classTileImageSource.html#a2faea4548a4f8213f8a3d1cb73927fa8">kMaxCoarserTileLevels</a>)) {</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    }</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    _lookUp(requestId, requestedKey, TileMath::TileKey{key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a36b8d600db4c219c5eacd36d400ef795">x</a> &gt;&gt; 1, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a90ff09d6fb74eaba245147d626b94964">y</a> &gt;&gt; 1, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a60e3f0444cfc5f888bcc2c06ec323f48">zoom</a> - 1});</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>}</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span><span class="keywordtype">bool</span> TileImageSource::_stillWanted(<span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; key)</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>{</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <span class="keyword">const</span> <span class="keyword">auto</span> lookup = _lookups.constFind(key);</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <span class="keywordflow">if</span> (lookup == _lookups.cend()) {</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    }</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <span class="keywordflow">if</span> (lookup-&gt;waiters.isEmpty()) {</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        _lookups.erase(lookup);</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    }</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>}</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>QList&lt;TileImageSource::Waiter&gt; TileImageSource::_takeWaiters(<span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; key)</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>{</div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    <span class="keywordflow">return</span> _lookups.take(key).waiters;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        <span class="keywordflow">if</span> (!tile || tile-&gt;<a class="code hl_variable" href="structQGCCacheTile.html#a2f8295e1e5a03670dd4a72e59982d053">img</a>.isEmpty()) {</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>            qCDebug(GeoMapTileImageSourceLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;cache returned empty tile, fetching from network&quot;</span>;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>            _fetchFromNetwork(key);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        }</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        _deliver(key, tile-&gt;<a class="code hl_variable" href="structQGCCacheTile.html#a2f8295e1e5a03670dd4a72e59982d053">img</a>);</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    });</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    connect(task, &amp;<a class="code hl_signal" href="classQGCMapTask.html#af536a55c8b6ba5b1f15ca7e326030846">QGCMapTask::error</a>, <span class="keyword">this</span>, [<span class="keyword">this</span>, key](<a class="code hl_enumeration" href="classQGCMapTask.html#a69ac69d198c7e296bd46daf594702f31">QGCMapTask::TaskType</a>, <span class="keyword">const</span> QString&amp;) {</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <span class="keywordflow">if</span> (!_stillWanted(key)) {</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        }</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        qCDebug(GeoMapTileImageSourceVerboseLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;not cached, fetching from network&quot;</span>;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        _fetchFromNetwork(key);</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    });</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="QGCMapEngine_8cpp.html#ab09e9c4023ab7003619cdce55949d386">getQGCMapEngine</a>()-&gt;addTask(task)) {</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        qCDebug(GeoMapTileImageSourceLog) &lt;&lt; <span class="stringliteral">&quot;could not queue cache lookup for&quot;</span> &lt;&lt; key;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        task-&gt;deleteLater();  <span class="comment">// never enqueued: the worker will not clean it up</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>        <span class="keywordflow">for</span> (<span class="keyword">const</span> Waiter&amp; waiter : _takeWaiters(key)) {</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>            _failAsync(waiter.requestId);</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        }</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    }</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>}</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span><span class="keywordtype">bool</span> TileImageSource::_lookUpCoarserTile(<span class="keywordtype">int</span> requestId, <span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; requestedKey, <span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; key)</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>{</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>    <span class="keywordflow">if</span> ((key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a60e3f0444cfc5f888bcc2c06ec323f48">zoom</a> &lt;= <a class="code hl_variable" href="namespaceTileMath.html#a91878aeeb309fb2dc2157baf1497ca69">TileMath::kMinZoom</a>) || ((requestedKey.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a60e3f0444cfc5f888bcc2c06ec323f48">zoom</a> - key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a60e3f0444cfc5f888bcc2c06ec323f48">zoom</a>) &gt;= <a class="code hl_variable" href="classTileImageSource.html#a2faea4548a4f8213f8a3d1cb73927fa8">kMaxCoarserTileLevels</a>)) {</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    }</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    _lookUp(requestId, requestedKey, TileMath::TileKey{key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a36b8d600db4c219c5eacd36d400ef795">x</a> &gt;&gt; 1, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a90ff09d6fb74eaba245147d626b94964">y</a> &gt;&gt; 1, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a60e3f0444cfc5f888bcc2c06ec323f48">zoom</a> - 1});</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>}</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="keywordtype">bool</span> TileImageSource::_stillWanted(<span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; key)</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>{</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keyword">const</span> <span class="keyword">auto</span> lookup = _lookups.constFind(key);</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="keywordflow">if</span> (lookup == _lookups.cend()) {</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    }</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keywordflow">if</span> (lookup-&gt;waiters.isEmpty()) {</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>        _lookups.erase(lookup);</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    }</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>}</div>
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span> </div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span><span class="keywordtype">void</span> TileImageSource::_failAsync(<span class="keywordtype">int</span> requestId)</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>QList&lt;TileImageSource::Waiter&gt; TileImageSource::_takeWaiters(<span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; key)</div>
 <div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>{</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="comment">// Deliver asynchronously so callers see one consistent flow</span></div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    QMetaObject::invokeMethod(</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        <span class="keyword">this</span>,</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        [<span class="keyword">this</span>, requestId] {</div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>            <span class="keywordflow">if</span> (_pending.contains(requestId)) {</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>                _finishFailed(requestId);</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>            }</div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        },</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        Qt::QueuedConnection);</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>}</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span> </div>
-<div class="foldopen" id="foldopen00179" data-start="{" data-end="}">
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno"><a class="line" href="classTileImageSource.html#a150ecb8bfed97cfa4442cb612bd5edbd">  179</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classTileImageSource.html#a150ecb8bfed97cfa4442cb612bd5edbd">TileImageSource::cancelRequest</a>(<span class="keywordtype">int</span> requestId)</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>{</div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    <span class="keywordflow">if</span> (!_pending.remove(requestId)) {</div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    }</div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <span class="keyword">const</span> <span class="keyword">auto</span> requestLookup = _requestLookup.constFind(requestId);</div>
-<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    <span class="keywordflow">if</span> (requestLookup == _requestLookup.cend()) {</div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    }</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a> key = *requestLookup;</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    _requestLookup.erase(requestLookup);</div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keyword">const</span> <span class="keyword">auto</span> lookup = _lookups.find(key);</div>
-<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    <span class="keywordflow">if</span> (lookup == _lookups.end()) {</div>
-<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    }</div>
-<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    lookup-&gt;waiters.removeIf([requestId](<span class="keyword">const</span> Waiter&amp; waiter) { <span class="keywordflow">return</span> waiter.requestId == requestId; });</div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="comment">// A cache lookup in flight cannot be stopped: it finds that nothing waits for it when it answers</span></div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="keywordflow">if</span> (lookup-&gt;waiters.isEmpty() &amp;&amp; lookup-&gt;reply) {</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        QNetworkReply* <span class="keyword">const</span> reply = lookup-&gt;reply;</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        _lookups.erase(lookup);</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>        reply-&gt;abort();  <span class="comment">// finished handler is a no-op once the lookup is gone</span></div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    }</div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>}</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="keywordflow">return</span> _lookups.take(key).waiters;</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>}</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span> </div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span><span class="keywordtype">void</span> TileImageSource::_failAsync(<span class="keywordtype">int</span> requestId)</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>{</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    <span class="comment">// Deliver asynchronously so callers see one consistent flow</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    QMetaObject::invokeMethod(</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>        <span class="keyword">this</span>,</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>        [<span class="keyword">this</span>, requestId] {</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>            <span class="keywordflow">if</span> (_pending.contains(requestId)) {</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>                _finishFailed(requestId);</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>            }</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        },</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        Qt::QueuedConnection);</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>}</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
+<div class="foldopen" id="foldopen00184" data-start="{" data-end="}">
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno"><a class="line" href="classTileImageSource.html#a150ecb8bfed97cfa4442cb612bd5edbd">  184</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classTileImageSource.html#a150ecb8bfed97cfa4442cb612bd5edbd">TileImageSource::cancelRequest</a>(<span class="keywordtype">int</span> requestId)</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>{</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <span class="keywordflow">if</span> (!_pending.remove(requestId)) {</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    }</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <span class="keyword">const</span> <span class="keyword">auto</span> requestLookup = _requestLookup.constFind(requestId);</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keywordflow">if</span> (requestLookup == _requestLookup.cend()) {</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    }</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a> key = *requestLookup;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    _requestLookup.erase(requestLookup);</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="keyword">const</span> <span class="keyword">auto</span> lookup = _lookups.find(key);</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="keywordflow">if</span> (lookup == _lookups.end()) {</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    }</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    lookup-&gt;waiters.removeIf([requestId](<span class="keyword">const</span> Waiter&amp; waiter) { <span class="keywordflow">return</span> waiter.requestId == requestId; });</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <span class="comment">// A cache lookup in flight cannot be stopped: it finds that nothing waits for it when it answers</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="keywordflow">if</span> (lookup-&gt;waiters.isEmpty() &amp;&amp; lookup-&gt;reply) {</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        QNetworkReply* <span class="keyword">const</span> reply = lookup-&gt;reply;</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>        _lookups.erase(lookup);</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        reply-&gt;abort();  <span class="comment">// finished handler is a no-op once the lookup is gone</span></div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    }</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>}</div>
 </div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span> </div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span><span class="keywordtype">void</span> TileImageSource::_fetchFromNetwork(<span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; key)</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>{</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="keyword">const</span> QNetworkRequest request = <a class="code hl_function" href="classUrlFactory.html#a14035062530daf14e9444b7857e11a83">UrlFactory::getNetworkRequest</a>(_mapId, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a36b8d600db4c219c5eacd36d400ef795">x</a>, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a90ff09d6fb74eaba245147d626b94964">y</a>, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a60e3f0444cfc5f888bcc2c06ec323f48">zoom</a>);</div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    QNetworkReply* <span class="keyword">const</span> reply = _networkManager-&gt;get(request);</div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    _lookups[key].reply = reply;</div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    connect(reply, &amp;QNetworkReply::finished, <span class="keyword">this</span>, [<span class="keyword">this</span>, key, reply] {</div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>        reply-&gt;deleteLater();</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>        <span class="keyword">const</span> <span class="keyword">auto</span> lookup = _lookups.constFind(key);</div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>        <span class="keywordflow">if</span> ((lookup == _lookups.cend()) || (lookup-&gt;reply != reply)) {</div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>            <span class="keywordflow">return</span>;  <span class="comment">// cancelled (abort also lands here)</span></div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>        }</div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        <span class="comment">// Finishing a request can cancel another one: each is checked as its turn comes</span></div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        <span class="keyword">const</span> QList&lt;Waiter&gt; waiters = _takeWaiters(key);</div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>        <span class="keyword">const</span> <span class="keyword">auto</span> failAll = [<span class="keyword">this</span>, &amp;waiters] {</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>            <span class="keywordflow">for</span> (<span class="keyword">const</span> Waiter&amp; waiter : waiters) {</div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>                <span class="keywordflow">if</span> (_pending.contains(waiter.requestId)) {</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>                    _finishFailed(waiter.requestId);</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>                }</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>            }</div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>        };</div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>        <span class="keywordflow">if</span> (reply-&gt;error() != QNetworkReply::NoError) {</div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>            _warnFailure(key, QStringLiteral(<span class="stringliteral">&quot;network error: %1 (http %2)&quot;</span>).arg(reply-&gt;errorString()).arg(reply-&gt;attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt()));</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>            failAll();</div>
-<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        }</div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        <span class="keyword">const</span> QByteArray data = reply-&gt;readAll();</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        <span class="keywordflow">if</span> (isBingEmptyTile(_mapId, data)) {</div>
-<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>            <span class="comment">// The provider has no imagery this fine here: the tile shows its part of a coarser one</span></div>
-<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>            <span class="keywordflow">if</span> (_tilesWithoutImagery.size() &gt;= _maxTilesWithoutImagery) {</div>
-<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>                _tilesWithoutImagery.clear();</div>
-<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>            }</div>
-<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>            _tilesWithoutImagery.insert(key);</div>
-<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>            qCDebug(GeoMapTileImageSourceLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;has no imagery, trying the tile it is within&quot;</span>;</div>
-<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>            <span class="keywordflow">for</span> (<span class="keyword">const</span> Waiter&amp; waiter : waiters) {</div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>                <span class="keywordflow">if</span> (!_pending.contains(waiter.requestId) || _lookUpCoarserTile(waiter.requestId, waiter.requestedKey, key)) {</div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>                    <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>                }</div>
-<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>                _warnFailure(waiter.requestedKey, QStringLiteral(<span class="stringliteral">&quot;no imagery in it or the %1 levels above it&quot;</span>).arg(<a class="code hl_variable" href="classTileImageSource.html#a2faea4548a4f8213f8a3d1cb73927fa8">kMaxCoarserTileLevels</a>));</div>
-<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>                _finishFailed(waiter.requestId);</div>
-<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>            }</div>
-<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        }</div>
-<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        <span class="keywordflow">if</span> (data.isEmpty()) {</div>
-<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>            _warnFailure(key, QStringLiteral(<span class="stringliteral">&quot;network fetch returned empty body&quot;</span>));</div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>            failAll();</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span> </div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span><span class="keywordtype">void</span> TileImageSource::_fetchFromNetwork(<span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; key)</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>{</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <span class="keyword">const</span> QNetworkRequest request = <a class="code hl_function" href="classUrlFactory.html#a14035062530daf14e9444b7857e11a83">UrlFactory::getNetworkRequest</a>(_mapId, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a36b8d600db4c219c5eacd36d400ef795">x</a>, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a90ff09d6fb74eaba245147d626b94964">y</a>, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a60e3f0444cfc5f888bcc2c06ec323f48">zoom</a>);</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    QNetworkReply* <span class="keyword">const</span> reply = _networkManager-&gt;get(request);</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    _lookups[key].reply = reply;</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span> </div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    connect(reply, &amp;QNetworkReply::finished, <span class="keyword">this</span>, [<span class="keyword">this</span>, key, reply] {</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        reply-&gt;deleteLater();</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>        <span class="keyword">const</span> <span class="keyword">auto</span> lookup = _lookups.constFind(key);</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>        <span class="keywordflow">if</span> ((lookup == _lookups.cend()) || (lookup-&gt;reply != reply)) {</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>            <span class="keywordflow">return</span>;  <span class="comment">// cancelled (abort also lands here)</span></div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        }</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>        <span class="comment">// Finishing a request can cancel another one: each is checked as its turn comes</span></div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>        <span class="keyword">const</span> QList&lt;Waiter&gt; waiters = _takeWaiters(key);</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>        <span class="keyword">const</span> <span class="keyword">auto</span> failAll = [<span class="keyword">this</span>, &amp;waiters] {</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>            <span class="keywordflow">for</span> (<span class="keyword">const</span> Waiter&amp; waiter : waiters) {</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>                <span class="keywordflow">if</span> (_pending.contains(waiter.requestId)) {</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>                    _finishFailed(waiter.requestId);</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>                }</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>            }</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        };</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        <span class="keywordflow">if</span> (reply-&gt;error() != QNetworkReply::NoError) {</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>            _warnFailure(key, QStringLiteral(<span class="stringliteral">&quot;network error: %1 (http %2)&quot;</span>).arg(reply-&gt;errorString()).arg(reply-&gt;attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt()));</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>            failAll();</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        }</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        <span class="keyword">const</span> QByteArray data = reply-&gt;readAll();</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>        <span class="keywordflow">if</span> (isBingEmptyTile(_mapId, data)) {</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>            <span class="comment">// The provider has no imagery this fine here: the tile shows its part of a coarser one</span></div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>            <span class="keywordflow">if</span> (_tilesWithoutImagery.size() &gt;= _maxTilesWithoutImagery) {</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>                _tilesWithoutImagery.clear();</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>            }</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>            _tilesWithoutImagery.insert(key);</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>            qCDebug(GeoMapTileImageSourceLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;has no imagery, trying the tile it is within&quot;</span>;</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>            <span class="keywordflow">for</span> (<span class="keyword">const</span> Waiter&amp; waiter : waiters) {</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>                <span class="keywordflow">if</span> (!_pending.contains(waiter.requestId) || _lookUpCoarserTile(waiter.requestId, waiter.requestedKey, key)) {</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>                    <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>                }</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>                _warnFailure(waiter.requestedKey, QStringLiteral(<span class="stringliteral">&quot;no imagery in it or the %1 levels above it&quot;</span>).arg(<a class="code hl_variable" href="classTileImageSource.html#a2faea4548a4f8213f8a3d1cb73927fa8">kMaxCoarserTileLevels</a>));</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>                _finishFailed(waiter.requestId);</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>            }</div>
 <div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>            <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        }</div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>        QImage image;</div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>        <span class="keywordflow">if</span> (!image.loadFromData(data)) {</div>
-<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>            _warnFailure(key, QStringLiteral(<span class="stringliteral">&quot;network body failed to decode, %1 bytes&quot;</span>).arg(data.size()));</div>
-<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>            failAll();  <span class="comment">// never cache undecodable bodies (e.g. HTTP-200 error pages)</span></div>
-<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>            <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>        }</div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        <span class="comment">// Store back so the shared cache serves this tile from now on</span></div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>        <span class="keyword">const</span> QString <a class="code hl_function" href="namespaceLogFormatter.html#a8ee6aabd40509c19c84a3cad40dca45e">format</a> = <a class="code hl_function" href="classUrlFactory.html#a8351fe44b18da105042b672c8cf37e5a">UrlFactory::getImageFormat</a>(_mapType, data);</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="namespaceLogFormatter.html#a8ee6aabd40509c19c84a3cad40dca45e">format</a>.isEmpty()) {</div>
-<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>            <span class="comment">// Decodable, but of no format the cache would be read back with</span></div>
-<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>            qCDebug(GeoMapTileImageSourceLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;of an unknown image format, not cached&quot;</span>;</div>
-<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>            qCDebug(GeoMapTileImageSourceVerboseLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;fetched from network, caching&quot;</span>;</div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>            <a class="code hl_function" href="classQGCMapEngine.html#af0b93cd0ccffaf3255d893162624ede5">QGCMapEngine::cacheTile</a>(_mapType, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a36b8d600db4c219c5eacd36d400ef795">x</a>, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a90ff09d6fb74eaba245147d626b94964">y</a>, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a60e3f0444cfc5f888bcc2c06ec323f48">zoom</a>, data, format);</div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        }</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>        _finishSucceeded(waiters, key, image);</div>
-<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    });</div>
-<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>}</div>
-<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span> </div>
-<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span><span class="keywordtype">void</span> TileImageSource::_deliver(<span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; key, <span class="keyword">const</span> QByteArray&amp; data)</div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>{</div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    QImage image;</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>    <span class="keywordflow">if</span> (isBingEmptyTile(_mapId, data) || !image.loadFromData(data)) {</div>
-<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>        <span class="comment">// An unusable cached body (placeholder or corrupt) is a miss, not a</span></div>
-<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>        <span class="comment">// failure: failing here would re-read the same bytes on every paced</span></div>
-<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>        <span class="comment">// retry, blocking the network fallback until cache eviction</span></div>
-<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>        qCDebug(GeoMapTileImageSourceLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;cached entry unusable, fetching from network&quot;</span>;</div>
-<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>        _fetchFromNetwork(key);</div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>        <span class="keywordflow">return</span>;</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    }</div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    qCDebug(GeoMapTileImageSourceVerboseLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;served from cache&quot;</span>;</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    _finishSucceeded(_takeWaiters(key), key, image);</div>
-<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>}</div>
-<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span> </div>
-<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span><span class="keywordtype">void</span> TileImageSource::_finishSucceeded(<span class="keyword">const</span> QList&lt;Waiter&gt;&amp; waiters, <span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; key, <span class="keyword">const</span> QImage&amp; image)</div>
-<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>{</div>
-<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> Waiter&amp; waiter : waiters) {</div>
-<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>        <span class="keywordflow">if</span> (!_pending.remove(waiter.requestId)) {</div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>            <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>        }</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>        _requestLookup.remove(waiter.requestId);</div>
-<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>        emit <a class="code hl_signal" href="classTileImageSource.html#aa097a20f39fea812654f586900c4b152">tileImageReady</a>(waiter.requestId, <a class="code hl_function" href="classTileImageSource.html#a351a9808508e56e05c33d4274ac84095">imageWithin</a>(image, key, waiter.requestedKey));</div>
-<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    }</div>
-<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>}</div>
-<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span> </div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span><span class="keywordtype">void</span> TileImageSource::_finishFailed(<span class="keywordtype">int</span> requestId)</div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>{</div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    _pending.remove(requestId);</div>
-<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    _requestLookup.remove(requestId);</div>
-<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    emit <a class="code hl_signal" href="classTileImageSource.html#a03c7ae04a302e0f403cacbee3ac25d42">tileImageFailed</a>(requestId);</div>
-<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>}</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span> </div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span><span class="keywordtype">void</span> TileImageSource::_warnFailure(<span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; key, <span class="keyword">const</span> QString&amp; reason)</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>{</div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>    <span class="comment">// Fetch failures must be visible without logging configuration (matches</span></div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    <span class="comment">// the map tile / terrain query convention), but repeats are throttled so</span></div>
-<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    <span class="comment">// an outage doesn&#39;t flood the log</span></div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>    <span class="keywordflow">if</span> (!_failureWarnTimer.isValid() || (_failureWarnTimer.elapsed() &gt;= kFailureWarnIntervalMs)) {</div>
-<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>        _failureWarnTimer.restart();</div>
-<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>        qCWarning(GeoMapTileImageSourceLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;failed:&quot;</span> &lt;&lt; reason;</div>
-<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>        qCDebug(GeoMapTileImageSourceLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;failed:&quot;</span> &lt;&lt; reason &lt;&lt; <span class="stringliteral">&quot;(warning suppressed)&quot;</span>;</div>
-<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    }</div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>}</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>        <span class="keywordflow">if</span> (data.isEmpty()) {</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>            _warnFailure(key, QStringLiteral(<span class="stringliteral">&quot;network fetch returned empty body&quot;</span>));</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>            failAll();</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>        }</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>        QImage image;</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>        <span class="keywordflow">if</span> (!image.loadFromData(data)) {</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>            _warnFailure(key, QStringLiteral(<span class="stringliteral">&quot;network body failed to decode, %1 bytes&quot;</span>).arg(data.size()));</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>            failAll();  <span class="comment">// never cache undecodable bodies (e.g. HTTP-200 error pages)</span></div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>            <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>        }</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>        <span class="comment">// Store back so the shared cache serves this tile from now on</span></div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>        <span class="keyword">const</span> QString <a class="code hl_function" href="namespaceLogFormatter.html#a8ee6aabd40509c19c84a3cad40dca45e">format</a> = <a class="code hl_function" href="classUrlFactory.html#a8351fe44b18da105042b672c8cf37e5a">UrlFactory::getImageFormat</a>(_mapType, data);</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        <span class="keywordflow">if</span> (<a class="code hl_function" href="namespaceLogFormatter.html#a8ee6aabd40509c19c84a3cad40dca45e">format</a>.isEmpty()) {</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>            <span class="comment">// Decodable, but of no format the cache would be read back with</span></div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>            qCDebug(GeoMapTileImageSourceLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;of an unknown image format, not cached&quot;</span>;</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>            qCDebug(GeoMapTileImageSourceVerboseLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;fetched from network, caching&quot;</span>;</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>            <a class="code hl_function" href="classQGCMapEngine.html#af0b93cd0ccffaf3255d893162624ede5">QGCMapEngine::cacheTile</a>(_mapType, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a36b8d600db4c219c5eacd36d400ef795">x</a>, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a90ff09d6fb74eaba245147d626b94964">y</a>, key.<a class="code hl_variable" href="structTileMath_1_1TileKey.html#a60e3f0444cfc5f888bcc2c06ec323f48">zoom</a>, data, format);</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>        }</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>        _finishSucceeded(waiters, key, image);</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>    });</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>}</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span> </div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span><span class="keywordtype">void</span> TileImageSource::_deliver(<span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; key, <span class="keyword">const</span> QByteArray&amp; data)</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>{</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    QImage image;</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    <span class="keywordflow">if</span> (isBingEmptyTile(_mapId, data) || !image.loadFromData(data)) {</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>        <span class="comment">// An unusable cached body (placeholder or corrupt) is a miss, not a</span></div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>        <span class="comment">// failure: failing here would re-read the same bytes on every paced</span></div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>        <span class="comment">// retry, blocking the network fallback until cache eviction</span></div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>        qCDebug(GeoMapTileImageSourceLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;cached entry unusable, fetching from network&quot;</span>;</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>        _fetchFromNetwork(key);</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    }</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    qCDebug(GeoMapTileImageSourceVerboseLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;served from cache&quot;</span>;</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    _finishSucceeded(_takeWaiters(key), key, image);</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>}</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span> </div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span><span class="keywordtype">void</span> TileImageSource::_finishSucceeded(<span class="keyword">const</span> QList&lt;Waiter&gt;&amp; waiters, <span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; key, <span class="keyword">const</span> QImage&amp; image)</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>{</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> Waiter&amp; waiter : waiters) {</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>        <span class="keywordflow">if</span> (!_pending.remove(waiter.requestId)) {</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>            <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>        }</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>        _requestLookup.remove(waiter.requestId);</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>        emit <a class="code hl_signal" href="classTileImageSource.html#aa097a20f39fea812654f586900c4b152">tileImageReady</a>(waiter.requestId, <a class="code hl_function" href="classTileImageSource.html#a351a9808508e56e05c33d4274ac84095">imageWithin</a>(image, key, waiter.requestedKey));</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    }</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>}</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span> </div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span><span class="keywordtype">void</span> TileImageSource::_finishFailed(<span class="keywordtype">int</span> requestId)</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>{</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    _pending.remove(requestId);</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    _requestLookup.remove(requestId);</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>    emit <a class="code hl_signal" href="classTileImageSource.html#a03c7ae04a302e0f403cacbee3ac25d42">tileImageFailed</a>(requestId);</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>}</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span> </div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span><span class="keywordtype">void</span> TileImageSource::_warnFailure(<span class="keyword">const</span> <a class="code hl_struct" href="structTileMath_1_1TileKey.html">TileMath::TileKey</a>&amp; key, <span class="keyword">const</span> QString&amp; reason)</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>{</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    <span class="comment">// Fetch failures must be visible without logging configuration (matches</span></div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>    <span class="comment">// the map tile / terrain query convention), but repeats are throttled so</span></div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>    <span class="comment">// an outage doesn&#39;t flood the log</span></div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    <span class="keywordflow">if</span> (!_failureWarnTimer.isValid() || (_failureWarnTimer.elapsed() &gt;= kFailureWarnIntervalMs)) {</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>        _failureWarnTimer.restart();</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>        qCWarning(GeoMapTileImageSourceLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;failed:&quot;</span> &lt;&lt; reason;</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>        qCDebug(GeoMapTileImageSourceLog) &lt;&lt; <span class="stringliteral">&quot;tile&quot;</span> &lt;&lt; key &lt;&lt; <span class="stringliteral">&quot;failed:&quot;</span> &lt;&lt; reason &lt;&lt; <span class="stringliteral">&quot;(warning suppressed)&quot;</span>;</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>    }</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>}</div>
 <div class="ttc" id="aMapProvider_8h_html"><div class="ttname"><a href="MapProvider_8h.html">MapProvider.h</a></div></div>
 <div class="ttc" id="aQGCCacheTile_8h_html"><div class="ttname"><a href="QGCCacheTile_8h.html">QGCCacheTile.h</a></div></div>
 <div class="ttc" id="aQGCLoggingCategory_8h_html"><div class="ttname"><a href="QGCLoggingCategory_8h.html">QGCLoggingCategory.h</a></div></div>
@@ -445,7 +450,7 @@ $(function() {
 <div class="ttc" id="aclassQGCMapTask_html_a69ac69d198c7e296bd46daf594702f31"><div class="ttname"><a href="classQGCMapTask.html#a69ac69d198c7e296bd46daf594702f31">QGCMapTask::TaskType</a></div><div class="ttdeci">TaskType</div><div class="ttdef"><b>Definition</b> <a href="QGCMapTaskBase_8h_source.html#l00011">QGCMapTaskBase.h:12</a></div></div>
 <div class="ttc" id="aclassQGCMapTask_html_af536a55c8b6ba5b1f15ca7e326030846"><div class="ttname"><a href="classQGCMapTask.html#af536a55c8b6ba5b1f15ca7e326030846">QGCMapTask::error</a></div><div class="ttdeci">void error(QGCMapTask::TaskType type, const QString &amp;errorString)</div></div>
 <div class="ttc" id="aclassTileImageSource_html_a03c7ae04a302e0f403cacbee3ac25d42"><div class="ttname"><a href="classTileImageSource.html#a03c7ae04a302e0f403cacbee3ac25d42">TileImageSource::tileImageFailed</a></div><div class="ttdeci">void tileImageFailed(int requestId)</div></div>
-<div class="ttc" id="aclassTileImageSource_html_a150ecb8bfed97cfa4442cb612bd5edbd"><div class="ttname"><a href="classTileImageSource.html#a150ecb8bfed97cfa4442cb612bd5edbd">TileImageSource::cancelRequest</a></div><div class="ttdeci">void cancelRequest(int requestId)</div><div class="ttdoc">Cancel a pending request, aborting any in-flight network fetch.</div><div class="ttdef"><b>Definition</b> <a href="#l00179">TileImageSource.cc:179</a></div></div>
+<div class="ttc" id="aclassTileImageSource_html_a150ecb8bfed97cfa4442cb612bd5edbd"><div class="ttname"><a href="classTileImageSource.html#a150ecb8bfed97cfa4442cb612bd5edbd">TileImageSource::cancelRequest</a></div><div class="ttdeci">void cancelRequest(int requestId)</div><div class="ttdoc">Cancel a pending request, aborting any in-flight network fetch.</div><div class="ttdef"><b>Definition</b> <a href="#l00184">TileImageSource.cc:184</a></div></div>
 <div class="ttc" id="aclassTileImageSource_html_a2faea4548a4f8213f8a3d1cb73927fa8"><div class="ttname"><a href="classTileImageSource.html#a2faea4548a4f8213f8a3d1cb73927fa8">TileImageSource::kMaxCoarserTileLevels</a></div><div class="ttdeci">static constexpr int kMaxCoarserTileLevels</div><div class="ttdoc">How many levels coarser than the tile asked for the imagery shown in its place may be.</div><div class="ttdef"><b>Definition</b> <a href="TileImageSource_8h_source.html#l00050">TileImageSource.h:50</a></div></div>
 <div class="ttc" id="aclassTileImageSource_html_a351a9808508e56e05c33d4274ac84095"><div class="ttname"><a href="classTileImageSource.html#a351a9808508e56e05c33d4274ac84095">TileImageSource::imageWithin</a></div><div class="ttdeci">static QImage imageWithin(const QImage &amp;image, const TileMath::TileKey &amp;imageKey, const TileMath::TileKey &amp;key)</div><div class="ttdoc">The part of a tile&#39;s image that key, a tile within it, covers.</div><div class="ttdef"><b>Definition</b> <a href="#l00061">TileImageSource.cc:61</a></div></div>
 <div class="ttc" id="aclassTileImageSource_html_a554ed1994341b6bbd3f4e1cb760a60b0"><div class="ttname"><a href="classTileImageSource.html#a554ed1994341b6bbd3f4e1cb760a60b0">TileImageSource::requestTileImage</a></div><div class="ttdeci">int requestTileImage(const TileMath::TileKey &amp;key)</div><div class="ttdoc">Request the image for a tile. Returns a request id (&gt; 0).</div><div class="ttdef"><b>Definition</b> <a href="#l00075">TileImageSource.cc:75</a></div></div>
@@ -454,9 +459,11 @@ $(function() {
 <div class="ttc" id="aclassTileImageSource_html_ad70711528d11213bad21f73596673591"><div class="ttname"><a href="classTileImageSource.html#ad70711528d11213bad21f73596673591">TileImageSource::mapType</a></div><div class="ttdeci">QString mapType() const</div><div class="ttdef"><b>Definition</b> <a href="TileImageSource_8h_source.html#l00059">TileImageSource.h:59</a></div></div>
 <div class="ttc" id="aclassUrlFactory_html"><div class="ttname"><a href="classUrlFactory.html">UrlFactory</a></div><div class="ttdef"><b>Definition</b> <a href="QGCMapUrlEngine_8h_source.html#l00019">QGCMapUrlEngine.h:20</a></div></div>
 <div class="ttc" id="aclassUrlFactory_html_a14035062530daf14e9444b7857e11a83"><div class="ttname"><a href="classUrlFactory.html#a14035062530daf14e9444b7857e11a83">UrlFactory::getNetworkRequest</a></div><div class="ttdeci">static QNetworkRequest getNetworkRequest(int mapId, int x, int y, int zoom)</div><div class="ttdoc">The request which downloads a tile from its provider. Its URL is empty for an unknown map id.</div><div class="ttdef"><b>Definition</b> <a href="QGCMapUrlEngine_8cpp_source.html#l00042">QGCMapUrlEngine.cpp:42</a></div></div>
-<div class="ttc" id="aclassUrlFactory_html_a62efc34e34758838498a9a55805591ae"><div class="ttname"><a href="classUrlFactory.html#a62efc34e34758838498a9a55805591ae">UrlFactory::getMapProviderFromMapId</a></div><div class="ttdeci">static std::shared_ptr&lt; const MapProvider &gt; getMapProviderFromMapId(int mapId)</div><div class="ttdef"><b>Definition</b> <a href="QGCMapUrlEngine_8cpp_source.html#l00258">QGCMapUrlEngine.cpp:258</a></div></div>
-<div class="ttc" id="aclassUrlFactory_html_a8351fe44b18da105042b672c8cf37e5a"><div class="ttname"><a href="classUrlFactory.html#a8351fe44b18da105042b672c8cf37e5a">UrlFactory::getImageFormat</a></div><div class="ttdeci">static QString getImageFormat(QStringView type, QByteArrayView image)</div><div class="ttdef"><b>Definition</b> <a href="QGCMapUrlEngine_8cpp_source.html#l00160">QGCMapUrlEngine.cpp:160</a></div></div>
+<div class="ttc" id="aclassUrlFactory_html_a62efc34e34758838498a9a55805591ae"><div class="ttname"><a href="classUrlFactory.html#a62efc34e34758838498a9a55805591ae">UrlFactory::getMapProviderFromMapId</a></div><div class="ttdeci">static std::shared_ptr&lt; const MapProvider &gt; getMapProviderFromMapId(int mapId)</div><div class="ttdef"><b>Definition</b> <a href="QGCMapUrlEngine_8cpp_source.html#l00259">QGCMapUrlEngine.cpp:259</a></div></div>
+<div class="ttc" id="aclassUrlFactory_html_a8351fe44b18da105042b672c8cf37e5a"><div class="ttname"><a href="classUrlFactory.html#a8351fe44b18da105042b672c8cf37e5a">UrlFactory::getImageFormat</a></div><div class="ttdeci">static QString getImageFormat(QStringView type, QByteArrayView image)</div><div class="ttdef"><b>Definition</b> <a href="QGCMapUrlEngine_8cpp_source.html#l00161">QGCMapUrlEngine.cpp:161</a></div></div>
 <div class="ttc" id="anamespaceLogFormatter_html_a8ee6aabd40509c19c84a3cad40dca45e"><div class="ttname"><a href="namespaceLogFormatter.html#a8ee6aabd40509c19c84a3cad40dca45e">LogFormatter::format</a></div><div class="ttdeci">QByteArray format(const QList&lt; LogEntry &gt; &amp;entries, int fmt)</div><div class="ttdef"><b>Definition</b> <a href="LogFormatter_8cc_source.html#l00040">LogFormatter.cc:40</a></div></div>
+<div class="ttc" id="anamespaceTileMath_html_a23ffd225ee1d75297feef7c223eb1a87"><div class="ttname"><a href="namespaceTileMath.html#a23ffd225ee1d75297feef7c223eb1a87">TileMath::ancestorAtZoom</a></div><div class="ttdeci">TileKey ancestorAtZoom(const TileKey &amp;key, int zoom)</div><div class="ttdef"><b>Definition</b> <a href="TileMath_8cc_source.html#l00059">TileMath.cc:59</a></div></div>
+<div class="ttc" id="anamespaceTileMath_html_a58825ec7f41e70e329ea5abfa926f442"><div class="ttname"><a href="namespaceTileMath.html#a58825ec7f41e70e329ea5abfa926f442">TileMath::kMaxZoom</a></div><div class="ttdeci">constexpr int kMaxZoom</div><div class="ttdef"><b>Definition</b> <a href="TileMath_8h_source.html#l00035">TileMath.h:35</a></div></div>
 <div class="ttc" id="anamespaceTileMath_html_a91878aeeb309fb2dc2157baf1497ca69"><div class="ttname"><a href="namespaceTileMath.html#a91878aeeb309fb2dc2157baf1497ca69">TileMath::kMinZoom</a></div><div class="ttdeci">constexpr int kMinZoom</div><div class="ttdef"><b>Definition</b> <a href="TileMath_8h_source.html#l00034">TileMath.h:34</a></div></div>
 <div class="ttc" id="astructQGCCacheTile_html_a2f8295e1e5a03670dd4a72e59982d053"><div class="ttname"><a href="structQGCCacheTile.html#a2f8295e1e5a03670dd4a72e59982d053">QGCCacheTile::img</a></div><div class="ttdeci">QByteArray img</div><div class="ttdef"><b>Definition</b> <a href="QGCCacheTile_8h_source.html#l00023">QGCCacheTile.h:23</a></div></div>
 <div class="ttc" id="astructTileMath_1_1TileKey_html"><div class="ttname"><a href="structTileMath_1_1TileKey.html">TileMath::TileKey</a></div><div class="ttdef"><b>Definition</b> <a href="TileMath_8h_source.html#l00038">TileMath.h:39</a></div></div>

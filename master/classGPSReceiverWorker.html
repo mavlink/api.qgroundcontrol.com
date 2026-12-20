@@ -136,7 +136,9 @@ Signals</h2></td></tr>
 <tr class="memitem:a3c61d300743fbf5a54c9daf9b688d074" id="r_a3c61d300743fbf5a54c9daf9b688d074"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c61d300743fbf5a54c9daf9b688d074">connectionError</a> (<a class="el" href="namespaceGPSConnectionErrors.html#afbe09a1852be468fdef6c9a8a2cfb6f1">GPSConnectionError</a> error, const QString &amp;detail={})</td></tr>
 <tr class="memdesc:a3c61d300743fbf5a54c9daf9b688d074"><td class="mdescLeft">&#160;</td><td class="mdescRight"><em class="arg">detail</em> is the transport's or the protocol's diagnostic, or empty when it gave none.  <br /></td></tr>
 <tr class="memitem:ae258ae31aba739744273033dd0355798" id="r_ae258ae31aba739744273033dd0355798"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae258ae31aba739744273033dd0355798">receiverDetected</a> (<a class="el" href="namespaceGPSTypes.html#a6efb637c8d7acc0f23da31cf1f2dba80">GPSType</a> type)</td></tr>
+<tr class="memitem:aec389cf1fff8c3b743a288af9081e8f5" id="r_aec389cf1fff8c3b743a288af9081e8f5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec389cf1fff8c3b743a288af9081e8f5">baudProbeStarted</a> (unsigned baud, unsigned index, unsigned count)</td></tr>
 <tr class="memitem:a1bdee2c2e5928bffe369ace49558faca" id="r_a1bdee2c2e5928bffe369ace49558faca"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1bdee2c2e5928bffe369ace49558faca">inputProblem</a> (<a class="el" href="namespaceGPSConnectionErrors.html#a2ff0fc1851f78a580d11991e4de40168">GPSInputProblem</a> problem)</td></tr>
+<tr class="memdesc:a1bdee2c2e5928bffe369ace49558faca"><td class="mdescLeft">&#160;</td><td class="mdescRight">NoData for a silent base, or why a passive receiver has no position. None on recovery.  <br /></td></tr>
 <tr class="memitem:a8e54a5851409a3a4b38d6fb65487db4b" id="r_a8e54a5851409a3a4b38d6fb65487db4b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e54a5851409a3a4b38d6fb65487db4b">receiverReady</a> (const QString &amp;identity={})</td></tr>
 <tr class="memdesc:a8e54a5851409a3a4b38d6fb65487db4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">identity is the receiver model and firmware, or empty when the family does not report them.  <br /></td></tr>
 <tr class="memitem:a67fd746a29ebb6f14be451c4f06d2004" id="r_a67fd746a29ebb6f14be451c4f06d2004"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67fd746a29ebb6f14be451c4f06d2004">finished</a> ()</td></tr>
@@ -159,6 +161,9 @@ Static Public Attributes</h2></td></tr>
 <tr class="memitem:a070e888bd3e47b77754696ea23472b41" id="r_a070e888bd3e47b77754696ea23472b41"><td class="memItemLeft" align="right" valign="top">static constexpr std::chrono::milliseconds&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a070e888bd3e47b77754696ea23472b41">RECEIVE_TIMEOUT</a> {1200}</td></tr>
 <tr class="memdesc:a070e888bd3e47b77754696ea23472b41"><td class="mdescLeft">&#160;</td><td class="mdescRight">Longest wait for one read before the session re-checks cancellation.  <br /></td></tr>
 <tr class="memitem:ae9fe1ed161470631bcfc70ade2229446" id="r_ae9fe1ed161470631bcfc70ade2229446"><td class="memItemLeft" align="right" valign="top">static constexpr std::chrono::milliseconds&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9fe1ed161470631bcfc70ade2229446">USEFUL_DATA_TIMEOUT</a> = 3 * <a class="el" href="#a070e888bd3e47b77754696ea23472b41">RECEIVE_TIMEOUT</a></td></tr>
+<tr class="memdesc:ae9fe1ed161470631bcfc70ade2229446"><td class="mdescLeft">&#160;</td><td class="mdescRight">Warn after this long without useful base data or without a position from a passive receiver.  <br /></td></tr>
+<tr class="memitem:a3b8e1c72f865386eed6130fa117428c8" id="r_a3b8e1c72f865386eed6130fa117428c8"><td class="memItemLeft" align="right" valign="top">static constexpr std::chrono::seconds&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b8e1c72f865386eed6130fa117428c8">IDLE_SESSION_TIMEOUT</a> {30}</td></tr>
+<tr class="memdesc:a3b8e1c72f865386eed6130fa117428c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reconnecting configures the base again and restarts its survey. Give a quiet link time to recover first.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
@@ -263,6 +268,40 @@ Friends</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="aec389cf1fff8c3b743a288af9081e8f5" name="aec389cf1fff8c3b743a288af9081e8f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec389cf1fff8c3b743a288af9081e8f5">&#9670;&#160;</a></span>baudProbeStarted</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void GPSReceiverWorker::baudProbeStarted </td>
+          <td>(</td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>baud</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a3c61d300743fbf5a54c9daf9b688d074" name="a3c61d300743fbf5a54c9daf9b688d074"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3c61d300743fbf5a54c9daf9b688d074">&#9670;&#160;</a></span>connectionError</h2>
 
@@ -319,7 +358,7 @@ Friends</h2></td></tr>
 
 <p>Delivered on this object's thread once the session thread has finished. </p>
 
-<p class="reference">Referenced by <a class="el" href="GPSReceiverSession_8cc_source.html#l00084">GPSReceiverSession::start()</a>, and <a class="el" href="GPSReceiverWorker_8cc_source.html#l00032">start()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GPSReceiverSession_8cc_source.html#l00097">GPSReceiverSession::start()</a>, and <a class="el" href="GPSReceiverWorker_8cc_source.html#l00032">start()</a>.</p>
 
 </div>
 </div>
@@ -345,7 +384,8 @@ Friends</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Why a session that does not end when idle has delivered no position for USEFUL_DATA_TIMEOUT; None once positions arrive. The session keeps running. </p>
+
+<p>NoData for a silent base, or why a passive receiver has no position. None on recovery. </p>
 
 </div>
 </div>
@@ -670,6 +710,32 @@ Friends</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a3b8e1c72f865386eed6130fa117428c8" name="a3b8e1c72f865386eed6130fa117428c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b8e1c72f865386eed6130fa117428c8">&#9670;&#160;</a></span>IDLE_SESSION_TIMEOUT</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::chrono::seconds GPSReceiverWorker::IDLE_SESSION_TIMEOUT {30}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Reconnecting configures the base again and restarts its survey. Give a quiet link time to recover first. </p>
+
+<p class="definition">Definition at line <a class="el" href="GPSReceiverWorker_8h_source.html#l00060">60</a> of file <a class="el" href="GPSReceiverWorker_8h_source.html">GPSReceiverWorker.h</a>.</p>
+
+</div>
+</div>
 <a id="a070e888bd3e47b77754696ea23472b41" name="a070e888bd3e47b77754696ea23472b41"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a070e888bd3e47b77754696ea23472b41">&#9670;&#160;</a></span>RECEIVE_TIMEOUT</h2>
 
@@ -715,9 +781,10 @@ Friends</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>A receiver that ends when idle ends after this long without useful data; one that stays connected reports <a class="el" href="#a1bdee2c2e5928bffe369ace49558faca">inputProblem()</a> after this long without a position. </p>
 
-<p class="definition">Definition at line <a class="el" href="GPSReceiverWorker_8h_source.html#l00059">59</a> of file <a class="el" href="GPSReceiverWorker_8h_source.html">GPSReceiverWorker.h</a>.</p>
+<p>Warn after this long without useful base data or without a position from a passive receiver. </p>
+
+<p class="definition">Definition at line <a class="el" href="GPSReceiverWorker_8h_source.html#l00058">58</a> of file <a class="el" href="GPSReceiverWorker_8h_source.html">GPSReceiverWorker.h</a>.</p>
 
 </div>
 </div>

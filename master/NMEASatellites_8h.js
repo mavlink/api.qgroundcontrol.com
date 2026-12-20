@@ -1,11 +1,9 @@
 var NMEASatellites_8h =
 [
-    [ "NMEA::SatelliteData", "structNMEA_1_1SatelliteData.html", "structNMEA_1_1SatelliteData" ],
-    [ "NMEA::SatelliteSystem", "structNMEA_1_1SatelliteSystem.html", "structNMEA_1_1SatelliteSystem" ],
     [ "NMEA::GSV", "structNMEA_1_1GSV.html", "structNMEA_1_1GSV" ],
     [ "NMEA::SatelliteAssembler", "classNMEA_1_1SatelliteAssembler.html", "classNMEA_1_1SatelliteAssembler" ],
     [ "NMEA::SatelliteAssembler::Update", "structNMEA_1_1SatelliteAssembler_1_1Update.html", "structNMEA_1_1SatelliteAssembler_1_1Update" ],
-    [ "NMEA::SatelliteEpoch", "namespaceNMEA.html#aa680171a32415dd87335595ac71d380c", null ],
+    [ "NMEA::SatelliteEpoch", "namespaceNMEA.html#a7e3f34dd725f2b6ca8a5c0819483035f", null ],
     [ "NMEA::gsv", "namespaceNMEA.html#a2f806db6aa95c0fcc3e2cd0a454f71df", null ],
     [ "NMEA::satelliteConstellation", "namespaceNMEA.html#a3a38b5e996f5ac02d7d89a638ae1654b", null ],
     [ "NMEA::satelliteId", "namespaceNMEA.html#aaba60e27dab7693bd3bdf37ece9b0a76", null ],

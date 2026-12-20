@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['satelliteepoch_0',['SatelliteEpoch',['../namespaceNMEA.html#aa680171a32415dd87335595ac71d380c',1,'NMEA']]],
+  ['satelliteepoch_0',['SatelliteEpoch',['../namespaceNMEA.html#a7e3f34dd725f2b6ca8a5c0819483035f',1,'NMEA']]],
   ['sdl_5fgamepad_1',['SDL_Gamepad',['../JoystickSDL_8h.html#a2393985fb70bb019b3b755fbd88d200c',1,'JoystickSDL.h']]],
   ['sdl_5fhaptic_2',['SDL_Haptic',['../JoystickSDL_8h.html#ab5da084e7c1e1df6b6a8d245dcbef087',1,'JoystickSDL.h']]],
   ['sdl_5fjoystick_3',['SDL_Joystick',['../JoystickSDL_8h.html#a7a773505fbae8a268a51e0bf24c2023d',1,'JoystickSDL.h']]],
@@ -17,7 +17,8 @@ var searchData=
   ['skipaction_14',['SkipAction',['../classAsyncFunctionState.html#acef58cf24430d5367e5f10808736f906',1,'AsyncFunctionState']]],
   ['skippredicate_15',['SkipPredicate',['../classAsyncFunctionState.html#aefa31dbf870715547c1d98bef3ba937c',1,'AsyncFunctionState::SkipPredicate'],['../classRetryableRequestMessageState.html#a0d0235de4de432aeaaa11706295449c4',1,'RetryableRequestMessageState::SkipPredicate']]],
   ['sourcefactory_16',['SourceFactory',['../classPositionManager.html#ac3dcd95600cee3183a9f61e700e6b007',1,'PositionManager']]],
-  ['state_17',['State',['../classVehicleSummaryItem.html#a6e22c28318b87071aae714a4ac95121e',1,'VehicleSummaryItem::State'],['../classSigningController.html#a27552430017fe145379e0c71177ff404',1,'SigningController::State']]],
-  ['status_18',['Status',['../classGstReceiverWorker.html#a378b1375e5c6692b4a5d772070a55a79',1,'GstReceiverWorker']]],
-  ['synchandler_19',['SyncHandler',['../classGstBusPump.html#ae9fb9ecc7de865ff5ce6f46685a768aa',1,'GstBusPump']]]
+  ['stack_17',['Stack',['../classFirmwareCatalog.html#a8e9a9b9831bf6ddd874d352a79a2824c',1,'FirmwareCatalog']]],
+  ['state_18',['State',['../classVehicleSummaryItem.html#a6e22c28318b87071aae714a4ac95121e',1,'VehicleSummaryItem::State'],['../classSigningController.html#a27552430017fe145379e0c71177ff404',1,'SigningController::State']]],
+  ['status_19',['Status',['../classGstReceiverWorker.html#a378b1375e5c6692b4a5d772070a55a79',1,'GstReceiverWorker']]],
+  ['synchandler_20',['SyncHandler',['../classGstBusPump.html#ae9fb9ecc7de865ff5ce6f46685a768aa',1,'GstBusPump']]]
 ];

@@ -1,13 +1,11 @@
 var searchData=
 [
-  ['mavlink_5fcomm_5fnum_5fbuffers_0',['MAVLINK_COMM_NUM_BUFFERS',['../MAVLinkMessageType_8h.html#aff625e94451bf446bdd56f5d0e081077',1,'MAVLinkMessageType.h']]],
-  ['mavlink_5fexternal_5frx_5fstatus_1',['MAVLINK_EXTERNAL_RX_STATUS',['../MAVLinkMessageType_8h.html#aea72f9f1ab15134a8aa16910843d88b9',1,'MAVLinkMessageType.h']]],
-  ['mavlink_5fget_5fchannel_5fstatus_2',['MAVLINK_GET_CHANNEL_STATUS',['../MAVLinkMessageType_8h.html#a0a15012f8acc88dbeb4b1c2a8ffa8d6d',1,'MAVLinkMessageType.h']]],
-  ['mavlink_5fmax_5fsigning_5fstreams_3',['MAVLINK_MAX_SIGNING_STREAMS',['../MAVLinkMessageType_8h.html#aa50fb9588340e4be3b9c17e95494282c',1,'MAVLinkMessageType.h']]],
-  ['mavlink_5fmsg_5fparam_5fext_5fset_5ffield_5fparam_5fvalue_5flen_4',['MAVLINK_MSG_PARAM_EXT_SET_FIELD_PARAM_VALUE_LEN',['../QGCMAVLinkTypes_8h.html#a289a561d78d2012c8ed18ec2b5cf8f2b',1,'QGCMAVLinkTypes.h']]],
-  ['mavlink_5funknown_5flat_5',['MAVLINK_UNKNOWN_LAT',['../RemoteIDManager_8cc.html#a21cf9d39a118c9eee02c3e967a77bf9b',1,'RemoteIDManager.cc']]],
-  ['mavlink_5funknown_5flon_6',['MAVLINK_UNKNOWN_LON',['../RemoteIDManager_8cc.html#ade3e418e6f12f20ea7104605a56e2680',1,'RemoteIDManager.cc']]],
-  ['mavlink_5funknown_5fmeters_7',['MAVLINK_UNKNOWN_METERS',['../RemoteIDManager_8cc.html#a5c0bea1dab63860e38404039ba846ec2',1,'RemoteIDManager.cc']]],
-  ['mavlink_5fuse_5fmessage_5finfo_8',['MAVLINK_USE_MESSAGE_INFO',['../MAVLinkMessageInfo_8cc.html#a7f01de081667c9566e2ae26aa15cf3c4',1,'MAVLinkMessageInfo.cc']]],
-  ['max_5fretries_9',['MAX_RETRIES',['../ESP8266ComponentController_8cc.html#aecf13b8dc783db2202ca5c34fe117fc3',1,'ESP8266ComponentController.cc']]]
+  ['qapp_0',['qApp',['../QGCApplication_8h.html#af3bf03a2bf98820de7ae03bef13c7d07',1,'QGCApplication.h']]],
+  ['qgc_5fhw_5fonce_1',['QGC_HW_ONCE',['../GstHwVideoBuffer_8h.html#ad132b8af1e48ccfb824ddfcb055ab9f5',1,'GstHwVideoBuffer.h']]],
+  ['qgc_5fhw_5fwarn_5fonce_2',['QGC_HW_WARN_ONCE',['../GstHwVideoBuffer_8h.html#a4dc0d0b10c55f3a51f89110f5cd32502',1,'GstHwVideoBuffer.h']]],
+  ['qgc_5flogging_5fcategory_3',['QGC_LOGGING_CATEGORY',['../QGCLoggingCategory_8h.html#abdf3c7daa4a36f86394810fac97c4a81',1,'QGCLoggingCategory.h']]],
+  ['qgc_5flogging_5fcategory_5fon_4',['QGC_LOGGING_CATEGORY_ON',['../QGCLoggingCategory_8h.html#a01a7fb7c561ce009f6f241aba4cd91d3',1,'QGCLoggingCategory.h']]],
+  ['qgc_5fmax_5fmap_5fzoom_5',['QGC_MAX_MAP_ZOOM',['../MapProvider_8h.html#ade9844ef92826d89067f4a04dbe05138',1,'MapProvider.h']]],
+  ['qgcapp_6',['qgcApp',['../QGCApplication_8h.html#abe2a07273da27b516191243d9e5afe46',1,'QGCApplication.h']]],
+  ['qguiapp_7',['qGuiApp',['../QGCApplication_8h.html#a0d0d563b43b2e9dfa95e4d6e08a941ef',1,'QGCApplication.h']]]
 ];

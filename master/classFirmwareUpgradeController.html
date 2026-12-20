@@ -124,16 +124,11 @@ $(function() {
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classFirmwareUpgradeController__coll__graph.svg" width="212" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-Classes</h2></td></tr>
-<tr class="memitem:FirmwareIdentifier" id="r_FirmwareIdentifier"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFirmwareUpgradeController_1_1FirmwareIdentifier.html">FirmwareIdentifier</a></td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
 <tr class="memitem:a8a4105dc791b708e21192e54c7c34cba" id="r_a8a4105dc791b708e21192e54c7c34cba"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8a4105dc791b708e21192e54c7c34cba">AutoPilotStackType_t</a> { <a class="el" href="#a8a4105dc791b708e21192e54c7c34cbaa9d90920392aabd6163a02fa18ce4b7d8">AutoPilotStackPX4</a> = 0
 , <a class="el" href="#a8a4105dc791b708e21192e54c7c34cbaa27d3dcedeeac52d23c3502b18f45a498">AutoPilotStackAPM</a>
 , <a class="el" href="#a8a4105dc791b708e21192e54c7c34cbaa1dcc2220ca2aaa113442af4b4214b814">SiKRadio</a>
-, <a class="el" href="#a8a4105dc791b708e21192e54c7c34cbaa1da0ffdfa8913f573213406506fceb40">SingleFirmwareMode</a>
  }</td></tr>
 <tr class="memitem:a7a32a4c6394409049bad1f996e95d756" id="r_a7a32a4c6394409049bad1f996e95d756"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a32a4c6394409049bad1f996e95d756">FirmwareBuildType_t</a> { <a class="el" href="#a7a32a4c6394409049bad1f996e95d756a4378ea35557c56ef871c4d9e1d83668c">StableFirmware</a> = 0
 , <a class="el" href="#a7a32a4c6394409049bad1f996e95d756a396456b103a60eaaccb6a0c3519aa422">BetaFirmware</a>
@@ -150,22 +145,42 @@ Public Types</h2></td></tr>
 , <a class="el" href="#ab0f52479539462d351d2512acc16fdeaa2dcbea3afde0a92c3a20280377016146">DefaultVehicleFirmware</a>
 <br />
  }</td></tr>
+<tr class="memitem:ad877fc39362325490f23f1440666b9fb" id="r_ad877fc39362325490f23f1440666b9fb"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad877fc39362325490f23f1440666b9fb">FlashState</a> { <br />
+&#160;&#160;<a class="el" href="#ad877fc39362325490f23f1440666b9fbae599161956d626eda4cb0a5ffb85271c">Idle</a>
+, <a class="el" href="#ad877fc39362325490f23f1440666b9fba7f7983d8156b3a1302794fb3cc992231">WaitingForBootloader</a>
+, <a class="el" href="#ad877fc39362325490f23f1440666b9fba6686937812c9adc71df12d02e7cdb5ab">SelectingFirmware</a>
+, <a class="el" href="#ad877fc39362325490f23f1440666b9fbac7e71badf20a04f36d11be557ceb7a5b">Downloading</a>
+, <br />
+&#160;&#160;<a class="el" href="#ad877fc39362325490f23f1440666b9fbaea062d055d616d223c51f4b6fdc5e4be">CheckingFirmware</a>
+, <a class="el" href="#ad877fc39362325490f23f1440666b9fbadf3a9c36ed3613f8cd03589912bf550d">FirmwareReady</a>
+, <a class="el" href="#ad877fc39362325490f23f1440666b9fbadf9efff6dbbc5340a40c598f9ca12816">StartingFlash</a>
+, <a class="el" href="#ad877fc39362325490f23f1440666b9fba90d967f97414f39c4f8d2be5cdd888fe">Erasing</a>
+, <br />
+&#160;&#160;<a class="el" href="#ad877fc39362325490f23f1440666b9fbae6f43c40ab1c07cd29e4e83e4ef6bf85">Programming</a>
+, <a class="el" href="#ad877fc39362325490f23f1440666b9fba5c02116895314194cd3ba79c0eb2cec4">Verifying</a>
+, <a class="el" href="#ad877fc39362325490f23f1440666b9fba46caef17790fcbc2eed679b680fa7e97">Rebooting</a>
+, <a class="el" href="#ad877fc39362325490f23f1440666b9fbaae94f80b3ce82062a5dd7815daa04f9d">Complete</a>
+, <br />
+&#160;&#160;<a class="el" href="#ad877fc39362325490f23f1440666b9fbad7c8c85bf79bbe1b7188497c32c3b0ca">Failed</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:ad877fc39362325490f23f1440666b9fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the upgrade is. Progress restarts at zero for each state which reports it.  <a href="#ad877fc39362325490f23f1440666b9fb">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-signals" class="groupheader"><a id="signals" name="signals"></a>
 Signals</h2></td></tr>
 <tr class="memitem:a8c89cc8c22ea6b6979f8f1c6dd806f30" id="r_a8c89cc8c22ea6b6979f8f1c6dd806f30"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c89cc8c22ea6b6979f8f1c6dd806f30">boardFound</a> (void)</td></tr>
-<tr class="memitem:a8d05054501e872907893ec6cdec2a532" id="r_a8d05054501e872907893ec6cdec2a532"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d05054501e872907893ec6cdec2a532">showFirmwareSelectDlg</a> (void)</td></tr>
-<tr class="memitem:ab34dc2bc4765ebb3558720273ab3c6e7" id="r_ab34dc2bc4765ebb3558720273ab3c6e7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab34dc2bc4765ebb3558720273ab3c6e7">noBoardFound</a> (void)</td></tr>
 <tr class="memitem:a37cda9c268e1fa4fef26095cad3a6f33" id="r_a37cda9c268e1fa4fef26095cad3a6f33"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a37cda9c268e1fa4fef26095cad3a6f33">boardGone</a> (void)</td></tr>
 <tr class="memitem:a588cbc156098595a5172112e3f3849db" id="r_a588cbc156098595a5172112e3f3849db"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a588cbc156098595a5172112e3f3849db">flashComplete</a> (void)</td></tr>
-<tr class="memitem:a26d84bfc94f0f79d07914be6a9cce70f" id="r_a26d84bfc94f0f79d07914be6a9cce70f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a26d84bfc94f0f79d07914be6a9cce70f">flashCancelled</a> (void)</td></tr>
 <tr class="memitem:a6699180de24ac9df8593ed2e7a4fe1cc" id="r_a6699180de24ac9df8593ed2e7a4fe1cc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6699180de24ac9df8593ed2e7a4fe1cc">error</a> (void)</td></tr>
-<tr class="memitem:ae16f99e86f3cf9409cb18fa4fdccfd1f" id="r_ae16f99e86f3cf9409cb18fa4fdccfd1f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae16f99e86f3cf9409cb18fa4fdccfd1f">eraseStarted</a> (void)</td></tr>
-<tr class="memitem:acbe264c529fdd02903eea679c6d77eaa" id="r_acbe264c529fdd02903eea679c6d77eaa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acbe264c529fdd02903eea679c6d77eaa">selectedFirmwareBuildTypeChanged</a> (<a class="el" href="#a7a32a4c6394409049bad1f996e95d756">FirmwareBuildType_t</a> firmwareType)</td></tr>
-<tr class="memitem:a2a4cc5477a935aeedee553ff32c960b4" id="r_a2a4cc5477a935aeedee553ff32c960b4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a4cc5477a935aeedee553ff32c960b4">apmFirmwareNamesChanged</a> (void)</td></tr>
-<tr class="memitem:a6631bd66323be47ccbc16821cf3c1ad2" id="r_a6631bd66323be47ccbc16821cf3c1ad2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6631bd66323be47ccbc16821cf3c1ad2">px4StableVersionChanged</a> (const QString &amp;<a class="el" href="#abfda7c690e45627c27726b73d1fda17d">px4StableVersion</a>)</td></tr>
-<tr class="memitem:a4fc1b343ef329555ec4019ac21614a53" id="r_a4fc1b343ef329555ec4019ac21614a53"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4fc1b343ef329555ec4019ac21614a53">px4BetaVersionChanged</a> (const QString &amp;<a class="el" href="#ade5e5a3b0357bcb8730d9d8f0ea454f1">px4BetaVersion</a>)</td></tr>
-<tr class="memitem:ae5c9911bc8bb4984dd1ee15e6492b7ae" id="r_ae5c9911bc8bb4984dd1ee15e6492b7ae"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5c9911bc8bb4984dd1ee15e6492b7ae">downloadingFirmwareListChanged</a> (bool downloadingFirmwareList)</td></tr>
+<tr class="memitem:a29959d3b229caf2b0f972cd1061d7788" id="r_a29959d3b229caf2b0f972cd1061d7788"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29959d3b229caf2b0f972cd1061d7788">flashStateChanged</a> ()</td></tr>
+<tr class="memitem:a131daaa25a88ceee3ced4069ba17c7d8" id="r_a131daaa25a88ceee3ced4069ba17c7d8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a131daaa25a88ceee3ced4069ba17c7d8">progressChanged</a> ()</td></tr>
+<tr class="memitem:a5f2e966380b7dbb95d4486537f616278" id="r_a5f2e966380b7dbb95d4486537f616278"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f2e966380b7dbb95d4486537f616278">preparedFirmwareChanged</a> ()</td></tr>
+<tr class="memitem:a5d7208a7b544bd87b088063290de5190" id="r_a5d7208a7b544bd87b088063290de5190"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5d7208a7b544bd87b088063290de5190">statusMessage</a> (const QString &amp;text, bool critical)</td></tr>
+<tr class="memdesc:a5d7208a7b544bd87b088063290de5190"><td class="mdescLeft">&#160;</td><td class="mdescRight">Something for the log. critical: it should stand out.  <br /></td></tr>
+<tr class="memitem:a3d728159648dd734076d4aea5a9f125c" id="r_a3d728159648dd734076d4aea5a9f125c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d728159648dd734076d4aea5a9f125c">availableStacksChanged</a> ()</td></tr>
+<tr class="memitem:a1cb6556d625ec30156e964ab10fb7f30" id="r_a1cb6556d625ec30156e964ab10fb7f30"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1cb6556d625ec30156e964ab10fb7f30">releasesChanged</a> ()</td></tr>
+<tr class="memitem:a5c7192fcc4dd3f9c77b3d1442335a54a" id="r_a5c7192fcc4dd3f9c77b3d1442335a54a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5c7192fcc4dd3f9c77b3d1442335a54a">releaseNotesChanged</a> ()</td></tr>
+<tr class="memitem:a02e324f7ed1f13b880efd7c2c9c85207" id="r_a02e324f7ed1f13b880efd7c2c9c85207"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02e324f7ed1f13b880efd7c2c9c85207">downloadingFirmwareListChanged</a> ()</td></tr>
 <tr class="memitem:afadf8501561c59b9a0a7cdf59c564852" id="r_afadf8501561c59b9a0a7cdf59c564852"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afadf8501561c59b9a0a7cdf59c564852">availablePortsChanged</a> (void)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -174,38 +189,39 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6b28c9e8b1b51dab2c61895b37ded8dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">@Brief Constructs a new <a class="el" href="classFirmwareUpgradeController.html" title="Supported firmware types. If you modify these you will need to update the qml file as well.">FirmwareUpgradeController</a> Widget. This widget is used within the PX4VehicleConfig set of screens.  <br /></td></tr>
 <tr class="memitem:af5098ccf4542df072291a27b49832971" id="r_af5098ccf4542df072291a27b49832971"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5098ccf4542df072291a27b49832971">~FirmwareUpgradeController</a> ()</td></tr>
 <tr class="memitem:a1cd0f36d3fa5ac449b998d51bd95a35b" id="r_a1cd0f36d3fa5ac449b998d51bd95a35b"><td class="memItemLeft" align="right" valign="top">Q_INVOKABLE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1cd0f36d3fa5ac449b998d51bd95a35b">startBoardSearch</a> (void)</td></tr>
-<tr class="memdesc:a1cd0f36d3fa5ac449b998d51bd95a35b"><td class="mdescLeft">&#160;</td><td class="mdescRight">TextArea for log output.  <br /></td></tr>
+<tr class="memdesc:a1cd0f36d3fa5ac449b998d51bd95a35b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The board is running its firmware, so it has to be plugged in again to get to its bootloader.  <br /></td></tr>
 <tr class="memitem:abcc2cfa097ed5bcb5a5491b14cbb1bb7" id="r_abcc2cfa097ed5bcb5a5491b14cbb1bb7"><td class="memItemLeft" align="right" valign="top">Q_INVOKABLE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abcc2cfa097ed5bcb5a5491b14cbb1bb7">flashPort</a> (const QString &amp;systemLocation)</td></tr>
 <tr class="memdesc:abcc2cfa097ed5bcb5a5491b14cbb1bb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selects which serial port to flash. The worker will wait for this port to be in bootloader mode and then handshake.  <br /></td></tr>
+<tr class="memitem:a2fd4d46a9ab067e83cbf237aa66b6061" id="r_a2fd4d46a9ab067e83cbf237aa66b6061"><td class="memItemLeft" align="right" valign="top">Q_INVOKABLE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2fd4d46a9ab067e83cbf237aa66b6061">prepareFirmware</a> (const QString &amp;source)</td></tr>
+<tr class="memitem:abbe6b02805e3870712d78520b8934cfc" id="r_abbe6b02805e3870712d78520b8934cfc"><td class="memItemLeft" align="right" valign="top">Q_INVOKABLE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abbe6b02805e3870712d78520b8934cfc">chooseFirmware</a> ()</td></tr>
+<tr class="memdesc:abbe6b02805e3870712d78520b8934cfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns to SelectingFirmware to choose other firmware for the board which is connected.  <br /></td></tr>
+<tr class="memitem:ac9f1a2803a7360ef82c27a93bb7e04d9" id="r_ac9f1a2803a7360ef82c27a93bb7e04d9"><td class="memItemLeft" align="right" valign="top">Q_INVOKABLE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac9f1a2803a7360ef82c27a93bb7e04d9">flashPreparedFirmware</a> ()</td></tr>
+<tr class="memdesc:ac9f1a2803a7360ef82c27a93bb7e04d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the firmware which is ready to the board.  <br /></td></tr>
 <tr class="memitem:a7130c70acdff8e0a256aea06493df8fe" id="r_a7130c70acdff8e0a256aea06493df8fe"><td class="memItemLeft" align="right" valign="top">Q_INVOKABLE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7130c70acdff8e0a256aea06493df8fe">cancel</a> (void)</td></tr>
-<tr class="memdesc:a7130c70acdff8e0a256aea06493df8fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cancels whatever state the upgrade worker thread is in.  <br /></td></tr>
-<tr class="memitem:a234486bd1356293202d8b476ab80409f" id="r_a234486bd1356293202d8b476ab80409f"><td class="memItemLeft" align="right" valign="top">Q_INVOKABLE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a234486bd1356293202d8b476ab80409f">flash</a> (<a class="el" href="#a8a4105dc791b708e21192e54c7c34cba">AutoPilotStackType_t</a> stackType, <a class="el" href="#a7a32a4c6394409049bad1f996e95d756">FirmwareBuildType_t</a> firmwareType=<a class="el" href="#a7a32a4c6394409049bad1f996e95d756a4378ea35557c56ef871c4d9e1d83668c">StableFirmware</a>, <a class="el" href="#ab0f52479539462d351d2512acc16fdea">FirmwareVehicleType_t</a> vehicleType=<a class="el" href="#ab0f52479539462d351d2512acc16fdeaa2dcbea3afde0a92c3a20280377016146">DefaultVehicleFirmware</a>)</td></tr>
-<tr class="memdesc:a234486bd1356293202d8b476ab80409f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called when the firmware type has been selected by the user to continue the flash process.  <br /></td></tr>
-<tr class="memitem:af6df24493f3dd1e9f0bf840adb968d03" id="r_af6df24493f3dd1e9f0bf840adb968d03"><td class="memItemLeft" align="right" valign="top">Q_INVOKABLE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6df24493f3dd1e9f0bf840adb968d03">flashFirmwareUrl</a> (QString firmwareUrl)</td></tr>
-<tr class="memitem:aa6964a1cefd81f6fb93b90abb46a1d00" id="r_aa6964a1cefd81f6fb93b90abb46a1d00"><td class="memItemLeft" align="right" valign="top">Q_INVOKABLE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6964a1cefd81f6fb93b90abb46a1d00">flashSingleFirmwareMode</a> (<a class="el" href="#a7a32a4c6394409049bad1f996e95d756">FirmwareBuildType_t</a> firmwareType)</td></tr>
-<tr class="memdesc:aa6964a1cefd81f6fb93b90abb46a1d00"><td class="mdescLeft">&#160;</td><td class="mdescRight">Called to flash when upgrade is running in singleFirmwareMode.  <br /></td></tr>
-<tr class="memitem:a3ef4922ce6e62d65c9b55552114e95a9" id="r_a3ef4922ce6e62d65c9b55552114e95a9"><td class="memItemLeft" align="right" valign="top">Q_INVOKABLE <a class="el" href="#ab0f52479539462d351d2512acc16fdea">FirmwareVehicleType_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ef4922ce6e62d65c9b55552114e95a9">vehicleTypeFromFirmwareSelectionIndex</a> (int index)</td></tr>
-<tr class="memitem:a38925bfd61b236378380050026e5e745" id="r_a38925bfd61b236378380050026e5e745"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38925bfd61b236378380050026e5e745">flash</a> (const <a class="el" href="classFirmwareUpgradeController_1_1FirmwareIdentifier.html">FirmwareIdentifier</a> &amp;firmwareId)</td></tr>
-<tr class="memitem:a51ab1729f87e40bf58ae53250c92899c" id="r_a51ab1729f87e40bf58ae53250c92899c"><td class="memItemLeft" align="right" valign="top">QQuickItem *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a51ab1729f87e40bf58ae53250c92899c">progressBar</a> (void)</td></tr>
-<tr class="memitem:afb542c8606b7171f1c7d3e2b9c3d92f5" id="r_afb542c8606b7171f1c7d3e2b9c3d92f5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb542c8606b7171f1c7d3e2b9c3d92f5">setProgressBar</a> (QQuickItem *<a class="el" href="#a51ab1729f87e40bf58ae53250c92899c">progressBar</a>)</td></tr>
-<tr class="memitem:adf8fc73eaf69b65be9b50ccb3cd68d9c" id="r_adf8fc73eaf69b65be9b50ccb3cd68d9c"><td class="memItemLeft" align="right" valign="top">QQuickItem *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf8fc73eaf69b65be9b50ccb3cd68d9c">statusLog</a> (void)</td></tr>
-<tr class="memitem:afc0679164ad6635b19c61c367c6b37f4" id="r_afc0679164ad6635b19c61c367c6b37f4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc0679164ad6635b19c61c367c6b37f4">setStatusLog</a> (QQuickItem *<a class="el" href="#adf8fc73eaf69b65be9b50ccb3cd68d9c">statusLog</a>)</td></tr>
+<tr class="memitem:a55567d46142b315c8fa5a260de340df2" id="r_a55567d46142b315c8fa5a260de340df2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad877fc39362325490f23f1440666b9fb">FlashState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a55567d46142b315c8fa5a260de340df2">flashState</a> () const</td></tr>
+<tr class="memitem:a2651cac16f92502eb03f09f4e956cf36" id="r_a2651cac16f92502eb03f09f4e956cf36"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2651cac16f92502eb03f09f4e956cf36">flashActive</a> () const</td></tr>
+<tr class="memitem:adb32107b0d673c0f69575af768462e0e" id="r_adb32107b0d673c0f69575af768462e0e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb32107b0d673c0f69575af768462e0e">cancellable</a> () const</td></tr>
+<tr class="memitem:a638de56ad01c1e1ec934d45f11a3acf7" id="r_a638de56ad01c1e1ec934d45f11a3acf7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad877fc39362325490f23f1440666b9fb">FlashState</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a638de56ad01c1e1ec934d45f11a3acf7">failedState</a> () const</td></tr>
+<tr class="memdesc:a638de56ad01c1e1ec934d45f11a3acf7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The state which the upgrade failed in, Idle if it did not.  <br /></td></tr>
+<tr class="memitem:a9107d849616b4c36ddf90f31c4d48fbc" id="r_a9107d849616b4c36ddf90f31c4d48fbc"><td class="memItemLeft" align="right" valign="top">QString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9107d849616b4c36ddf90f31c4d48fbc">errorString</a> () const</td></tr>
+<tr class="memdesc:a9107d849616b4c36ddf90f31c4d48fbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Why the upgrade failed, empty if it did not.  <br /></td></tr>
+<tr class="memitem:a5d1a7d1505450098492280d6f09cc658" id="r_a5d1a7d1505450098492280d6f09cc658"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5d1a7d1505450098492280d6f09cc658">progress</a> () const</td></tr>
+<tr class="memdesc:a5d1a7d1505450098492280d6f09cc658"><td class="mdescLeft">&#160;</td><td class="mdescRight">Progress of the current state, 0 to 1.  <br /></td></tr>
+<tr class="memitem:aa0dcdbfc2e2179f1eb776e20a559af42" id="r_aa0dcdbfc2e2179f1eb776e20a559af42"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa0dcdbfc2e2179f1eb776e20a559af42">boardConnected</a> () const</td></tr>
+<tr class="memitem:ab12ae133456c531d886abebc941df11e" id="r_ab12ae133456c531d886abebc941df11e"><td class="memItemLeft" align="right" valign="top">QString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab12ae133456c531d886abebc941df11e">firmwareSource</a> () const</td></tr>
+<tr class="memitem:a2d09f34999b40a4b33612781d92569a6" id="r_a2d09f34999b40a4b33612781d92569a6"><td class="memItemLeft" align="right" valign="top">QString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d09f34999b40a4b33612781d92569a6">preparedFirmwareIdentity</a> () const</td></tr>
+<tr class="memitem:a45bb84656cb6e766a95a8f50ac348300" id="r_a45bb84656cb6e766a95a8f50ac348300"><td class="memItemLeft" align="right" valign="top">QString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a45bb84656cb6e766a95a8f50ac348300">preparedFirmwareVersion</a> () const</td></tr>
+<tr class="memitem:acb39ed979ac1bf24079e1f09276c5614" id="r_acb39ed979ac1bf24079e1f09276c5614"><td class="memItemLeft" align="right" valign="top">quint32&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb39ed979ac1bf24079e1f09276c5614">preparedFirmwareSize</a> () const</td></tr>
+<tr class="memitem:a1a99158442e59a7673b90da9a3d9b348" id="r_a1a99158442e59a7673b90da9a3d9b348"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a99158442e59a7673b90da9a3d9b348">downloadingFirmwareList</a> () const</td></tr>
 <tr class="memitem:a3f6de390396b74be7c394ae4862ae113" id="r_a3f6de390396b74be7c394ae4862ae113"><td class="memItemLeft" align="right" valign="top">QString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f6de390396b74be7c394ae4862ae113">boardPort</a> (void)</td></tr>
-<tr class="memitem:a4d5fc64f222c3358d93b486d33521f61" id="r_a4d5fc64f222c3358d93b486d33521f61"><td class="memItemLeft" align="right" valign="top">QString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4d5fc64f222c3358d93b486d33521f61">boardDescription</a> (void)</td></tr>
-<tr class="memitem:ab1a84e5ef13056e122659b77fc51d404" id="r_ab1a84e5ef13056e122659b77fc51d404"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a7a32a4c6394409049bad1f996e95d756">FirmwareBuildType_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1a84e5ef13056e122659b77fc51d404">selectedFirmwareBuildType</a> (void)</td></tr>
-<tr class="memitem:ad743e5e4f66fb3f6ea694ed7ae9b8bd2" id="r_ad743e5e4f66fb3f6ea694ed7ae9b8bd2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad743e5e4f66fb3f6ea694ed7ae9b8bd2">setSelectedFirmwareBuildType</a> (<a class="el" href="#a7a32a4c6394409049bad1f996e95d756">FirmwareBuildType_t</a> firmwareType)</td></tr>
-<tr class="memitem:acf5e52fa2a6fcf9d4a31519e7d96bc26" id="r_acf5e52fa2a6fcf9d4a31519e7d96bc26"><td class="memItemLeft" align="right" valign="top">QString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf5e52fa2a6fcf9d4a31519e7d96bc26">firmwareTypeAsString</a> (<a class="el" href="#a7a32a4c6394409049bad1f996e95d756">FirmwareBuildType_t</a> type) const</td></tr>
-<tr class="memdesc:acf5e52fa2a6fcf9d4a31519e7d96bc26"><td class="mdescLeft">&#160;</td><td class="mdescRight">returns firmware type as a string  <br /></td></tr>
-<tr class="memitem:abfda7c690e45627c27726b73d1fda17d" id="r_abfda7c690e45627c27726b73d1fda17d"><td class="memItemLeft" align="right" valign="top">QString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abfda7c690e45627c27726b73d1fda17d">px4StableVersion</a> (void)</td></tr>
-<tr class="memitem:ade5e5a3b0357bcb8730d9d8f0ea454f1" id="r_ade5e5a3b0357bcb8730d9d8f0ea454f1"><td class="memItemLeft" align="right" valign="top">QString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade5e5a3b0357bcb8730d9d8f0ea454f1">px4BetaVersion</a> (void)</td></tr>
-<tr class="memitem:a39495deb5a7a8203a819cdb64325c8b1" id="r_a39495deb5a7a8203a819cdb64325c8b1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39495deb5a7a8203a819cdb64325c8b1">pixhawkBoard</a> (void) const</td></tr>
-<tr class="memitem:ac9a0078cc7ddd2e1fb70d68c4d4e4391" id="r_ac9a0078cc7ddd2e1fb70d68c4d4e4391"><td class="memItemLeft" align="right" valign="top">Q_INVOKABLE QStringList&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac9a0078cc7ddd2e1fb70d68c4d4e4391">availableBoardsName</a> (void)</td></tr>
-<tr class="memdesc:ac9a0078cc7ddd2e1fb70d68c4d4e4391"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a human friendly string of available boards.  <br /></td></tr>
+<tr class="memitem:a5ea6527f6b09cddc47f7b315fed9d700" id="r_a5ea6527f6b09cddc47f7b315fed9d700"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ea6527f6b09cddc47f7b315fed9d700">sikRadio</a> () const</td></tr>
+<tr class="memitem:a1b8d3aed24bacdd57924aad83271beab" id="r_a1b8d3aed24bacdd57924aad83271beab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a8a4105dc791b708e21192e54c7c34cba">AutoPilotStackType_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b8d3aed24bacdd57924aad83271beab">selectedStack</a> () const</td></tr>
+<tr class="memitem:a585f1a2c023a61505bc3a503cd2dabd0" id="r_a585f1a2c023a61505bc3a503cd2dabd0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a585f1a2c023a61505bc3a503cd2dabd0">setSelectedStack</a> (<a class="el" href="#a8a4105dc791b708e21192e54c7c34cba">AutoPilotStackType_t</a> stack)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Supported firmware types. If you modify these you will need to update the qml file as well. </p>
 
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00022">22</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00021">21</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
 </div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Member Enumeration Documentation</h2>
 <a id="a8a4105dc791b708e21192e54c7c34cba" name="a8a4105dc791b708e21192e54c7c34cba"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8a4105dc791b708e21192e54c7c34cba">&#9670;&#160;</a></span>AutoPilotStackType_t</h2>
@@ -222,7 +238,6 @@ Public Member Functions</h2></td></tr>
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a8a4105dc791b708e21192e54c7c34cbaa9d90920392aabd6163a02fa18ce4b7d8" name="a8a4105dc791b708e21192e54c7c34cbaa9d90920392aabd6163a02fa18ce4b7d8"></a>AutoPilotStackPX4&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a8a4105dc791b708e21192e54c7c34cbaa27d3dcedeeac52d23c3502b18f45a498" name="a8a4105dc791b708e21192e54c7c34cbaa27d3dcedeeac52d23c3502b18f45a498"></a>AutoPilotStackAPM&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a8a4105dc791b708e21192e54c7c34cbaa1dcc2220ca2aaa113442af4b4214b814" name="a8a4105dc791b708e21192e54c7c34cbaa1dcc2220ca2aaa113442af4b4214b814"></a>SiKRadio&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a8a4105dc791b708e21192e54c7c34cbaa1da0ffdfa8913f573213406506fceb40" name="a8a4105dc791b708e21192e54c7c34cbaa1da0ffdfa8913f573213406506fceb40"></a>SingleFirmwareMode&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 <p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00030">30</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
@@ -247,7 +262,7 @@ Public Member Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="a7a32a4c6394409049bad1f996e95d756ae3fbd3e29f38faa864591777bd56c32b" name="a7a32a4c6394409049bad1f996e95d756ae3fbd3e29f38faa864591777bd56c32b"></a>CustomFirmware&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00038">38</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00037">37</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
 
 </div>
 </div>
@@ -271,7 +286,55 @@ Public Member Functions</h2></td></tr>
 <tr><td class="fieldname"><a id="ab0f52479539462d351d2512acc16fdeaa2dcbea3afde0a92c3a20280377016146" name="ab0f52479539462d351d2512acc16fdeaa2dcbea3afde0a92c3a20280377016146"></a>DefaultVehicleFirmware&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00046">46</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00045">45</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
+
+</div>
+</div>
+<a id="ad877fc39362325490f23f1440666b9fb" name="ad877fc39362325490f23f1440666b9fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad877fc39362325490f23f1440666b9fb">&#9670;&#160;</a></span>FlashState</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ad877fc39362325490f23f1440666b9fb">FirmwareUpgradeController::FlashState</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Where the upgrade is. Progress restarts at zero for each state which reports it. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ad877fc39362325490f23f1440666b9fbae599161956d626eda4cb0a5ffb85271c" name="ad877fc39362325490f23f1440666b9fbae599161956d626eda4cb0a5ffb85271c"></a>Idle&#160;</td><td class="fielddoc"><p>Looking for ports, no upgrade started. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ad877fc39362325490f23f1440666b9fba7f7983d8156b3a1302794fb3cc992231" name="ad877fc39362325490f23f1440666b9fba7f7983d8156b3a1302794fb3cc992231"></a>WaitingForBootloader&#160;</td><td class="fielddoc"><p>A port was chosen, its board has not answered from the bootloader yet. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ad877fc39362325490f23f1440666b9fba6686937812c9adc71df12d02e7cdb5ab" name="ad877fc39362325490f23f1440666b9fba6686937812c9adc71df12d02e7cdb5ab"></a>SelectingFirmware&#160;</td><td class="fielddoc"><p>The board is known and waits for the choice of firmware. A radio passes straight on. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ad877fc39362325490f23f1440666b9fbac7e71badf20a04f36d11be557ceb7a5b" name="ad877fc39362325490f23f1440666b9fbac7e71badf20a04f36d11be557ceb7a5b"></a>Downloading&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad877fc39362325490f23f1440666b9fbaea062d055d616d223c51f4b6fdc5e4be" name="ad877fc39362325490f23f1440666b9fbaea062d055d616d223c51f4b6fdc5e4be"></a>CheckingFirmware&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad877fc39362325490f23f1440666b9fbadf3a9c36ed3613f8cd03589912bf550d" name="ad877fc39362325490f23f1440666b9fbadf3a9c36ed3613f8cd03589912bf550d"></a>FirmwareReady&#160;</td><td class="fielddoc"><p>The firmware was checked against the board, nothing has been written. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ad877fc39362325490f23f1440666b9fbadf9efff6dbbc5340a40c598f9ca12816" name="ad877fc39362325490f23f1440666b9fbadf9efff6dbbc5340a40c598f9ca12816"></a>StartingFlash&#160;</td><td class="fielddoc"><p>The flash was sent to the board, the old firmware is still intact. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ad877fc39362325490f23f1440666b9fba90d967f97414f39c4f8d2be5cdd888fe" name="ad877fc39362325490f23f1440666b9fba90d967f97414f39c4f8d2be5cdd888fe"></a>Erasing&#160;</td><td class="fielddoc"><p>From here on the old firmware is gone. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ad877fc39362325490f23f1440666b9fbae6f43c40ab1c07cd29e4e83e4ef6bf85" name="ad877fc39362325490f23f1440666b9fbae6f43c40ab1c07cd29e4e83e4ef6bf85"></a>Programming&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad877fc39362325490f23f1440666b9fba5c02116895314194cd3ba79c0eb2cec4" name="ad877fc39362325490f23f1440666b9fba5c02116895314194cd3ba79c0eb2cec4"></a>Verifying&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad877fc39362325490f23f1440666b9fba46caef17790fcbc2eed679b680fa7e97" name="ad877fc39362325490f23f1440666b9fba46caef17790fcbc2eed679b680fa7e97"></a>Rebooting&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad877fc39362325490f23f1440666b9fbaae94f80b3ce82062a5dd7815daa04f9d" name="ad877fc39362325490f23f1440666b9fbaae94f80b3ce82062a5dd7815daa04f9d"></a>Complete&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ad877fc39362325490f23f1440666b9fbad7c8c85bf79bbe1b7188497c32c3b0ca" name="ad877fc39362325490f23f1440666b9fbad7c8c85bf79bbe1b7188497c32c3b0ca"></a>Failed&#160;</td><td class="fielddoc"><p>See failedState and errorString. </p>
+</td></tr>
+</table>
+
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00056">56</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
 
 </div>
 </div>
@@ -293,9 +356,9 @@ Public Member Functions</h2></td></tr>
 
 <p>@Brief Constructs a new <a class="el" href="classFirmwareUpgradeController.html" title="Supported firmware types. If you modify these you will need to update the qml file as well.">FirmwareUpgradeController</a> Widget. This widget is used within the PX4VehicleConfig set of screens. </p>
 
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00114">114</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00042">42</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="FirmwareUpgradeController_8h_source.html#l00041">BetaFirmware</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#ae8b340c0f62f4afa36a6ff2c6b91713a">PX4FirmwareUpgradeThreadController::boardGone()</a>, <a class="el" href="FirmwareUpgradeController_8h_source.html#l00048">CopterFirmware</a>, <a class="el" href="FirmwareUpgradeController_8h_source.html#l00042">DeveloperFirmware</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#a21f02b6f594604df666d4d8bbe21a66b">PX4FirmwareUpgradeThreadController::eraseComplete()</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#ad5c52815b7e2824ed8dcd651d7bc9c06">PX4FirmwareUpgradeThreadController::eraseStarted()</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#a9aca9183ce4df43bcd4728d782ab232e">PX4FirmwareUpgradeThreadController::error()</a>, <a class="el" href="QGCMAVLink_8h_source.html#l00028">QGCMAVLink::FirmwareClassArduPilot</a>, <a class="el" href="QGCMAVLink_8h_source.html#l00027">QGCMAVLink::FirmwareClassPX4</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#a7501f56ef8870d0dcf2bf9325a5ec783">PX4FirmwareUpgradeThreadController::flashComplete()</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#abdb7f74c246da28a4542ebd75a16c7ee">PX4FirmwareUpgradeThreadController::foundBoard()</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#ae35d1f8e3fad031e911e5be56532ea00">PX4FirmwareUpgradeThreadController::foundBoardInfo()</a>, <a class="el" href="FirmwareUpgradeController_8h_source.html#l00049">HeliFirmware</a>, <a class="el" href="FirmwarePluginManager_8cc_source.html#l00024">FirmwarePluginManager::instance()</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#a92bb78282bd317269473d653cab3fba8">PX4FirmwareUpgradeThreadController::noBoardFound()</a>, <a class="el" href="FirmwareUpgradeController_8h_source.html#l00050">PlaneFirmware</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#a3b868697f232f2d56429d2aab8de77f5">PX4FirmwareUpgradeThreadController::portsAvailable()</a>, <a class="el" href="classFact.html#a832a24b1e80771c8bf76dc9fbf699fad">Fact::rawValueChanged()</a>, <a class="el" href="FirmwareUpgradeController_8h_source.html#l00051">RoverFirmware</a>, <a class="el" href="FirmwareUpgradeController_8h_source.html#l00040">StableFirmware</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#ae26c3082684e423782fa2f4fc3de3b00">PX4FirmwareUpgradeThreadController::status()</a>, <a class="el" href="FirmwareUpgradeController_8h_source.html#l00052">SubFirmware</a>, and <a class="el" href="classPX4FirmwareUpgradeThreadController.html#a33c959cc1cacf3fd570f58adf34748da">PX4FirmwareUpgradeThreadController::updateProgress()</a>.</p>
+<p class="reference">References <a class="el" href="classFirmwareCatalog.html#a4241feaaaa87d740e67ec0ec01fcdec0">FirmwareCatalog::arduPilotManifestChanged()</a>, <a class="el" href="classFirmwareCatalog.html#a696aa1351d7f3232f1d62a01d7aa38e9">FirmwareCatalog::arduPilotNotesChanged()</a>, <a class="el" href="FirmwareUpgradeController_8h_source.html#l00033">AutoPilotStackAPM</a>, <a class="el" href="FirmwareUpgradeController_8h_source.html#l00032">AutoPilotStackPX4</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#ae8b340c0f62f4afa36a6ff2c6b91713a">PX4FirmwareUpgradeThreadController::boardGone()</a>, <a class="el" href="classFirmwareCatalog.html#a17ab8ef7c070775d3dfc9e74a4bc2865">FirmwareCatalog::downloadingArduPilotManifestChanged()</a>, <a class="el" href="#a02e324f7ed1f13b880efd7c2c9c85207">downloadingFirmwareListChanged()</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#a21f02b6f594604df666d4d8bbe21a66b">PX4FirmwareUpgradeThreadController::eraseComplete()</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#ad5c52815b7e2824ed8dcd651d7bc9c06">PX4FirmwareUpgradeThreadController::eraseStarted()</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#a9aca9183ce4df43bcd4728d782ab232e">PX4FirmwareUpgradeThreadController::error()</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#a7501f56ef8870d0dcf2bf9325a5ec783">PX4FirmwareUpgradeThreadController::flashComplete()</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#abdb7f74c246da28a4542ebd75a16c7ee">PX4FirmwareUpgradeThreadController::foundBoard()</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#ae35d1f8e3fad031e911e5be56532ea00">PX4FirmwareUpgradeThreadController::foundBoardInfo()</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#a3b868697f232f2d56429d2aab8de77f5">PX4FirmwareUpgradeThreadController::portsAvailable()</a>, <a class="el" href="#a5f2e966380b7dbb95d4486537f616278">preparedFirmwareChanged()</a>, <a class="el" href="FirmwareUpgradeController_8h_source.html#l00066">Programming</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#ad2523ff64f03198e69b2b929222ae3b8">PX4FirmwareUpgradeThreadController::programStarted()</a>, <a class="el" href="classFirmwareCatalog.html#a1859bd09dd5da38dfc3af1894320f4df">FirmwareCatalog::px4VersionsChanged()</a>, <a class="el" href="classFact.html#a832a24b1e80771c8bf76dc9fbf699fad">Fact::rawValueChanged()</a>, <a class="el" href="FirmwareUpgradeController_8h_source.html#l00068">Rebooting</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#adef9a816573eb7ffe1f90fa141def1a2">PX4FirmwareUpgradeThreadController::rebootStarted()</a>, <a class="el" href="AppMessages_8cc_source.html#l00030">QGC::runningUnitTests()</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#ae26c3082684e423782fa2f4fc3de3b00">PX4FirmwareUpgradeThreadController::status()</a>, <a class="el" href="classPX4FirmwareUpgradeThreadController.html#a33c959cc1cacf3fd570f58adf34748da">PX4FirmwareUpgradeThreadController::updateProgress()</a>, <a class="el" href="FirmwareUpgradeController_8h_source.html#l00067">Verifying</a>, and <a class="el" href="classPX4FirmwareUpgradeThreadController.html#a15e2c3f5c9a716be8fbd6ec47f5820e8">PX4FirmwareUpgradeThreadController::verifyStarted()</a>.</p>
 
 </div>
 </div>
@@ -314,62 +377,13 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00168">168</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00087">87</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="LinkManager_8cc_source.html#l00065">LinkManager::instance()</a>, and <a class="el" href="LinkManager_8h_source.html#l00089">LinkManager::setConnectionsAllowed()</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a2a4cc5477a935aeedee553ff32c960b4" name="a2a4cc5477a935aeedee553ff32c960b4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2a4cc5477a935aeedee553ff32c960b4">&#9670;&#160;</a></span>apmFirmwareNamesChanged</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void FirmwareUpgradeController::apmFirmwareNamesChanged </td>
-          <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ac9a0078cc7ddd2e1fb70d68c4d4e4391" name="ac9a0078cc7ddd2e1fb70d68c4d4e4391"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac9a0078cc7ddd2e1fb70d68c4d4e4391">&#9670;&#160;</a></span>availableBoardsName()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">QStringList FirmwareUpgradeController::availableBoardsName </td>
-          <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Return a human friendly string of available boards. </p>
-<dl class="section return"><dt>Returns</dt><dd>availableBoardNames </dd></dl>
-
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00247">247</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
-
-<p class="reference">References <a class="el" href="QGCSerialPortInfo_8cc_source.html#l00257">QGCSerialPortInfo::availablePorts()</a>.</p>
-
-</div>
-</div>
 <a id="afadf8501561c59b9a0a7cdf59c564852" name="afadf8501561c59b9a0a7cdf59c564852"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afadf8501561c59b9a0a7cdf59c564852">&#9670;&#160;</a></span>availablePortsChanged</h2>
 
@@ -393,10 +407,12 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p class="reference">References <a class="el" href="FirmwareUpgradeController_8h_source.html#l00153">errorString()</a>, and <a class="el" href="FirmwareUpgradeController_8h_source.html#l00155">progress()</a>.</p>
+
 </div>
 </div>
-<a id="a4d5fc64f222c3358d93b486d33521f61" name="a4d5fc64f222c3358d93b486d33521f61"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4d5fc64f222c3358d93b486d33521f61">&#9670;&#160;</a></span>boardDescription()</h2>
+<a id="a3d728159648dd734076d4aea5a9f125c" name="a3d728159648dd734076d4aea5a9f125c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d728159648dd734076d4aea5a9f125c">&#9670;&#160;</a></span>availableStacksChanged</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -405,10 +421,35 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">QString FirmwareUpgradeController::boardDescription </td>
+          <td class="memname">void FirmwareUpgradeController::availableStacksChanged </td>
           <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa0dcdbfc2e2179f1eb776e20a559af42" name="aa0dcdbfc2e2179f1eb776e20a559af42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0dcdbfc2e2179f1eb776e20a559af42">&#9670;&#160;</a></span>boardConnected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool FirmwareUpgradeController::boardConnected </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
   </td>
@@ -418,7 +459,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00137">137</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00157">157</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
 
 </div>
 </div>
@@ -495,7 +536,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00136">136</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00165">165</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
 
 </div>
 </div>
@@ -513,15 +554,87 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Returns to Idle, also after the upgrade has ended. Does nothing once the flash was sent to the board, which cannot be interrupted. </p>
 
-<p>Cancels whatever state the upgrade worker thread is in. </p>
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00131">131</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00223">223</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
+<p class="reference">References <a class="el" href="FirmwareUpgradeController_8h_source.html#l00058">Idle</a>.</p>
 
 </div>
 </div>
-<a id="ae5c9911bc8bb4984dd1ee15e6492b7ae" name="ae5c9911bc8bb4984dd1ee15e6492b7ae"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae5c9911bc8bb4984dd1ee15e6492b7ae">&#9670;&#160;</a></span>downloadingFirmwareListChanged</h2>
+<a id="adb32107b0d673c0f69575af768462e0e" name="adb32107b0d673c0f69575af768462e0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb32107b0d673c0f69575af768462e0e">&#9670;&#160;</a></span>cancellable()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool FirmwareUpgradeController::cancellable </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00149">149</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
+
+<p class="reference">References <a class="el" href="FirmwareUpgradeController_8h_source.html#l00148">flashActive()</a>, and <a class="el" href="FirmwareUpgradeController_8h_source.html#l00064">StartingFlash</a>.</p>
+
+</div>
+</div>
+<a id="abbe6b02805e3870712d78520b8934cfc" name="abbe6b02805e3870712d78520b8934cfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbe6b02805e3870712d78520b8934cfc">&#9670;&#160;</a></span>chooseFirmware()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void FirmwareUpgradeController::chooseFirmware </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns to SelectingFirmware to choose other firmware for the board which is connected. </p>
+
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00121">121</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="FirmwareUpgradeController_8h_source.html#l00060">SelectingFirmware</a>.</p>
+
+</div>
+</div>
+<a id="a1a99158442e59a7673b90da9a3d9b348" name="a1a99158442e59a7673b90da9a3d9b348"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a99158442e59a7673b90da9a3d9b348">&#9670;&#160;</a></span>downloadingFirmwareList()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool FirmwareUpgradeController::downloadingFirmwareList </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00602">602</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
+
+</div>
+</div>
+<a id="a02e324f7ed1f13b880efd7c2c9c85207" name="a02e324f7ed1f13b880efd7c2c9c85207"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a02e324f7ed1f13b880efd7c2c9c85207">&#9670;&#160;</a></span>downloadingFirmwareListChanged</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -532,7 +645,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">void FirmwareUpgradeController::downloadingFirmwareListChanged </td>
           <td>(</td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>downloadingFirmwareList</em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -543,30 +656,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-</div>
-</div>
-<a id="ae16f99e86f3cf9409cb18fa4fdccfd1f" name="ae16f99e86f3cf9409cb18fa4fdccfd1f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae16f99e86f3cf9409cb18fa4fdccfd1f">&#9670;&#160;</a></span>eraseStarted</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void FirmwareUpgradeController::eraseStarted </td>
-          <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
+<p class="reference">Referenced by <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00042">FirmwareUpgradeController()</a>.</p>
 
 </div>
 </div>
@@ -595,84 +685,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="acf5e52fa2a6fcf9d4a31519e7d96bc26" name="acf5e52fa2a6fcf9d4a31519e7d96bc26"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acf5e52fa2a6fcf9d4a31519e7d96bc26">&#9670;&#160;</a></span>firmwareTypeAsString()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">QString FirmwareUpgradeController::firmwareTypeAsString </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="#a7a32a4c6394409049bad1f996e95d756">FirmwareBuildType_t</a></td>          <td class="paramname"><span class="paramname"><em>type</em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>returns firmware type as a string </p>
-
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00467">467</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
-
-<p class="reference">References <a class="el" href="FirmwareUpgradeController_8h_source.html#l00041">BetaFirmware</a>, <a class="el" href="FirmwareUpgradeController_8h_source.html#l00042">DeveloperFirmware</a>, and <a class="el" href="FirmwareUpgradeController_8h_source.html#l00040">StableFirmware</a>.</p>
-
-</div>
-</div>
-<a id="a234486bd1356293202d8b476ab80409f" name="a234486bd1356293202d8b476ab80409f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a234486bd1356293202d8b476ab80409f">&#9670;&#160;</a></span>flash() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void FirmwareUpgradeController::flash </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="#a8a4105dc791b708e21192e54c7c34cba">AutoPilotStackType_t</a></td>          <td class="paramname"><span class="paramname"><em>stackType</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="#a7a32a4c6394409049bad1f996e95d756">FirmwareBuildType_t</a></td>          <td class="paramname"><span class="paramname"><em>firmwareType</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a7a32a4c6394409049bad1f996e95d756a4378ea35557c56ef871c4d9e1d83668c">StableFirmware</a></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="#ab0f52479539462d351d2512acc16fdea">FirmwareVehicleType_t</a></td>          <td class="paramname"><span class="paramname"><em>vehicleType</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#ab0f52479539462d351d2512acc16fdeaa2dcbea3afde0a92c3a20280377016146">DefaultVehicleFirmware</a></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Called when the firmware type has been selected by the user to continue the flash process. </p>
-
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00188">188</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00213">flash()</a>, and <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00218">flashSingleFirmwareMode()</a>.</p>
-
-</div>
-</div>
-<a id="a38925bfd61b236378380050026e5e745" name="a38925bfd61b236378380050026e5e745"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a38925bfd61b236378380050026e5e745">&#9670;&#160;</a></span>flash() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void FirmwareUpgradeController::flash </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="classFirmwareUpgradeController_1_1FirmwareIdentifier.html">FirmwareIdentifier</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>firmwareId</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00213">213</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
-
-<p class="reference">References <a class="el" href="FirmwareUpgradeController_8h_source.html#l00079">FirmwareUpgradeController::FirmwareIdentifier::autopilotStackType</a>, <a class="el" href="FirmwareUpgradeController_8h_source.html#l00080">FirmwareUpgradeController::FirmwareIdentifier::firmwareType</a>, <a class="el" href="FirmwareUpgradeController_8h_source.html#l00081">FirmwareUpgradeController::FirmwareIdentifier::firmwareVehicleType</a>, and <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00188">flash()</a>.</p>
-
-</div>
-</div>
-<a id="a26d84bfc94f0f79d07914be6a9cce70f" name="a26d84bfc94f0f79d07914be6a9cce70f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a26d84bfc94f0f79d07914be6a9cce70f">&#9670;&#160;</a></span>flashCancelled</h2>
+<a id="a9107d849616b4c36ddf90f31c4d48fbc" name="a9107d849616b4c36ddf90f31c4d48fbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9107d849616b4c36ddf90f31c4d48fbc">&#9670;&#160;</a></span>errorString()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -681,18 +695,111 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void FirmwareUpgradeController::flashCancelled </td>
+          <td class="memname">QString FirmwareUpgradeController::errorString </td>
           <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Why the upgrade failed, empty if it did not. </p>
+
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00153">153</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="#afadf8501561c59b9a0a7cdf59c564852">availablePortsChanged()</a>.</p>
+
+</div>
+</div>
+<a id="a638de56ad01c1e1ec934d45f11a3acf7" name="a638de56ad01c1e1ec934d45f11a3acf7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a638de56ad01c1e1ec934d45f11a3acf7">&#9670;&#160;</a></span>failedState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ad877fc39362325490f23f1440666b9fb">FlashState</a> FirmwareUpgradeController::failedState </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The state which the upgrade failed in, Idle if it did not. </p>
+
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00151">151</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
+
+</div>
+</div>
+<a id="ab12ae133456c531d886abebc941df11e" name="ab12ae133456c531d886abebc941df11e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab12ae133456c531d886abebc941df11e">&#9670;&#160;</a></span>firmwareSource()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QString FirmwareUpgradeController::firmwareSource </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00158">158</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
+
+</div>
+</div>
+<a id="a2651cac16f92502eb03f09f4e956cf36" name="a2651cac16f92502eb03f09f4e956cf36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2651cac16f92502eb03f09f4e956cf36">&#9670;&#160;</a></span>flashActive()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool FirmwareUpgradeController::flashActive </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00148">148</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
+
+<p class="reference">References <a class="el" href="FirmwareUpgradeController_8h_source.html#l00069">Complete</a>, <a class="el" href="FirmwareUpgradeController_8h_source.html#l00070">Failed</a>, and <a class="el" href="FirmwareUpgradeController_8h_source.html#l00058">Idle</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="FirmwareUpgradeController_8h_source.html#l00149">cancellable()</a>, and <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00237">flashPort()</a>.</p>
 
 </div>
 </div>
@@ -721,25 +828,6 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="af6df24493f3dd1e9f0bf840adb968d03" name="af6df24493f3dd1e9f0bf840adb968d03"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af6df24493f3dd1e9f0bf840adb968d03">&#9670;&#160;</a></span>flashFirmwareUrl()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void FirmwareUpgradeController::flashFirmwareUrl </td>
-          <td>(</td>
-          <td class="paramtype">QString</td>          <td class="paramname"><span class="paramname"><em>firmwareUrl</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00202">202</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
-
-</div>
-</div>
 <a id="abcc2cfa097ed5bcb5a5491b14cbb1bb7" name="abcc2cfa097ed5bcb5a5491b14cbb1bb7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abcc2cfa097ed5bcb5a5491b14cbb1bb7">&#9670;&#160;</a></span>flashPort()</h2>
 
@@ -757,35 +845,37 @@ Public Member Functions</h2></td></tr>
 
 <p>Selects which serial port to flash. The worker will wait for this port to be in bootloader mode and then handshake. </p>
 
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00233">233</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00237">237</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="FirmwareUpgradeController_8h_source.html#l00148">flashActive()</a>, and <a class="el" href="FirmwareUpgradeController_8h_source.html#l00059">WaitingForBootloader</a>.</p>
 
 </div>
 </div>
-<a id="aa6964a1cefd81f6fb93b90abb46a1d00" name="aa6964a1cefd81f6fb93b90abb46a1d00"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa6964a1cefd81f6fb93b90abb46a1d00">&#9670;&#160;</a></span>flashSingleFirmwareMode()</h2>
+<a id="ac9f1a2803a7360ef82c27a93bb7e04d9" name="ac9f1a2803a7360ef82c27a93bb7e04d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9f1a2803a7360ef82c27a93bb7e04d9">&#9670;&#160;</a></span>flashPreparedFirmware()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void FirmwareUpgradeController::flashSingleFirmwareMode </td>
+          <td class="memname">void FirmwareUpgradeController::flashPreparedFirmware </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a7a32a4c6394409049bad1f996e95d756">FirmwareBuildType_t</a></td>          <td class="paramname"><span class="paramname"><em>firmwareType</em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Called to flash when upgrade is running in singleFirmwareMode. </p>
+<p>Writes the firmware which is ready to the board. </p>
 
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00218">218</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00406">406</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="FirmwareUpgradeController_8h_source.html#l00053">DefaultVehicleFirmware</a>, <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00188">flash()</a>, and <a class="el" href="FirmwareUpgradeController_8h_source.html#l00035">SingleFirmwareMode</a>.</p>
+<p class="reference">References <a class="el" href="FirmwareUpgradeController_8h_source.html#l00063">FirmwareReady</a>, and <a class="el" href="FirmwareUpgradeController_8h_source.html#l00064">StartingFlash</a>.</p>
 
 </div>
 </div>
-<a id="ab34dc2bc4765ebb3558720273ab3c6e7" name="ab34dc2bc4765ebb3558720273ab3c6e7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab34dc2bc4765ebb3558720273ab3c6e7">&#9670;&#160;</a></span>noBoardFound</h2>
+<a id="a55567d46142b315c8fa5a260de340df2" name="a55567d46142b315c8fa5a260de340df2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55567d46142b315c8fa5a260de340df2">&#9670;&#160;</a></span>flashState()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -794,34 +884,9 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void FirmwareUpgradeController::noBoardFound </td>
+          <td class="memname"><a class="el" href="#ad877fc39362325490f23f1440666b9fb">FlashState</a> FirmwareUpgradeController::flashState </td>
           <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a39495deb5a7a8203a819cdb64325c8b1" name="a39495deb5a7a8203a819cdb64325c8b1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a39495deb5a7a8203a819cdb64325c8b1">&#9670;&#160;</a></span>pixhawkBoard()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool FirmwareUpgradeController::pixhawkBoard </td>
-          <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
         </tr>
       </table>
@@ -832,14 +897,12 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00146">146</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
-
-<p class="reference">References <a class="el" href="QGCSerialPortInfo_8h_source.html#l00023">QGCSerialPortInfo::BoardTypePixhawk</a>.</p>
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00147">147</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
 
 </div>
 </div>
-<a id="a51ab1729f87e40bf58ae53250c92899c" name="a51ab1729f87e40bf58ae53250c92899c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a51ab1729f87e40bf58ae53250c92899c">&#9670;&#160;</a></span>progressBar()</h2>
+<a id="a29959d3b229caf2b0f972cd1061d7788" name="a29959d3b229caf2b0f972cd1061d7788"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29959d3b229caf2b0f972cd1061d7788">&#9670;&#160;</a></span>flashStateChanged</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -848,67 +911,9 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">QQuickItem * FirmwareUpgradeController::progressBar </td>
+          <td class="memname">void FirmwareUpgradeController::flashStateChanged </td>
           <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00130">130</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="FirmwareUpgradeController_8h_source.html#l00131">setProgressBar()</a>.</p>
-
-</div>
-</div>
-<a id="ade5e5a3b0357bcb8730d9d8f0ea454f1" name="ade5e5a3b0357bcb8730d9d8f0ea454f1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ade5e5a3b0357bcb8730d9d8f0ea454f1">&#9670;&#160;</a></span>px4BetaVersion()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">QString FirmwareUpgradeController::px4BetaVersion </td>
-          <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00144">144</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="#a4fc1b343ef329555ec4019ac21614a53">px4BetaVersionChanged()</a>.</p>
-
-</div>
-</div>
-<a id="a4fc1b343ef329555ec4019ac21614a53" name="a4fc1b343ef329555ec4019ac21614a53"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4fc1b343ef329555ec4019ac21614a53">&#9670;&#160;</a></span>px4BetaVersionChanged</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void FirmwareUpgradeController::px4BetaVersionChanged </td>
-          <td>(</td>
-          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>px4BetaVersion</em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -919,12 +924,10 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="FirmwareUpgradeController_8h_source.html#l00144">px4BetaVersion()</a>.</p>
-
 </div>
 </div>
-<a id="abfda7c690e45627c27726b73d1fda17d" name="abfda7c690e45627c27726b73d1fda17d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abfda7c690e45627c27726b73d1fda17d">&#9670;&#160;</a></span>px4StableVersion()</h2>
+<a id="a5f2e966380b7dbb95d4486537f616278" name="a5f2e966380b7dbb95d4486537f616278"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f2e966380b7dbb95d4486537f616278">&#9670;&#160;</a></span>preparedFirmwareChanged</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -933,38 +936,9 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">QString FirmwareUpgradeController::px4StableVersion </td>
+          <td class="memname">void FirmwareUpgradeController::preparedFirmwareChanged </td>
           <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00143">143</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="#a6631bd66323be47ccbc16821cf3c1ad2">px4StableVersionChanged()</a>.</p>
-
-</div>
-</div>
-<a id="a6631bd66323be47ccbc16821cf3c1ad2" name="a6631bd66323be47ccbc16821cf3c1ad2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6631bd66323be47ccbc16821cf3c1ad2">&#9670;&#160;</a></span>px4StableVersionChanged</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void FirmwareUpgradeController::px4StableVersionChanged </td>
-          <td>(</td>
-          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>px4StableVersion</em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -975,12 +949,98 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">References <a class="el" href="FirmwareUpgradeController_8h_source.html#l00143">px4StableVersion()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00042">FirmwareUpgradeController()</a>.</p>
 
 </div>
 </div>
-<a id="ab1a84e5ef13056e122659b77fc51d404" name="ab1a84e5ef13056e122659b77fc51d404"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab1a84e5ef13056e122659b77fc51d404">&#9670;&#160;</a></span>selectedFirmwareBuildType()</h2>
+<a id="a2d09f34999b40a4b33612781d92569a6" name="a2d09f34999b40a4b33612781d92569a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d09f34999b40a4b33612781d92569a6">&#9670;&#160;</a></span>preparedFirmwareIdentity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">QString FirmwareUpgradeController::preparedFirmwareIdentity </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00216">216</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00221">preparedFirmwareVersion()</a>.</p>
+
+</div>
+</div>
+<a id="acb39ed979ac1bf24079e1f09276c5614" name="acb39ed979ac1bf24079e1f09276c5614"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb39ed979ac1bf24079e1f09276c5614">&#9670;&#160;</a></span>preparedFirmwareSize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">quint32 FirmwareUpgradeController::preparedFirmwareSize </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00232">232</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
+
+</div>
+</div>
+<a id="a45bb84656cb6e766a95a8f50ac348300" name="a45bb84656cb6e766a95a8f50ac348300"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45bb84656cb6e766a95a8f50ac348300">&#9670;&#160;</a></span>preparedFirmwareVersion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">QString FirmwareUpgradeController::preparedFirmwareVersion </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00221">221</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00216">preparedFirmwareIdentity()</a>.</p>
+
+</div>
+</div>
+<a id="a2fd4d46a9ab067e83cbf237aa66b6061" name="a2fd4d46a9ab067e83cbf237aa66b6061"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fd4d46a9ab067e83cbf237aa66b6061">&#9670;&#160;</a></span>prepareFirmware()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void FirmwareUpgradeController::prepareFirmware </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Downloads the firmware and checks it against the board which is connected, up to FirmwareReady </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">source</td><td>Url or file name </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00112">112</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
+
+</div>
+</div>
+<a id="a5d1a7d1505450098492280d6f09cc658" name="a5d1a7d1505450098492280d6f09cc658"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d1a7d1505450098492280d6f09cc658">&#9670;&#160;</a></span>progress()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -989,10 +1049,10 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a7a32a4c6394409049bad1f996e95d756">FirmwareBuildType_t</a> FirmwareUpgradeController::selectedFirmwareBuildType </td>
+          <td class="memname">double FirmwareUpgradeController::progress </td>
           <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
   </td>
@@ -1002,12 +1062,16 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00139">139</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
+<p>Progress of the current state, 0 to 1. </p>
+
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00155">155</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="#afadf8501561c59b9a0a7cdf59c564852">availablePortsChanged()</a>.</p>
 
 </div>
 </div>
-<a id="acbe264c529fdd02903eea679c6d77eaa" name="acbe264c529fdd02903eea679c6d77eaa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acbe264c529fdd02903eea679c6d77eaa">&#9670;&#160;</a></span>selectedFirmwareBuildTypeChanged</h2>
+<a id="a131daaa25a88ceee3ced4069ba17c7d8" name="a131daaa25a88ceee3ced4069ba17c7d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a131daaa25a88ceee3ced4069ba17c7d8">&#9670;&#160;</a></span>progressChanged</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1016,9 +1080,9 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void FirmwareUpgradeController::selectedFirmwareBuildTypeChanged </td>
+          <td class="memname">void FirmwareUpgradeController::progressChanged </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a7a32a4c6394409049bad1f996e95d756">FirmwareBuildType_t</a></td>          <td class="paramname"><span class="paramname"><em>firmwareType</em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1029,12 +1093,10 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="reference">Referenced by <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00563">setSelectedFirmwareBuildType()</a>.</p>
-
 </div>
 </div>
-<a id="afb542c8606b7171f1c7d3e2b9c3d92f5" name="afb542c8606b7171f1c7d3e2b9c3d92f5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afb542c8606b7171f1c7d3e2b9c3d92f5">&#9670;&#160;</a></span>setProgressBar()</h2>
+<a id="a5c7192fcc4dd3f9c77b3d1442335a54a" name="a5c7192fcc4dd3f9c77b3d1442335a54a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c7192fcc4dd3f9c77b3d1442335a54a">&#9670;&#160;</a></span>releaseNotesChanged</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1043,88 +1105,9 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void FirmwareUpgradeController::setProgressBar </td>
+          <td class="memname">void FirmwareUpgradeController::releaseNotesChanged </td>
           <td>(</td>
-          <td class="paramtype">QQuickItem *</td>          <td class="paramname"><span class="paramname"><em>progressBar</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00131">131</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
-
-<p class="reference">References <a class="el" href="FirmwareUpgradeController_8h_source.html#l00130">progressBar()</a>.</p>
-
-</div>
-</div>
-<a id="ad743e5e4f66fb3f6ea694ed7ae9b8bd2" name="ad743e5e4f66fb3f6ea694ed7ae9b8bd2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad743e5e4f66fb3f6ea694ed7ae9b8bd2">&#9670;&#160;</a></span>setSelectedFirmwareBuildType()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void FirmwareUpgradeController::setSelectedFirmwareBuildType </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="#a7a32a4c6394409049bad1f996e95d756">FirmwareBuildType_t</a></td>          <td class="paramname"><span class="paramname"><em>firmwareType</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00563">563</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
-
-<p class="reference">References <a class="el" href="#acbe264c529fdd02903eea679c6d77eaa">selectedFirmwareBuildTypeChanged()</a>.</p>
-
-</div>
-</div>
-<a id="afc0679164ad6635b19c61c367c6b37f4" name="afc0679164ad6635b19c61c367c6b37f4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afc0679164ad6635b19c61c367c6b37f4">&#9670;&#160;</a></span>setStatusLog()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void FirmwareUpgradeController::setStatusLog </td>
-          <td>(</td>
-          <td class="paramtype">QQuickItem *</td>          <td class="paramname"><span class="paramname"><em>statusLog</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00134">134</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
-
-<p class="reference">References <a class="el" href="FirmwareUpgradeController_8h_source.html#l00133">statusLog()</a>.</p>
-
-</div>
-</div>
-<a id="a8d05054501e872907893ec6cdec2a532" name="a8d05054501e872907893ec6cdec2a532"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8d05054501e872907893ec6cdec2a532">&#9670;&#160;</a></span>showFirmwareSelectDlg</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void FirmwareUpgradeController::showFirmwareSelectDlg </td>
-          <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -1134,6 +1117,106 @@ Public Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1cb6556d625ec30156e964ab10fb7f30" name="a1cb6556d625ec30156e964ab10fb7f30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1cb6556d625ec30156e964ab10fb7f30">&#9670;&#160;</a></span>releasesChanged</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void FirmwareUpgradeController::releasesChanged </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1b8d3aed24bacdd57924aad83271beab" name="a1b8d3aed24bacdd57924aad83271beab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b8d3aed24bacdd57924aad83271beab">&#9670;&#160;</a></span>selectedStack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a8a4105dc791b708e21192e54c7c34cba">AutoPilotStackType_t</a> FirmwareUpgradeController::selectedStack </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00168">168</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
+
+</div>
+</div>
+<a id="a585f1a2c023a61505bc3a503cd2dabd0" name="a585f1a2c023a61505bc3a503cd2dabd0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a585f1a2c023a61505bc3a503cd2dabd0">&#9670;&#160;</a></span>setSelectedStack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void FirmwareUpgradeController::setSelectedStack </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a8a4105dc791b708e21192e54c7c34cba">AutoPilotStackType_t</a></td>          <td class="paramname"><span class="paramname"><em>stack</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00501">501</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
+
+</div>
+</div>
+<a id="a5ea6527f6b09cddc47f7b315fed9d700" name="a5ea6527f6b09cddc47f7b315fed9d700"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ea6527f6b09cddc47f7b315fed9d700">&#9670;&#160;</a></span>sikRadio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool FirmwareUpgradeController::sikRadio </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00166">166</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
+
+<p class="reference">References <a class="el" href="QGCSerialPortInfo_8h_source.html#l00024">QGCSerialPortInfo::BoardTypeSiKRadio</a>.</p>
 
 </div>
 </div>
@@ -1152,17 +1235,17 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>TextArea for log output. </p>
-<p>Progress bar for you know what Starts searching for boards on the background thread </p>
+<p>The board is running its firmware, so it has to be plugged in again to get to its bootloader. </p>
+<p>The board waits in its bootloader, so firmware can be chosen for it. Still true after a download which failed. The build offers one firmware of its own instead of the flight stacks Whether the flight stack has firmware for the board. True for ArduPilot until its list is known. What the selected stack offers for the board, one entry for each <a class="el" href="#a7a32a4c6394409049bad1f996e95d756">FirmwareBuildType_t</a> which can be downloaded: buildType builds [{ name, platform, version, olderThanStable, url }], several if boards share the board id, empty if there is none. The platform tells them apart. bestBuild Index of the build for this board, -1 if the user has to tell Notes for the versions in releases, by version: { text, richText, url }. There are none for developer builds. Url or file name of the firmware which was chosen last What the firmware file states, once it was checked against the board Empty if the file does not state a version and ArduPilot does not list its commit Starts searching for boards on the background thread </p>
 
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00173">173</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00103">103</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="LinkManager_8cc_source.html#l00392">LinkManager::disconnectAll()</a>, <a class="el" href="LinkManager_8cc_source.html#l00065">LinkManager::instance()</a>, <a class="el" href="MultiVehicleManager_8cc_source.html#l00045">MultiVehicleManager::instance()</a>, and <a class="el" href="LinkManager_8h_source.html#l00082">LinkManager::setConnectionsSuspended()</a>.</p>
+<p class="reference">References <a class="el" href="FirmwareUpgradeController_8h_source.html#l00058">Idle</a>.</p>
 
 </div>
 </div>
-<a id="adf8fc73eaf69b65be9b50ccb3cd68d9c" name="adf8fc73eaf69b65be9b50ccb3cd68d9c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adf8fc73eaf69b65be9b50ccb3cd68d9c">&#9670;&#160;</a></span>statusLog()</h2>
+<a id="a5d7208a7b544bd87b088063290de5190" name="a5d7208a7b544bd87b088063290de5190"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d7208a7b544bd87b088063290de5190">&#9670;&#160;</a></span>statusMessage</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1171,43 +1254,24 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">QQuickItem * FirmwareUpgradeController::statusLog </td>
+          <td class="memname">void FirmwareUpgradeController::statusMessage </td>
           <td>(</td>
-          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>critical</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel signal">signal</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8h_source.html#l00133">133</a> of file <a class="el" href="FirmwareUpgradeController_8h_source.html">FirmwareUpgradeController.h</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="FirmwareUpgradeController_8h_source.html#l00134">setStatusLog()</a>.</p>
-
-</div>
-</div>
-<a id="a3ef4922ce6e62d65c9b55552114e95a9" name="a3ef4922ce6e62d65c9b55552114e95a9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3ef4922ce6e62d65c9b55552114e95a9">&#9670;&#160;</a></span>vehicleTypeFromFirmwareSelectionIndex()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#ab0f52479539462d351d2512acc16fdea">FirmwareUpgradeController::FirmwareVehicleType_t</a> FirmwareUpgradeController::vehicleTypeFromFirmwareSelectionIndex </td>
-          <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>index</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="FirmwareUpgradeController_8cc_source.html#l00637">637</a> of file <a class="el" href="FirmwareUpgradeController_8cc_source.html">FirmwareUpgradeController.cc</a>.</p>
-
-<p class="reference">References <a class="el" href="FirmwareUpgradeController_8h_source.html#l00048">CopterFirmware</a>.</p>
+<p>Something for the log. critical: it should stand out. </p>
 
 </div>
 </div>

@@ -17,6 +17,7 @@ var classVehicleLinkManager =
     [ "mavlinkMessageReceived", "classVehicleLinkManager.html#a5c004834c56f0506e3760b7aac1aa833", null ],
     [ "primaryLink", "classVehicleLinkManager.html#a46e03af5d8cf9aa9620b080468bbe7b6", null ],
     [ "primaryLinkChanged", "classVehicleLinkManager.html#a2a15f94f98f9f536ece88c4c26353f24", null ],
+    [ "primaryLinkConfiguration", "classVehicleLinkManager.html#a3b84d31ef192286005e0c016fcb9fd6e", null ],
     [ "primaryLinkName", "classVehicleLinkManager.html#aebf98c00334c00d1d51e57e39c304c59", null ],
     [ "setCommunicationLostEnabled", "classVehicleLinkManager.html#a89b6f2c35ef09472f5be852ed8936eef", null ],
     [ "setPrimaryLinkByName", "classVehicleLinkManager.html#a59a83d22f15950de7ca317ef20970a7a", null ],

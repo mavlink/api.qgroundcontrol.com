@@ -115,6 +115,8 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:aa70eda67e26af4cfe730054da35a937c" id="r_aa70eda67e26af4cfe730054da35a937c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa70eda67e26af4cfe730054da35a937c">~GPSCorrectionSourceHandle</a> ()</td></tr>
+<tr class="memitem:ad4801cacae05b557f283a861ba7ecd4e" id="r_ad4801cacae05b557f283a861ba7ecd4e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4801cacae05b557f283a861ba7ecd4e">markInterrupted</a> ()</td></tr>
+<tr class="memdesc:ad4801cacae05b557f283a861ba7ecd4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keep monitoring for loss when a failed connection releases the source for a retry.  <br /></td></tr>
 <tr class="memitem:a880a4e4e5620737b2cb416fb755c4bdb" id="r_a880a4e4e5620737b2cb416fb755c4bdb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a880a4e4e5620737b2cb416fb755c4bdb">submit</a> (const QByteArray &amp;data, qint64 receivedAtMs, const QString &amp;instance={}) const</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
@@ -124,7 +126,7 @@ Friends</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A begun correction source and the stream it delivers; destroying it ends the source. </p>
 
-<p class="definition">Definition at line <a class="el" href="GPSCorrectionManager_8h_source.html#l00021">21</a> of file <a class="el" href="GPSCorrectionManager_8h_source.html">GPSCorrectionManager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSCorrectionManager_8h_source.html#l00029">29</a> of file <a class="el" href="GPSCorrectionManager_8h_source.html">GPSCorrectionManager.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aa70eda67e26af4cfe730054da35a937c" name="aa70eda67e26af4cfe730054da35a937c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa70eda67e26af4cfe730054da35a937c">&#9670;&#160;</a></span>~GPSCorrectionSourceHandle()</h2>
@@ -141,11 +143,44 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GPSCorrectionManager_8cc_source.html#l00040">40</a> of file <a class="el" href="GPSCorrectionManager_8cc_source.html">GPSCorrectionManager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSCorrectionManager_8cc_source.html#l00050">50</a> of file <a class="el" href="GPSCorrectionManager_8cc_source.html">GPSCorrectionManager.cc</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ad4801cacae05b557f283a861ba7ecd4e" name="ad4801cacae05b557f283a861ba7ecd4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4801cacae05b557f283a861ba7ecd4e">&#9670;&#160;</a></span>markInterrupted()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void GPSCorrectionSourceHandle::markInterrupted </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Keep monitoring for loss when a failed connection releases the source for a retry. </p>
+
+<p class="definition">Definition at line <a class="el" href="GPSCorrectionManager_8h_source.html#l00036">36</a> of file <a class="el" href="GPSCorrectionManager_8h_source.html">GPSCorrectionManager.h</a>.</p>
+
+<p class="reference">References <a class="el" href="GPSCorrectionManager_8h_source.html#l00036">markInterrupted()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="GPSCorrectionManager_8h_source.html#l00036">markInterrupted()</a>.</p>
+
+</div>
+</div>
 <a id="a880a4e4e5620737b2cb416fb755c4bdb" name="a880a4e4e5620737b2cb416fb755c4bdb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a880a4e4e5620737b2cb416fb755c4bdb">&#9670;&#160;</a></span>submit()</h2>
 
@@ -171,7 +206,7 @@ Friends</h2></td></tr>
 </div><div class="memdoc">
 <p>Offers one valid RTCM frame of the source's stream, received at <em class="arg">receivedAtMs</em> on the scheduler's clock. Fresh frames of the selected stream go to vehicles and UDP forwarding. A non-empty <em class="arg">instance</em> names the frame's stream instead, for a source that names streams per frame. </p>
 
-<p class="definition">Definition at line <a class="el" href="GPSCorrectionManager_8cc_source.html#l00047">47</a> of file <a class="el" href="GPSCorrectionManager_8cc_source.html">GPSCorrectionManager.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSCorrectionManager_8cc_source.html#l00057">57</a> of file <a class="el" href="GPSCorrectionManager_8cc_source.html">GPSCorrectionManager.cc</a>.</p>
 
 </div>
 </div>
@@ -196,11 +231,11 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GPSCorrectionManager_8h_source.html#l00033">33</a> of file <a class="el" href="GPSCorrectionManager_8h_source.html">GPSCorrectionManager.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSCorrectionManager_8h_source.html#l00044">44</a> of file <a class="el" href="GPSCorrectionManager_8h_source.html">GPSCorrectionManager.h</a>.</p>
 
-<p class="reference">References <a class="el" href="GPSCorrectionManager_8h_source.html#l00033">GPSCorrectionManager</a>.</p>
+<p class="reference">References <a class="el" href="GPSCorrectionManager_8h_source.html#l00044">GPSCorrectionManager</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GPSCorrectionManager_8h_source.html#l00033">GPSCorrectionManager</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GPSCorrectionManager_8h_source.html#l00044">GPSCorrectionManager</a>.</p>
 
 </div>
 </div>

@@ -133,7 +133,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4caf19a03e8c120ef0ab0fd326c1c529" id="r_a4caf19a03e8c120ef0ab0fd326c1c529"><td class="memItemLeft" align="right" valign="top">GPSReceiveUpdates&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4caf19a03e8c120ef0ab0fd326c1c529">onFrame</a> (const <a class="el" href="structGPSFrame.html">GPSFrame</a> &amp;frame, <a class="el" href="classGPSDecodeContext.html">GPSDecodeContext</a> &amp;context)</td></tr>
 <tr class="memdesc:a4caf19a03e8c120ef0ab0fd326c1c529"><td class="mdescLeft">&#160;</td><td class="mdescRight">The whole frame handling for a family without vendor sentences.  <br /></td></tr>
 <tr class="memitem:a2798c546d336b85ab52cb3d0ee8b80f5" id="r_a2798c546d336b85ab52cb3d0ee8b80f5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2798c546d336b85ab52cb3d0ee8b80f5">flush</a> (<a class="el" href="classGPSDecodeContext.html">GPSDecodeContext</a> &amp;context)</td></tr>
-<tr class="memdesc:a2798c546d336b85ab52cb3d0ee8b80f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expires untimed metadata and publishes satellite epochs that became due.  <br /></td></tr>
+<tr class="memdesc:a2798c546d336b85ab52cb3d0ee8b80f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Publishes satellite epochs that became due.  <br /></td></tr>
 <tr class="memitem:afffe5f4f09b109b90b561a8f379f6bb5" id="r_afffe5f4f09b109b90b561a8f379f6bb5"><td class="memItemLeft" align="right" valign="top">std::chrono::milliseconds&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afffe5f4f09b109b90b561a8f379f6bb5">limitReceiveTimeout</a> (std::chrono::milliseconds timeout, uint64_t nowUs) const</td></tr>
 <tr class="memdesc:afffe5f4f09b109b90b561a8f379f6bb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shortens a receive <em class="arg">timeout</em> so a pending satellite epoch is published when it becomes due.  <br /></td></tr>
 <tr class="memitem:a1905a8c290a1bf655851146e983323a7" id="r_a1905a8c290a1bf655851146e983323a7"><td class="memItemLeft" align="right" valign="top">GPSReceiveUpdates&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1905a8c290a1bf655851146e983323a7">receive</a> (<a class="el" href="classGPSCommandChannel.html">GPSCommandChannel</a> &amp;channel, std::chrono::milliseconds timeout) const</td></tr>
@@ -203,7 +203,7 @@ Static Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="GPSNMEAStream_8cc_source.html#l00052">52</a> of file <a class="el" href="GPSNMEAStream_8cc_source.html">GPSNMEAStream.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSNMEAStream_8cc_source.html#l00037">37</a> of file <a class="el" href="GPSNMEAStream_8cc_source.html">GPSNMEAStream.cc</a>.</p>
 
 </div>
 </div>
@@ -223,9 +223,9 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Expires untimed metadata and publishes satellite epochs that became due. </p>
+<p>Publishes satellite epochs that became due. </p>
 
-<p class="definition">Definition at line <a class="el" href="GPSNMEAStream_8cc_source.html#l00119">119</a> of file <a class="el" href="GPSNMEAStream_8cc_source.html">GPSNMEAStream.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSNMEAStream_8cc_source.html#l00117">117</a> of file <a class="el" href="GPSNMEAStream_8cc_source.html">GPSNMEAStream.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="GPSProtocolRuntime_8cc_source.html#l00172">GPSDecodeContext::nowUs()</a>.</p>
 
@@ -260,11 +260,11 @@ Static Public Attributes</h2></td></tr>
 
 <p>Shortens a receive <em class="arg">timeout</em> so a pending satellite epoch is published when it becomes due. </p>
 
-<p class="definition">Definition at line <a class="el" href="GPSNMEAStream_8cc_source.html#l00129">129</a> of file <a class="el" href="GPSNMEAStream_8cc_source.html">GPSNMEAStream.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSNMEAStream_8cc_source.html#l00123">123</a> of file <a class="el" href="GPSNMEAStream_8cc_source.html">GPSNMEAStream.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="GPSDeadline_8h_source.html#l00020">GPSDeadline::remaining()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="GPSNMEAStream_8cc_source.html#l00137">receive()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="GPSNMEAStream_8cc_source.html#l00131">receive()</a>.</p>
 
 </div>
 </div>
@@ -393,9 +393,9 @@ template&lt;typename Vendor&gt; </div>
 </div><div class="memdoc">
 <p>An ASCII family's streaming receive: a receive cycle bounded by <a class="el" href="#afffe5f4f09b109b90b561a8f379f6bb5" title="Shortens a receive timeout so a pending satellite epoch is published when it becomes due.">limitReceiveTimeout()</a>, then the streaming services. </p>
 
-<p class="definition">Definition at line <a class="el" href="GPSNMEAStream_8cc_source.html#l00137">137</a> of file <a class="el" href="GPSNMEAStream_8cc_source.html">GPSNMEAStream.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSNMEAStream_8cc_source.html#l00131">131</a> of file <a class="el" href="GPSNMEAStream_8cc_source.html">GPSNMEAStream.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="GPSNMEAStream_8cc_source.html#l00129">limitReceiveTimeout()</a>, <a class="el" href="GPSCommandChannel_8cc_source.html#l00052">GPSCommandChannel::nowUs()</a>, <a class="el" href="GPSCommandChannel_8cc_source.html#l00431">GPSCommandChannel::receiveCycle()</a>, and <a class="el" href="GPSCommandChannel_8cc_source.html#l00478">GPSCommandChannel::serviceControls()</a>.</p>
+<p class="reference">References <a class="el" href="GPSNMEAStream_8cc_source.html#l00123">limitReceiveTimeout()</a>, <a class="el" href="GPSCommandChannel_8cc_source.html#l00052">GPSCommandChannel::nowUs()</a>, <a class="el" href="GPSCommandChannel_8cc_source.html#l00436">GPSCommandChannel::receiveCycle()</a>, and <a class="el" href="GPSCommandChannel_8cc_source.html#l00483">GPSCommandChannel::serviceControls()</a>.</p>
 
 </div>
 </div>
@@ -416,7 +416,7 @@ template&lt;typename Vendor&gt; </div>
 
 <p>Starts a new receiver session: clears every framer of <em class="arg">stream</em>, the epochs and the working reports. </p>
 
-<p class="definition">Definition at line <a class="el" href="GPSNMEAStream_8cc_source.html#l00056">56</a> of file <a class="el" href="GPSNMEAStream_8cc_source.html">GPSNMEAStream.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="GPSNMEAStream_8cc_source.html#l00041">41</a> of file <a class="el" href="GPSNMEAStream_8cc_source.html">GPSNMEAStream.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="GPSStreamDemux_8cc_source.html#l00331">GPSStreamDemux::reset()</a>.</p>
 

@@ -24,9 +24,10 @@ var searchData=
   ['homelocationardupilotsitl_21',['HomeLocationArduPilotSITL',['../classMockConfiguration.html#a353e6dfa5c6d994005b17984d9926c3ca6ef9159969207688ce7e6d0a5a963f62',1,'MockConfiguration']]],
   ['homelocationpx4sitl_22',['HomeLocationPX4SITL',['../classMockConfiguration.html#a353e6dfa5c6d994005b17984d9926c3ca4004ecfdeddfe3fcfd14797b7268a2be',1,'MockConfiguration']]],
   ['homelocationterraintest_23',['HomeLocationTerrainTest',['../classMockConfiguration.html#a353e6dfa5c6d994005b17984d9926c3cad4fb99c79f0c6813daa2fb09b341a727',1,'MockConfiguration']]],
-  ['horizontaldistanceunitsfeet_24',['HorizontalDistanceUnitsFeet',['../classUnitsSettings.html#ace2361f4e36a835e4ddbe3ffee9bebe1a3d129896f5fe9a1911b4df07092e2cf1',1,'UnitsSettings']]],
-  ['horizontaldistanceunitsmeters_25',['HorizontalDistanceUnitsMeters',['../classUnitsSettings.html#ace2361f4e36a835e4ddbe3ffee9bebe1a4df12cbe00884399b8cfd66642230a12',1,'UnitsSettings']]],
-  ['hotreconfigure_26',['HotReconfigure',['../classNTRIPManager.html#ab53fdb59eb5265e13d062326c133bc4da5a78cf4658106f2b938bc80067ab4985',1,'NTRIPManager']]],
-  ['httperror_27',['HttpError',['../namespaceNTRIPErrors.html#ab3a74ce3b95766f53d1e1a5a33a22d17a2feb6ea3db3fd8eb9ec285f21f1ef868',1,'NTRIPErrors']]],
-  ['hybridmap_28',['HybridMap',['../classMapProvider.html#a87c7db1ed3d1e3d6c6d2290f243180baa6212f53cdaf91dd05e9d99e72b8d228c',1,'MapProvider']]]
+  ['horizon_24',['Horizon',['../BetaflightCustomMode_8h.html#a0e6d857d28a53d600e72b4860bf6a272a85fb7708d989f936cb51ef53a8af080f',1,'BetaflightCustomMode.h']]],
+  ['horizontaldistanceunitsfeet_25',['HorizontalDistanceUnitsFeet',['../classUnitsSettings.html#ace2361f4e36a835e4ddbe3ffee9bebe1a3d129896f5fe9a1911b4df07092e2cf1',1,'UnitsSettings']]],
+  ['horizontaldistanceunitsmeters_26',['HorizontalDistanceUnitsMeters',['../classUnitsSettings.html#ace2361f4e36a835e4ddbe3ffee9bebe1a4df12cbe00884399b8cfd66642230a12',1,'UnitsSettings']]],
+  ['hotreconfigure_27',['HotReconfigure',['../classNTRIPManager.html#ab53fdb59eb5265e13d062326c133bc4da5a78cf4658106f2b938bc80067ab4985',1,'NTRIPManager']]],
+  ['httperror_28',['HttpError',['../namespaceNTRIPErrors.html#ab3a74ce3b95766f53d1e1a5a33a22d17a2feb6ea3db3fd8eb9ec285f21f1ef868',1,'NTRIPErrors']]],
+  ['hybridmap_29',['HybridMap',['../classMapProvider.html#a87c7db1ed3d1e3d6c6d2290f243180baa6212f53cdaf91dd05e9d99e72b8d228c',1,'MapProvider']]]
 ];
